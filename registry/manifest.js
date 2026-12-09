@@ -6,6 +6,26 @@
 export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
 
 export const components = {
+  combobox: {
+    description: "a field that narrows a list as you type, then picks one; Select for long lists",
+    files: { react: ["combobox.tsx"], vue: ["Combobox.vue"], svelte: ["Combobox.svelte"], vanilla: ["combobox.js", "combobox.html"] },
+    usage: {
+      react: `<Combobox label="City" placeholder="Search a city" items={cities} onValueChange={setCity} name="city" />`,
+      vue: `<Combobox v-model="city" label="City" placeholder="Search a city" :items="cities" name="city" />`,
+      svelte: `<Combobox bind:value={city} label="City" placeholder="Search a city" items={cities} name="city" />`,
+      vanilla: `Copy from combobox.html (one item per option, with data-value), then initCombobox(el).`,
+    },
+  },
+  carousel: {
+    description: "slides moved through with arrows, swipes or the pills under them",
+    files: { react: ["carousel.tsx"], vue: ["Carousel.vue"], svelte: ["Carousel.svelte"], vanilla: ["carousel.js", "carousel.html"] },
+    usage: {
+      react: `<Carousel slides={banners.map((b) => <img src={b.src} alt={b.alt} />)} loop />`,
+      vue: `<Carousel :count="banners.length" loop><template #slide="{ index }"><img :src="banners[index].src" alt="" /></template></Carousel>`,
+      svelte: `<Carousel count={banners.length} loop>{#snippet slide(index)}<img src={banners[index].src} alt="" />{/snippet}</Carousel>`,
+      vanilla: `Copy from carousel.html (one item per slide), then initCarousel(el); data-loop, data-slides-per-page on the root.`,
+    },
+  },
   slider: {
     description: "drag a thumb along a track; two thumbs for a range",
     files: { react: ["slider.tsx"], vue: ["Slider.vue"], svelte: ["Slider.svelte"], vanilla: ["slider.js", "slider.html"] },

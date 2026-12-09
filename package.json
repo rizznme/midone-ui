@@ -12,7 +12,10 @@
   "dependencies": {
     "@zag-js/accordion": "^1.49.1",
     "@zag-js/avatar": "^1.49.1",
+    "@zag-js/carousel": "^1.49.1",
     "@zag-js/checkbox": "1.49.1",
+    "@zag-js/combobox": "^1.49.1",
+    "@zag-js/date-picker": "^1.49.1",
     "@zag-js/dialog": "1.49.1",
     "@zag-js/menu": "1.49.1",
     "@zag-js/pagination": "^1.49.1",

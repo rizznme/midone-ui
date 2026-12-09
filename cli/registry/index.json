@@ -2,6 +2,26 @@
   "version": "0.1.0",
   "components": [
     {
+      "name": "combobox",
+      "description": "a field that narrows a list as you type, then picks one; Select for long lists",
+      "usage": {
+        "react": "<Combobox label=\"City\" placeholder=\"Search a city\" items={cities} onValueChange={setCity} name=\"city\" />",
+        "vue": "<Combobox v-model=\"city\" label=\"City\" placeholder=\"Search a city\" :items=\"cities\" name=\"city\" />",
+        "svelte": "<Combobox bind:value={city} label=\"City\" placeholder=\"Search a city\" items={cities} name=\"city\" />",
+        "vanilla": "Copy from combobox.html (one item per option, with data-value), then initCombobox(el)."
+      }
+    },
+    {
+      "name": "carousel",
+      "description": "slides moved through with arrows, swipes or the pills under them",
+      "usage": {
+        "react": "<Carousel slides={banners.map((b) => <img src={b.src} alt={b.alt} />)} loop />",
+        "vue": "<Carousel :count=\"banners.length\" loop><template #slide=\"{ index }\"><img :src=\"banners[index].src\" alt=\"\" /></template></Carousel>",
+        "svelte": "<Carousel count={banners.length} loop>{#snippet slide(index)}<img src={banners[index].src} alt=\"\" />{/snippet}</Carousel>",
+        "vanilla": "Copy from carousel.html (one item per slide), then initCarousel(el); data-loop, data-slides-per-page on the root."
+      }
+    },
+    {
       "name": "slider",
       "description": "drag a thumb along a track; two thumbs for a range",
       "usage": {

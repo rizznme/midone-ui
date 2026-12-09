@@ -1,0 +1,9 @@
+<script lang="ts">
+  import Combobox from "../../registry/svelte/Combobox.svelte";
+  import { CITIES } from "../components";
+</script>
+
+<div class="flex flex-col gap-4 max-w-md">
+  <Combobox label="City" placeholder="Search a city" items={CITIES} name="city" />
+  <Combobox label="Warehouse" items={CITIES} defaultValue="bandung" size="lg" />
+</div>

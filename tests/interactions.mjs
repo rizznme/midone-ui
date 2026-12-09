@@ -117,6 +117,32 @@ export const interactions = {
       after: async (page, cell) => { await page.locator(`${cell} [data-part="close-trigger"]`).first().click(); await page.waitForTimeout(600); },
     },
   ],
+  combobox: [
+    {
+      label: "typed, list narrowed",
+      keepFocus: true,
+      run: async (page, cell) => { await nth(page, cell, '[data-part="input"]').click(); await page.keyboard.type("ba"); await page.waitForTimeout(200); },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "nothing matches",
+      keepFocus: true,
+      run: async (page, cell) => { await nth(page, cell, '[data-part="input"]').fill("zz"); await page.waitForTimeout(200); },
+      after: async (page, cell) => { await page.keyboard.press("Escape"); await nth(page, cell, '[data-part="input"]').fill(""); },
+    },
+    {
+      label: "Surabaya picked",
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="combobox"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await page.locator(`${cell} [data-part="item"]`, { hasText: "Surabaya" }).first().click();
+      },
+    },
+  ],
+  carousel: [
+    { label: "next slide", run: async (page, cell) => { await nth(page, cell, '[data-part="next-trigger"]').click(); await page.waitForTimeout(600); } },
+    { label: "third pill", run: async (page, cell) => { await nth(page, cell, '[data-part="indicator"]', 2).click(); await page.waitForTimeout(600); } },
+  ],
   tabs: [
     { label: "orders tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 1).click() },
     { label: "settings tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 2).click() },

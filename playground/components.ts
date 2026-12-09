@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel"] as const;
 export const INPUT_SIZES = ["sm", "md", "lg", "xl"] as const;
 // The same buttons in every stack: each look in each color, then each size.
 export const BUTTON_LOOKS = ["filled", "outline", "flat", "text"] as const;
@@ -16,3 +16,6 @@ export const COLUMNS = [{ key: "id", label: "Order" }, { key: "buyer", label: "B
 export const ORDERS = [{ id: "#1304", buyer: "Marcus Hale", status: "Waiting", total: "$73.90" }, { id: "#1303", buyer: "Rina Putri", status: "Paid", total: "$48.90" }, { id: "#1302", buyer: "Sarah Lee", status: "Shipped", total: "$120.00" }];
 export const FAQ = [{ value: "shipping", title: "How long does shipping take?", text: "Two to four days in Java, a week elsewhere." }, { value: "returns", title: "Can I return an order?", text: "Within 14 days, unworn and with its tags." }, { value: "gift", title: "Can I send it as a gift?", text: "Yes, add a note at checkout.", disabled: true }];
 export const ROWS = Array.from({ length: 24 }, (_, i) => `Order #${1304 - i}`);
+export const CITIES = [{ value: "jakarta", label: "Jakarta" }, { value: "surabaya", label: "Surabaya" }, { value: "bandung", label: "Bandung" }, { value: "medan", label: "Medan" }, { value: "semarang", label: "Semarang" }, { value: "makassar", label: "Makassar", disabled: true }, { value: "yogyakarta", label: "Yogyakarta" }];
+export const SLIDES = ["Spring sale", "New arrivals", "Free shipping", "Gift cards", "Members only"];
+export const SLIDE_CLASS = "flex h-36 items-center justify-center bg-foreground/5 text-lg font-medium";

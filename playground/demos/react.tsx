@@ -26,7 +26,9 @@ import { Slider } from "../../registry/react/slider";
 import { Pagination } from "../../registry/react/pagination";
 import { ScrollArea } from "../../registry/react/scroll-area";
 import { Toaster, toaster } from "../../registry/react/toast";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, label } from "../components";
+import { Combobox } from "../../registry/react/combobox";
+import { Carousel } from "../../registry/react/carousel";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -187,6 +189,18 @@ const demos: Record<string, () => JSX.Element> = {
     <div>
       <Button onClick={() => toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" })}>Notify</Button>
       <Toaster />
+    </div>
+  ),
+  combobox: () => (
+    <div className="flex flex-col gap-4 max-w-md">
+      <Combobox label="City" placeholder="Search a city" items={CITIES} name="city" />
+      <Combobox label="Warehouse" items={CITIES} defaultValue="bandung" size="lg" />
+    </div>
+  ),
+  carousel: () => (
+    <div className="flex flex-col gap-6 max-w-lg">
+      <Carousel slides={SLIDES.map((t) => <div className={SLIDE_CLASS}>{t}</div>)} loop />
+      <Carousel slides={SLIDES.map((t) => <div className={SLIDE_CLASS}>{t}</div>)} slidesPerPage={2} />
     </div>
   ),
 };

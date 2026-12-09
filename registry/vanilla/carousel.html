@@ -1,0 +1,13 @@
+<!-- carousel: copy what you need. Written by npm run sync from spec/carousel.js. -->
+<!-- carousel: one data-midone-part="item" per slide. On the root: data-loop, data-slides-per-page. -->
+<div data-midone="carousel" class="relative flex w-full flex-col gap-3">
+  <div data-midone-part="item-group" class="overflow-hidden rounded-xl">
+    <div data-midone-part="item" class="relative overflow-hidden rounded-xl [&>img]:size-full [&>img]:object-cover"><img src="/slide-1.jpg" alt="" /></div>
+    <div data-midone-part="item" class="relative overflow-hidden rounded-xl [&>img]:size-full [&>img]:object-cover"><img src="/slide-2.jpg" alt="" /></div>
+  </div>
+  <div data-midone-part="control" class="flex items-center justify-between gap-3">
+    <button data-midone-part="prev" class="flex size-9 cursor-pointer items-center justify-center rounded-full border border-foreground/15 bg-background shadow-md/5 outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-40 [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div data-midone-part="indicator-group" class="flex items-center gap-1.5"></div>
+    <button data-midone-part="next" class="flex size-9 cursor-pointer items-center justify-center rounded-full border border-foreground/15 bg-background shadow-md/5 outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-40 [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</div>

@@ -119,7 +119,7 @@ test("running it again keeps edited files, and names what it doesn't know", () =
   const again = run(dir, "add", "button", "switch", "--no-install");
   assert.match(again, /kept/);
   assert.equal(readFileSync(join(dir, "src/midone/button.js"), "utf8"), "// mine\n");
-  assert.throws(() => run(dir, "add", "carousel"), /there is no carousel/);
+  assert.throws(() => run(dir, "add", "spaceship"), /there is no spaceship/);
   rmSync(dir, { recursive: true, force: true });
 });
 

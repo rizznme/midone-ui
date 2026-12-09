@@ -62,7 +62,8 @@ try {
       const got = {};
       for (const stack of ["react", "vue", "svelte", "vanilla"]) {
         await step.run(page, `#${name}-${stack}`);
-        if (!step.keepFocus) await page.evaluate(() => document.activeElement?.blur());
+        // Popups give focus back a frame after they close; let that land before blurring.
+        if (!step.keepFocus) { await page.waitForTimeout(120); await page.evaluate(() => document.activeElement?.blur()); }
         await page.waitForTimeout(250);
         got[stack] = await shape(stack, name);
         if (step.after) { await step.after(page, `#${name}-${stack}`); await page.waitForTimeout(250); }

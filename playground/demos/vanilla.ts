@@ -24,7 +24,9 @@ import { classes as sd, initSlider } from "../../registry/vanilla/slider.js";
 import { initPagination } from "../../registry/vanilla/pagination.js";
 import { classes as sa, initScrollArea } from "../../registry/vanilla/scroll-area.js";
 import { initToaster, toaster } from "../../registry/vanilla/toast.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, label } from "../components";
+import { classes as cbx, initCombobox } from "../../registry/vanilla/combobox.js";
+import { classes as car, initCarousel } from "../../registry/vanilla/carousel.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -162,8 +164,29 @@ const demos: Record<string, () => string> = {
     <div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
     <div data-midone-part="corner" class="${sa.corner}"></div></div>`,
   toast: () => `<div><button type="button" data-midone="button" id="vanilla-notify" class="${buttonClass()}">Notify</button><div data-midone="toaster"></div></div>`,
+  combobox: () => {
+    const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+    const check = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+    const one = (title: string, size: "md" | "lg", attrs: string, name = "") =>
+      `<div data-midone="combobox" ${attrs} class="${cbx.root}"><label data-midone-part="label" class="${cbx.label}">${title}</label>
+        <div data-midone-part="control" class="${cbx.control}"><input data-midone-part="input" class="${cbx.input} ${cbx.size[size]}"><button data-midone-part="trigger" class="${cbx.trigger}">${chevron}</button></div>
+        <div data-midone-part="positioner" class="${cbx.positioner}"><div data-midone-part="content" class="${cbx.content}">${CITIES.map((i) =>
+          `<div data-midone-part="item" data-value="${i.value}" ${i.disabled ? "data-disabled" : ""} class="${cbx.item}"><span data-midone-part="item-text" class="${cbx.itemText}">${i.label}</span><span data-midone-part="item-indicator" class="${cbx.itemIndicator}">${check}</span></div>`).join("")}<div data-midone-part="empty" class="${cbx.empty}">Nothing matches.</div></div></div>
+        ${name ? `<input type="hidden" data-midone-part="value" name="${name}">` : ""}</div>`;
+    return `<div class="flex flex-col gap-4 max-w-md">${one("City", "md", 'data-placeholder="Search a city"', "city")}${one("Warehouse", "lg", 'data-default-value="bandung"')}</div>`;
+  },
+  carousel: () => {
+    const left = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`;
+    const right = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+    const one = (attrs: string) =>
+      `<div data-midone="carousel" ${attrs} class="${car.root}"><div data-midone-part="item-group" class="${car.itemGroup}">${SLIDES.map((t) => `<div data-midone-part="item" class="${car.item}"><div class="${SLIDE_CLASS}">${t}</div></div>`).join("")}</div>
+        <div data-midone-part="control" class="${car.control}"><button data-midone-part="prev" class="${car.prev}">${left}</button><div data-midone-part="indicator-group" class="${car.indicatorGroup}"></div><button data-midone-part="next" class="${car.next}">${right}</button></div></div>`;
+    return `<div class="flex flex-col gap-6 max-w-lg">${one("data-loop")}${one('data-slides-per-page="2"')}</div>`;
+  },
 };
 const init: Record<string, (root: HTMLElement) => void> = {
+  combobox: (root) => root.querySelectorAll<HTMLElement>('[data-midone="combobox"]').forEach((el) => initCombobox(el)),
+  carousel: (root) => root.querySelectorAll<HTMLElement>('[data-midone="carousel"]').forEach((el) => initCarousel(el)),
   slider: (root) => root.querySelectorAll<HTMLElement>('[data-midone="slider"]').forEach((el) => initSlider(el)),
   pagination: (root) => root.querySelectorAll<HTMLElement>('[data-midone="pagination"]').forEach((el) => initPagination(el)),
   "scroll-area": (root) => root.querySelectorAll<HTMLElement>('[data-midone="scroll-area"]').forEach((el) => initScrollArea(el)),
