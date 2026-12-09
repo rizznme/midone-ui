@@ -1,0 +1,10 @@
+<!-- scroll-area: copy what you need. Written by npm run sync from spec/scroll-area.js. -->
+<!-- scroll area: give the root a height -->
+<div data-midone="scroll-area" class="relative overflow-hidden h-72">
+  <div data-midone-part="viewport" class="size-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div data-midone-part="content" class="">Long content</div>
+  </div>
+  <div data-midone-part="scrollbar" data-orientation="vertical" class="pointer-events-none relative m-1 flex rounded-md bg-foreground/5 opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:[&:not([data-overflow-x])]:hidden data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden"><div data-midone-part="thumb" class="rounded-[inherit] bg-foreground/25 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"></div></div>
+  <div data-midone-part="scrollbar" data-orientation="horizontal" class="pointer-events-none relative m-1 flex rounded-md bg-foreground/5 opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:[&:not([data-overflow-x])]:hidden data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden"><div data-midone-part="thumb" class="rounded-[inherit] bg-foreground/25 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"></div></div>
+  <div data-midone-part="corner" class="bg-transparent"></div>
+</div>

@@ -2,6 +2,46 @@
   "version": "0.1.0",
   "components": [
     {
+      "name": "slider",
+      "description": "drag a thumb along a track; two thumbs for a range",
+      "usage": {
+        "react": "<Slider label=\"Volume\" value={volume} onValueChange={setVolume} />   <Slider label=\"Price\" defaultValue={[20, 80]} />",
+        "vue": "<Slider v-model=\"volume\" label=\"Volume\" />   <Slider :default-value=\"[20, 80]\" label=\"Price\" />",
+        "svelte": "<Slider bind:value={volume} label=\"Volume\" />   <Slider defaultValue={[20, 80]} label=\"Price\" />",
+        "vanilla": "Copy from slider.html (one thumb per value), then initSlider(el)."
+      }
+    },
+    {
+      "name": "pagination",
+      "description": "pages of a long list, previous and next, with the current page raised",
+      "usage": {
+        "react": "<Pagination count={orders.total} pageSize={10} page={page} onPageChange={setPage} />",
+        "vue": "<Pagination v-model:page=\"page\" :count=\"orders.total\" :page-size=\"10\" />",
+        "svelte": "<Pagination bind:page count={orders.total} pageSize={10} />",
+        "vanilla": "Put the <nav> from pagination.html, then initPagination(el, { onPageChange })."
+      }
+    },
+    {
+      "name": "scroll-area",
+      "description": "content that scrolls inside a set height, with thin bars that show while scrolling",
+      "usage": {
+        "react": "<ScrollArea className=\"h-72\">{list}</ScrollArea>",
+        "vue": "<ScrollArea class=\"h-72\">...</ScrollArea>",
+        "svelte": "<ScrollArea class=\"h-72\">...</ScrollArea>",
+        "vanilla": "Copy from scroll-area.html, then initScrollArea(el)."
+      }
+    },
+    {
+      "name": "toast",
+      "description": "short notices that stack in a corner and leave on their own; a thin bar shows the kind (success, error, warning, info, loading)",
+      "usage": {
+        "react": "<Toaster /> once near the root; then toaster.create({ title: \"Saved\", description: \"Your store is updated.\", type: \"success\" })",
+        "vue": "<Toaster /> once near the root; then toaster.create({ title: \"Saved\", type: \"success\" }) with toaster from \"./toaster\"",
+        "svelte": "<Toaster /> once near the root; then toaster.create({ title: \"Saved\", type: \"success\" }) with toaster from \"./toaster\"",
+        "vanilla": "Put the element from toast.html once, initToaster(el), then toaster.create({ title, type })."
+      }
+    },
+    {
       "name": "accordion",
       "description": "questions that open to their answers, divided by lines or as cards",
       "usage": {

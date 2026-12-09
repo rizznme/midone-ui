@@ -18,8 +18,12 @@ import TableDemo from "./TableDemo.vue";
 import AccordionDemo from "./AccordionDemo.vue";
 import PopoverDemo from "./PopoverDemo.vue";
 import SheetDemo from "./SheetDemo.vue";
+import SliderDemo from "./SliderDemo.vue";
+import PaginationDemo from "./PaginationDemo.vue";
+import ScrollAreaDemo from "./ScrollAreaDemo.vue";
+import ToastDemo from "./ToastDemo.vue";
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo };
 export function mountVue() {
   for (const [name, demo] of Object.entries(demos)) {
     // Several Vue apps on one page each count useId() from 0; a prefix keeps their ids

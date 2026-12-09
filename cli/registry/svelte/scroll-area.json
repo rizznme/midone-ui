@@ -1,0 +1,19 @@
+{
+  "name": "scroll-area",
+  "stack": "svelte",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "ScrollArea.svelte",
+      "content": "<script lang=\"ts\">\n  import * as zag from \"@zag-js/scroll-area\";\n  import { normalizeProps, useMachine } from \"@zag-js/svelte\";\n  import type { Snippet } from \"svelte\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)\n  const classes = {\n    root: \"relative overflow-hidden\",\n    viewport: \"size-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden\",\n    content: \"\",\n    scrollbar: \"pointer-events-none relative m-1 flex rounded-md bg-foreground/5 opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:[&:not([data-overflow-x])]:hidden data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden\",\n    thumb: \"rounded-[inherit] bg-foreground/25 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full\",\n    corner: \"bg-transparent\",\n  } as const;\n  // @end\n\n  let { children, class: className = \"\" }: { children: Snippet; class?: string } = $props();\n  const id = $props.id();\n  const service = useMachine(zag.machine, () => ({ id }));\n  const api = $derived(zag.connect(service, normalizeProps));\n</script>\n\n<!-- <ScrollArea class=\"h-72\">...</ScrollArea> -->\n<div {...api.getRootProps()} data-midone=\"scroll-area\" class={cn(classes.root, className)}>\n  <div {...api.getViewportProps()} class={classes.viewport}>\n    <div {...api.getContentProps()} class={classes.content}>{@render children()}</div>\n  </div>\n  <div {...api.getScrollbarProps({ orientation: \"vertical\" })} class={classes.scrollbar}><div {...api.getThumbProps({ orientation: \"vertical\" })} class={classes.thumb}></div></div>\n  <div {...api.getScrollbarProps({ orientation: \"horizontal\" })} class={classes.scrollbar}><div {...api.getThumbProps({ orientation: \"horizontal\" })} class={classes.thumb}></div></div>\n  <div {...api.getCornerProps()} class={classes.corner}></div>\n</div>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/scroll-area": "^1.49.1",
+    "@zag-js/svelte": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

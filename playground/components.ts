@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast"] as const;
 export const INPUT_SIZES = ["sm", "md", "lg", "xl"] as const;
 // The same buttons in every stack: each look in each color, then each size.
 export const BUTTON_LOOKS = ["filled", "outline", "flat", "text"] as const;
@@ -15,3 +15,4 @@ export const PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns
 export const COLUMNS = [{ key: "id", label: "Order" }, { key: "buyer", label: "Buyer" }, { key: "status", label: "Status" }, { key: "total", label: "Total", align: "end" as const }];
 export const ORDERS = [{ id: "#1304", buyer: "Marcus Hale", status: "Waiting", total: "$73.90" }, { id: "#1303", buyer: "Rina Putri", status: "Paid", total: "$48.90" }, { id: "#1302", buyer: "Sarah Lee", status: "Shipped", total: "$120.00" }];
 export const FAQ = [{ value: "shipping", title: "How long does shipping take?", text: "Two to four days in Java, a week elsewhere." }, { value: "returns", title: "Can I return an order?", text: "Within 14 days, unworn and with its tags." }, { value: "gift", title: "Can I send it as a gift?", text: "Yes, add a note at checkout.", disabled: true }];
+export const ROWS = Array.from({ length: 24 }, (_, i) => `Order #${1304 - i}`);

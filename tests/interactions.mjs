@@ -100,6 +100,23 @@ export const interactions = {
       after: (page) => page.keyboard.press("Escape"),
     },
   ],
+  slider: [
+    { label: "moved by keys", run: async (page, cell) => { await nth(page, cell, '[data-part="thumb"]').focus(); for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight"); await page.keyboard.press("PageUp"); } },
+  ],
+  pagination: [
+    { label: "next page", run: (page, cell) => nth(page, cell, '[data-part="next-trigger"]').click() },
+    { label: "page 5", run: (page, cell) => page.locator(`${cell} [data-part="item"]`, { hasText: /^5$/ }).click() },
+  ],
+  "scroll-area": [
+    { label: "scrolled down", run: async (page, cell) => { await page.locator(`${cell} [data-part="viewport"]`).evaluate((el) => (el.scrollTop = 200)); await page.waitForTimeout(800); } },
+  ],
+  toast: [
+    {
+      label: "a toast shown",
+      run: async (page, cell) => { await page.locator(`${cell} button`, { hasText: "Notify" }).click(); await page.waitForTimeout(300); },
+      after: async (page, cell) => { await page.locator(`${cell} [data-part="close-trigger"]`).first().click(); await page.waitForTimeout(600); },
+    },
+  ],
   tabs: [
     { label: "orders tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 1).click() },
     { label: "settings tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 2).click() },

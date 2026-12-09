@@ -22,7 +22,11 @@ import { Accordion } from "../../registry/react/accordion";
 import { Popover } from "../../registry/react/popover";
 import { Tooltip } from "../../registry/react/tooltip";
 import { Sheet } from "../../registry/react/sheet";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, label } from "../components";
+import { Slider } from "../../registry/react/slider";
+import { Pagination } from "../../registry/react/pagination";
+import { ScrollArea } from "../../registry/react/scroll-area";
+import { Toaster, toaster } from "../../registry/react/toast";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -164,6 +168,25 @@ const demos: Record<string, () => JSX.Element> = {
       <Sheet title="Filters" description="Narrow the orders down." trigger={(props) => <Button {...props} look="outline" variant="ghost">Filters</Button>}>
         {(close) => <Button onClick={close}>Show 12 orders</Button>}
       </Sheet>
+    </div>
+  ),
+  slider: () => (
+    <div className="flex flex-col gap-6 max-w-md">
+      <Slider label="Volume" defaultValue={40} name="volume" />
+      <Slider label="Price" defaultValue={[20, 80]} />
+      <Slider label="Locked" defaultValue={60} disabled />
+    </div>
+  ),
+  pagination: () => <Pagination count={120} pageSize={10} />,
+  "scroll-area": () => (
+    <ScrollArea className="h-40 max-w-md rounded-xl border border-foreground/10">
+      <div className="flex flex-col">{ROWS.map((r) => <div key={r} className="px-4 py-2 border-b border-foreground/5">{r}</div>)}</div>
+    </ScrollArea>
+  ),
+  toast: () => (
+    <div>
+      <Button onClick={() => toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" })}>Notify</Button>
+      <Toaster />
     </div>
   ),
 };

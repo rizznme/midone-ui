@@ -1,0 +1,19 @@
+{
+  "name": "slider",
+  "stack": "svelte",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Slider.svelte",
+      "content": "<script lang=\"ts\">\n  import * as zag from \"@zag-js/slider\";\n  import { normalizeProps, useMachine } from \"@zag-js/svelte\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes slider (written by npm run sync from spec/slider.js: change them there)\n  const classes = {\n    root: \"flex w-full flex-col gap-3 data-disabled:opacity-50\",\n    head: \"flex items-center justify-between text-xs\",\n    label: \"font-medium\",\n    valueText: \"text-foreground/70 tabular-nums\",\n    control: \"relative flex h-4 items-center\",\n    track: \"relative h-1.5 w-full overflow-hidden rounded-full bg-foreground/10\",\n    range: \"absolute h-full rounded-full bg-foreground/70\",\n    thumb: \"size-4 cursor-grab rounded-full border-2 border-foreground/70 bg-background shadow-md/5 outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-foreground/15\",\n  } as const;\n  // @end\n\n  type Value = number | number[];\n  type Props = { label?: string; value?: Value; defaultValue?: Value; min?: number; max?: number; step?: number; showValue?: boolean; name?: string; disabled?: boolean; onValueChange?: (value: Value) => void; class?: string };\n  let { label, value = $bindable(), defaultValue, min = 0, max = 100, step = 1, showValue = true, name, disabled, onValueChange, class: className = \"\" }: Props = $props();\n\n  const list = (v?: Value) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);\n  const single = !Array.isArray(value ?? defaultValue);\n  const id = $props.id();\n  const service = useMachine(zag.machine, () => ({\n    id,\n    value: list(value),\n    defaultValue: list(defaultValue) ?? [min],\n    min,\n    max,\n    step,\n    name,\n    disabled,\n    onValueChange: (d: { value: number[] }) => { value = single ? d.value[0] : d.value; onValueChange?.(value); },\n  }));\n  const api = $derived(zag.connect(service, normalizeProps));\n</script>\n\n<!-- <Slider bind:value={volume} label=\"Volume\" />  ·  <Slider defaultValue={[20, 80]} label=\"Price\" /> -->\n<div {...api.getRootProps()} data-midone=\"slider\" class={cn(classes.root, className)}>\n  {#if label || showValue}\n    <div class={classes.head}>\n      {#if label}<label {...api.getLabelProps()} class={classes.label}>{label}</label>{/if}\n      {#if showValue}<output {...api.getValueTextProps()} class={classes.valueText}>{api.value.join(\"–\")}</output>{/if}\n    </div>\n  {/if}\n  <div {...api.getControlProps()} class={classes.control}>\n    <div {...api.getTrackProps()} class={classes.track}><div {...api.getRangeProps()} class={classes.range}></div></div>\n    {#each api.value as _, index (index)}\n      <div {...api.getThumbProps({ index })} class={classes.thumb}><input {...api.getHiddenInputProps({ index })} /></div>\n    {/each}\n  </div>\n</div>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/slider": "^1.49.1",
+    "@zag-js/svelte": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

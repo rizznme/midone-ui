@@ -38,9 +38,11 @@ try {
   const shape = (stack, name) => page.evaluate(({ stack, name, keep }) => {
     const re = new RegExp(keep);
     const walk = (el, depth) => {
-      // A <select>'s value is what it holds, set as an attribute by some frameworks and a property by others.
-      const attrs = [...el.attributes].filter((a) => re.test(a.name) && !(el.tagName === "SELECT" && a.name === "value")).map((a) => `${a.name}=${a.value}`);
-      if (el.tagName === "SELECT") attrs.push(`(value)=${el.value}`);
+      // A field's value is what it holds, set as an attribute by some frameworks and a property
+      // by others: compare the property (not for checkboxes and radios, whose value is fixed).
+      const field = el.tagName === "SELECT" || (el.tagName === "INPUT" && !["checkbox", "radio"].includes(el.type));
+      const attrs = [...el.attributes].filter((a) => re.test(a.name) && !(field && a.name === "value")).map((a) => `${a.name}=${a.value}`);
+      if (field) attrs.push(`(value)=${el.value}`);
       attrs.sort();
       const cls = [...el.classList].sort().join(" ");
       // Text a framework splits into several nodes ({p}%) reads as one.

@@ -1,0 +1,10 @@
+<!-- slider: copy what you need. Written by npm run sync from spec/slider.js. -->
+<!-- slider: one thumb per value. On the root: data-min, data-max, data-step,
+     data-default-value="40" (or "20 80" for a range). The hidden inputs carry it in a form; name them. -->
+<div data-midone="slider" data-default-value="40" class="flex w-full flex-col gap-3 data-disabled:opacity-50">
+  <div class="flex items-center justify-between text-xs"><label data-midone-part="label" class="font-medium">Volume</label><output data-midone-part="value-text" class="text-foreground/70 tabular-nums"></output></div>
+  <div data-midone-part="control" class="relative flex h-4 items-center">
+    <div data-midone-part="track" class="relative h-1.5 w-full overflow-hidden rounded-full bg-foreground/10"><div data-midone-part="range" class="absolute h-full rounded-full bg-foreground/70"></div></div>
+    <div data-midone-part="thumb" class="size-4 cursor-grab rounded-full border-2 border-foreground/70 bg-background shadow-md/5 outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-foreground/15"><input data-midone-part="input" name="volume" /></div>
+  </div>
+</div>

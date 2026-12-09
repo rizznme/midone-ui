@@ -1,0 +1,19 @@
+{
+  "name": "slider",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Slider.vue",
+      "content": "<script setup lang=\"ts\">\nimport * as zag from \"@zag-js/slider\";\nimport { normalizeProps, useMachine } from \"@zag-js/vue\";\nimport { computed, useId } from \"vue\";\nimport { cn } from \"./cn\";\n\n// @midone-classes slider (written by npm run sync from spec/slider.js: change them there)\nconst classes = {\n  root: \"flex w-full flex-col gap-3 data-disabled:opacity-50\",\n  head: \"flex items-center justify-between text-xs\",\n  label: \"font-medium\",\n  valueText: \"text-foreground/70 tabular-nums\",\n  control: \"relative flex h-4 items-center\",\n  track: \"relative h-1.5 w-full overflow-hidden rounded-full bg-foreground/10\",\n  range: \"absolute h-full rounded-full bg-foreground/70\",\n  thumb: \"size-4 cursor-grab rounded-full border-2 border-foreground/70 bg-background shadow-md/5 outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-foreground/15\",\n} as const;\n// @end\n\ntype Value = number | number[];\nconst props = withDefaults(\n  defineProps<{ label?: string; defaultValue?: Value; min?: number; max?: number; step?: number; showValue?: boolean; name?: string; disabled?: boolean; class?: string }>(),\n  { min: 0, max: 100, step: 1, showValue: true },\n);\nconst model = defineModel<Value>({ default: undefined });\nconst list = (v?: Value) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);\nconst single = !Array.isArray(model.value ?? props.defaultValue);\nconst id = useId()!;\nconst service = useMachine(zag.machine, () => ({\n  id,\n  value: list(model.value),\n  defaultValue: list(props.defaultValue) ?? [props.min],\n  min: props.min,\n  max: props.max,\n  step: props.step,\n  name: props.name,\n  disabled: props.disabled,\n  onValueChange: (d: { value: number[] }) => (model.value = single ? d.value[0] : d.value),\n}));\nconst api = computed(() => zag.connect(service, normalizeProps));\n</script>\n\n<!-- <Slider v-model=\"volume\" label=\"Volume\" />  ·  <Slider :default-value=\"[20, 80]\" label=\"Price\" /> -->\n<template>\n  <div v-bind=\"api.getRootProps()\" data-midone=\"slider\" :class=\"cn(classes.root, props.class)\">\n    <div v-if=\"label || showValue\" :class=\"classes.head\">\n      <label v-if=\"label\" v-bind=\"api.getLabelProps()\" :class=\"classes.label\">{{ label }}</label>\n      <output v-if=\"showValue\" v-bind=\"api.getValueTextProps()\" :class=\"classes.valueText\">{{ api.value.join(\"–\") }}</output>\n    </div>\n    <div v-bind=\"api.getControlProps()\" :class=\"classes.control\">\n      <div v-bind=\"api.getTrackProps()\" :class=\"classes.track\"><div v-bind=\"api.getRangeProps()\" :class=\"classes.range\" /></div>\n      <div v-for=\"(_, index) in api.value\" :key=\"index\" v-bind=\"api.getThumbProps({ index })\" :class=\"classes.thumb\"><input v-bind=\"api.getHiddenInputProps({ index })\" /></div>\n    </div>\n  </div>\n</template>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/slider": "^1.49.1",
+    "@zag-js/vue": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

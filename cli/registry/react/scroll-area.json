@@ -1,0 +1,19 @@
+{
+  "name": "scroll-area",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "scroll-area.tsx",
+      "content": "import * as zag from \"@zag-js/scroll-area\";\nimport { normalizeProps, useMachine } from \"@zag-js/react\";\nimport { useId, type ReactNode } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)\nconst classes = {\n  root: \"relative overflow-hidden\",\n  viewport: \"size-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden\",\n  content: \"\",\n  scrollbar: \"pointer-events-none relative m-1 flex rounded-md bg-foreground/5 opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:[&:not([data-overflow-x])]:hidden data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden\",\n  thumb: \"rounded-[inherit] bg-foreground/25 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full\",\n  corner: \"bg-transparent\",\n} as const;\n// @end\n\n/** <ScrollArea className=\"h-72\">{longList}</ScrollArea> */\nexport function ScrollArea({ children, className }: { children: ReactNode; className?: string }) {\n  const service = useMachine(zag.machine, { id: useId() });\n  const api = zag.connect(service, normalizeProps);\n  return (\n    <div {...api.getRootProps()} data-midone=\"scroll-area\" className={cn(classes.root, className)}>\n      <div {...api.getViewportProps()} className={classes.viewport}>\n        <div {...api.getContentProps()} className={classes.content}>{children}</div>\n      </div>\n      <div {...api.getScrollbarProps({ orientation: \"vertical\" })} className={classes.scrollbar}><div {...api.getThumbProps({ orientation: \"vertical\" })} className={classes.thumb} /></div>\n      <div {...api.getScrollbarProps({ orientation: \"horizontal\" })} className={classes.scrollbar}><div {...api.getThumbProps({ orientation: \"horizontal\" })} className={classes.thumb} /></div>\n      <div {...api.getCornerProps()} className={classes.corner} />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/react": "1.49.1",
+    "@zag-js/scroll-area": "^1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

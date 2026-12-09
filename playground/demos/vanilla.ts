@@ -20,7 +20,11 @@ import { classes as tbl } from "../../registry/vanilla/table.js";
 import { classes as ac, initAccordion } from "../../registry/vanilla/accordion.js";
 import { classes as po, initPopover, initTooltip } from "../../registry/vanilla/popover.js";
 import { classes as sh, initSheet } from "../../registry/vanilla/sheet.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, label } from "../components";
+import { classes as sd, initSlider } from "../../registry/vanilla/slider.js";
+import { initPagination } from "../../registry/vanilla/pagination.js";
+import { classes as sa, initScrollArea } from "../../registry/vanilla/scroll-area.js";
+import { initToaster, toaster } from "../../registry/vanilla/toast.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -145,8 +149,28 @@ const demos: Record<string, () => string> = {
         <div class="${sh.body}"><button type="button" data-midone="button" data-midone-close class="${buttonClass()}">Show 12 orders</button></div>
         <button data-midone-part="close" class="${sh.close}">${x}</button></div></div></div>`;
   },
+  slider: () => {
+    const one = (text: string, value: string, attrs = "", name = "") => {
+      const thumbs = value.split(" ").map(() => `<div data-midone-part="thumb" class="${sd.thumb}"><input data-midone-part="input" ${name ? `name="${name}"` : ""}></div>`).join("");
+      return `<div data-midone="slider" data-default-value="${value}" ${attrs} class="${sd.root}"><div class="${sd.head}"><label data-midone-part="label" class="${sd.label}">${text}</label><output data-midone-part="value-text" class="${sd.valueText}"></output></div><div data-midone-part="control" class="${sd.control}"><div data-midone-part="track" class="${sd.track}"><div data-midone-part="range" class="${sd.range}"></div></div>${thumbs}</div></div>`;
+    };
+    return `<div class="flex flex-col gap-6 max-w-md">${one("Volume", "40", "", "volume")}${one("Price", "20 80")}${one("Locked", "60", "data-disabled")}</div>`;
+  },
+  pagination: () => `<nav data-midone="pagination" data-count="120" data-page-size="10"></nav>`,
+  "scroll-area": () => `<div data-midone="scroll-area" class="${sa.root} h-40 max-w-md rounded-xl border border-foreground/10"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="flex flex-col">${ROWS.map((r) => `<div class="px-4 py-2 border-b border-foreground/5">${r}</div>`).join("")}</div></div></div>
+    <div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
+    <div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
+    <div data-midone-part="corner" class="${sa.corner}"></div></div>`,
+  toast: () => `<div><button type="button" data-midone="button" id="vanilla-notify" class="${buttonClass()}">Notify</button><div data-midone="toaster"></div></div>`,
 };
 const init: Record<string, (root: HTMLElement) => void> = {
+  slider: (root) => root.querySelectorAll<HTMLElement>('[data-midone="slider"]').forEach((el) => initSlider(el)),
+  pagination: (root) => root.querySelectorAll<HTMLElement>('[data-midone="pagination"]').forEach((el) => initPagination(el)),
+  "scroll-area": (root) => root.querySelectorAll<HTMLElement>('[data-midone="scroll-area"]').forEach((el) => initScrollArea(el)),
+  toast: (root) => {
+    initToaster(root.querySelector<HTMLElement>('[data-midone="toaster"]')!);
+    root.querySelector("#vanilla-notify")!.addEventListener("click", () => toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" }));
+  },
   accordion: (root) => root.querySelectorAll<HTMLElement>('[data-midone="accordion"]').forEach((el) => initAccordion(el)),
   popover: (root) => {
     root.querySelectorAll<HTMLElement>('[data-midone="popover"]').forEach((el) => initPopover(el));
