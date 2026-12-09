@@ -1,0 +1,59 @@
+<script setup lang="ts">
+import * as zag from "@zag-js/radio-group";
+import { normalizeProps, useMachine } from "@zag-js/vue";
+import { computed, useId } from "vue";
+import { cn } from "./cn";
+
+// @midone-classes checkbox (written by npm run sync from spec/checkbox.js: change them there)
+const classes = {
+  checkbox: {
+    root: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-md data-[state=checked]:border-foreground/40 data-[state=indeterminate]:border-foreground/40",
+    indicator: "flex size-3 [&>svg]:size-3 [&>svg]:stroke-3",
+    label: "select-none",
+  },
+  radio: {
+    root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
+    label: "mb-0.5 font-medium",
+    item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-full before:size-2 before:rounded-full before:bg-foreground before:opacity-0 before:transition data-[state=checked]:border-foreground/40 data-[state=checked]:before:opacity-100",
+    text: "select-none",
+  },
+} as const;
+// @end
+
+export type RadioItem = { value: string; label: string; disabled?: boolean };
+const props = withDefaults(
+  defineProps<{ items: RadioItem[]; label?: string; defaultValue?: string | null; name?: string; orientation?: "vertical" | "horizontal"; disabled?: boolean; class?: string }>(),
+  { orientation: "vertical" },
+);
+const value = defineModel<string | null>({ default: undefined });
+const emit = defineEmits<{ valueChange: [value: string | null] }>();
+
+const id = useId()!;
+const service = useMachine(zag.machine, () => ({
+  id,
+  value: value.value,
+  defaultValue: props.defaultValue,
+  name: props.name,
+  orientation: props.orientation,
+  disabled: props.disabled,
+  onValueChange: (details: { value: string | null }) => {
+    value.value = details.value;
+    emit("valueChange", details.value);
+  },
+}));
+const api = computed(() => zag.connect(service, normalizeProps));
+</script>
+
+<!-- <RadioGroup v-model="plan" label="Plan" :items="[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]" /> -->
+<template>
+  <div v-bind="api.getRootProps()" data-midone="radio-group" :class="cn(classes.radio.root, props.class)">
+    <span v-if="label" v-bind="api.getLabelProps()" :class="classes.radio.label">{{ label }}</span>
+    <label v-for="item in items" :key="item.value" v-bind="api.getItemProps(item)" :class="classes.radio.item">
+      <input v-bind="api.getItemHiddenInputProps(item)" />
+      <span v-bind="api.getItemControlProps(item)" :class="classes.radio.control" />
+      <span v-bind="api.getItemTextProps(item)" :class="classes.radio.text">{{ item.label }}</span>
+    </label>
+  </div>
+</template>

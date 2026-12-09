@@ -1,0 +1,56 @@
+<script setup lang="ts">
+import * as zag from "@zag-js/dialog";
+import { normalizeProps, useMachine } from "@zag-js/vue";
+import { computed, useId } from "vue";
+import { cn } from "./cn";
+
+// @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
+const classes = {
+  backdrop: "fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
+  content: "relative w-full max-w-lg rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  title: "pe-6 text-base font-medium",
+  description: "mt-1.5 opacity-80",
+  body: "mt-5",
+  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+} as const;
+// @end
+
+const props = defineProps<{ title: string; description?: string; defaultOpen?: boolean; class?: string }>();
+const open = defineModel<boolean>("open", { default: undefined });
+const emit = defineEmits<{ openChange: [open: boolean] }>();
+
+const id = useId()!;
+const service = useMachine(zag.machine, () => ({
+  id,
+  open: open.value,
+  defaultOpen: props.defaultOpen,
+  onOpenChange: (details: { open: boolean }) => {
+    open.value = details.open;
+    emit("openChange", details.open);
+  },
+}));
+const api = computed(() => zag.connect(service, normalizeProps));
+const close = () => api.value.setOpen(false);
+</script>
+
+<!--
+  <Dialog title="Delete this file?">
+    <template #trigger="{ props }"><Button v-bind="props">Delete</Button></template>
+    <template #default="{ close }"><Button @click="close">Cancel</Button></template>
+  </Dialog>
+-->
+<template>
+  <slot name="trigger" :props="api.getTriggerProps()" />
+  <div v-bind="api.getBackdropProps()" :class="classes.backdrop" />
+  <div v-bind="api.getPositionerProps()" :class="classes.positioner">
+    <div v-bind="api.getContentProps()" data-midone="dialog" :class="cn(classes.content, props.class)">
+      <h2 v-bind="api.getTitleProps()" :class="classes.title">{{ title }}</h2>
+      <p v-if="description" v-bind="api.getDescriptionProps()" :class="classes.description">{{ description }}</p>
+      <div v-if="$slots.default" :class="classes.body"><slot :close="close" /></div>
+      <button v-bind="api.getCloseTriggerProps()" :class="classes.close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+  </div>
+</template>

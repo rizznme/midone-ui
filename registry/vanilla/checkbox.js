@@ -1,0 +1,105 @@
+// Checkbox and Radio Group for plain HTML, Laravel Blade and Django. Copy the markup
+// from checkbox.html, then start them once:
+//
+//   import { initCheckbox, initRadioGroup } from "./checkbox.js";
+//   document.querySelectorAll('[data-midone="checkbox"]').forEach((el) => initCheckbox(el));
+//   document.querySelectorAll('[data-midone="radio-group"]').forEach((el) => initRadioGroup(el));
+//
+// Set them up as plain form fields, on each <input>: name, value, checked, disabled
+// (and data-indeterminate for a checkbox that starts half checked). A radio group
+// takes data-orientation="horizontal" on its root.
+import * as checkbox from "@zag-js/checkbox";
+import * as radio from "@zag-js/radio-group";
+import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
+
+// @midone-classes checkbox (written by npm run sync from spec/checkbox.js: change them there)
+const classes = {
+  checkbox: {
+    root: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-md data-[state=checked]:border-foreground/40 data-[state=indeterminate]:border-foreground/40",
+    indicator: "flex size-3 [&>svg]:size-3 [&>svg]:stroke-3",
+    label: "select-none",
+  },
+  radio: {
+    root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
+    label: "mb-0.5 font-medium",
+    item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-full before:size-2 before:rounded-full before:bg-foreground before:opacity-0 before:transition data-[state=checked]:border-foreground/40 data-[state=checked]:before:opacity-100",
+    text: "select-none",
+  },
+};
+// @end
+
+export { classes };
+
+const CHECK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const MINUS = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>';
+let count = 0;
+const flag = (el, name) => el.hasAttribute(name);
+
+/** Starts the checkbox in `root` (a <label data-midone="checkbox">). Returns a function that stops it. */
+export function initCheckbox(root, { onCheckedChange } = {}) {
+  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
+  const input = part("input");
+  const service = new VanillaMachine(checkbox.machine, {
+    id: root.id || `midone-checkbox-${++count}`,
+    defaultChecked: flag(input, "data-indeterminate") ? "indeterminate" : flag(input, "checked"),
+    disabled: flag(input, "disabled"),
+    name: input.getAttribute("name") ?? undefined,
+    value: input.getAttribute("value") ?? undefined,
+    onCheckedChange: (details) => onCheckedChange?.(details.checked),
+  });
+  // Which icon is in the indicator now. Swapped only when that changes: replacing it on
+  // every render would remove the element under the pointer mid-click, and the click is lost.
+  let icon;
+  const render = () => {
+    const api = checkbox.connect(service.service, normalizeProps);
+    spreadProps(root, api.getRootProps());
+    spreadProps(part("input"), api.getHiddenInputProps());
+    spreadProps(part("control"), api.getControlProps());
+    const indicator = part("indicator");
+    spreadProps(indicator, api.getIndicatorProps());
+    const want = api.indeterminate ? MINUS : CHECK;
+    if (icon !== want) indicator.innerHTML = icon = want;
+    if (part("label")) spreadProps(part("label"), api.getLabelProps());
+  };
+  // Parts first, then the machine: it measures and finds them by the ids render() gives them.
+  render();
+  service.subscribe(render);
+  service.start();
+  return () => service.stop();
+}
+
+/** Starts the radio group in `root` (a <div data-midone="radio-group">). Returns a function that stops it. */
+export function initRadioGroup(root, { onValueChange } = {}) {
+  const items = [...root.querySelectorAll('[data-midone-part="item"]')].map((el) => {
+    const input = el.querySelector('[data-midone-part="input"]');
+    return { el, input, value: input.getAttribute("value"), disabled: flag(input, "disabled") };
+  });
+  const service = new VanillaMachine(radio.machine, {
+    id: root.id || `midone-radio-${++count}`,
+    defaultValue: items.find((i) => flag(i.input, "checked"))?.value ?? null,
+    name: items[0]?.input.getAttribute("name") ?? undefined,
+    orientation: root.dataset.orientation || "vertical",
+    onValueChange: (details) => onValueChange?.(details.value),
+  });
+  const render = () => {
+    const api = radio.connect(service.service, normalizeProps);
+    spreadProps(root, api.getRootProps());
+    const label = root.querySelector(':scope > [data-midone-part="label"]');
+    if (label) spreadProps(label, api.getLabelProps());
+    for (const { el, value, disabled } of items) {
+      const item = disabled ? { value, disabled } : { value };
+      const part = (name) => el.querySelector(`[data-midone-part="${name}"]`);
+      spreadProps(el, api.getItemProps(item));
+      spreadProps(part("input"), api.getItemHiddenInputProps(item));
+      spreadProps(part("control"), api.getItemControlProps(item));
+      spreadProps(part("text"), api.getItemTextProps(item));
+    }
+  };
+  // Parts first, then the machine: it measures and finds them by the ids render() gives them.
+  render();
+  service.subscribe(render);
+  service.start();
+  return () => service.stop();
+}

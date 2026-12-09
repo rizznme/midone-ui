@@ -1,0 +1,13 @@
+<!-- menu: copy what you need. Written by npm run sync from spec/menu.js. -->
+<!-- menu: items are data-midone-part="item" with a data-value; data-disabled turns one off -->
+<div data-midone="menu">
+  <button data-midone-part="trigger" type="button">Actions</button>
+  <div data-midone-part="positioner" class="z-50">
+    <div data-midone-part="content" class="min-w-48 rounded-2xl border border-foreground/10 bg-background p-1.5 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+      <div data-midone-part="item" data-value="edit" class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 outline-none select-none data-highlighted:bg-foreground/5 data-disabled:cursor-not-allowed data-disabled:opacity-50">Edit <span class="ms-auto ps-4 text-xs opacity-50">⌘E</span></div>
+      <div data-midone-part="item" data-value="duplicate" class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 outline-none select-none data-highlighted:bg-foreground/5 data-disabled:cursor-not-allowed data-disabled:opacity-50">Duplicate</div>
+      <hr data-midone-part="separator" class="my-1.5 border-foreground/10" />
+      <div data-midone-part="item" data-value="delete" class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 outline-none select-none data-highlighted:bg-foreground/5 data-disabled:cursor-not-allowed data-disabled:opacity-50">Delete</div>
+    </div>
+  </div>
+</div>

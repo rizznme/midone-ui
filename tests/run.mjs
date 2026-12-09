@@ -1,0 +1,81 @@
+// The tests: specs and component files in sync, the playground loads without errors,
+// and every component renders the same DOM in React, Vue, Svelte and Vanilla.
+//   npm test             (starts the playground itself)
+import { spawn, execFileSync } from "node:child_process";
+import { chromium } from "playwright";
+import { interactions } from "./interactions.mjs";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+execFileSync("node", ["scripts/sync.mjs", "--check"], { cwd: ROOT, stdio: "inherit" });
+
+const PORT = 5321;
+const server = spawn("npx", ["vite", "playground", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "pipe" });
+for (let i = 0; ; i++) {
+  try { if ((await fetch(`http://127.0.0.1:${PORT}/`)).ok) break; } catch {}
+  if (i > 60) throw new Error("playground did not start");
+  await new Promise((r) => setTimeout(r, 500));
+}
+
+let failed = 0;
+const fail = (msg) => { failed++; console.error("FAIL " + msg); };
+try {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(500);
+  if (errors.length) fail("console errors:\n  " + errors.join("\n  "));
+
+  // What a stack rendered, as one string: tags, sorted classes, and the attributes that
+  // carry meaning. Ids and the attributes that hold them differ per framework, so they stay
+  // out, and so do data-side and data-placement: where a popup opens depends on the room
+  // around each stack's cell on this page, not on the component.
+  const KEEP = /^(data-(midone|part|scope|state|disabled|checked|selected|orientation|highlighted|focus|invalid|readonly|required|value|type|align)|aria-(checked|selected|expanded|disabled|haspopup|hidden|invalid|modal|orientation|pressed|required)|role|type|disabled|tabindex|hidden|name|value|placeholder|dir)$/;
+  const shape = (stack, name) => page.evaluate(({ stack, name, keep }) => {
+    const re = new RegExp(keep);
+    const walk = (el, depth) => {
+      // A <select>'s value is what it holds, set as an attribute by some frameworks and a property by others.
+      const attrs = [...el.attributes].filter((a) => re.test(a.name) && !(el.tagName === "SELECT" && a.name === "value")).map((a) => `${a.name}=${a.value}`);
+      if (el.tagName === "SELECT") attrs.push(`(value)=${el.value}`);
+      attrs.sort();
+      const cls = [...el.classList].sort().join(" ");
+      const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).filter(Boolean).join(" ");
+      const self = `${"  ".repeat(depth)}<${el.tagName.toLowerCase()}${attrs.length ? " " + attrs.join(" ") : ""}${cls ? ` class="${cls}"` : ""}>${text}`;
+      return [self, ...[...el.children].filter((c) => c.tagName !== "SCRIPT" && c.tagName !== "TEMPLATE").map((c) => walk(c, depth + 1))].join("\n");
+    };
+    const root = document.getElementById(`${name}-${stack}`);
+    return [...root.children].map((c) => walk(c, 0)).join("\n");
+  }, { stack, name, keep: KEEP.source });
+
+  const components = await page.evaluate(() => [...new Set([...document.querySelectorAll("[data-component]")].map((e) => e.dataset.component))]);
+  for (const name of components) {
+    const steps = [{ label: "at rest", run: async () => {} }, ...(interactions[name] ?? [])];
+    for (const step of steps) {
+      // Each stack acts, lets go of focus, and is recorded, before the next one acts.
+      const got = {};
+      for (const stack of ["react", "vue", "svelte", "vanilla"]) {
+        await step.run(page, `#${name}-${stack}`);
+        if (!step.keepFocus) await page.evaluate(() => document.activeElement?.blur());
+        await page.waitForTimeout(250);
+        got[stack] = await shape(stack, name);
+        if (step.after) { await step.after(page, `#${name}-${stack}`); await page.waitForTimeout(250); }
+      }
+      const ref = got.react;
+      if (!ref.trim()) fail(`${name} (${step.label}): react rendered nothing`);
+      for (const stack of ["vue", "svelte", "vanilla"]) {
+        if (got[stack] !== ref) {
+          const a = ref.split("\n"), b = got[stack].split("\n"); const i = a.findIndex((l, k) => l !== b[k]);
+          fail(`${name} (${step.label}): ${stack} differs from react at line ${i + 1}\n  react:  ${a[i]}\n  ${stack}: ${b[i]}`);
+        }
+      }
+      console.log(`ok ${name}: ${step.label}`);
+    }
+  }
+  await browser.close();
+} finally {
+  server.kill();
+}
+if (failed) { console.error(`\n${failed} failed`); process.exit(1); }
+console.log("\nall passed");

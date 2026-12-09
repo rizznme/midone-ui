@@ -1,0 +1,60 @@
+// Dialog for plain HTML, Laravel Blade and Django. Copy the markup from dialog.html,
+// then start every dialog once:
+//
+//   import { initDialog } from "./dialog.js";
+//   document.querySelectorAll('[data-midone="dialog"]').forEach((el) => initDialog(el));
+//
+// Anything inside it with data-midone-close closes it. data-default-open on the root opens it at once.
+// From code: const dialog = initDialog(el); dialog.open(); dialog.close(); dialog.stop();
+import * as zag from "@zag-js/dialog";
+import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
+
+// @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
+const classes = {
+  backdrop: "fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
+  content: "relative w-full max-w-lg rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  title: "pe-6 text-base font-medium",
+  description: "mt-1.5 opacity-80",
+  body: "mt-5",
+  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+};
+// @end
+
+export { classes };
+
+let count = 0;
+
+/** Starts the dialog in `root` (a <div data-midone="dialog">). */
+export function initDialog(root, { onOpenChange } = {}) {
+  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
+  const service = new VanillaMachine(zag.machine, {
+    id: root.id || `midone-dialog-${++count}`,
+    defaultOpen: root.hasAttribute("data-default-open"),
+    onOpenChange: (details) => onOpenChange?.(details.open),
+  });
+  // The data-midone marker moves to the card, as the other stacks have it.
+  const content = part("content");
+  root.removeAttribute("data-midone");
+  content.setAttribute("data-midone", "dialog");
+  const render = () => {
+    const api = zag.connect(service.service, normalizeProps);
+    if (part("trigger")) spreadProps(part("trigger"), api.getTriggerProps());
+    spreadProps(part("backdrop"), api.getBackdropProps());
+    spreadProps(part("positioner"), api.getPositionerProps());
+    spreadProps(content, api.getContentProps());
+    spreadProps(part("title"), api.getTitleProps());
+    if (part("description")) spreadProps(part("description"), api.getDescriptionProps());
+    spreadProps(part("close"), api.getCloseTriggerProps());
+  };
+  const onClose = (event) => event.target.closest("[data-midone-close]") && service.send({ type: "CLOSE" });
+  content.addEventListener("click", onClose);
+  render();
+  service.subscribe(render);
+  service.start();
+  return {
+    open: () => service.send({ type: "OPEN" }),
+    close: () => service.send({ type: "CLOSE" }),
+    stop: () => { content.removeEventListener("click", onClose); service.stop(); },
+  };
+}

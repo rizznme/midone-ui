@@ -1,0 +1,54 @@
+// Copies each component's classes from spec/<name>.js into its React, Vue, Svelte
+// and Vanilla files, between "@midone-classes <name>" and "@end", as plain text.
+// Specs that export `snippets` also get registry/vanilla/<name>.html written out.
+//   node scripts/sync.mjs          write
+//   node scripts/sync.mjs --check  fail if any file is out of date (for tests)
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { twMerge } from "tailwind-merge";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const check = process.argv.includes("--check");
+const key = (k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k));
+const literal = (v, pad) => {
+  if (typeof v === "string") return JSON.stringify(v);
+  const inner = Object.entries(v).map(([k, x]) => `${pad}  ${key(k)}: ${literal(x, pad + "  ")},`);
+  return `{\n${inner.join("\n")}\n${pad}}`;
+};
+
+const files = ["react", "vue", "svelte", "vanilla"].flatMap((dir) =>
+  readdirSync(join(ROOT, "registry", dir)).map((f) => join(ROOT, "registry", dir, f)),
+);
+let stale = [];
+for (const specFile of readdirSync(join(ROOT, "spec")).filter((f) => f.endsWith(".js"))) {
+  const spec = await import(pathToFileURL(join(ROOT, "spec", specFile)).href);
+  // Every combination must hold no two classes that clash, so Vanilla (which only joins
+  // them) draws what React, Vue and Svelte (which merge them) draw.
+  for (const combo of spec.combinations?.(spec.classes) ?? []) {
+    const joined = combo.filter(Boolean).join(" ");
+    const merged = twMerge(joined);
+    if (merged.split(" ").length !== joined.split(/\s+/).length) {
+      const lost = joined.split(/\s+/).filter((c) => !merged.split(" ").includes(c));
+      console.error(`spec/${specFile}: classes that clash: ${lost.join(" ")}`); process.exitCode = 1;
+    }
+  }
+  for (const file of files) {
+    const src = readFileSync(file, "utf8");
+    const re = new RegExp(`^([ \\t]*)// @midone-classes ${spec.name}\\b[^\\n]*\\n[\\s\\S]*?^[ \\t]*// @end`, "m");
+    if (!re.test(src)) continue;
+    const out = src.replace(re, (_, pad) =>
+      `${pad}// @midone-classes ${spec.name} (written by npm run sync from spec/${specFile}: change them there)\n` +
+      `${pad}const classes = ${literal(spec.classes, pad)} as const;\n${pad}// @end`.replace(" as const;", file.endsWith(".js") ? ";" : " as const;"),
+    );
+    if (out !== src) (check ? stale.push(file) : writeFileSync(file, out));
+  }
+  if (spec.snippets) {
+    const file = join(ROOT, "registry", "vanilla", `${spec.name}.html`);
+    const html = `<!-- ${spec.name}: copy what you need. Written by npm run sync from spec/${specFile}. -->\n${spec.snippets(spec.classes)}\n`;
+    let had = ""; try { had = readFileSync(file, "utf8"); } catch {}
+    if (had !== html) (check ? stale.push(file) : writeFileSync(file, html));
+  }
+}
+if (check && stale.length) { console.error("out of date, run npm run sync:\n" + stale.join("\n")); process.exit(1); }
+console.log(check ? "sync: up to date" : "sync: done");

@@ -1,0 +1,52 @@
+// Checkbox and Radio Group: a small box (or circle) that shows its state.
+export const name = "checkbox";
+
+const box = "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15";
+
+export const classes = {
+  checkbox: {
+    root: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: `${box} size-4 rounded-md data-[state=checked]:border-foreground/40 data-[state=indeterminate]:border-foreground/40`,
+    indicator: "flex size-3 [&>svg]:size-3 [&>svg]:stroke-3",
+    label: "select-none",
+  },
+  radio: {
+    root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
+    label: "mb-0.5 font-medium",
+    item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: `${box} size-4 rounded-full before:size-2 before:rounded-full before:bg-foreground before:opacity-0 before:transition data-[state=checked]:border-foreground/40 data-[state=checked]:before:opacity-100`,
+    text: "select-none",
+  },
+};
+
+export const combinations = (c) => [[c.checkbox.control], [c.radio.control]];
+
+// The check and the dash, as plain SVG so every stack draws the same.
+export const icons = {
+  check: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  minus: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>',
+};
+
+export const snippets = (c) => `<!-- checkbox -->
+<label data-midone="checkbox" class="${c.checkbox.root}">
+  <input data-midone-part="input" name="terms" value="yes" />
+  <span data-midone-part="control" class="${c.checkbox.control}">
+    <span data-midone-part="indicator" class="${c.checkbox.indicator}">${icons.check}</span>
+  </span>
+  <span data-midone-part="label" class="${c.checkbox.label}">Accept the terms</span>
+</label>
+
+<!-- radio group: one item per option, set up on its input like any radio button -->
+<div data-midone="radio-group" class="${c.radio.root}">
+  <span data-midone-part="label" class="${c.radio.label}">Plan</span>
+  <label data-midone-part="item" class="${c.radio.item}">
+    <input data-midone-part="input" name="plan" value="monthly" checked />
+    <span data-midone-part="control" class="${c.radio.control}"></span>
+    <span data-midone-part="text" class="${c.radio.text}">Monthly</span>
+  </label>
+  <label data-midone-part="item" class="${c.radio.item}">
+    <input data-midone-part="input" name="plan" value="yearly" />
+    <span data-midone-part="control" class="${c.radio.control}"></span>
+    <span data-midone-part="text" class="${c.radio.text}">Yearly</span>
+  </label>
+</div>`;

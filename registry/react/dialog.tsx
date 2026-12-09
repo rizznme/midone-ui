@@ -1,0 +1,61 @@
+import * as zag from "@zag-js/dialog";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { useId, type ReactNode } from "react";
+import { cn } from "./cn";
+
+// @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
+const classes = {
+  backdrop: "fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
+  content: "relative w-full max-w-lg rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  title: "pe-6 text-base font-medium",
+  description: "mt-1.5 opacity-80",
+  body: "mt-5",
+  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+} as const;
+// @end
+
+export type DialogProps = {
+  title: string;
+  description?: string;
+  /** The button that opens it: trigger={(props) => <Button {...props}>Delete</Button>} */
+  trigger?: (props: Record<string, unknown>) => ReactNode;
+  /** What it holds. Given `close` so a Cancel button can close it. */
+  children?: ReactNode | ((close: () => void) => ReactNode);
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+};
+
+/**
+ * <Dialog title="Delete this file?" trigger={(props) => <Button {...props}>Delete</Button>}>
+ *   {(close) => <Button onClick={close}>Cancel</Button>}
+ * </Dialog>
+ */
+export function Dialog({ title, description, trigger, children, open, defaultOpen, onOpenChange, className }: DialogProps) {
+  const service = useMachine(zag.machine, {
+    id: useId(),
+    open,
+    defaultOpen,
+    onOpenChange: (details) => onOpenChange?.(details.open),
+  });
+  const api = zag.connect(service, normalizeProps);
+  const close = () => api.setOpen(false);
+  return (
+    <>
+      {trigger?.(api.getTriggerProps())}
+      <div {...api.getBackdropProps()} className={classes.backdrop} />
+      <div {...api.getPositionerProps()} className={classes.positioner}>
+        <div {...api.getContentProps()} data-midone="dialog" className={cn(classes.content, className)}>
+          <h2 {...api.getTitleProps()} className={classes.title}>{title}</h2>
+          {description && <p {...api.getDescriptionProps()} className={classes.description}>{description}</p>}
+          {children && <div className={classes.body}>{typeof children === "function" ? children(close) : children}</div>}
+          <button {...api.getCloseTriggerProps()} className={classes.close}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}

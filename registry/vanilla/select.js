@@ -1,0 +1,85 @@
+// Select for plain HTML, Laravel Blade and Django. Copy the markup from select.html,
+// then start every select once:
+//
+//   import { initSelect } from "./select.js";
+//   document.querySelectorAll('[data-midone="select"]').forEach((el) => initSelect(el));
+//
+// Options are data-midone-part="item" elements with a data-value (data-disabled turns one
+// off). On the root: data-placeholder, data-default-value, data-disabled. The hidden
+// <select> takes the name the form sends it under; its <option>s are written for you.
+import * as zag from "@zag-js/select";
+import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
+
+// @midone-classes select (written by npm run sync from spec/select.js: change them there)
+const classes = {
+  root: "flex w-full flex-col gap-2",
+  label: "font-medium",
+  control: "relative",
+  trigger: "flex w-full cursor-pointer items-center gap-2 rounded-xl border border-foreground/15 bg-background px-3 text-start shadow-sm/5 backdrop-blur-lg outline-none transition-[color,box-shadow] focus-visible:border-foreground/30 focus-visible:ring-3 focus-visible:ring-foreground/10 data-placeholder-shown:text-foreground/60 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  size: {
+    sm: "h-8 text-xs",
+    md: "h-9 text-sm",
+    lg: "h-10 text-base",
+    xl: "h-12 text-lg",
+  },
+  valueText: "flex-1 truncate",
+  indicator: "flex shrink-0 opacity-60 transition data-[state=open]:rotate-180 [&>svg]:size-4",
+  positioner: "z-50",
+  content: "max-h-72 min-w-(--reference-width) overflow-y-auto rounded-2xl border border-foreground/10 bg-background p-1.5 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  item: "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 outline-none select-none data-highlighted:bg-foreground/5 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  itemText: "flex-1",
+  itemIndicator: "flex opacity-70 [&>svg]:size-3.5",
+};
+// @end
+
+export { classes };
+
+let count = 0;
+
+/** Starts the select in `root` (a <div data-midone="select">). Returns a function that stops it. */
+export function initSelect(root, { onValueChange } = {}) {
+  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
+  const nodes = [...root.querySelectorAll('[data-midone-part="item"]')];
+  const items = nodes.map((el) => {
+    const item = { value: el.dataset.value, label: el.querySelector('[data-midone-part="item-text"]').textContent.trim() };
+    if (el.hasAttribute("data-disabled")) item.disabled = true;
+    return item;
+  });
+  const hidden = part("hidden-select");
+  hidden.innerHTML = items.map((i) => `<option value="${i.value}"></option>`).join("");
+  hidden.querySelectorAll("option").forEach((o, i) => (o.textContent = items[i].label));
+  const placeholder = root.dataset.placeholder ?? "Select";
+  const service = new VanillaMachine(zag.machine, {
+    id: root.id || `midone-select-${++count}`,
+    collection: zag.collection({ items }),
+    defaultValue: root.dataset.defaultValue ? [root.dataset.defaultValue] : undefined,
+    name: hidden.getAttribute("name") ?? undefined,
+    disabled: root.hasAttribute("data-disabled"),
+    onValueChange: (details) => onValueChange?.(details.value[0] ?? null),
+  });
+  const render = () => {
+    const api = zag.connect(service.service, normalizeProps);
+    spreadProps(root, api.getRootProps());
+    if (part("label")) spreadProps(part("label"), api.getLabelProps());
+    spreadProps(part("control"), api.getControlProps());
+    spreadProps(part("trigger"), api.getTriggerProps());
+    const valueText = part("value-text");
+    spreadProps(valueText, api.getValueTextProps());
+    const text = api.valueAsString || placeholder;
+    if (valueText.textContent !== text) valueText.textContent = text;
+    spreadProps(part("indicator"), api.getIndicatorProps());
+    spreadProps(part("positioner"), api.getPositionerProps());
+    spreadProps(part("content"), api.getContentProps());
+    nodes.forEach((el, i) => {
+      const item = items[i];
+      spreadProps(el, api.getItemProps({ item }));
+      spreadProps(el.querySelector('[data-midone-part="item-text"]'), api.getItemTextProps({ item }));
+      spreadProps(el.querySelector('[data-midone-part="item-indicator"]'), api.getItemIndicatorProps({ item }));
+    });
+    spreadProps(hidden, api.getHiddenSelectProps());
+  };
+  render();
+  service.subscribe(render);
+  service.start();
+  return () => service.stop();
+}

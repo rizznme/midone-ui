@@ -1,0 +1,54 @@
+/* Midone UI tokens. The only CSS the components need: colors, radius and font,
+   for light and dark. Every component is written in Tailwind utilities that read
+   these (bg-primary, text-foreground, rounded-(--radius)), so changing a color
+   here changes it everywhere.
+
+   Import it after Tailwind:
+     @import "tailwindcss";
+     @import "./midone.css"; */
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --radius: 0.625rem;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+
+  --color-primary: var(--color-blue-900);
+  --color-primary-foreground: var(--color-blue-50);
+  --color-secondary: var(--color-slate-600);
+  --color-secondary-foreground: var(--color-slate-50);
+  --color-success: var(--color-emerald-900);
+  --color-success-foreground: var(--color-emerald-50);
+  --color-danger: var(--color-red-900);
+  --color-danger-foreground: var(--color-red-50);
+  --color-pending: var(--color-orange-900);
+  --color-pending-foreground: var(--color-orange-50);
+  --color-warning: var(--color-yellow-900);
+  --color-warning-foreground: var(--color-yellow-50);
+
+  --color-background: var(--color-slate-50);
+  --color-foreground: var(--color-slate-700);
+}
+
+.dark {
+  --color-primary: #4874f6;
+  --color-secondary: #acb7c9;
+  --color-success: var(--color-emerald-400);
+  --color-danger: var(--color-red-400);
+  --color-pending: var(--color-orange-400);
+  --color-warning: var(--color-yellow-400);
+  --color-background: black;
+  --color-foreground: white;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-display);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+    -webkit-font-smoothing: antialiased;
+  }
+}

@@ -1,0 +1,61 @@
+import * as zag from "@zag-js/radio-group";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { useId } from "react";
+import { cn } from "./cn";
+
+// @midone-classes checkbox (written by npm run sync from spec/checkbox.js: change them there)
+const classes = {
+  checkbox: {
+    root: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-md data-[state=checked]:border-foreground/40 data-[state=indeterminate]:border-foreground/40",
+    indicator: "flex size-3 [&>svg]:size-3 [&>svg]:stroke-3",
+    label: "select-none",
+  },
+  radio: {
+    root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
+    label: "mb-0.5 font-medium",
+    item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-full before:size-2 before:rounded-full before:bg-foreground before:opacity-0 before:transition data-[state=checked]:border-foreground/40 data-[state=checked]:before:opacity-100",
+    text: "select-none",
+  },
+} as const;
+// @end
+
+export type RadioItem = { value: string; label: string; disabled?: boolean };
+export type RadioGroupProps = {
+  items: RadioItem[];
+  label?: string;
+  value?: string | null;
+  defaultValue?: string | null;
+  name?: string;
+  orientation?: "vertical" | "horizontal";
+  disabled?: boolean;
+  onValueChange?: (value: string | null) => void;
+  className?: string;
+};
+
+/** <RadioGroup label="Plan" items={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} defaultValue="monthly" /> */
+export function RadioGroup({ items, label, value, defaultValue, name, orientation = "vertical", disabled, onValueChange, className }: RadioGroupProps) {
+  const service = useMachine(zag.machine, {
+    id: useId(),
+    value,
+    defaultValue,
+    name,
+    orientation,
+    disabled,
+    onValueChange: (details) => onValueChange?.(details.value),
+  });
+  const api = zag.connect(service, normalizeProps);
+  return (
+    <div {...api.getRootProps()} data-midone="radio-group" className={cn(classes.radio.root, className)}>
+      {label && <span {...api.getLabelProps()} className={classes.radio.label}>{label}</span>}
+      {items.map((item) => (
+        <label key={item.value} {...api.getItemProps(item)} className={classes.radio.item}>
+          <input {...api.getItemHiddenInputProps(item)} />
+          <span {...api.getItemControlProps(item)} className={classes.radio.control} />
+          <span {...api.getItemTextProps(item)} className={classes.radio.text}>{item.label}</span>
+        </label>
+      ))}
+    </div>
+  );
+}

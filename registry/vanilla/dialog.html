@@ -1,0 +1,17 @@
+<!-- dialog: copy what you need. Written by npm run sync from spec/dialog.js. -->
+<!-- dialog: anything with data-midone-close inside it closes it -->
+<div data-midone="dialog">
+  <button data-midone-part="trigger" type="button">Delete file</button>
+  <div data-midone-part="backdrop" class="fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0"></div>
+  <div data-midone-part="positioner" class="fixed inset-0 z-70 flex items-center justify-center p-4">
+    <div data-midone-part="content" class="relative w-full max-w-lg rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+      <h2 data-midone-part="title" class="pe-6 text-base font-medium">Delete this file?</h2>
+      <p data-midone-part="description" class="mt-1.5 opacity-80">It goes for good, with its history.</p>
+      <div class="mt-5">
+        <button type="button" data-midone-close>Cancel</button>
+        <button type="button" data-midone-close>Delete</button>
+      </div>
+      <button data-midone-part="close" class="absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
