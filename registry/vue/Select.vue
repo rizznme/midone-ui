@@ -9,7 +9,7 @@ const classes = {
   root: "flex w-full flex-col gap-2",
   label: "font-medium",
   control: "relative",
-  trigger: "flex w-full cursor-pointer items-center gap-2 rounded-xl border border-foreground/15 bg-background px-3 text-start shadow-sm/5 backdrop-blur-lg outline-none transition-[color,box-shadow] focus-visible:border-foreground/30 focus-visible:ring-3 focus-visible:ring-foreground/10 data-placeholder-shown:text-foreground/60 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  trigger: "flex w-full cursor-pointer items-center gap-2 rounded-control border border-input bg-card px-3 text-start shadow-control transition-shadow outline-none focus-visible:ring-3 focus-visible:ring-ring data-placeholder-shown:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50",
   size: {
     sm: "h-8 text-xs",
     md: "h-9 text-sm",
@@ -17,12 +17,12 @@ const classes = {
     xl: "h-12 text-lg",
   },
   valueText: "flex-1 truncate",
-  indicator: "flex shrink-0 opacity-60 transition data-[state=open]:rotate-180 [&>svg]:size-4",
+  indicator: "flex shrink-0 text-muted-foreground transition data-[state=open]:rotate-180 [&>svg]:size-4",
   positioner: "z-50",
-  content: "max-h-72 min-w-(--reference-width) overflow-y-auto rounded-2xl border border-foreground/10 bg-background p-1.5 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-  item: "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 outline-none select-none data-highlighted:bg-foreground/5 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  content: "max-h-72 min-w-(--reference-width) overflow-y-auto p-1.5 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
   itemText: "flex-1",
-  itemIndicator: "flex opacity-70 [&>svg]:size-3.5",
+  itemIndicator: "flex text-primary [&>svg]:size-3.5",
 } as const;
 // @end
 

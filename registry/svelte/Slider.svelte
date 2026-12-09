@@ -8,11 +8,11 @@
     root: "flex w-full flex-col gap-3 data-disabled:opacity-50",
     head: "flex items-center justify-between text-xs",
     label: "font-medium",
-    valueText: "text-foreground/70 tabular-nums",
+    valueText: "text-muted-foreground tabular-nums",
     control: "relative flex h-4 items-center",
-    track: "relative h-1.5 w-full overflow-hidden rounded-full bg-foreground/10",
-    range: "absolute h-full rounded-full bg-foreground/70",
-    thumb: "size-4 cursor-grab rounded-full border-2 border-foreground/70 bg-background shadow-md/5 outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-foreground/15",
+    track: "relative h-1.5 w-full overflow-hidden rounded-full bg-muted",
+    range: "absolute h-full rounded-full bg-primary",
+    thumb: "size-4 cursor-grab rounded-full border-2 border-primary bg-card shadow-control outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-ring",
   } as const;
   // @end
 

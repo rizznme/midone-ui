@@ -5,14 +5,14 @@ import { cn } from "./cn";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
-  backdrop: "fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: {
     right: "fixed inset-0 z-70 flex justify-end p-3",
     left: "fixed inset-0 z-70 flex justify-start p-3",
     top: "fixed inset-0 z-70 flex flex-col justify-start p-3",
     bottom: "fixed inset-0 z-70 flex flex-col justify-end p-3",
   },
-  content: "relative flex flex-col rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
+  content: "relative flex flex-col rounded-box border border-border bg-popover px-6 pt-6 pb-7 shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
   side: {
     right: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right",
     left: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-left",
@@ -20,9 +20,9 @@ const classes = {
     bottom: "w-full data-[state=open]:slide-in-from-bottom",
   },
   title: "pe-6 text-lg font-medium",
-  description: "mt-1.5 opacity-80",
+  description: "mt-1.5 text-muted-foreground",
   body: "mt-5 flex-1 overflow-y-auto",
-  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-control outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 } as const;
 // @end
 

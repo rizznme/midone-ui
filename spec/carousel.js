@@ -1,16 +1,18 @@
 // Carousel: slides you move through with arrows, swipes or the pills under them.
+import { focus } from "./_parts.js";
+
 export const name = "carousel";
 
-const round = "flex size-9 cursor-pointer items-center justify-center rounded-full border border-foreground/15 bg-background shadow-md/5 outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-40 [&>svg]:size-4";
+const round = `flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control ${focus} hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4`;
 export const classes = {
   root: "relative flex w-full flex-col gap-3",
-  itemGroup: "overflow-hidden rounded-xl",
-  item: "relative overflow-hidden rounded-xl [&>img]:size-full [&>img]:object-cover",
+  itemGroup: "overflow-hidden rounded-box",
+  item: "relative overflow-hidden rounded-box [&>img]:size-full [&>img]:object-cover",
   control: "flex items-center justify-between gap-3",
   prev: round,
   next: round,
   indicatorGroup: "flex items-center gap-1.5",
-  indicator: "h-1.5 w-4 cursor-pointer rounded-full bg-foreground/15 outline-none transition-all focus-visible:ring-3 focus-visible:ring-foreground/15 data-current:w-8 data-current:bg-foreground/60",
+  indicator: `h-1.5 w-4 cursor-pointer rounded-full bg-input transition-all ${focus} data-current:w-8 data-current:bg-primary`,
 };
 
 export const combinations = () => [];

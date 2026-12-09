@@ -6,9 +6,9 @@ import { cn } from "./cn";
 // @midone-classes pagination (written by npm run sync from spec/pagination.js: change them there)
 const classes = {
   root: "flex flex-wrap items-center gap-1",
-  item: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-xl px-3 text-sm outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 data-selected:border data-selected:border-foreground/10 data-selected:bg-background data-selected:font-medium data-selected:shadow-md/5",
-  step: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-xl px-3 text-sm outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4",
-  ellipsis: "inline-flex h-9 min-w-9 items-center justify-center text-sm opacity-60",
+  item: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-selected:border data-selected:border-border data-selected:bg-card data-selected:font-medium data-selected:shadow-control",
+  step: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4",
+  ellipsis: "inline-flex h-9 min-w-9 items-center justify-center text-sm text-muted-foreground",
 } as const;
 // @end
 

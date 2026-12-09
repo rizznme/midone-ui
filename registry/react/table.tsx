@@ -13,23 +13,23 @@ const classes = {
     single: "border-spacing-y-5",
     double: "border-spacing-y-7",
   },
-  head: "h-11 px-4 align-middle font-medium whitespace-nowrap text-foreground/80",
+  head: "h-11 px-4 align-middle font-medium whitespace-nowrap text-muted-foreground",
   headRow: {
-    default: "border-b border-foreground/10",
+    default: "border-b border-border",
     boxed: "",
   },
   row: {
-    default: "border-b border-foreground/10 transition-colors last:border-0 hover:bg-foreground/5",
+    default: "border-b border-border transition-colors last:border-0 hover:bg-accent",
     boxed: "",
   },
   cell: {
     default: "px-4 py-3 align-middle whitespace-nowrap",
-    boxed: "relative px-4 py-3 align-middle whitespace-nowrap border-y border-foreground/10 bg-background bg-linear-to-b from-transparent to-foreground/3 first:rounded-s-xl first:border-s last:rounded-e-xl last:border-e dark:to-foreground/5",
+    boxed: "relative px-4 py-3 align-middle whitespace-nowrap border-y border-border bg-card bg-linear-to-b from-transparent to-accent first:rounded-s-box first:border-s last:rounded-e-box last:border-e",
   },
   raised: {
     none: "",
-    single: "before:absolute before:inset-x-0 first:before:start-2 last:before:end-2 before:-bottom-2.5 before:-z-1 before:h-2.5 before:border-b before:border-foreground/10 before:bg-background/20 before:opacity-60 before:shadow-md/5 first:before:rounded-bl-xl last:before:rounded-br-xl first:before:border-s last:before:border-e dark:before:bg-foreground/10",
-    double: "before:absolute before:inset-x-0 first:before:start-2 last:before:end-2 before:-bottom-2.5 before:-z-1 before:h-2.5 before:border-b before:border-foreground/10 before:bg-background/20 before:opacity-60 before:shadow-md/5 first:before:rounded-bl-xl last:before:rounded-br-xl first:before:border-s last:before:border-e dark:before:bg-foreground/10 after:absolute after:inset-x-0 first:after:start-4.5 last:after:end-4.5 after:-bottom-[1.1rem] after:-z-2 after:h-2 after:border-b after:border-foreground/10 after:bg-background/20 after:opacity-40 after:shadow-md/5 first:after:rounded-bl-xl last:after:rounded-br-xl first:after:border-s last:after:border-e dark:after:bg-foreground/10",
+    single: "before:absolute before:inset-x-0 first:before:start-2 last:before:end-2 before:-bottom-2.5 before:-z-1 before:h-2.5 before:border-b before:border-border before:bg-card before:opacity-60 before:shadow-box first:before:rounded-bl-box last:before:rounded-br-box first:before:border-s last:before:border-e dark:before:opacity-100",
+    double: "before:absolute before:inset-x-0 first:before:start-2 last:before:end-2 before:-bottom-2.5 before:-z-1 before:h-2.5 before:border-b before:border-border before:bg-card before:opacity-60 before:shadow-box first:before:rounded-bl-box last:before:rounded-br-box first:before:border-s last:before:border-e dark:before:opacity-100 after:absolute after:inset-x-0 first:after:start-4.5 last:after:end-4.5 after:-bottom-[1.1rem] after:-z-2 after:h-2 after:border-b after:border-border after:bg-card after:opacity-40 after:shadow-box first:after:rounded-bl-box last:after:rounded-br-box first:after:border-s last:after:border-e dark:after:opacity-80",
   },
   align: {
     start: "text-start",

@@ -6,10 +6,10 @@ import { cn } from "./cn";
 
 // @midone-classes tabs (written by npm run sync from spec/tabs.js: change them there)
 const classes = {
-  root: "flex flex-col gap-2.5",
-  list: "relative isolate flex w-fit gap-1 rounded-2xl border border-foreground/10 bg-foreground/5 p-1 backdrop-blur-lg dark:bg-background/10",
-  indicator: "-z-1 h-(--height) w-(--width) rounded-xl bg-background shadow-md transition-all duration-200 dark:bg-foreground/10",
-  trigger: "relative h-9 cursor-pointer rounded-xl px-5 text-sm font-medium opacity-80 outline-none hover:bg-foreground/5 data-selected:opacity-100 data-selected:hover:bg-transparent data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-40",
+  root: "flex flex-col gap-3",
+  list: "relative isolate flex h-9 w-fit items-center gap-0.5 rounded-control border border-border bg-muted p-0.5",
+  indicator: "-z-1 h-(--height) w-(--width) rounded-item bg-card shadow-control transition-all duration-200 dark:bg-input",
+  trigger: "relative h-full cursor-pointer rounded-item px-3 text-sm font-medium text-muted-foreground outline-none hover:text-foreground data-selected:text-foreground data-focus-visible:ring-3 data-focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
   content: "outline-none",
 } as const;
 // @end

@@ -1,12 +1,14 @@
 // Breadcrumb: where the page sits, the last step being the page itself.
+import { focus } from "./_parts.js";
+
 export const name = "breadcrumb";
 
 export const classes = {
-  list: "flex flex-wrap items-center gap-1.5 text-foreground/70",
+  list: "flex flex-wrap items-center gap-1.5 text-muted-foreground",
   item: "inline-flex items-center",
-  link: "rounded-md outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-foreground/15",
+  link: `rounded-item transition-colors ${focus} hover:text-foreground`,
   current: "font-medium text-foreground",
-  separator: "flex opacity-60 [&>svg]:size-3.5",
+  separator: "flex [&>svg]:size-3.5",
 };
 
 export const combinations = () => [];

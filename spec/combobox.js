@@ -2,6 +2,7 @@
 import { classes as input } from "./input.js";
 import { classes as select } from "./select.js";
 
+import { iconButton } from "./_parts.js";
 export const name = "combobox";
 
 export const classes = {
@@ -10,13 +11,13 @@ export const classes = {
   control: "relative",
   input: `${input.input.base} pe-10`,
   size: input.input.size,
-  trigger: "absolute inset-y-0 end-1.5 my-auto flex size-7 cursor-pointer items-center justify-center rounded-lg opacity-60 outline-none hover:bg-foreground/5 hover:opacity-100 [&>svg]:size-4 data-[state=open]:[&>svg]:rotate-180 [&>svg]:transition",
+  trigger: `absolute inset-y-0 end-1.5 my-auto size-7 ${iconButton} [&>svg]:size-4 [&>svg]:transition data-[state=open]:[&>svg]:rotate-180`,
   positioner: select.positioner,
   content: select.content,
   item: select.item,
   itemText: select.itemText,
   itemIndicator: select.itemIndicator,
-  empty: "px-2.5 py-1.5 opacity-60",
+  empty: "px-2.5 py-1.5 text-muted-foreground",
 };
 
 export const combinations = (c) => Object.values(c.size).map((s) => [c.input, s]);

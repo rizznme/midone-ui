@@ -8,7 +8,7 @@ import { cn } from "./cn";
 const classes = {
   checkbox: {
     root: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-md data-[state=checked]:border-foreground/40 data-[state=indeterminate]:border-foreground/40",
+    control: "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring size-4 rounded-[calc(var(--radius-item)-2px)] data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
     indicator: "flex size-3 [&>svg]:size-3 [&>svg]:stroke-3",
     label: "select-none",
   },
@@ -16,7 +16,7 @@ const classes = {
     root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
     label: "mb-0.5 font-medium",
     item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    control: "relative flex shrink-0 items-center justify-center border border-foreground/15 bg-background shadow-md/5 transition dark:border-foreground/25 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15 size-4 rounded-full before:size-2 before:rounded-full before:bg-foreground before:opacity-0 before:transition data-[state=checked]:border-foreground/40 data-[state=checked]:before:opacity-100",
+    control: "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100",
     text: "select-none",
   },
 } as const;

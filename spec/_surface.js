@@ -1,44 +1,45 @@
 // The look and colors Button, Badge and Alert share: four looks (how it is drawn) and
 // seven colors per look. Not a component itself (sync skips files starting with _).
-// `inner` is the corner of the filled look's inner highlight, which follows the
-// component's own corner.
 
-export const surface = (inner) => ({
+export const surface = () => ({
   // How it is drawn, whatever its color.
   look: {
-    filled: `shadow-md/5 dark:outline-2 dark:outline-black/30 before:inset-0 before:bg-linear-to-b before:from-white/40 before:to-white/5 hover:before:from-white/50 after:inset-[2px] after:bg-linear-to-b after:to-white/8 ${inner} dark:before:from-black/50 dark:before:to-black/70 dark:hover:before:from-black/40 dark:after:from-black/30 dark:after:to-black/10`,
-    outline: "shadow-md/5 bg-background before:inset-0 before:border after:hidden",
-    flat: "shadow-md/5 before:inset-0 hover:before:bg-white/5 after:hidden",
-    text: "shadow-none bg-transparent before:hidden after:hidden hover:bg-foreground/5",
+    // A solid color, lit along its top edge and shaded along its bottom one, a little
+    // off the page; pressed, it sinks. The sheen is the ::before, its color per variant.
+    filled: "shadow-raised before:inset-0 before:bg-linear-to-b before:to-transparent active:translate-y-px active:shadow-pressed active:before:opacity-0",
+    outline: "shadow-control bg-card before:inset-0 before:border",
+    // The same solid color, without the depth.
+    flat: "shadow-none before:inset-0",
+    text: "shadow-none bg-transparent before:hidden hover:bg-accent",
   },
-  // Its color, per look.
+  // Its color, per look. Tints are the color at 10% (15% on hover) with a 30% edge.
   variant: {
     filled: {
-      primary: "bg-primary text-primary-foreground after:from-primary/40",
-      secondary: "bg-secondary text-secondary-foreground after:from-secondary/40",
-      success: "bg-success text-success-foreground after:from-success/40",
-      danger: "bg-danger text-danger-foreground after:from-danger/40",
-      pending: "bg-pending text-pending-foreground after:from-pending/40",
-      warning: "bg-warning text-warning-foreground after:from-warning/40",
-      ghost: "bg-transparent text-foreground hover:bg-foreground/5 after:from-transparent",
+      primary: "bg-primary text-primary-foreground before:from-white/12 hover:before:from-white/20",
+      secondary: "bg-secondary text-secondary-foreground before:from-white/12 hover:before:from-white/20",
+      success: "bg-success text-success-foreground before:from-white/12 hover:before:from-white/20",
+      danger: "bg-danger text-danger-foreground before:from-white/12 hover:before:from-white/20",
+      pending: "bg-pending text-pending-foreground before:from-white/12 hover:before:from-white/20",
+      warning: "bg-warning text-warning-foreground before:from-white/12 hover:before:from-white/20",
+      ghost: "bg-card text-foreground before:from-transparent hover:before:bg-accent",
     },
     outline: {
-      primary: "text-primary before:bg-primary/10 hover:before:bg-primary/15 before:border-primary/40 dark:before:bg-primary/15 dark:hover:before:bg-primary/20 dark:before:border-primary/20",
-      secondary: "text-secondary before:bg-secondary/10 hover:before:bg-secondary/15 before:border-secondary/40 dark:before:bg-secondary/15 dark:hover:before:bg-secondary/20 dark:before:border-secondary/20",
-      success: "text-success before:bg-success/10 hover:before:bg-success/15 before:border-success/40 dark:before:bg-success/15 dark:hover:before:bg-success/20 dark:before:border-success/20",
-      danger: "text-danger before:bg-danger/10 hover:before:bg-danger/15 before:border-danger/40 dark:before:bg-danger/15 dark:hover:before:bg-danger/20 dark:before:border-danger/20",
-      pending: "text-pending before:bg-pending/10 hover:before:bg-pending/15 before:border-pending/40 dark:before:bg-pending/15 dark:hover:before:bg-pending/20 dark:before:border-pending/20",
-      warning: "text-warning before:bg-warning/10 hover:before:bg-warning/15 before:border-warning/40 dark:before:bg-warning/15 dark:hover:before:bg-warning/20 dark:before:border-warning/20",
-      ghost: "text-foreground before:bg-foreground/10 hover:before:bg-foreground/15 before:border-foreground/40 dark:before:bg-foreground/15 dark:hover:before:bg-foreground/20 dark:before:border-foreground/20",
+      primary: "text-primary before:border-primary/30 before:bg-primary/10 hover:before:bg-primary/15",
+      secondary: "text-secondary before:border-secondary/30 before:bg-secondary/10 hover:before:bg-secondary/15",
+      success: "text-success before:border-success/30 before:bg-success/10 hover:before:bg-success/15",
+      danger: "text-danger before:border-danger/30 before:bg-danger/10 hover:before:bg-danger/15",
+      pending: "text-pending before:border-pending/30 before:bg-pending/10 hover:before:bg-pending/15",
+      warning: "text-warning before:border-warning/30 before:bg-warning/10 hover:before:bg-warning/15",
+      ghost: "text-foreground before:border-input hover:before:bg-accent",
     },
     flat: {
-      primary: "bg-primary text-primary-foreground dark:before:bg-black/60 dark:hover:before:bg-black/55",
-      secondary: "bg-secondary text-secondary-foreground dark:before:bg-black/60 dark:hover:before:bg-black/55",
-      success: "bg-success text-success-foreground dark:before:bg-black/60 dark:hover:before:bg-black/55",
-      danger: "bg-danger text-danger-foreground dark:before:bg-black/60 dark:hover:before:bg-black/55",
-      pending: "bg-pending text-pending-foreground dark:before:bg-black/60 dark:hover:before:bg-black/55",
-      warning: "bg-warning text-warning-foreground dark:before:bg-black/60 dark:hover:before:bg-black/55",
-      ghost: "bg-transparent text-foreground",
+      primary: "bg-primary text-primary-foreground hover:before:bg-white/10",
+      secondary: "bg-secondary text-secondary-foreground hover:before:bg-white/10",
+      success: "bg-success text-success-foreground hover:before:bg-white/10",
+      danger: "bg-danger text-danger-foreground hover:before:bg-white/10",
+      pending: "bg-pending text-pending-foreground hover:before:bg-white/10",
+      warning: "bg-warning text-warning-foreground hover:before:bg-white/10",
+      ghost: "bg-muted text-foreground hover:before:bg-accent",
     },
     text: {
       primary: "text-primary",

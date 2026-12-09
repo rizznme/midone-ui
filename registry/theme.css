@@ -1,18 +1,40 @@
-/* Midone UI tokens. The only CSS the components need: colors, radius and font,
-   for light and dark. Every component is written in Tailwind utilities that read
-   these (bg-primary, text-foreground, rounded-(--radius)), so changing a color
-   here changes it everywhere.
+/* Midone UI tokens: the only CSS the components need. Every component is Tailwind
+   utilities that read these, so a change here shows everywhere.
 
    Import it after Tailwind:
      @import "tailwindcss";
-     @import "./midone.css"; */
+     @import "./midone.css";
+
+   Colors      bg-primary text-primary-foreground (also secondary, success, danger,
+               pending, warning), bg-background (the page), bg-card, bg-popover,
+               text-foreground, text-muted-foreground, bg-muted, bg-accent (hover),
+               border-border, border-input, ring-ring, bg-overlay.
+   Corners     rounded-item (inside a popup), rounded-control (buttons, fields),
+               rounded-box (cards, popups). All three follow --radius.
+   Shadows     shadow-control, shadow-box, shadow-popup; shadow-raised and shadow-pressed
+               for filled buttons.
+   Themes      data-theme="midnight" | "sky" | "cyan" | "indigo" | "graphite" on <html>.
+   Dark mode   the dark class on <html>. */
 @import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --radius: 0.625rem;
   --font-display: system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+
+  /* One number for every corner. */
+  --radius: 0.625rem;
+  --radius-item: calc(var(--radius) * 0.7);
+  --radius-control: var(--radius);
+  --radius-box: calc(var(--radius) * 1.5);
+
+  /* Three heights. */
+  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-box: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 4px 12px -2px rgb(0 0 0 / 0.05);
+  --shadow-popup: 0 4px 8px -4px rgb(0 0 0 / 0.06), 0 16px 32px -8px rgb(0 0 0 / 0.16);
+  /* A filled button: light on the top edge, shade on the bottom one, a darker rim; and pressed. */
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.14);
+  --shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.22), 0 0 0 1px rgb(0 0 0 / 0.1);
 
   --color-primary: var(--color-blue-900);
   --color-primary-foreground: var(--color-blue-50);
@@ -29,18 +51,54 @@
 
   --color-background: var(--color-slate-50);
   --color-foreground: var(--color-slate-700);
+  --color-card: white;
+  --color-popover: white;
+  --color-overlay: rgb(15 23 42 / 0.5);
+}
+
+/* The quiet colors, each made from the text color, so they follow light, dark and any
+   theme by themselves. Inline, so a .dark section inside a light page gets its own. */
+@theme inline {
+  --color-muted: color-mix(in oklab, var(--color-foreground) 8%, transparent);
+  --color-muted-foreground: color-mix(in oklab, var(--color-foreground) 65%, transparent);
+  --color-accent: color-mix(in oklab, var(--color-foreground) 5%, transparent);
+  --color-border: color-mix(in oklab, var(--color-foreground) 12%, transparent);
+  --color-input: color-mix(in oklab, var(--color-foreground) 18%, transparent);
+  --color-ring: color-mix(in oklab, var(--color-foreground) 18%, transparent);
 }
 
 .dark {
   --color-primary: #4874f6;
   --color-secondary: #acb7c9;
-  --color-success: var(--color-emerald-400);
-  --color-danger: var(--color-red-400);
-  --color-pending: var(--color-orange-400);
-  --color-warning: var(--color-yellow-400);
-  --color-background: black;
-  --color-foreground: white;
+  --color-secondary-foreground: var(--color-slate-900);
+  /* Calmer than the light ones' bright counterparts: they sit on a dark page. */
+  --color-success: oklch(0.6 0.11 165);
+  --color-danger: oklch(0.6 0.15 25);
+  --color-pending: oklch(0.65 0.14 50);
+  --color-warning: oklch(0.76 0.12 85);
+  --color-warning-foreground: var(--color-yellow-950);
+
+  --color-background: #0b0e14;
+  --color-foreground: var(--color-slate-200);
+  --color-card: #11151d;
+  --color-popover: #161b25;
+  --color-overlay: rgb(0 0 0 / 0.65);
 }
+
+/* The template's color themes: each changes the primary, in light and in dark.
+   "default" is what you get without one; set it to undo a theme further up. */
+[data-theme="default"] { --color-primary: var(--color-blue-900); }
+[data-theme="midnight"] { --color-primary: var(--color-blue-950); }
+[data-theme="sky"] { --color-primary: var(--color-sky-800); }
+[data-theme="cyan"] { --color-primary: var(--color-cyan-800); }
+[data-theme="indigo"] { --color-primary: var(--color-indigo-900); }
+[data-theme="graphite"] { --color-primary: var(--color-gray-900); --color-primary-foreground: var(--color-gray-50); }
+:is(.dark[data-theme="default"], .dark [data-theme="default"], [data-theme="default"] .dark) { --color-primary: #4874f6; }
+:is(.dark[data-theme="midnight"], .dark [data-theme="midnight"], [data-theme="midnight"] .dark) { --color-primary: var(--color-blue-600); }
+:is(.dark[data-theme="sky"], .dark [data-theme="sky"], [data-theme="sky"] .dark) { --color-primary: var(--color-sky-600); }
+:is(.dark[data-theme="cyan"], .dark [data-theme="cyan"], [data-theme="cyan"] .dark) { --color-primary: var(--color-cyan-600); }
+:is(.dark[data-theme="indigo"], .dark [data-theme="indigo"], [data-theme="indigo"] .dark) { --color-primary: var(--color-indigo-500); }
+:is(.dark[data-theme="graphite"], .dark [data-theme="graphite"], [data-theme="graphite"] .dark) { --color-primary: var(--color-gray-200); --color-primary-foreground: var(--color-gray-900); }
 
 @layer base {
   body {

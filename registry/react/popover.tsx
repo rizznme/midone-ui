@@ -7,18 +7,18 @@ import { cn } from "./cn";
 const classes = {
   popover: {
     positioner: "z-50",
-    content: "w-72 rounded-2xl border border-foreground/10 bg-background p-4 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-    arrow: "[--arrow-size:10px] [--arrow-background:var(--color-background)]",
-    tip: "border-s border-t border-foreground/10",
+    content: "w-72 p-4 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+    arrow: "[--arrow-size:10px] [--arrow-background:var(--color-popover)]",
+    tip: "border-s border-t border-border",
     title: "text-base font-medium",
-    description: "mt-1 opacity-80",
+    description: "mt-1 text-muted-foreground",
     body: "mt-3",
   },
   tooltip: {
     positioner: "z-50",
-    content: "max-w-xs rounded-xl border border-foreground/10 bg-background px-3 py-1.5 text-xs shadow-md/5 data-[state=open]:animate-in data-[state=open]:fade-in-0",
-    arrow: "[--arrow-size:10px] [--arrow-background:var(--color-background)]",
-    tip: "border-s border-t border-foreground/10",
+    content: "max-w-xs rounded-control border border-border bg-popover px-3 py-1.5 text-xs shadow-popup data-[state=open]:animate-in data-[state=open]:fade-in-0",
+    arrow: "[--arrow-size:10px] [--arrow-background:var(--color-popover)]",
+    tip: "border-s border-t border-border",
   },
 } as const;
 // @end

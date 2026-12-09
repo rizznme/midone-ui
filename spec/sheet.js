@@ -11,7 +11,7 @@ export const classes = {
     top: "fixed inset-0 z-70 flex flex-col justify-start p-3",
     bottom: "fixed inset-0 z-70 flex flex-col justify-end p-3",
   },
-  content: "relative flex flex-col rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
+  content: "relative flex flex-col rounded-box border border-border bg-popover px-6 pt-6 pb-7 shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
   side: {
     right: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right",
     left: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-left",

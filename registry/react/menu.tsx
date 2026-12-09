@@ -6,10 +6,10 @@ import { cn } from "./cn";
 // @midone-classes menu (written by npm run sync from spec/menu.js: change them there)
 const classes = {
   positioner: "z-50",
-  content: "min-w-48 rounded-2xl border border-foreground/10 bg-background p-1.5 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-  item: "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 outline-none select-none data-highlighted:bg-foreground/5 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  shortcut: "ms-auto ps-4 text-xs opacity-50",
-  separator: "my-1.5 border-foreground/10",
+  content: "min-w-48 p-1.5 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  shortcut: "ms-auto ps-4 text-xs text-muted-foreground",
+  separator: "my-1.5 border-border",
 } as const;
 // @end
 

@@ -6,7 +6,11 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// The same merge the components' cn() does, Midone's corners and shadows included.
+const twMerge = extendTailwindMerge({ extend: { theme: { radius: ["item", "control", "box"], shadow: ["control", "box", "popup", "raised", "pressed"] } } });
+const strings = (v) => (typeof v === "string" ? [v] : Object.values(v).flatMap(strings));
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const check = process.argv.includes("--check");
@@ -25,7 +29,7 @@ for (const specFile of readdirSync(join(ROOT, "spec")).filter((f) => f.endsWith(
   const spec = await import(pathToFileURL(join(ROOT, "spec", specFile)).href);
   // Every combination must hold no two classes that clash, so Vanilla (which only joins
   // them) draws what React, Vue and Svelte (which merge them) draw.
-  for (const combo of spec.combinations?.(spec.classes) ?? []) {
+  for (const combo of [...strings(spec.classes).map((c) => [c]), ...(spec.combinations?.(spec.classes) ?? [])]) {
     const joined = combo.filter(Boolean).join(" ");
     const merged = twMerge(joined);
     if (merged.split(" ").length !== joined.split(/\s+/).length) {

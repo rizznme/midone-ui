@@ -3,10 +3,11 @@
 import { classes as input } from "./input.js";
 import { classes as select } from "./select.js";
 
+import { focus, iconButton, popup } from "./_parts.js";
 export const name = "date-picker";
 
-const nav = "flex size-8 cursor-pointer items-center justify-center rounded-lg outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-40 [&>svg]:size-4";
-const cell = "flex cursor-pointer items-center justify-center rounded-lg outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 data-selected:bg-primary data-selected:text-primary-foreground! data-disabled:cursor-not-allowed data-disabled:opacity-30";
+const nav = `size-8 ${iconButton} data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4`;
+const cell = `flex cursor-pointer items-center justify-center rounded-item ${focus} hover:bg-accent data-selected:bg-primary data-selected:text-primary-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50`;
 
 export const classes = {
   root: select.root,
@@ -14,19 +15,19 @@ export const classes = {
   control: "relative",
   input: `${input.input.base} pe-10`,
   size: input.input.size,
-  trigger: "absolute inset-y-0 end-1.5 my-auto flex size-7 cursor-pointer items-center justify-center rounded-lg opacity-60 outline-none hover:bg-foreground/5 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+  trigger: `absolute inset-y-0 end-1.5 my-auto size-7 ${iconButton} [&>svg]:size-4`,
   positioner: select.positioner,
-  content: "rounded-2xl border border-foreground/10 bg-background p-3 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  content: `p-3 ${popup}`,
   view: "flex flex-col gap-2",
   viewControl: "flex items-center justify-between gap-1",
   prev: nav,
   next: nav,
-  viewTrigger: "h-8 cursor-pointer rounded-lg px-2.5 font-medium outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15",
+  viewTrigger: `h-8 cursor-pointer rounded-item px-2.5 font-medium ${focus} hover:bg-accent`,
   table: "w-full border-collapse",
-  tableHeader: "h-8 w-9 text-xs font-normal opacity-60",
+  tableHeader: "h-8 w-9 text-xs font-normal text-muted-foreground",
   tableCell: "p-0.5 text-center",
-  // Today in the primary color, the picked day filled with it; days of other months faded.
-  day: `${cell} mx-auto size-9 data-today:font-semibold data-today:text-primary data-outside-range:opacity-40`,
+  // Today in the primary color unless it is the picked day, which is filled with it.
+  day: `${cell} mx-auto size-9 data-today:font-semibold data-today:not-data-selected:text-primary data-outside-range:text-muted-foreground`,
   cell: `${cell} h-10 w-16`,
 };
 

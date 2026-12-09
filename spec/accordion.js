@@ -1,15 +1,17 @@
 // Accordion: questions that open to their answers, divided by lines or as cards.
+import { card, focus } from "./_parts.js";
+
 export const name = "accordion";
 
 export const classes = {
   root: { default: "flex flex-col", boxed: "flex flex-col gap-3" },
   item: {
-    default: "border-b border-foreground/10 last:border-b-transparent",
-    boxed: "rounded-xl border border-foreground/10 bg-background bg-linear-to-b from-transparent to-foreground/3 px-4 shadow-md/5 dark:to-foreground/5",
+    default: "border-b border-border last:border-b-transparent",
+    boxed: `${card} px-4`,
   },
-  trigger: "flex w-full cursor-pointer items-center gap-2 rounded-md py-4 text-start font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  indicator: "ms-auto flex opacity-70 transition [&>svg]:size-4 data-[state=open]:rotate-180",
-  content: "pb-4 opacity-80 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  trigger: `flex w-full cursor-pointer items-center gap-2 rounded-item py-4 text-start font-medium ${focus} hover:underline data-disabled:cursor-not-allowed data-disabled:opacity-50`,
+  indicator: "ms-auto flex text-muted-foreground transition [&>svg]:size-4 data-[state=open]:rotate-180",
+  content: "pb-4 text-muted-foreground data-[state=open]:animate-in data-[state=open]:fade-in-0",
 };
 
 export const combinations = () => [];

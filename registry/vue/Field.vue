@@ -5,7 +5,7 @@ import { cn } from "./cn";
 const classes = {
   root: "flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger",
   label: "font-medium",
-  description: "text-sm leading-normal text-foreground/70",
+  description: "text-sm leading-normal text-muted-foreground",
   error: "text-sm text-danger",
 } as const;
 // @end

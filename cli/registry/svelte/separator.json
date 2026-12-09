@@ -4,11 +4,11 @@
   "files": [
     {
       "path": "cn.ts",
-      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
     },
     {
       "path": "Separator.svelte",
-      "content": "<script lang=\"ts\">\n  import { cn } from \"./cn\";\n\n  // @midone-classes separator (written by npm run sync from spec/separator.js: change them there)\n  const classes = {\n    base: \"shrink-0 bg-foreground/15 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n  } as const;\n  // @end\n\n  let { orientation = \"horizontal\", class: className = \"\" }: { orientation?: \"horizontal\" | \"vertical\"; class?: string } = $props();\n</script>\n\n<!-- <Separator orientation=\"vertical\" /> -->\n<div data-midone=\"separator\" role=\"separator\" aria-orientation={orientation} data-orientation={orientation} class={cn(classes.base, className)}></div>\n"
+      "content": "<script lang=\"ts\">\n  import { cn } from \"./cn\";\n\n  // @midone-classes separator (written by npm run sync from spec/separator.js: change them there)\n  const classes = {\n    base: \"shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n  } as const;\n  // @end\n\n  let { orientation = \"horizontal\", class: className = \"\" }: { orientation?: \"horizontal\" | \"vertical\"; class?: string } = $props();\n</script>\n\n<!-- <Separator orientation=\"vertical\" /> -->\n<div data-midone=\"separator\" role=\"separator\" aria-orientation={orientation} data-orientation={orientation} class={cn(classes.base, className)}></div>\n"
     }
   ],
   "dependencies": {

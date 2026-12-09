@@ -7,7 +7,7 @@ export const classes = {
   root: "relative flex w-full",
   select: `${input.input.base.replace("px-3 ", "")} appearance-none cursor-pointer ps-3 pe-9`,
   size: input.input.size,
-  chevron: "pointer-events-none absolute inset-y-0 end-3 my-auto flex items-center opacity-60 [&>svg]:size-4",
+  chevron: "pointer-events-none absolute inset-y-0 end-3 my-auto flex items-center text-muted-foreground [&>svg]:size-4",
 };
 
 export const combinations = (c) => Object.values(c.size).map((s) => [c.select, s]);

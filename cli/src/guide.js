@@ -29,12 +29,17 @@ Written by \`npx midone-ui\`; run \`npx midone-ui guide\` to write it again.
 - ${STACK_NOTES[stack](dir)}
 - The components are yours to change: their classes are written out in each file.
   To adjust one where it is used, pass classes (\`class\`/\`className\`), they win over the built-in ones.
-- Colors come from the theme, never as raw values: \`bg-primary\`, \`text-primary-foreground\`,
-  \`bg-secondary\`, \`success\`, \`danger\`, \`pending\`, \`warning\`, \`bg-background\`,
-  \`text-foreground\`, \`text-foreground/70\` for quieter text, \`border-foreground/10\` for lines.
-  They are set in \`midone.css\`; change them there to change them everywhere.
-- Corners use \`rounded-(--radius)\` (buttons), \`rounded-xl\` (fields) and \`rounded-2xl\` (cards, popups).
-- Dark mode is the \`dark\` class on \`<html>\`.
+- Colors come from \`midone.css\`, never as raw values or opacities of your own:
+  - \`bg-primary text-primary-foreground\` (also \`secondary\`, \`success\`, \`danger\`, \`pending\`, \`warning\`).
+    What is on, checked or picked is primary.
+  - \`bg-background\` for the page, \`bg-card\` for cards and fields, \`bg-popover\` for popups.
+  - \`text-foreground\`, and \`text-muted-foreground\` for quieter text and icons.
+  - \`border-border\` for lines, \`border-input\` for the edges of fields and controls.
+  - \`bg-accent\` on hover, \`bg-muted\` for quiet fills, \`ring-ring\` for focus.
+- Corners: \`rounded-item\` inside popups, \`rounded-control\` for buttons and fields, \`rounded-box\`
+  for cards and popups. Shadows: \`shadow-control\`, \`shadow-box\`, \`shadow-popup\`. Disabled is \`opacity-50\`.
+- Dark mode is the \`dark\` class on \`<html>\`. A color theme is \`data-theme\` on \`<html>\`:
+  \`midnight\`, \`sky\`, \`cyan\`, \`indigo\` or \`graphite\`.
 
 ## Components here
 

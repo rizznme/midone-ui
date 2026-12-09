@@ -5,12 +5,13 @@ import { still } from "./_still.js";
 export const name = "alert";
 
 export const classes = {
-  base: "relative isolate flex flex-col gap-1 rounded-xl px-5 py-4 has-[>[data-part=icon]]:ps-14 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit] after:absolute after:-z-1",
-  ...still(surface("after:rounded-[calc(0.75rem-2px)]")),
+  base: "relative isolate flex flex-col gap-1 rounded-box px-5 py-4 has-[>[data-part=icon]]:ps-14 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
+  ...still(surface()),
   icon: "absolute start-5 top-4 flex [&>svg]:size-5",
   title: "font-medium",
-  description: "opacity-85",
-  close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-lg opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",
+  // On a colored surface, so quieter by fading its own color.
+  description: "opacity-80",
+  close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",
 };
 
 export const combinations = (c) => Object.keys(c.look).flatMap((look) => Object.values(c.variant[look]).map((v) => [c.base, c.look[look], v]));

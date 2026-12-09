@@ -3,11 +3,11 @@
 
 // @midone-classes box (written by npm run sync from spec/box.js: change them there)
 const classes = {
-  base: "relative rounded-xl border border-foreground/10 bg-background bg-linear-to-b from-transparent to-foreground/3 p-5 shadow-md/5 outline-none dark:to-foreground/5",
+  base: "relative rounded-box border border-border bg-card bg-linear-to-b from-transparent to-accent shadow-box p-5 outline-none",
   raised: {
     none: "",
-    single: "mb-3 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-xl before:border-x before:border-b before:border-foreground/10 before:bg-background before:opacity-60 before:shadow-md/5 dark:before:opacity-100",
-    double: "mb-5 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-xl before:border-x before:border-b before:border-foreground/10 before:bg-background before:opacity-60 before:shadow-md/5 dark:before:opacity-100 after:absolute after:inset-x-5 after:-bottom-[21px] after:-z-2 after:h-[10px] after:rounded-b-xl after:border-x after:border-b after:border-foreground/10 after:bg-background after:opacity-50 after:shadow-md/5 dark:after:opacity-90",
+    single: "mb-3 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-box before:border-x before:border-b before:border-border before:bg-card before:opacity-60 before:shadow-box dark:before:opacity-100",
+    double: "mb-5 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-box before:border-x before:border-b before:border-border before:bg-card before:opacity-60 before:shadow-box dark:before:opacity-100 after:absolute after:inset-x-5 after:-bottom-[21px] after:-z-2 after:h-[10px] after:rounded-b-box after:border-x after:border-b after:border-border after:bg-card after:opacity-50 after:shadow-box dark:after:opacity-90",
   },
 };
 // @end
