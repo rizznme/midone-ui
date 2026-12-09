@@ -11,7 +11,7 @@ import { classes as bd } from "../../registry/vanilla/badge.js";
 import { classes as al } from "../../registry/vanilla/alert.js";
 import { classes as bx } from "../../registry/vanilla/box.js";
 import { classes as sp } from "../../registry/vanilla/separator.js";
-import { classes as bc } from "../../registry/vanilla/breadcrumb.js";
+import { classes as bc, initBreadcrumb } from "../../registry/vanilla/breadcrumb.js";
 import { classes as av, initAvatar } from "../../registry/vanilla/avatar.js";
 import { classes as fd } from "../../registry/vanilla/field.js";
 import { classes as ns } from "../../registry/vanilla/native-select.js";
@@ -27,7 +27,10 @@ import { initToaster, toaster } from "../../registry/vanilla/toast.js";
 import { classes as cbx, initCombobox } from "../../registry/vanilla/combobox.js";
 import { classes as car, initCarousel } from "../../registry/vanilla/carousel.js";
 import { classes as dp, initDatePicker } from "../../registry/vanilla/date-picker.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, label } from "../components";
+import { classes as ch, initChart } from "../../registry/vanilla/chart.js";
+import { classes as mp, initMap } from "../../registry/vanilla/map.js";
+import { classes as fi, initFileIcon } from "../../registry/vanilla/file-icon.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -99,7 +102,13 @@ const demos: Record<string, () => string> = {
   },
   breadcrumb: () => {
     const ch = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
-    return `<nav data-midone="breadcrumb" aria-label="Breadcrumb"><ol class="${bc.list}">${CRUMBS.map((c, i) => `${i ? `<li role="presentation" aria-hidden="true" class="${bc.separator}">${ch}</li>` : ""}<li class="${bc.item}">${i === CRUMBS.length - 1 ? `<span aria-current="page" class="${bc.current}">${c.label}</span>` : `<a href="${c.href}" class="${bc.link}">${c.label}</a>`}</li>`).join("")}</ol></nav>`;
+    const dots = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>`;
+    const step = (c: { label: string; href?: string }, last: boolean) => `<li class="${bc.item}">${last ? `<span aria-current="page" class="${bc.current}">${c.label}</span>` : `<a href="${c.href}" class="${bc.link}">${c.label}</a>`}</li>`;
+    const more = (hidden: { label: string; href?: string }[]) => `<li class="${bc.item}"><button data-midone-part="trigger" type="button" aria-label="Show the hidden steps" class="${bc.more}">${dots}</button><div data-midone-part="positioner" class="${bc.positioner}"><div data-midone-part="content" class="${bc.content}">${hidden.map((h) => `<a data-midone-part="item" data-value="${h.href}" href="${h.href}" class="${bc.menuItem}">${h.label}</a>`).join("")}</div></div></li>`;
+    const sep = `<li role="presentation" aria-hidden="true" class="${bc.separator}">${ch}</li>`;
+    const trail = (parts: string[]) => `<nav data-midone="breadcrumb" aria-label="Breadcrumb"><ol class="${bc.list}">${parts.join(sep)}</ol></nav>`;
+    const long = LONG_CRUMBS;
+    return `<div class="flex flex-col gap-4">${trail(CRUMBS.map((c, i) => step(c, i === CRUMBS.length - 1)))}${trail([step(long[0], false), more(long.slice(1, 3)), step(long[3], false), step(long[4], true)])}</div>`;
   },
   avatar: () => {
     const one = (size: keyof typeof av.size, fallback: string, src = "", bordered = true) =>
@@ -193,8 +202,27 @@ const demos: Record<string, () => string> = {
         ${name ? `<input type="hidden" data-midone-part="value" name="${name}">` : ""}</div>`;
     return `<div class="flex flex-col gap-4 max-w-md">${one("Delivery date", "md", "", "delivery_date")}${one("Sale ends", "lg", 'data-default-value="2026-12-24" data-min="2026-12-10" data-locale="id-ID"')}</div>`;
   },
+  chart: () => {
+    const attr = (v: unknown) => JSON.stringify(v).replace(/'/g, "&#39;");
+    const one = (type: string, labels: string[], series: unknown, height: number, extra = "", inner = "", cls = "") =>
+      `<div data-midone="chart" data-type="${type}" data-labels='${attr(labels)}' data-series='${attr(series)}' ${extra} class="${ch.root}${cls ? " " + cls : ""}"><div data-midone-part="canvas" class="${ch.canvas}" style="height: ${height}px"><canvas></canvas>${inner}</div><ul data-midone-part="legend" class="${type === "doughnut" ? ch.legend.list : ch.legend.row}"></ul></div>`;
+    return `<div class="grid gap-10">${one("area", MONTHS, SALES, 260, 'data-prefix="$"')}${one("bar", MONTHS, BY_CHANNEL, 220, "data-stacked")}${one("doughnut", SHARE.labels, SHARE.series, 200, `data-colors='${attr(SHARE.colors)}'`, `<div class="${ch.center}"><span class="${ch.centerValue}">1,304</span><span class="${ch.centerLabel}">orders</span></div>`, "max-w-xs")}</div>`;
+  },
+  map: () => {
+    const icon = (d: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    return `<div data-midone="map" data-markers='${JSON.stringify(STORES)}' class="${mp.root}"><div data-midone-part="canvas" class="${mp.canvas}"></div><div data-midone-part="controls" class="${mp.controls}"><button type="button" data-midone-part="zoom-in" aria-label="Zoom in" class="${mp.control}">${icon('<path d="M5 12h14"/><path d="M12 5v14"/>')}</button><button type="button" data-midone-part="zoom-out" aria-label="Zoom out" class="${mp.control}">${icon('<path d="M5 12h14"/>')}</button><button type="button" data-midone-part="fit" aria-label="Show all" class="${mp.control}">${icon('<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>')}</button></div></div>`;
+  },
+  "file-icon": () => {
+    const file = (name: string, size = "md") => `<div data-midone="file-icon" data-name="${name}" data-size="${size}" class="${fi.root} ${fi.size[size as "md"]}"><div data-midone-part="sheet" class="${fi.sheet}"></div><span data-midone-part="tag"></span></div>`;
+    const folder = (size = "md") => `<div data-midone="file-icon" class="${fi.root} ${fi.size[size as "md"]}"><svg viewBox="0 0 40 32" class="${fi.folder}"><path class="${fi.folderBack}" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/><path class="${fi.folderFront}" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/></svg></div>`;
+    const picture = `<div data-midone="file-icon" class="${fi.root} ${fi.size.md}"><div data-midone-part="sheet" class="${fi.sheet}"><img src="${PHOTO}" alt="avatar.svg" class="${fi.image}"></div></div>`;
+    return `<div class="flex flex-col gap-6"><div class="flex flex-wrap items-end gap-5">${FILES.map((f) => file(f)).join("")}${picture}${folder()}</div><div class="flex items-end gap-5">${file("a.pdf", "sm")}${file("a.pdf")}${file("a.pdf", "lg")}${folder("lg")}</div></div>`;
+  },
 };
 const init: Record<string, (root: HTMLElement) => void> = {
+  chart: (root) => root.querySelectorAll<HTMLElement>('[data-midone="chart"]').forEach((el) => initChart(el)),
+  map: (root) => root.querySelectorAll<HTMLElement>('[data-midone="map"]').forEach((el) => initMap(el)),
+  "file-icon": (root) => root.querySelectorAll<HTMLElement>('[data-midone="file-icon"][data-name]').forEach((el) => initFileIcon(el)),
   "date-picker": (root) => root.querySelectorAll<HTMLElement>('[data-midone="date-picker"]').forEach((el) => initDatePicker(el)),
   combobox: (root) => root.querySelectorAll<HTMLElement>('[data-midone="combobox"]').forEach((el) => initCombobox(el)),
   carousel: (root) => root.querySelectorAll<HTMLElement>('[data-midone="carousel"]').forEach((el) => initCarousel(el)),
@@ -214,6 +242,7 @@ const init: Record<string, (root: HTMLElement) => void> = {
   avatar: (root) => root.querySelectorAll<HTMLElement>('[data-midone="avatar"]').forEach((el) => initAvatar(el)),
   select: (root) => root.querySelectorAll<HTMLElement>('[data-midone="select"]').forEach((el) => initSelect(el)),
   menu: (root) => root.querySelectorAll<HTMLElement>('[data-midone="menu"]').forEach((el) => initMenu(el)),
+  breadcrumb: (root) => root.querySelectorAll<HTMLElement>('[data-midone="breadcrumb"]').forEach((el) => initBreadcrumb(el)),
   dialog: (root) => root.querySelectorAll<HTMLElement>('[data-midone="dialog"]').forEach((el) => initDialog(el)),
   tabs: (root) => root.querySelectorAll<HTMLElement>('[data-midone="tabs"]').forEach((el) => initTabs(el)),
   checkbox: (root) => {

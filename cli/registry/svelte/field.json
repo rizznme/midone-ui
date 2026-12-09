@@ -12,7 +12,7 @@
     },
     {
       "path": "Label.svelte",
-      "content": "<script lang=\"ts\">\n  import type { HTMLLabelAttributes } from \"svelte/elements\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes field (written by npm run sync from spec/field.js: change them there)\n  const classes = {\n    root: \"flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger\",\n    label: \"font-medium\",\n    description: \"text-sm leading-normal text-muted-foreground\",\n    error: \"text-sm text-danger\",\n  } as const;\n  // @end\n\n  let { class: className = \"\", children, ...rest }: HTMLLabelAttributes = $props();\n</script>\n\n<!-- <Label for=\"email\">Email</Label> -->\n<label data-midone=\"label\" class={cn(classes.label, className)} {...rest}>{@render children?.()}</label>\n"
+      "content": "<script lang=\"ts\">\n  import type { HTMLLabelAttributes } from \"svelte/elements\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes field (written by npm run sync from spec/field.js: change them there)\n  const classes = {\n    root: \"flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger\",\n    label: \"font-medium\",\n    description: \"text-sm leading-normal text-muted-foreground\",\n    error: \"text-sm text-danger\",\n  } as const;\n  // @end\n\n  let { class: className = \"\", children, ...rest }: Omit<HTMLLabelAttributes, \"class\"> & { class?: string } = $props();\n</script>\n\n<!-- <Label for=\"email\">Email</Label> -->\n<label data-midone=\"label\" class={cn(classes.label, className)} {...rest}>{@render children?.()}</label>\n"
     }
   ],
   "dependencies": {

@@ -58,7 +58,8 @@
   } as const;
   // @end
 
-  type Props = HTMLButtonAttributes & {
+  type Props = Omit<HTMLButtonAttributes, "class"> & {
+    class?: string;
     variant?: keyof typeof classes.variant.filled;
     look?: keyof typeof classes.look;
     size?: keyof typeof classes.size;

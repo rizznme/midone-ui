@@ -29,7 +29,10 @@ import { Toaster, toaster } from "../../registry/react/toast";
 import { Combobox } from "../../registry/react/combobox";
 import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, label } from "../components";
+import { Chart } from "../../registry/react/chart";
+import { MapView } from "../../registry/react/map";
+import { FileIcon } from "../../registry/react/file-icon";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -120,7 +123,7 @@ const demos: Record<string, () => JSX.Element> = {
       <Separator />
     </div>
   ),
-  breadcrumb: () => <Breadcrumb items={CRUMBS} />,
+  breadcrumb: () => <div className="flex flex-col gap-4"><Breadcrumb items={CRUMBS} /><Breadcrumb items={LONG_CRUMBS} max={3} /></div>,
   avatar: () => (
     <div className="flex items-end gap-4">
       <Avatar src={PHOTO} alt="Rina Putri" fallback="RP" size="sm" />
@@ -208,6 +211,29 @@ const demos: Record<string, () => JSX.Element> = {
     <div className="flex flex-col gap-4 max-w-md">
       <DatePicker label="Delivery date" name="delivery_date" />
       <DatePicker label="Sale ends" defaultValue="2026-12-24" min="2026-12-10" locale="id-ID" size="lg" />
+    </div>
+  ),
+  chart: () => (
+    <div className="grid gap-10">
+      <Chart type="area" labels={MONTHS} series={SALES} prefix="$" />
+      <Chart type="bar" labels={MONTHS} series={BY_CHANNEL} stacked height={220} />
+      <Chart type="doughnut" {...SHARE} center="1,304" centerLabel="orders" className="max-w-xs" />
+    </div>
+  ),
+  map: () => <MapView markers={STORES} />,
+  "file-icon": () => (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end gap-5">
+        {FILES.map((f) => <FileIcon key={f} name={f} />)}
+        <FileIcon src={PHOTO} name="avatar.svg" />
+        <FileIcon folder />
+      </div>
+      <div className="flex items-end gap-5">
+        <FileIcon name="a.pdf" size="sm" />
+        <FileIcon name="a.pdf" />
+        <FileIcon name="a.pdf" size="lg" />
+        <FileIcon folder size="lg" />
+      </div>
     </div>
   ),
 };

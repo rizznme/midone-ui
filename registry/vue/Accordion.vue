@@ -25,17 +25,17 @@ const props = withDefaults(
   defineProps<{ items: AccordionItem[]; variant?: "default" | "boxed"; multiple?: boolean; collapsible?: boolean; defaultValue?: string[]; class?: string }>(),
   { variant: "default", collapsible: true },
 );
-const value = defineModel<string[]>({ default: undefined });
+const value = defineModel<string[]>();
 const emit = defineEmits<{ valueChange: [value: string[]] }>();
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   multiple: props.multiple,
   collapsible: props.collapsible,
   value: value.value,
   defaultValue: props.defaultValue,
   onValueChange: (d: { value: string[] }) => { value.value = d.value; emit("valueChange", d.value); },
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

@@ -19,7 +19,7 @@ const props = defineProps<{ items: MenuItem[]; class?: string }>();
 const emit = defineEmits<{ select: [value: string] }>();
 
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({ id, onSelect: (details: { value: string }) => emit("select", details.value) }));
+const service = useMachine(zag.machine, computed(() => ({ id, onSelect: (details: { value: string }) => emit("select", details.value) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

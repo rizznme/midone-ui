@@ -52,7 +52,7 @@
   } as const;
   // @end
 
-  type Props = HTMLAttributes<HTMLSpanElement> & { variant?: keyof typeof classes.variant.filled; look?: keyof typeof classes.look };
+  type Props = Omit<HTMLAttributes<HTMLSpanElement>, "class"> & { class?: string; variant?: keyof typeof classes.variant.filled; look?: keyof typeof classes.look };
   let { variant = "primary", look = "filled", class: className = "", children, ...rest }: Props = $props();
 </script>
 

@@ -23,7 +23,7 @@
   } as const;
   // @end
 
-  type Props = Omit<HTMLInputAttributes, "size"> & { size?: keyof typeof classes.input.size };
+  type Props = Omit<HTMLInputAttributes, "size" | "class"> & { class?: string; size?: keyof typeof classes.input.size };
   let { size = "md", class: className = "", type = "text", value = $bindable(), ...rest }: Props = $props();
 </script>
 

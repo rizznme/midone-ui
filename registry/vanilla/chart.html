@@ -1,0 +1,20 @@
+<!-- chart: copy what you need. Written by npm run sync from spec/chart.js. -->
+<!-- chart: the data goes in data-labels and data-series (JSON); chart.js draws it and
+     writes the legend. data-type: line, area, bar or doughnut. Also data-stacked,
+     data-prefix ("$"), data-suffix, and for a doughnut data-colors ('["success","danger"]'). -->
+<div data-midone="chart" data-type="area" data-prefix="$"
+     data-labels='["Jan","Feb","Mar","Apr","May","Jun"]'
+     data-series='[{"label":"This year","data":[320,410,380,520,610,580]},{"label":"Last year","data":[280,300,350,390,420,480],"color":"secondary","dashed":true}]'
+     class="flex w-full flex-col gap-4">
+  <div data-midone-part="canvas" class="relative w-full" style="height: 260px"><canvas></canvas></div>
+  <ul data-midone-part="legend" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs"></ul>
+</div>
+
+<!-- doughnut, with a value in the middle -->
+<div data-midone="chart" data-type="doughnut" data-labels='["Paid","Waiting","Refunded"]' data-series='[{"label":"Orders","data":[62,28,10]}]' class="flex w-full flex-col gap-4">
+  <div data-midone-part="canvas" class="relative w-full" style="height: 200px">
+    <canvas></canvas>
+    <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"><span class="text-xl font-semibold text-foreground">1,304</span><span class="text-xs text-muted-foreground">orders</span></div>
+  </div>
+  <ul data-midone-part="legend" class="flex w-full flex-col gap-2.5"></ul>
+</div>

@@ -17,11 +17,11 @@ const classes = {
 // @end
 
 const props = defineProps<{ title: string; description?: string; defaultOpen?: boolean; class?: string }>();
-const open = defineModel<boolean>("open", { default: undefined });
+const open = defineModel<boolean | undefined>("open", { default: undefined });
 const emit = defineEmits<{ openChange: [open: boolean] }>();
 
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   open: open.value,
   defaultOpen: props.defaultOpen,
@@ -29,7 +29,7 @@ const service = useMachine(zag.machine, () => ({
     open.value = details.open;
     emit("openChange", details.open);
   },
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 const close = () => api.value.setOpen(false);
 </script>

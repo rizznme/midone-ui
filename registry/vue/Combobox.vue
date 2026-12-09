@@ -31,11 +31,11 @@ const props = withDefaults(
   defineProps<{ items: ComboboxItem[]; label?: string; placeholder?: string; defaultValue?: string | null; name?: string; size?: keyof typeof classes.size; empty?: string; class?: string }>(),
   { size: "md", empty: "Nothing matches." },
 );
-const value = defineModel<string | null>({ default: undefined });
+const value = defineModel<string | null>();
 const match = (text: string) => props.items.filter((i) => i.label.toLowerCase().includes(text.trim().toLowerCase()));
 const shown = ref(props.items);
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   collection: zag.collection({ items: shown.value }),
   placeholder: props.placeholder,
@@ -46,7 +46,7 @@ const service = useMachine(zag.machine, () => ({
   onOpenChange: () => (shown.value = props.items),
   onInputValueChange: (d: zag.InputValueChangeDetails) => (shown.value = d.reason === "input-change" ? match(d.inputValue) : props.items),
   onValueChange: (d: { value: string[] }) => (value.value = d.value[0] ?? null),
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

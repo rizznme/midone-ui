@@ -27,11 +27,11 @@ const props = withDefaults(
   defineProps<{ items: RadioItem[]; label?: string; defaultValue?: string | null; name?: string; orientation?: "vertical" | "horizontal"; disabled?: boolean; class?: string }>(),
   { orientation: "vertical" },
 );
-const value = defineModel<string | null>({ default: undefined });
+const value = defineModel<string | null>();
 const emit = defineEmits<{ valueChange: [value: string | null] }>();
 
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   value: value.value,
   defaultValue: props.defaultValue,
@@ -42,7 +42,7 @@ const service = useMachine(zag.machine, () => ({
     value.value = details.value;
     emit("valueChange", details.value);
   },
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

@@ -14,7 +14,7 @@ const classes = {
 // @end
 
 const props = defineProps<{ toast: zag.Options; parent: zag.GroupService; index: number }>();
-const service = useMachine(zag.machine, () => ({ ...props.toast, parent: props.parent, index: props.index }));
+const service = useMachine(zag.machine, computed(() => ({ ...props.toast, parent: props.parent, index: props.index })));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

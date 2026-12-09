@@ -23,7 +23,7 @@
   } as const;
   // @end
 
-  type Props = HTMLTextareaAttributes & { size?: keyof typeof classes.textarea.size };
+  type Props = Omit<HTMLTextareaAttributes, "class"> & { class?: string; size?: keyof typeof classes.textarea.size };
   let { size = "md", class: className = "", value = $bindable(), ...rest }: Props = $props();
 </script>
 

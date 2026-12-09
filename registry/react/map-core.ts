@@ -1,0 +1,89 @@
+// Written by npm run sync from registry/core/map.ts: change it there.
+// The map engine every stack's map uses: MapLibre with free OpenFreeMap tiles (no key),
+// a light or dark style following the page, and markers drawn as HTML with the theme's
+// classes, each opening a small card.
+import "maplibre-gl/dist/maplibre-gl.css";
+// Version 5: its worker is built in, so it runs under any bundler without setup.
+import maplibregl from "maplibre-gl";
+
+export type MapMarker = { lng: number; lat: number; title: string; description?: string };
+export type MapOptions = {
+  /** [longitude, latitude]. Without it, the map fits its markers. */
+  center?: [number, number];
+  zoom?: number;
+  markers?: MapMarker[];
+  /** Your own map styles (any MapLibre style URL), light and dark. */
+  styles?: { light: string; dark: string };
+};
+export type MapClasses = { marker: string; dot: string; card: string; cardTitle: string; cardText: string };
+
+export const MAP_STYLES = { light: "https://tiles.openfreemap.org/styles/positron", dark: "https://tiles.openfreemap.org/styles/dark" };
+
+/** Shows the map in `container`. The controls call zoomIn, zoomOut and fit. */
+export function createMap(container: HTMLElement, options: MapOptions, classes: MapClasses) {
+  let current = options;
+  const isDark = () => Boolean(container.closest(".dark"));
+  const style = () => (isDark() ? (current.styles ?? MAP_STYLES).dark : (current.styles ?? MAP_STYLES).light);
+  let dark = isDark();
+  const map = new maplibregl.Map({ container, style: style(), center: current.center ?? [106.8456, -6.2088], zoom: current.zoom ?? 10, attributionControl: { compact: true } });
+
+  let markers: maplibregl.Marker[] = [];
+  const close = () => markers.forEach((m) => (m.getElement().dataset.state = "closed"));
+  const place = () => {
+    markers.forEach((m) => m.remove());
+    markers = (current.markers ?? []).map((point) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = classes.marker;
+      el.dataset.midonePart = "marker";
+      el.dataset.state = "closed";
+      el.setAttribute("aria-label", point.title);
+      const dot = Object.assign(document.createElement("span"), { className: classes.dot });
+      const card = Object.assign(document.createElement("span"), { className: classes.card });
+      card.dataset.midonePart = "marker-card";
+      card.append(Object.assign(document.createElement("span"), { className: classes.cardTitle, textContent: point.title }));
+      if (point.description) card.append(Object.assign(document.createElement("span"), { className: classes.cardText, textContent: point.description }));
+      el.append(dot, card);
+      el.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const open = el.dataset.state !== "open";
+        close();
+        el.dataset.state = open ? "open" : "closed";
+      });
+      return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([point.lng, point.lat]).addTo(map);
+    });
+  };
+  const fit = (animate = true) => {
+    const points = current.markers ?? [];
+    if (current.center || points.length === 0) map.flyTo({ center: current.center ?? [106.8456, -6.2088], zoom: current.zoom ?? 10, animate });
+    else if (points.length === 1) map.flyTo({ center: [points[0].lng, points[0].lat], zoom: current.zoom ?? 13, animate });
+    else map.fitBounds(points.reduce((b, p) => b.extend([p.lng, p.lat]), new maplibregl.LngLatBounds()), { padding: 60, maxZoom: 14, animate });
+  };
+  place();
+  if (!current.center) fit(false);
+  // The credits start open; folded to their (i) they don't cover a small map.
+  map.once("load", () => container.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
+  map.on("click", close);
+
+  // Dark mode lives on <html> (or a parent): the map follows it.
+  const watch = new MutationObserver(() => {
+    if (isDark() === dark) return;
+    dark = isDark();
+    map.setStyle(style());
+  });
+  watch.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["class"] });
+
+  return {
+    zoomIn: () => map.zoomIn(),
+    zoomOut: () => map.zoomOut(),
+    fit: () => fit(),
+    update(next: MapOptions) {
+      current = next;
+      place();
+    },
+    destroy() {
+      watch.disconnect();
+      map.remove();
+    },
+  };
+}

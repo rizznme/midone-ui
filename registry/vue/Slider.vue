@@ -22,11 +22,11 @@ const props = withDefaults(
   defineProps<{ label?: string; defaultValue?: Value; min?: number; max?: number; step?: number; showValue?: boolean; name?: string; disabled?: boolean; class?: string }>(),
   { min: 0, max: 100, step: 1, showValue: true },
 );
-const model = defineModel<Value>({ default: undefined });
+const model = defineModel<Value>();
 const list = (v?: Value) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);
 const single = !Array.isArray(model.value ?? props.defaultValue);
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   value: list(model.value),
   defaultValue: list(props.defaultValue) ?? [props.min],
@@ -36,7 +36,7 @@ const service = useMachine(zag.machine, () => ({
   name: props.name,
   disabled: props.disabled,
   onValueChange: (d: { value: number[] }) => (model.value = single ? d.value[0] : d.value),
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

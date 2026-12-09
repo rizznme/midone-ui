@@ -23,11 +23,11 @@ const classes = {
 // @end
 
 const props = defineProps<{ label?: string; defaultChecked?: boolean | "indeterminate"; disabled?: boolean; name?: string; value?: string; class?: string }>();
-const checked = defineModel<boolean | "indeterminate">("checked", { default: undefined });
+const checked = defineModel<boolean | "indeterminate" | undefined>("checked", { default: undefined });
 const emit = defineEmits<{ checkedChange: [checked: boolean | "indeterminate"] }>();
 
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   checked: checked.value,
   defaultChecked: props.defaultChecked,
@@ -38,7 +38,7 @@ const service = useMachine(zag.machine, () => ({
     checked.value = details.checked;
     emit("checkedChange", details.checked);
   },
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

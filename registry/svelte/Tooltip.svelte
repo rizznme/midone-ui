@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { HTMLButtonAttributes } from "svelte/elements";
   import * as zag from "@zag-js/tooltip";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import type { Snippet } from "svelte";
@@ -24,7 +25,7 @@
   } as const;
   // @end
 
-  type Props = { trigger: Snippet<[Record<string, unknown>]>; content: string; placement?: "top" | "bottom" | "left" | "right"; openDelay?: number; class?: string };
+  type Props = { trigger: Snippet<[HTMLButtonAttributes]>; content: string; placement?: "top" | "bottom" | "left" | "right"; openDelay?: number; class?: string };
   let { trigger, content, placement = "top", openDelay = 300, class: className = "" }: Props = $props();
 
   const id = $props.id();

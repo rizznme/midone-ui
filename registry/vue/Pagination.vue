@@ -14,9 +14,9 @@ const classes = {
 // @end
 
 const props = withDefaults(defineProps<{ count: number; pageSize?: number; defaultPage?: number; siblingCount?: number; class?: string }>(), { pageSize: 10, defaultPage: 1, siblingCount: 1 });
-const page = defineModel<number>("page", { default: undefined });
+const page = defineModel<number>("page");
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   count: props.count,
   pageSize: props.pageSize,
@@ -24,7 +24,7 @@ const service = useMachine(zag.machine, () => ({
   defaultPage: props.defaultPage,
   siblingCount: props.siblingCount,
   onPageChange: (d: { page: number }) => (page.value = d.page),
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

@@ -26,7 +26,7 @@ const classes = {
 
 const props = withDefaults(defineProps<{ content: string; placement?: "top" | "bottom" | "left" | "right"; openDelay?: number; class?: string }>(), { placement: "top", openDelay: 300 });
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({ id, openDelay: props.openDelay, closeDelay: 100, positioning: { placement: props.placement } }));
+const service = useMachine(zag.machine, computed(() => ({ id, openDelay: props.openDelay, closeDelay: 100, positioning: { placement: props.placement } })));
 const api = computed(() => zag.connect(service, normalizeProps));
 const c = classes.tooltip;
 </script>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { HTMLButtonAttributes } from "svelte/elements";
   import * as zag from "@zag-js/dialog";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import type { Snippet } from "svelte";
@@ -31,7 +32,7 @@
     title: string;
     description?: string;
     side?: keyof typeof classes.side;
-    trigger?: Snippet<[Record<string, unknown>]>;
+    trigger?: Snippet<[HTMLButtonAttributes]>;
     children?: Snippet<[() => void]>;
     open?: boolean;
     defaultOpen?: boolean;

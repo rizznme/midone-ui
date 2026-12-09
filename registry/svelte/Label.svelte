@@ -11,7 +11,7 @@
   } as const;
   // @end
 
-  let { class: className = "", children, ...rest }: HTMLLabelAttributes = $props();
+  let { class: className = "", children, ...rest }: Omit<HTMLLabelAttributes, "class"> & { class?: string } = $props();
 </script>
 
 <!-- <Label for="email">Email</Label> -->

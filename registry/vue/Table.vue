@@ -1,3 +1,7 @@
+<script lang="ts">
+export type TableColumn = { key: string; label: string; align?: "start" | "center" | "end" };
+</script>
+
 <script setup lang="ts" generic="Row extends Record<string, unknown>">
 import { cn } from "./cn";
 
@@ -39,7 +43,6 @@ const classes = {
 } as const;
 // @end
 
-export type TableColumn = { key: string; label: string; align?: keyof typeof classes.align };
 const props = withDefaults(
   defineProps<{ columns: TableColumn[]; rows: Row[]; variant?: "default" | "boxed"; raised?: keyof typeof classes.raised; class?: string }>(),
   { variant: "default", raised: "none" },

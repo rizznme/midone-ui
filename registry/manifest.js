@@ -6,6 +6,36 @@
 export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
 
 export const components = {
+  chart: {
+    description: "line, area, bar and doughnut charts in the theme's colors, with a legend; they follow dark mode and color themes",
+    files: { react: ["chart.tsx", "chart-core.ts"], vue: ["Chart.vue", "chart-core.ts"], svelte: ["Chart.svelte", "chart-core.ts"], vanilla: ["chart.js", "chart-core.js", "chart.html"] },
+    usage: {
+      react: `<Chart type="area" labels={months} series={[{ label: "Sales", data: sales }, { label: "Last year", data: before, color: "secondary", dashed: true }]} prefix="$" />`,
+      vue: `<Chart type="area" :labels="months" :series="[{ label: 'Sales', data: sales }]" prefix="$" />`,
+      svelte: `<Chart type="area" labels={months} series={[{ label: "Sales", data: sales }]} prefix="$" />`,
+      vanilla: `Copy from chart.html, data in data-labels and data-series (JSON), then initChart(el).`,
+    },
+  },
+  map: {
+    description: "a map with free tiles (no key), zoom buttons and markers that open a card; dark with dark mode",
+    files: { react: ["map.tsx", "map-core.ts"], vue: ["MapView.vue", "map-core.ts"], svelte: ["MapView.svelte", "map-core.ts"], vanilla: ["map.js", "map-core.js", "map.html"] },
+    usage: {
+      react: `<MapView markers={[{ lng: 106.82, lat: -6.19, title: "Jakarta store", description: "Open 9 to 21" }]} className="h-96" />`,
+      vue: `<MapView :markers="[{ lng: 106.82, lat: -6.19, title: 'Jakarta store' }]" class="h-96" />`,
+      svelte: `<MapView markers={[{ lng: 106.82, lat: -6.19, title: "Jakarta store" }]} class="h-96" />`,
+      vanilla: `Copy from map.html, markers in data-markers (JSON), then initMap(el).`,
+    },
+  },
+  "file-icon": {
+    description: "a file's icon: a sheet with a tag in its kind's color (pdf, doc, sheet, slide, archive), a picture's thumbnail, or a folder",
+    files: { react: ["file-icon.tsx", "file-icon-core.ts"], vue: ["FileIcon.vue", "file-icon-core.ts"], svelte: ["FileIcon.svelte", "file-icon-core.ts"], vanilla: ["file-icon.js", "file-icon-core.js", "file-icon.html"] },
+    usage: {
+      react: `<FileIcon name="report.pdf" />   <FileIcon folder />   <FileIcon src={photo.url} size="lg" />`,
+      vue: `<FileIcon name="report.pdf" />   <FileIcon folder />   <FileIcon :src="photo.url" size="lg" />`,
+      svelte: `<FileIcon name="report.pdf" />   <FileIcon folder />   <FileIcon src={photo.url} size="lg" />`,
+      vanilla: `Copy from file-icon.html; files take data-name and initFileIcon(el).`,
+    },
+  },
   "date-picker": {
     description: "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24",
     files: { react: ["date-picker.tsx"], vue: ["DatePicker.vue"], svelte: ["DatePicker.svelte"], vanilla: ["date-picker.js", "date-picker.html"] },
@@ -182,13 +212,13 @@ export const components = {
     usage: { react: `<Separator orientation="vertical" />`, vue: `<Separator orientation="vertical" />`, svelte: `<Separator orientation="vertical" />`, vanilla: `Copy from separator.html.` },
   },
   breadcrumb: {
-    description: "where the page sits, as links, the last one being the page itself",
+    description: "where the page sits, as links, the last one being the page itself; with max, the middle steps of a long trail fold into ... that opens them as a menu",
     files: { react: ["breadcrumb.tsx"], vue: ["Breadcrumb.vue"], svelte: ["Breadcrumb.svelte"], vanilla: ["breadcrumb.js", "breadcrumb.html"] },
     usage: {
-      react: `<Breadcrumb items={[{ label: "Store", href: "/" }, { label: "Inventory" }]} />`,
-      vue: `<Breadcrumb :items="[{ label: 'Store', href: '/' }, { label: 'Inventory' }]" />`,
-      svelte: `<Breadcrumb items={[{ label: "Store", href: "/" }, { label: "Inventory" }]} />`,
-      vanilla: `Copy the <nav> from breadcrumb.html.`,
+      react: `<Breadcrumb items={[{ label: "Store", href: "/" }, { label: "Inventory" }]} />   <Breadcrumb items={trail} max={3} navigate={(href) => router.push(href)} />`,
+      vue: `<Breadcrumb :items="[{ label: 'Store', href: '/' }, { label: 'Inventory' }]" />   <Breadcrumb :items="trail" :max="3" :navigate="(href) => router.push(href)" />`,
+      svelte: `<Breadcrumb items={[{ label: "Store", href: "/" }, { label: "Inventory" }]} />   <Breadcrumb items={trail} max={3} navigate={goto} />`,
+      vanilla: `Copy the <nav> from breadcrumb.html; one with "..." needs initBreadcrumb(nav), and initBreadcrumb(nav, { navigate }) sends its links through a router.`,
     },
   },
   avatar: {

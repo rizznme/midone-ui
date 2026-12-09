@@ -13,7 +13,7 @@
   } as const;
   // @end
 
-  type Props = HTMLAttributes<HTMLDivElement> & { raised?: keyof typeof classes.raised };
+  type Props = Omit<HTMLAttributes<HTMLDivElement>, "class"> & { class?: string; raised?: keyof typeof classes.raised };
   let { raised = "none", class: className = "", children, ...rest }: Props = $props();
 </script>
 

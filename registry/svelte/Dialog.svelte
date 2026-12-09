@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { HTMLButtonAttributes } from "svelte/elements";
   import * as zag from "@zag-js/dialog";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import type { Snippet } from "svelte";
@@ -20,7 +21,7 @@
     title: string;
     description?: string;
     /** The button that opens it: {#snippet trigger(props)}<Button {...props}>Delete</Button>{/snippet} */
-    trigger?: Snippet<[Record<string, unknown>]>;
+    trigger?: Snippet<[HTMLButtonAttributes]>;
     /** What it holds, given `close`: {#snippet children(close)}...{/snippet} */
     children?: Snippet<[() => void]>;
     open?: boolean;

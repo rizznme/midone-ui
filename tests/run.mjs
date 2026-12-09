@@ -44,11 +44,14 @@ try {
       const attrs = [...el.attributes].filter((a) => re.test(a.name) && !(field && a.name === "value")).map((a) => `${a.name}=${a.value}`);
       if (field) attrs.push(`(value)=${el.value}`);
       attrs.sort();
-      const cls = [...el.classList].sort().join(" ");
+      // MapLibre's own classes (maplibregl-*) change while tiles load; ours are compared.
+      const cls = [...el.classList].filter((c) => !c.startsWith("maplibregl-")).sort().join(" ");
       // Text a framework splits into several nodes ({p}%) reads as one.
       const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").replace(/\s+/g, " ").trim();
       const self = `${"  ".repeat(depth)}<${el.tagName.toLowerCase()}${attrs.length ? " " + attrs.join(" ") : ""}${cls ? ` class="${cls}"` : ""}>${text}`;
-      return [self, ...[...el.children].filter((c) => c.tagName !== "SCRIPT" && c.tagName !== "TEMPLATE").map((c) => walk(c, depth + 1))].join("\n");
+      // Inside MapLibre's controls (the attribution) is its own, and changes as tiles load.
+      const ours = (c) => c.tagName !== "SCRIPT" && c.tagName !== "TEMPLATE" && !c.classList.contains("maplibregl-control-container");
+      return [self, ...[...el.children].filter(ours).map((c) => walk(c, depth + 1))].join("\n");
     };
     const root = document.getElementById(`${name}-${stack}`);
     return [...root.children].map((c) => walk(c, 0)).join("\n");

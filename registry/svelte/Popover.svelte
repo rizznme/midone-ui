@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { HTMLButtonAttributes } from "svelte/elements";
   import * as zag from "@zag-js/popover";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import type { Snippet } from "svelte";
@@ -25,7 +26,7 @@
   // @end
 
   type Props = {
-    trigger: Snippet<[Record<string, unknown>]>;
+    trigger: Snippet<[HTMLButtonAttributes]>;
     title?: string;
     description?: string;
     children?: Snippet<[() => void]>;

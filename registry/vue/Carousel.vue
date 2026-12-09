@@ -20,7 +20,7 @@ const classes = {
 const props = withDefaults(defineProps<{ count: number; slidesPerPage?: number; spacing?: string; loop?: boolean; autoplay?: boolean; class?: string }>(), { slidesPerPage: 1, spacing: "16px" });
 const emit = defineEmits<{ pageChange: [page: number] }>();
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({ id, slideCount: props.count, slidesPerPage: props.slidesPerPage, spacing: props.spacing, loop: props.loop, autoplay: props.autoplay, onPageChange: (d: { page: number }) => emit("pageChange", d.page) }));
+const service = useMachine(zag.machine, computed(() => ({ id, slideCount: props.count, slidesPerPage: props.slidesPerPage, spacing: props.spacing, loop: props.loop, autoplay: props.autoplay, onPageChange: (d: { page: number }) => emit("pageChange", d.page) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

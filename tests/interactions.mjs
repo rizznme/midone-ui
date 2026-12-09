@@ -49,6 +49,18 @@ export const interactions = {
       },
     },
   ],
+  breadcrumb: [
+    {
+      label: "folded steps opened, first highlighted",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await page.keyboard.press("ArrowDown");
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+  ],
   select: [
     {
       label: "open",
@@ -175,6 +187,13 @@ export const interactions = {
         await page.waitForTimeout(200);
         await page.locator(`${cell} [data-part="table-cell-trigger"]:visible:not([data-outside-range])`, { hasText: /^28$/ }).first().click();
       },
+    },
+  ],
+  map: [
+    {
+      label: "a marker opened",
+      run: async (page, cell) => { await page.locator(`${cell} [data-midone-part="marker"]`).first().click({ force: true }); await page.waitForTimeout(200); },
+      after: async (page, cell) => { await page.locator(`${cell} [data-midone-part="marker"]`).first().click({ force: true }); },
     },
   ],
   carousel: [

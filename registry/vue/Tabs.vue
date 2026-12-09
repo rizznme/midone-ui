@@ -16,11 +16,11 @@ const classes = {
 
 export type TabItem = { value: string; label: string; disabled?: boolean };
 const props = defineProps<{ items: TabItem[]; defaultValue?: string | null; class?: string }>();
-const value = defineModel<string | null>({ default: undefined });
+const value = defineModel<string | null>();
 const emit = defineEmits<{ valueChange: [value: string] }>();
 
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   value: value.value,
   defaultValue: props.defaultValue ?? props.items[0]?.value,
@@ -28,7 +28,7 @@ const service = useMachine(zag.machine, () => ({
     value.value = details.value;
     emit("valueChange", details.value);
   },
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

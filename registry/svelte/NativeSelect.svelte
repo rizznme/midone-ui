@@ -16,7 +16,7 @@
   } as const;
   // @end
 
-  type Props = Omit<HTMLSelectAttributes, "size"> & { size?: keyof typeof classes.size };
+  type Props = Omit<HTMLSelectAttributes, "size" | "class"> & { class?: string; size?: keyof typeof classes.size };
   let { size = "md", class: className = "", value = $bindable(), children, ...rest }: Props = $props();
 </script>
 

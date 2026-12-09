@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon"] as const;
 export const INPUT_SIZES = ["sm", "md", "lg", "xl"] as const;
 // The same buttons in every stack: each look in each color, then each size.
 export const BUTTON_LOOKS = ["filled", "outline", "flat", "text"] as const;
@@ -11,6 +11,7 @@ export const SIZES_T = [{ value: "s", label: "Small" }, { value: "m", label: "Me
 export const TABS = [{ value: "overview", label: "Overview", text: "Sales are up 12% on last month." }, { value: "orders", label: "Orders", text: "1,304 orders, 8 waiting." }, { value: "settings", label: "Settings", text: "Store name, address and payments." }, { value: "archive", label: "Archive", text: "Old orders.", disabled: true }];
 export const MENU = [{ value: "edit", label: "Edit", shortcut: "⌘E" }, { value: "duplicate", label: "Duplicate", shortcut: "⌘D" }, { value: "archive", label: "Archive", disabled: true }, { type: "separator" as const }, { value: "delete", label: "Delete" }];
 export const CRUMBS = [{ label: "Store", href: "#store" }, { label: "Products", href: "#products" }, { label: "Inventory" }];
+export const LONG_CRUMBS = [{ label: "Store", href: "#store" }, { label: "Products", href: "#products" }, { label: "Shoes", href: "#shoes" }, { label: "Running", href: "#running" }, { label: "Inventory" }];
 export const PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1e3a8a"/><circle cx="20" cy="16" r="7" fill="#bfdbfe"/><rect x="8" y="26" width="24" height="14" rx="7" fill="#bfdbfe"/></svg>');
 export const COLUMNS = [{ key: "id", label: "Order" }, { key: "buyer", label: "Buyer" }, { key: "status", label: "Status" }, { key: "total", label: "Total", align: "end" as const }];
 export const ORDERS = [{ id: "#1304", buyer: "Marcus Hale", status: "Waiting", total: "$73.90" }, { id: "#1303", buyer: "Rina Putri", status: "Paid", total: "$48.90" }, { id: "#1302", buyer: "Sarah Lee", status: "Shipped", total: "$120.00" }];
@@ -19,3 +20,9 @@ export const ROWS = Array.from({ length: 24 }, (_, i) => `Order #${1304 - i}`);
 export const CITIES = [{ value: "jakarta", label: "Jakarta" }, { value: "surabaya", label: "Surabaya" }, { value: "bandung", label: "Bandung" }, { value: "medan", label: "Medan" }, { value: "semarang", label: "Semarang" }, { value: "makassar", label: "Makassar", disabled: true }, { value: "yogyakarta", label: "Yogyakarta" }];
 export const SLIDES = ["Spring sale", "New arrivals", "Free shipping", "Gift cards", "Members only"];
 export const SLIDE_CLASS = "flex h-36 items-center justify-center bg-muted text-lg font-medium";
+export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
+export const SALES = [{ label: "This year", data: [320, 410, 380, 520, 610, 580, 690, 740] }, { label: "Last year", data: [280, 300, 350, 390, 420, 480, 450, 520], color: "secondary" as const, dashed: true }];
+export const BY_CHANNEL = [{ label: "Store", data: [120, 150, 140, 180, 210, 190, 230, 250] }, { label: "Marketplace", data: [80, 95, 110, 105, 140, 160, 150, 175] }];
+export const SHARE = { labels: ["Paid", "Waiting", "Refunded"], series: [{ label: "Orders", data: [62, 28, 10] }], colors: ["success" as const, "pending" as const, "danger" as const] };
+export const STORES = [{ lng: 106.8227, lat: -6.1944, title: "Jakarta store", description: "Open 9 to 21" }, { lng: 106.8456, lat: -6.2297, title: "Warehouse", description: "Ships by 15:00" }, { lng: 106.7942, lat: -6.2615, title: "Pickup point" }];
+export const FILES = ["Q3 report.pdf", "Contract.docx", "Orders.xlsx", "Pitch.pptx", "Photos.zip", "notes.txt"];

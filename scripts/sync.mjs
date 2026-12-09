@@ -1,6 +1,9 @@
 // Copies each component's classes from spec/<name>.js into its React, Vue, Svelte
 // and Vanilla files, between "@midone-classes <name>" and "@end", as plain text.
 // Specs that export `snippets` also get registry/vanilla/<name>.html written out.
+// Logic several stacks share (registry/core/<name>.ts, e.g. the chart and map engines) is
+// copied into React, Vue and Svelte as <name>-core.ts and into Vanilla as <name>-core.js,
+// its types taken out.
 //   node scripts/sync.mjs          write
 //   node scripts/sync.mjs --check  fail if any file is out of date (for tests)
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -52,6 +55,22 @@ for (const specFile of readdirSync(join(ROOT, "spec")).filter((f) => f.endsWith(
     const html = `<!-- ${spec.name}: copy what you need. Written by npm run sync from spec/${specFile}. -->\n${spec.snippets(spec.classes)}\n`;
     let had = ""; try { had = readFileSync(file, "utf8"); } catch {}
     if (had !== html) (check ? stale.push(file) : writeFileSync(file, html));
+  }
+}
+// The shared logic, one source for four stacks.
+const ts = (await import("typescript")).default;
+for (const coreFile of readdirSync(join(ROOT, "registry", "core")).filter((f) => f.endsWith(".ts"))) {
+  const name = coreFile.replace(/\.ts$/, "");
+  const src = readFileSync(join(ROOT, "registry", "core", coreFile), "utf8");
+  const head = (ext) => `// Written by npm run sync from registry/core/${coreFile}: change it there.\n`;
+  const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, verbatimModuleSyntax: false } }).outputText;
+  const outs = [
+    ...["react", "vue", "svelte"].map((stack) => [join(ROOT, "registry", stack, `${name}-core.ts`), head("ts") + src]),
+    [join(ROOT, "registry", "vanilla", `${name}-core.js`), head("js") + js],
+  ];
+  for (const [file, text] of outs) {
+    let had = ""; try { had = readFileSync(file, "utf8"); } catch {}
+    if (had !== text) (check ? stale.push(file) : writeFileSync(file, text));
   }
 }
 if (check && stale.length) { console.error("out of date, run npm run sync:\n" + stale.join("\n")); process.exit(1); }

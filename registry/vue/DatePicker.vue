@@ -37,9 +37,9 @@ const props = withDefaults(
   defineProps<{ label?: string; defaultValue?: string | null; min?: string; max?: string; locale?: string; name?: string; size?: keyof typeof classes.size; disabled?: boolean; class?: string }>(),
   { size: "md" },
 );
-const value = defineModel<string | null>({ default: undefined });
+const value = defineModel<string | null>();
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   value: value.value === undefined ? undefined : value.value ? [zag.parse(value.value)] : [],
   defaultValue: props.defaultValue ? [zag.parse(props.defaultValue)] : undefined,
@@ -48,7 +48,7 @@ const service = useMachine(zag.machine, () => ({
   locale: props.locale,
   disabled: props.disabled,
   onValueChange: (d: zag.ValueChangeDetails) => (value.value = d.value[0]?.toString() ?? null),
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 const views = computed(() => {
   const decade = api.value.getDecade();

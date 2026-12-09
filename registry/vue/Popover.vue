@@ -28,9 +28,9 @@ const props = withDefaults(
   defineProps<{ title?: string; description?: string; placement?: "top" | "bottom" | "left" | "right" | "bottom-start" | "bottom-end" | "top-start" | "top-end"; class?: string }>(),
   { placement: "bottom" },
 );
-const open = defineModel<boolean>("open", { default: undefined });
+const open = defineModel<boolean | undefined>("open", { default: undefined });
 const id = useId()!;
-const service = useMachine(zag.machine, () => ({ id, open: open.value, positioning: { placement: props.placement }, onOpenChange: (d: { open: boolean }) => (open.value = d.open) }));
+const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, positioning: { placement: props.placement }, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 const c = classes.popover;
 const close = () => api.value.setOpen(false);

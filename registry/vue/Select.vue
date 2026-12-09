@@ -31,12 +31,12 @@ const props = withDefaults(
   defineProps<{ items: SelectItem[]; label?: string; placeholder?: string; defaultValue?: string | null; name?: string; disabled?: boolean; size?: keyof typeof classes.size; class?: string }>(),
   { placeholder: "Select", size: "md" },
 );
-const value = defineModel<string | null>({ default: undefined });
+const value = defineModel<string | null>();
 const emit = defineEmits<{ valueChange: [value: string | null] }>();
 
 const id = useId()!;
 const collection = computed(() => zag.collection({ items: props.items }));
-const service = useMachine(zag.machine, () => ({
+const service = useMachine(zag.machine, computed(() => ({
   id,
   collection: collection.value,
   value: value.value === undefined ? undefined : value.value === null ? [] : [value.value],
@@ -47,7 +47,7 @@ const service = useMachine(zag.machine, () => ({
     value.value = details.value[0] ?? null;
     emit("valueChange", details.value[0] ?? null);
   },
-}));
+})));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 
