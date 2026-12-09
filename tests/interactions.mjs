@@ -139,6 +139,44 @@ export const interactions = {
       },
     },
   ],
+  "date-picker": [
+    {
+      label: "open",
+      keepFocus: true,
+      run: async (page, cell) => { await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]').click(); await page.waitForTimeout(200); },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "next month",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]').click();
+        await page.waitForTimeout(200);
+        await page.locator(`${cell} [data-part="next-trigger"]:visible`).first().click();
+        await page.waitForTimeout(150);
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "month view",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]', 1).click();
+        await page.waitForTimeout(200);
+        await page.locator(`${cell} [data-part="view-trigger"]:visible`).first().click();
+        await page.waitForTimeout(150);
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "the 28th picked",
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]', 1).click();
+        await page.waitForTimeout(200);
+        await page.locator(`${cell} [data-part="table-cell-trigger"]:visible:not([data-outside-range])`, { hasText: /^28$/ }).first().click();
+      },
+    },
+  ],
   carousel: [
     { label: "next slide", run: async (page, cell) => { await nth(page, cell, '[data-part="next-trigger"]').click(); await page.waitForTimeout(600); } },
     { label: "third pill", run: async (page, cell) => { await nth(page, cell, '[data-part="indicator"]', 2).click(); await page.waitForTimeout(600); } },

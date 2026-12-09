@@ -26,6 +26,7 @@ import { classes as sa, initScrollArea } from "../../registry/vanilla/scroll-are
 import { initToaster, toaster } from "../../registry/vanilla/toast.js";
 import { classes as cbx, initCombobox } from "../../registry/vanilla/combobox.js";
 import { classes as car, initCarousel } from "../../registry/vanilla/carousel.js";
+import { classes as dp, initDatePicker } from "../../registry/vanilla/date-picker.js";
 import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
@@ -183,8 +184,18 @@ const demos: Record<string, () => string> = {
         <div data-midone-part="control" class="${car.control}"><button data-midone-part="prev" class="${car.prev}">${left}</button><div data-midone-part="indicator-group" class="${car.indicatorGroup}"></div><button data-midone-part="next" class="${car.next}">${right}</button></div></div>`;
     return `<div class="flex flex-col gap-6 max-w-lg">${one("data-loop")}${one('data-slides-per-page="2"')}</div>`;
   },
+  "date-picker": () => {
+    const cal = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>`;
+    const one = (title: string, size: "md" | "lg", attrs: string, name = "") =>
+      `<div data-midone="date-picker" ${attrs} class="${dp.root}"><label data-midone-part="label" class="${dp.label}">${title}</label>
+        <div data-midone-part="control" class="${dp.control}"><input data-midone-part="input" class="${dp.input} ${dp.size[size]}"><button data-midone-part="trigger" class="${dp.trigger}">${cal}</button></div>
+        <div data-midone-part="positioner" class="${dp.positioner}"><div data-midone-part="content" class="${dp.content}"></div></div>
+        ${name ? `<input type="hidden" data-midone-part="value" name="${name}">` : ""}</div>`;
+    return `<div class="flex flex-col gap-4 max-w-md">${one("Delivery date", "md", "", "delivery_date")}${one("Sale ends", "lg", 'data-default-value="2026-12-24" data-min="2026-12-10" data-locale="id-ID"')}</div>`;
+  },
 };
 const init: Record<string, (root: HTMLElement) => void> = {
+  "date-picker": (root) => root.querySelectorAll<HTMLElement>('[data-midone="date-picker"]').forEach((el) => initDatePicker(el)),
   combobox: (root) => root.querySelectorAll<HTMLElement>('[data-midone="combobox"]').forEach((el) => initCombobox(el)),
   carousel: (root) => root.querySelectorAll<HTMLElement>('[data-midone="carousel"]').forEach((el) => initCarousel(el)),
   slider: (root) => root.querySelectorAll<HTMLElement>('[data-midone="slider"]').forEach((el) => initSlider(el)),

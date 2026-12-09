@@ -2,6 +2,16 @@
   "version": "0.1.0",
   "components": [
     {
+      "name": "date-picker",
+      "description": "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24",
+      "usage": {
+        "react": "<DatePicker label=\"Delivery date\" value={date} onValueChange={setDate} min=\"2026-12-01\" locale=\"id-ID\" name=\"delivery_date\" />",
+        "vue": "<DatePicker v-model=\"date\" label=\"Delivery date\" min=\"2026-12-01\" locale=\"id-ID\" name=\"delivery_date\" />",
+        "svelte": "<DatePicker bind:value={date} label=\"Delivery date\" min=\"2026-12-01\" locale=\"id-ID\" name=\"delivery_date\" />",
+        "vanilla": "Copy from date-picker.html, then initDatePicker(el); data-default-value, data-min, data-max, data-locale on the root."
+      }
+    },
+    {
       "name": "combobox",
       "description": "a field that narrows a list as you type, then picks one; Select for long lists",
       "usage": {

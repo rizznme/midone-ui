@@ -28,6 +28,7 @@ import { ScrollArea } from "../../registry/react/scroll-area";
 import { Toaster, toaster } from "../../registry/react/toast";
 import { Combobox } from "../../registry/react/combobox";
 import { Carousel } from "../../registry/react/carousel";
+import { DatePicker } from "../../registry/react/date-picker";
 import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
@@ -201,6 +202,12 @@ const demos: Record<string, () => JSX.Element> = {
     <div className="flex flex-col gap-6 max-w-lg">
       <Carousel slides={SLIDES.map((t) => <div className={SLIDE_CLASS}>{t}</div>)} loop />
       <Carousel slides={SLIDES.map((t) => <div className={SLIDE_CLASS}>{t}</div>)} slidesPerPage={2} />
+    </div>
+  ),
+  "date-picker": () => (
+    <div className="flex flex-col gap-4 max-w-md">
+      <DatePicker label="Delivery date" name="delivery_date" />
+      <DatePicker label="Sale ends" defaultValue="2026-12-24" min="2026-12-10" locale="id-ID" size="lg" />
     </div>
   ),
 };

@@ -6,6 +6,16 @@
 export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
 
 export const components = {
+  "date-picker": {
+    description: "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24",
+    files: { react: ["date-picker.tsx"], vue: ["DatePicker.vue"], svelte: ["DatePicker.svelte"], vanilla: ["date-picker.js", "date-picker.html"] },
+    usage: {
+      react: `<DatePicker label="Delivery date" value={date} onValueChange={setDate} min="2026-12-01" locale="id-ID" name="delivery_date" />`,
+      vue: `<DatePicker v-model="date" label="Delivery date" min="2026-12-01" locale="id-ID" name="delivery_date" />`,
+      svelte: `<DatePicker bind:value={date} label="Delivery date" min="2026-12-01" locale="id-ID" name="delivery_date" />`,
+      vanilla: `Copy from date-picker.html, then initDatePicker(el); data-default-value, data-min, data-max, data-locale on the root.`,
+    },
+  },
   combobox: {
     description: "a field that narrows a list as you type, then picks one; Select for long lists",
     files: { react: ["combobox.tsx"], vue: ["Combobox.vue"], svelte: ["Combobox.svelte"], vanilla: ["combobox.js", "combobox.html"] },
