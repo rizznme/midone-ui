@@ -5,8 +5,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite playground",
-    "build": "vite build playground",
-    "test": "node tests/run.mjs"
+    "sync": "node scripts/sync.mjs && node scripts/build-registry.mjs",
+    "registry": "node scripts/build-registry.mjs",
+    "test": "node scripts/build-registry.mjs --check && node tests/run.mjs && node --test cli/test/*.test.mjs"
   },
   "dependencies": {
     "@zag-js/checkbox": "1.49.1",

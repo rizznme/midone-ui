@@ -12,12 +12,22 @@ where it is used. The only CSS is `registry/theme.css`: the colors, radius and f
 Button, Input, Textarea, Switch, Checkbox, Radio Group, Tabs, Dialog, Menu, Select.
 Behavior comes from [Zag.js](https://zagjs.com), the same machine in all four stacks.
 
+## Use it
+
+```bash
+npx midone-ui add button dialog select
+```
+
+See [cli/README.md](cli/README.md).
+
 ## Working on it
 
 ```bash
 npm install
 npm run dev     # the playground: every component in all four stacks, side by side
-npm test        # specs in sync, no console errors, and the four stacks render the same
+npm run sync    # after changing a spec: the four stacks and the CLI's registry
+npm test        # in sync, no console errors, the four stacks render the same,
+                # and the CLI sets up fresh projects that build
 ```
 
 ### How a component is made

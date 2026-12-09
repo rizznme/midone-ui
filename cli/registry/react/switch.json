@@ -1,0 +1,19 @@
+{
+  "name": "switch",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "switch.tsx",
+      "content": "import * as zag from \"@zag-js/switch\";\nimport { normalizeProps, useMachine } from \"@zag-js/react\";\nimport { useId } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes switch (written by npm run sync from spec/switch.js: change them there)\nconst classes = {\n  root: \"inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n  control: \"relative block shrink-0 rounded-full border border-foreground/10 bg-foreground/5 transition dark:bg-foreground/10 data-[state=checked]:bg-foreground/30 data-focus-visible:ring-3 data-focus-visible:ring-foreground/15\",\n  size: {\n    sm: \"h-5 w-10\",\n    md: \"h-6 w-12\",\n  },\n  thumb: \"absolute inset-y-0 start-0 block w-1/2 transition-all data-[state=checked]:start-1/2 before:absolute before:inset-0.5 before:rounded-full before:bg-background before:shadow-md dark:before:bg-foreground/40\",\n  label: \"select-none\",\n} as const;\n// @end\n\nexport type SwitchProps = {\n  label?: string;\n  size?: keyof typeof classes.size;\n  checked?: boolean;\n  defaultChecked?: boolean;\n  disabled?: boolean;\n  name?: string;\n  onCheckedChange?: (checked: boolean) => void;\n  className?: string;\n};\n\n/** <Switch label=\"Autopilot\" defaultChecked onCheckedChange={(on) => save(on)} /> */\nexport function Switch({ label, size = \"md\", checked, defaultChecked, disabled, name, onCheckedChange, className }: SwitchProps) {\n  const service = useMachine(zag.machine, {\n    id: useId(),\n    checked,\n    defaultChecked,\n    disabled,\n    name,\n    onCheckedChange: (details) => onCheckedChange?.(details.checked),\n  });\n  const api = zag.connect(service, normalizeProps);\n  return (\n    <label {...api.getRootProps()} data-midone=\"switch\" className={cn(classes.root, className)}>\n      <input {...api.getHiddenInputProps()} />\n      <span {...api.getControlProps()} className={cn(classes.control, classes.size[size])}>\n        <span {...api.getThumbProps()} className={classes.thumb} />\n      </span>\n      {label && <span {...api.getLabelProps()} className={classes.label}>{label}</span>}\n    </label>\n  );\n}\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/react": "1.49.1",
+    "@zag-js/switch": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

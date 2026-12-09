@@ -1,0 +1,12 @@
+{
+  "name": "midone-ui",
+  "version": "0.1.0",
+  "description": "Add Midone UI components to a React, Vue, Svelte, Laravel, Django or plain HTML project.",
+  "keywords": ["midone", "ui", "components", "tailwindcss", "react", "vue", "svelte", "laravel", "django", "zag"],
+  "license": "MIT",
+  "type": "module",
+  "bin": { "midone-ui": "src/index.js" },
+  "files": ["src", "registry"],
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/rizznme/midone-ui.git", "directory": "cli" }
+}

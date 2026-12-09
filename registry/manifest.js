@@ -1,0 +1,109 @@
+// Every component the CLI can add: what it is, its files in each stack, and how it is
+// used. scripts/build-registry.mjs packs this (with the files) into cli/registry/, and
+// the CLI writes the usage lines into MIDONE.md for whoever builds on it next.
+
+/** Files every React, Vue and Svelte component needs. */
+export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
+
+export const components = {
+  button: {
+    description: "a button in seven colors (primary, secondary, success, danger, pending, warning, ghost), four looks (filled, outline, flat, text) and four sizes",
+    files: { react: ["button.tsx"], vue: ["Button.vue"], svelte: ["Button.svelte"], vanilla: ["button.js", "button.html"] },
+    usage: {
+      react: `<Button variant="danger" look="outline" size="sm" onClick={remove}>Delete</Button>`,
+      vue: `<Button variant="danger" look="outline" size="sm" @click="remove">Delete</Button>`,
+      svelte: `<Button variant="danger" look="outline" size="sm" onclick={remove}>Delete</Button>`,
+      vanilla: `Copy a <button> from button.html; buttonClass({ variant, look, size }) gives the classes in JavaScript.`,
+    },
+  },
+  input: {
+    description: "a single-line text field, in four sizes; aria-invalid shows an error",
+    files: { react: ["input.tsx"], vue: ["Input.vue"], svelte: ["Input.svelte"], vanilla: ["input.js", "input.html"] },
+    usage: {
+      react: `<Input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />`,
+      vue: `<Input v-model="email" placeholder="Email" />`,
+      svelte: `<Input bind:value={email} placeholder="Email" />`,
+      vanilla: `Copy an <input> from input.html.`,
+    },
+  },
+  textarea: {
+    description: "a multi-line text field that grows with its text",
+    files: { react: ["input.tsx"], vue: ["Textarea.vue"], svelte: ["Textarea.svelte"], vanilla: ["input.js", "input.html"] },
+    usage: {
+      react: `<Textarea placeholder="Notes" />   (from "./input")`,
+      vue: `<Textarea v-model="notes" placeholder="Notes" />`,
+      svelte: `<Textarea bind:value={notes} placeholder="Notes" />`,
+      vanilla: `Copy a <textarea> from input.html.`,
+    },
+  },
+  switch: {
+    description: "an on/off toggle with a label",
+    files: { react: ["switch.tsx"], vue: ["Switch.vue"], svelte: ["Switch.svelte"], vanilla: ["switch.js", "switch.html"] },
+    usage: {
+      react: `<Switch label="Autopilot" checked={on} onCheckedChange={setOn} />`,
+      vue: `<Switch v-model:checked="on" label="Autopilot" />`,
+      svelte: `<Switch bind:checked={on} label="Autopilot" />`,
+      vanilla: `Copy from switch.html, then initSwitch(el, { onCheckedChange }) for each [data-midone="switch"].`,
+    },
+  },
+  checkbox: {
+    description: "a checkbox with a label; can be half checked (indeterminate)",
+    files: { react: ["checkbox.tsx"], vue: ["Checkbox.vue"], svelte: ["Checkbox.svelte"], vanilla: ["checkbox.js", "checkbox.html"] },
+    usage: {
+      react: `<Checkbox label="Accept the terms" checked={ok} onCheckedChange={(c) => setOk(c === true)} />`,
+      vue: `<Checkbox v-model:checked="ok" label="Accept the terms" />`,
+      svelte: `<Checkbox bind:checked={ok} label="Accept the terms" />`,
+      vanilla: `Copy from checkbox.html, then initCheckbox(el) for each [data-midone="checkbox"].`,
+    },
+  },
+  "radio-group": {
+    description: "pick one of a few options, stacked or in a row",
+    files: { react: ["radio-group.tsx"], vue: ["RadioGroup.vue"], svelte: ["RadioGroup.svelte"], vanilla: ["checkbox.js", "checkbox.html"] },
+    usage: {
+      react: `<RadioGroup label="Plan" items={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} value={plan} onValueChange={setPlan} />`,
+      vue: `<RadioGroup v-model="plan" label="Plan" :items="[{ value: 'monthly', label: 'Monthly' }]" />`,
+      svelte: `<RadioGroup bind:value={plan} label="Plan" items={[{ value: "monthly", label: "Monthly" }]} />`,
+      vanilla: `Copy the radio group from checkbox.html, then initRadioGroup(el) for each [data-midone="radio-group"].`,
+    },
+  },
+  tabs: {
+    description: "switch between panels with a row of tabs",
+    files: { react: ["tabs.tsx"], vue: ["Tabs.vue"], svelte: ["Tabs.svelte"], vanilla: ["tabs.js", "tabs.html"] },
+    usage: {
+      react: `<Tabs items={[{ value: "overview", label: "Overview", content: <Overview /> }, { value: "orders", label: "Orders", content: <Orders /> }]} />`,
+      vue: `<Tabs :items="[{ value: 'overview', label: 'Overview' }]"><template #overview>...</template></Tabs>`,
+      svelte: `<Tabs items={[{ value: "overview", label: "Overview" }]}>{#snippet content(value)}...{/snippet}</Tabs>`,
+      vanilla: `Copy from tabs.html (the nth trigger shows the nth content), then initTabs(el).`,
+    },
+  },
+  dialog: {
+    description: "a modal card over a dimmed page, opened by a trigger, with a title, a description and what you put in it",
+    files: { react: ["dialog.tsx"], vue: ["Dialog.vue"], svelte: ["Dialog.svelte"], vanilla: ["dialog.js", "dialog.html"] },
+    usage: {
+      react: `<Dialog title="Delete this file?" trigger={(props) => <Button {...props}>Delete</Button>}>{(close) => <Button onClick={close}>Cancel</Button>}</Dialog>`,
+      vue: `<Dialog title="Delete this file?"><template #trigger="{ props }"><Button v-bind="props">Delete</Button></template><template #default="{ close }"><Button @click="close">Cancel</Button></template></Dialog>`,
+      svelte: `<Dialog title="Delete this file?">{#snippet trigger(props)}<Button {...props}>Delete</Button>{/snippet}{#snippet children(close)}<Button onclick={close}>Cancel</Button>{/snippet}</Dialog>`,
+      vanilla: `Copy from dialog.html; anything with data-midone-close closes it. initDialog(el) returns { open, close, stop }.`,
+    },
+  },
+  menu: {
+    description: "a dropdown list of actions under a trigger, with shortcuts and separators",
+    files: { react: ["menu.tsx"], vue: ["Menu.vue"], svelte: ["Menu.svelte"], vanilla: ["menu.js", "menu.html"] },
+    usage: {
+      react: `<Menu items={[{ value: "edit", label: "Edit", shortcut: "⌘E" }, { type: "separator" }, { value: "delete", label: "Delete" }]} trigger={(props) => <Button {...props}>Actions</Button>} onSelect={run} />`,
+      vue: `<Menu :items="items" @select="run"><template #trigger="{ props }"><Button v-bind="props">Actions</Button></template></Menu>`,
+      svelte: `<Menu {items} onSelect={run}>{#snippet trigger(props)}<Button {...props}>Actions</Button>{/snippet}</Menu>`,
+      vanilla: `Copy from menu.html, then initMenu(el, { onSelect: (value) => ... }).`,
+    },
+  },
+  select: {
+    description: "pick one option from a list that opens under a field; sends its value with a form",
+    files: { react: ["select.tsx"], vue: ["Select.vue"], svelte: ["Select.svelte"], vanilla: ["select.js", "select.html"] },
+    usage: {
+      react: `<Select label="Plan" placeholder="Pick a plan" items={[{ value: "monthly", label: "Monthly" }]} value={plan} onValueChange={setPlan} name="plan" />`,
+      vue: `<Select v-model="plan" label="Plan" placeholder="Pick a plan" :items="items" name="plan" />`,
+      svelte: `<Select bind:value={plan} label="Plan" placeholder="Pick a plan" {items} name="plan" />`,
+      vanilla: `Copy from select.html (one item per option, with data-value; name on the hidden <select>), then initSelect(el).`,
+    },
+  },
+};
