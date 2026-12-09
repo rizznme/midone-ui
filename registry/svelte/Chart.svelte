@@ -9,7 +9,7 @@
     canvas: "relative w-full",
     center: "pointer-events-none absolute inset-0 flex flex-col items-center justify-center",
     centerLabel: "text-xs text-muted-foreground",
-    centerValue: "mt-0.5 text-2xl font-semibold tracking-tight text-foreground",
+    centerValue: "mt-0.5 text-2xl font-medium tracking-tight text-foreground",
     legend: {
       row: "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs",
       list: "flex w-full flex-col gap-2.5",

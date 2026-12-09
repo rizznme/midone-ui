@@ -25,10 +25,10 @@ export const classes = {
   next: nav,
   viewTrigger: `h-8 cursor-pointer rounded-item px-2.5 font-medium ${focus} hover:bg-accent`,
   table: "w-full border-collapse",
-  tableHeader: "h-8 w-9 text-xs font-normal text-muted-foreground",
-  tableCell: "p-0.5 text-center",
+  tableHeader: "h-8 w-8 text-xs font-normal text-muted-foreground",
+  tableCell: "p-px text-center",
   // Today in the primary color unless it is the picked day, which is filled with it.
-  day: `${cell} mx-auto size-9 data-today:font-semibold data-today:not-data-selected:text-primary data-outside-range:text-muted-foreground data-in-range:not-data-selected:bg-primary/12 data-in-hover-range:not-data-selected:bg-primary/8`,
+  day: `${cell} mx-auto size-8 data-today:font-semibold data-today:not-data-selected:text-primary data-outside-range:text-muted-foreground data-in-range:not-data-selected:bg-primary/12 data-in-hover-range:not-data-selected:bg-primary/8`,
   rangeField: `flex w-full min-w-0 items-center gap-1.5 rounded-control border border-input bg-card ps-3 pe-10 shadow-control transition-shadow focus-within:ring-3 focus-within:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50`,
   rangeInput: "w-full min-w-0 bg-transparent outline-none placeholder:text-muted-foreground",
   rangeDash: "shrink-0 text-muted-foreground",
@@ -36,7 +36,8 @@ export const classes = {
   rangeLayout: "flex items-start gap-3",
   presets: "flex w-32 shrink-0 flex-col gap-0.5 border-e border-border pe-3",
   preset: `cursor-pointer rounded-item px-2.5 py-1.5 text-start ${focus} hover:bg-accent`,
-  months: "flex gap-5",
+  // items-start: a month with five weeks keeps its rows as tall as one with six.
+  months: "flex items-start gap-5",
   cell: `${cell} h-10 w-16`,
 };
 
