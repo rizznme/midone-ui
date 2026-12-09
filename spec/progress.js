@@ -14,7 +14,9 @@ export const classes = {
     size: { sm: "size-10 [&>span]:text-[0.625rem]", md: "size-14", lg: "size-20" },
     svg: "absolute inset-0 size-full -rotate-90",
     track: "stroke-muted",
-    range: "stroke-primary transition-all duration-500 [stroke-linecap:round]",
+    // Drawn like the bar: a fine line (edge, a little wider) under a light fill (range).
+    edge: "stroke-primary/90 transition-all duration-500 [stroke-linecap:round]",
+    range: "stroke-[color-mix(in_oklab,var(--color-primary)_40%,var(--color-card))] transition-all duration-500 [stroke-linecap:round]",
     value: "text-xs font-medium tabular-nums",
   },
 };
@@ -27,11 +29,12 @@ export const snippets = (c) => `<!-- progress: set aria-valuenow and the bar's w
   <div class="${c.track}"><div class="${c.range}" style="width: 64%"></div></div>
 </div>
 
-<!-- progress ring: stroke-dashoffset is 100 - the percentage -->
+<!-- progress ring: stroke-dashoffset is 100 - the percentage, on the edge and the range -->
 <div data-midone="progress-circle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" class="${c.circle.root} ${c.circle.size.md}">
   <svg viewBox="0 0 36 36" class="${c.circle.svg}">
     <circle cx="18" cy="18" r="15.915" fill="none" stroke-width="3" class="${c.circle.track}" />
-    <circle cx="18" cy="18" r="15.915" fill="none" stroke-width="3" stroke-dasharray="100" stroke-dashoffset="36" class="${c.circle.range}" />
+    <circle cx="18" cy="18" r="15.915" fill="none" stroke-width="3" stroke-dasharray="100" stroke-dashoffset="36" class="${c.circle.edge}" />
+    <circle cx="18" cy="18" r="15.915" fill="none" stroke-width="2" stroke-dasharray="100" stroke-dashoffset="36" class="${c.circle.range}" />
   </svg>
   <span class="${c.circle.value}">64%</span>
 </div>`;

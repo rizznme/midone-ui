@@ -18,7 +18,8 @@
       },
       svg: "absolute inset-0 size-full -rotate-90",
       track: "stroke-muted",
-      range: "stroke-primary transition-all duration-500 [stroke-linecap:round]",
+      edge: "stroke-primary/90 transition-all duration-500 [stroke-linecap:round]",
+      range: "stroke-[color-mix(in_oklab,var(--color-primary)_40%,var(--color-card))] transition-all duration-500 [stroke-linecap:round]",
       value: "text-xs font-medium tabular-nums",
     },
   } as const;

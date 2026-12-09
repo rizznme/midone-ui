@@ -29,8 +29,8 @@ const classes = {
     file: "border-secondary/30 bg-linear-to-r from-secondary/12 to-secondary/12 text-secondary",
   },
   folder: "w-full overflow-visible",
-  folderBack: "fill-primary/10 stroke-primary/50",
-  folderFront: "fill-primary/15 stroke-primary",
+  folderBack: "fill-muted stroke-input",
+  folderFront: "fill-card stroke-input",
 } as const;
 // @end
 
