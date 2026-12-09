@@ -6,6 +6,7 @@ import { cn } from "./cn";
 
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
+  layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
   content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
@@ -16,7 +17,9 @@ const classes = {
 } as const;
 // @end
 
-const props = defineProps<{ title: string; description?: string; defaultOpen?: boolean; class?: string }>();
+// portal: it goes to the end of <body> (default), so a blurred or transformed parent can't
+// hold its fixed backdrop inside itself.
+const props = withDefaults(defineProps<{ title: string; description?: string; defaultOpen?: boolean; portal?: boolean; class?: string }>(), { portal: true });
 const open = defineModel<boolean | undefined>("open", { default: undefined });
 const emit = defineEmits<{ openChange: [open: boolean] }>();
 
@@ -42,6 +45,8 @@ const close = () => api.value.setOpen(false);
 -->
 <template>
   <slot name="trigger" :props="api.getTriggerProps()" />
+  <Teleport to="body" :disabled="!portal">
+  <div :class="classes.layer">
   <div v-bind="api.getBackdropProps()" :class="classes.backdrop" />
   <div v-bind="api.getPositionerProps()" :class="classes.positioner">
     <div v-bind="api.getContentProps()" data-midone="dialog" :class="cn(classes.content, props.class)">
@@ -53,4 +58,6 @@ const close = () => api.value.setOpen(false);
       </button>
     </div>
   </div>
+  </div>
+  </Teleport>
 </template>

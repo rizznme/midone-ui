@@ -43,7 +43,7 @@
     },
     {
       "name": "date-picker",
-      "description": "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24",
+      "description": "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24; with range, a start and an end in one field (2026-12-01/2026-12-07)",
       "usage": {
         "react": "<DatePicker label=\"Delivery date\" value={date} onValueChange={setDate} min=\"2026-12-01\" locale=\"id-ID\" name=\"delivery_date\" />",
         "vue": "<DatePicker v-model=\"date\" label=\"Delivery date\" min=\"2026-12-01\" locale=\"id-ID\" name=\"delivery_date\" />",
@@ -333,7 +333,7 @@
     },
     {
       "name": "menu",
-      "description": "a dropdown list of actions under a trigger, with shortcuts and separators",
+      "description": "a dropdown list of actions under a trigger, with shortcuts, separators and checkbox items that stay open (a filter)",
       "usage": {
         "react": "<Menu items={[{ value: \"edit\", label: \"Edit\", shortcut: \"⌘E\" }, { type: \"separator\" }, { value: \"delete\", label: \"Delete\" }]} trigger={(props) => <Button {...props}>Actions</Button>} onSelect={run} />",
         "vue": "<Menu :items=\"items\" @select=\"run\"><template #trigger=\"{ props }\"><Button v-bind=\"props\">Actions</Button></template></Menu>",

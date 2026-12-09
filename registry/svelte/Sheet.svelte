@@ -7,6 +7,7 @@
 
   // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
   const classes = {
+    layer: "contents",
     backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
     positioner: {
       right: "fixed inset-0 z-70 flex justify-end p-3",
@@ -37,9 +38,21 @@
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
+    /** It goes to the end of <body> (true), or stays where it is written. */
+    portal?: boolean;
     class?: string;
   };
-  let { title, description, side = "right", trigger, children, open = $bindable(), defaultOpen, onOpenChange, class: className = "" }: Props = $props();
+  let { title, description, side = "right", trigger, children, open = $bindable(), defaultOpen, onOpenChange, portal = true, class: className = "" }: Props = $props();
+  // A blurred or transformed parent would hold the fixed backdrop inside itself, so it goes
+  // to the end of <body>. Svelte has no portal: the layer's children move, and go with it.
+  const toBody = (node: HTMLElement) => {
+    if (!portal) return;
+    const layer = document.createElement("div");
+    layer.className = node.className;
+    layer.append(...node.childNodes);
+    document.body.append(layer);
+    return () => layer.remove();
+  };
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({ id, open, defaultOpen, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));
@@ -48,6 +61,7 @@
 
 <!-- <Sheet title="Filters" side="right">{#snippet trigger(props)}<Button {...props}>Filters</Button>{/snippet}</Sheet> -->
 {@render trigger?.(api.getTriggerProps())}
+<div class={classes.layer} {@attach toBody}>
 <div {...api.getBackdropProps()} class={classes.backdrop}></div>
 <div {...api.getPositionerProps()} class={classes.positioner[side]}>
   <div {...api.getContentProps()} data-midone="sheet" class={cn(classes.content, classes.side[side], className)}>
@@ -58,4 +72,5 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
     </button>
   </div>
+</div>
 </div>

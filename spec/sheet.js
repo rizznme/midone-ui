@@ -4,6 +4,7 @@ import { classes as dialog } from "./dialog.js";
 export const name = "sheet";
 
 export const classes = {
+  layer: "contents",
   backdrop: dialog.backdrop,
   positioner: {
     right: "fixed inset-0 z-70 flex justify-end p-3",
@@ -32,6 +33,7 @@ export const snippets = (c) => `<!-- sheet, from the right; for another edge use
      Anything with data-midone-close inside it closes it. -->
 <div data-midone="sheet">
   <button data-midone-part="trigger" type="button">Filters</button>
+  <div data-midone-part="layer" class="${c.layer}">
   <div data-midone-part="backdrop" class="${c.backdrop}"></div>
   <div data-midone-part="positioner" class="${c.positioner.right}">
     <div data-midone-part="content" class="${c.content} ${c.side.right}">
@@ -40,5 +42,6 @@ export const snippets = (c) => `<!-- sheet, from the right; for another edge use
       <div class="${c.body}"></div>
       <button data-midone-part="close" class="${c.close}">${X}</button>
     </div>
+  </div>
   </div>
 </div>`;

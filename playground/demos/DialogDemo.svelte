@@ -4,7 +4,7 @@
 </script>
 
 <div>
-  <Dialog title="Delete this file?" description="It goes for good, with its history.">
+  <Dialog portal={false} title="Delete this file?" description="It goes for good, with its history.">
     {#snippet trigger(props)}<Button {...props} variant="danger">Delete file</Button>{/snippet}
     {#snippet children(close)}
       <div class="flex justify-end gap-2">

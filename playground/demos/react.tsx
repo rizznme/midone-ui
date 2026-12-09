@@ -80,7 +80,7 @@ const demos: Record<string, () => JSX.Element> = {
   tabs: () => <Tabs items={TABS.map((t) => ({ ...t, content: <p className="p-2">{t.text}</p> }))} />,
   dialog: () => (
     <div>
-      <Dialog title="Delete this file?" description="It goes for good, with its history." trigger={(props) => <Button {...props} variant="danger">Delete file</Button>}>
+      <Dialog title="Delete this file?" description="It goes for good, with its history." portal={false} trigger={(props) => <Button {...props} variant="danger">Delete file</Button>}>
         {(close) => (
           <div className="flex justify-end gap-2">
             <Button look="outline" variant="ghost" onClick={close}>Cancel</Button>
@@ -172,7 +172,7 @@ const demos: Record<string, () => JSX.Element> = {
   ),
   sheet: () => (
     <div>
-      <Sheet title="Filters" description="Narrow the orders down." trigger={(props) => <Button {...props} look="outline" variant="ghost">Filters</Button>}>
+      <Sheet title="Filters" description="Narrow the orders down." portal={false} trigger={(props) => <Button {...props} look="outline" variant="ghost">Filters</Button>}>
         {(close) => <Button onClick={close}>Show 12 orders</Button>}
       </Sheet>
     </div>
@@ -212,6 +212,7 @@ const demos: Record<string, () => JSX.Element> = {
     <div className="flex flex-col gap-4 max-w-md">
       <DatePicker label="Delivery date" name="delivery_date" />
       <DatePicker label="Sale ends" defaultValue="2026-12-24" min="2026-12-10" locale="id-ID" size="lg" />
+      <DatePicker label="Period" range defaultValue="2026-12-08/2026-12-14" name="period" />
     </div>
   ),
   chart: () => (

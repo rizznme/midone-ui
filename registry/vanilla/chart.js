@@ -13,14 +13,14 @@ const classes = {
   root: "flex w-full flex-col gap-4",
   canvas: "relative w-full",
   center: "pointer-events-none absolute inset-0 flex flex-col items-center justify-center",
-  centerValue: "text-xl font-semibold text-foreground",
   centerLabel: "text-xs text-muted-foreground",
+  centerValue: "mt-0.5 text-2xl font-semibold tracking-tight text-foreground",
   legend: {
     row: "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs",
     list: "flex w-full flex-col gap-2.5",
   },
   legendItem: "flex items-center gap-2 text-muted-foreground",
-  swatch: "size-2 shrink-0 rounded-full",
+  swatch: "size-2.5 shrink-0 rounded-full",
   color: {
     primary: "bg-primary",
     secondary: "bg-secondary",
@@ -28,6 +28,14 @@ const classes = {
     danger: "bg-danger",
     pending: "bg-pending",
     warning: "bg-warning",
+  },
+  slice: {
+    primary: "border border-primary/90 bg-primary/40",
+    secondary: "border border-secondary/90 bg-secondary/40",
+    success: "border border-success/90 bg-success/40",
+    danger: "border border-danger/90 bg-danger/40",
+    pending: "border border-pending/90 bg-pending/40",
+    warning: "border border-warning/90 bg-warning/40",
   },
   legendValue: "ms-auto font-medium text-foreground",
 };
@@ -55,7 +63,7 @@ export function initChart(root) {
     legend.replaceChildren(
       ...chartLegend(options).map((item) => {
         const li = Object.assign(document.createElement("li"), { className: classes.legendItem });
-        li.append(Object.assign(document.createElement("span"), { className: `${classes.swatch} ${classes.color[item.color]}` }), item.label);
+        li.append(Object.assign(document.createElement("span"), { className: `${classes.swatch} ${(options.type === "line" || options.type === "area" ? classes.color : classes.slice)[item.color]}` }), item.label);
         if (item.value) li.append(Object.assign(document.createElement("span"), { className: classes.legendValue, textContent: item.value }));
         return li;
       }),

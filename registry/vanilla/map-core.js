@@ -5,6 +5,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 // Version 5: its worker is built in, so it runs under any bundler without setup.
 import maplibregl from "maplibre-gl";
+// What a plain map leaves out of the OpenFreeMap styles (by layer id).
+const DETAIL = /path|minor|pier|railway|boundary|building|aeroway|airport|highway-name|shield|waterway|landuse|landcover|park|label_other|label_village|label_town|label_state|label_country|water_name/;
 export const MAP_STYLES = { light: "https://tiles.openfreemap.org/styles/positron", dark: "https://tiles.openfreemap.org/styles/dark" };
 /** Shows the map in `container`. The controls call zoomIn, zoomOut and fit. */
 export function createMap(container, options, classes) {
@@ -55,6 +57,14 @@ export function createMap(container, options, classes) {
     // The credits start open; folded to their (i) they don't cover a small map.
     map.once("load", () => container.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
     map.on("click", close);
+    // A plain map: hide the detail layers each time a style loads (dark mode loads another).
+    map.on("styledata", () => {
+        if (current.detailed)
+            return;
+        for (const layer of map.getStyle()?.layers ?? [])
+            if (DETAIL.test(layer.id) && map.getLayoutProperty(layer.id, "visibility") !== "none")
+                map.setLayoutProperty(layer.id, "visibility", "none");
+    });
     // Dark mode lives on <html> (or a parent): the map follows it.
     const watch = new MutationObserver(() => {
         if (isDark() === dark)

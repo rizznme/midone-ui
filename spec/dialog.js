@@ -4,6 +4,7 @@ import { overlay, popup } from "./_parts.js";
 export const name = "dialog";
 
 export const classes = {
+  layer: "contents",
   backdrop: overlay,
   positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
   content: `relative w-full max-w-lg px-6 pt-6 pb-7 ${popup}`,
@@ -20,6 +21,7 @@ const X = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="non
 export const snippets = (c) => `<!-- dialog: anything with data-midone-close inside it closes it -->
 <div data-midone="dialog">
   <button data-midone-part="trigger" type="button">Delete file</button>
+  <div data-midone-part="layer" class="${c.layer}">
   <div data-midone-part="backdrop" class="${c.backdrop}"></div>
   <div data-midone-part="positioner" class="${c.positioner}">
     <div data-midone-part="content" class="${c.content}">
@@ -31,5 +33,6 @@ export const snippets = (c) => `<!-- dialog: anything with data-midone-close ins
       </div>
       <button data-midone-part="close" class="${c.close}">${X}</button>
     </div>
+  </div>
   </div>
 </div>`;

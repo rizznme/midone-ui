@@ -7,6 +7,7 @@
 
   // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
   const classes = {
+    layer: "contents",
     backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
     positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
     content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
@@ -27,9 +28,21 @@
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
+    /** It goes to the end of <body> (true), or stays where it is written. */
+    portal?: boolean;
     class?: string;
   };
-  let { title, description, trigger, children, open = $bindable(), defaultOpen, onOpenChange, class: className = "" }: Props = $props();
+  let { title, description, trigger, children, open = $bindable(), defaultOpen, onOpenChange, portal = true, class: className = "" }: Props = $props();
+  // A blurred or transformed parent would hold the fixed backdrop inside itself, so it goes
+  // to the end of <body>. Svelte has no portal: the layer's children move, and go with it.
+  const toBody = (node: HTMLElement) => {
+    if (!portal) return;
+    const layer = document.createElement("div");
+    layer.className = node.className;
+    layer.append(...node.childNodes);
+    document.body.append(layer);
+    return () => layer.remove();
+  };
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
@@ -52,6 +65,7 @@
   </Dialog>
 -->
 {@render trigger?.(api.getTriggerProps())}
+<div class={classes.layer} {@attach toBody}>
 <div {...api.getBackdropProps()} class={classes.backdrop}></div>
 <div {...api.getPositionerProps()} class={classes.positioner}>
   <div {...api.getContentProps()} data-midone="dialog" class={cn(classes.content, className)}>
@@ -62,4 +76,5 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
     </button>
   </div>
+</div>
 </div>

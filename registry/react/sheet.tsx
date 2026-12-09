@@ -1,10 +1,12 @@
 import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "./cn";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
+  layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: {
     right: "fixed inset-0 z-70 flex justify-end p-3",
@@ -36,17 +38,22 @@ export type SheetProps = {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** It goes to the end of <body> (true), or stays where it is written. */
+  portal?: boolean;
   className?: string;
 };
 
 /** <Sheet title="Filters" side="right" trigger={(props) => <Button {...props}>Filters</Button>}>...</Sheet> */
-export function Sheet({ title, description, side = "right", trigger, children, open, defaultOpen, onOpenChange, className }: SheetProps) {
+export function Sheet({ title, description, side = "right", trigger, children, open, defaultOpen, onOpenChange, portal = true, className }: SheetProps) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const service = useMachine(zag.machine, { id: useId(), open, defaultOpen, onOpenChange: (d) => onOpenChange?.(d.open) });
   const api = zag.connect(service, normalizeProps);
   const close = () => api.setOpen(false);
-  return (
-    <>
-      {trigger?.(api.getTriggerProps())}
+  // A blurred or transformed parent would hold the fixed backdrop inside itself, so it
+  // goes to the end of <body>.
+  const layer = (
+    <div className={classes.layer}>
       <div {...api.getBackdropProps()} className={classes.backdrop} />
       <div {...api.getPositionerProps()} className={classes.positioner[side]}>
         <div {...api.getContentProps()} data-midone="sheet" className={cn(classes.content, classes.side[side], className)}>
@@ -58,6 +65,12 @@ export function Sheet({ title, description, side = "right", trigger, children, o
           </button>
         </div>
       </div>
+    </div>
+  );
+  return (
+    <>
+      {trigger?.(api.getTriggerProps())}
+      {portal ? (mounted ? createPortal(layer, document.body) : null) : layer}
     </>
   );
 }

@@ -47,7 +47,7 @@ export const components = {
     },
   },
   "date-picker": {
-    description: "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24",
+    description: "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24; with range, a start and an end in one field (2026-12-01/2026-12-07)",
     files: { react: ["date-picker.tsx"], vue: ["DatePicker.vue"], svelte: ["DatePicker.svelte"], vanilla: ["date-picker.js", "date-picker.html"] },
     usage: {
       react: `<DatePicker label="Delivery date" value={date} onValueChange={setDate} min="2026-12-01" locale="id-ID" name="delivery_date" />`,
@@ -322,7 +322,7 @@ export const components = {
     },
   },
   menu: {
-    description: "a dropdown list of actions under a trigger, with shortcuts and separators",
+    description: "a dropdown list of actions under a trigger, with shortcuts, separators and checkbox items that stay open (a filter)",
     files: { react: ["menu.tsx"], vue: ["Menu.vue"], svelte: ["Menu.svelte"], vanilla: ["menu.js", "menu.html"] },
     usage: {
       react: `<Menu items={[{ value: "edit", label: "Edit", shortcut: "⌘E" }, { type: "separator" }, { value: "delete", label: "Delete" }]} trigger={(props) => <Button {...props}>Actions</Button>} onSelect={run} />`,

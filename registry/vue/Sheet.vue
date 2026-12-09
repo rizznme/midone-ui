@@ -6,6 +6,7 @@ import { cn } from "./cn";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
+  layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: {
     right: "fixed inset-0 z-70 flex justify-end p-3",
@@ -27,7 +28,9 @@ const classes = {
 } as const;
 // @end
 
-const props = withDefaults(defineProps<{ title: string; description?: string; side?: keyof typeof classes.side; defaultOpen?: boolean; class?: string }>(), { side: "right" });
+// portal: it goes to the end of <body> (default), so a blurred or transformed parent can't
+// hold its fixed backdrop inside itself.
+const props = withDefaults(defineProps<{ title: string; description?: string; side?: keyof typeof classes.side; defaultOpen?: boolean; portal?: boolean; class?: string }>(), { side: "right", portal: true });
 const open = defineModel<boolean | undefined>("open", { default: undefined });
 const id = useId()!;
 const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, defaultOpen: props.defaultOpen, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
@@ -38,6 +41,8 @@ const close = () => api.value.setOpen(false);
 <!-- <Sheet title="Filters" side="right"><template #trigger="{ props }"><Button v-bind="props">Filters</Button></template>...</Sheet> -->
 <template>
   <slot name="trigger" :props="api.getTriggerProps()" />
+  <Teleport to="body" :disabled="!portal">
+  <div :class="classes.layer">
   <div v-bind="api.getBackdropProps()" :class="classes.backdrop" />
   <div v-bind="api.getPositionerProps()" :class="classes.positioner[side]">
     <div v-bind="api.getContentProps()" data-midone="sheet" :class="cn(classes.content, classes.side[side], props.class)">
@@ -49,4 +54,6 @@ const close = () => api.value.setOpen(false);
       </button>
     </div>
   </div>
+  </div>
+  </Teleport>
 </template>

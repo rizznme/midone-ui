@@ -11,6 +11,7 @@ import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
 
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
+  layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
   content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
@@ -26,8 +27,10 @@ export { classes };
 let count = 0;
 
 /** Starts the dialog in `root` (a <div data-midone="dialog">). */
-export function initDialog(root, { onOpenChange } = {}) {
-  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
+export function initDialog(root, { onOpenChange, portal = true } = {}) {
+  // Parts are found in the root, or in the layer once it has gone to <body>.
+  const layer = root.querySelector('[data-midone-part="layer"]');
+  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`) ?? layer?.querySelector(`[data-midone-part="${name}"]`);
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-dialog-${++count}`,
     defaultOpen: root.hasAttribute("data-default-open"),
@@ -49,12 +52,15 @@ export function initDialog(root, { onOpenChange } = {}) {
   };
   const onClose = (event) => event.target.closest("[data-midone-close]") && service.send({ type: "CLOSE" });
   content.addEventListener("click", onClose);
+  // A blurred or transformed parent would hold the fixed backdrop inside itself, so the
+  // layer goes to the end of <body>.
+  if (portal && layer) document.body.append(layer);
   render();
   service.subscribe(render);
   service.start();
   return {
     open: () => service.send({ type: "OPEN" }),
     close: () => service.send({ type: "CLOSE" }),
-    stop: () => { content.removeEventListener("click", onClose); service.stop(); },
+    stop: () => { content.removeEventListener("click", onClose); service.stop(); if (portal && layer) layer.remove(); },
   };
 }

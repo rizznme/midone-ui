@@ -48,6 +48,16 @@ export const interactions = {
         await nth(page, cell, '[data-scope="menu"][data-part="item"]', 1).click();
       },
     },
+    {
+      label: "a checkbox ticked, still open",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="item"][role="menuitemcheckbox"]').click();
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
   ],
   breadcrumb: [
     {
@@ -224,6 +234,30 @@ export const interactions = {
         await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]', 1).click();
         await page.waitForTimeout(200);
         await page.locator(`${cell} [data-part="table-cell-trigger"]:visible:not([data-outside-range])`, { hasText: /^28$/ }).first().click();
+      },
+    },
+    {
+      label: "range: open on its week",
+      keepFocus: true,
+      run: async (page, cell) => { await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]', 2).click(); await page.waitForTimeout(200); },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "range: the 3rd to the 9th picked",
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]', 2).click();
+        await page.waitForTimeout(200);
+        const day = (d) => page.locator(`${cell} [data-part="table-cell-trigger"]:visible:not([data-outside-range])`, { hasText: new RegExp(`^${d}$`) }).first();
+        await day(3).click();
+        await day(9).click();
+      },
+    },
+    {
+      label: "range: the Last month preset",
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="date-picker"][data-part="trigger"]', 2).click();
+        await page.waitForTimeout(200);
+        await page.locator(`${cell} [data-part="preset-trigger"]:visible`, { hasText: "Last month" }).first().click();
       },
     },
   ],

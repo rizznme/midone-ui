@@ -35,6 +35,9 @@ function readTheme(el) {
     const theme = {
         solid: Object.fromEntries(CHART_COLORS.map((c) => [c, color(`var(--color-${c})`)])),
         tint: Object.fromEntries(CHART_COLORS.map((c) => [c, mix(c, 14)])),
+        // A doughnut's slices: a see-through fill inside a fine line of the same color.
+        slice: Object.fromEntries(CHART_COLORS.map((c) => [c, mix(c, 40)])),
+        sliceLine: Object.fromEntries(CHART_COLORS.map((c) => [c, mix(c, 90)])),
         foreground: color("var(--color-foreground)"),
         muted: mix("foreground", 65),
         grid: mix("foreground", 10),
@@ -71,14 +74,19 @@ function config(o, t) {
     if (o.type === "doughnut") {
         return {
             type: "doughnut",
-            data: { labels: o.labels, datasets: [{ data: o.series[0]?.data ?? [], backgroundColor: colors.map((c) => t.solid[c]), borderColor: t.card, borderWidth: 3, borderRadius: 4, hoverOffset: 4 }] },
-            options: { ...base, cutout: "74%" },
+            // A thin ring of light slices drawn with a fine line, an even gap between them.
+            data: { labels: o.labels, datasets: [{ data: o.series[0]?.data ?? [], backgroundColor: colors.map((c) => t.slice[c]), borderColor: colors.map((c) => t.sliceLine[c]), borderWidth: 1, borderRadius: 4, spacing: 4, hoverOffset: 4 }] },
+            options: { ...base, cutout: "85%", layout: { padding: 8 } },
         };
     }
     const datasets = o.series.map((s, i) => {
         const c = colors[i];
+        // Bars are drawn like the doughnut's slices: a light fill inside a fine line. Only a
+        // bar's top is round: in a stack, only the topmost block's. A block on another has no
+        // bottom line, so where two meet there is one line, not two.
+        const top = !o.stacked || i === o.series.length - 1;
         if (o.type === "bar")
-            return { label: s.label, data: s.data, backgroundColor: t.solid[c], borderRadius: 6, maxBarThickness: 22, categoryPercentage: 0.6, barPercentage: 0.85 };
+            return { label: s.label, data: s.data, backgroundColor: t.slice[c], borderColor: t.sliceLine[c], borderWidth: 1, borderSkipped: o.stacked && i > 0 ? "bottom" : false, borderRadius: top ? { topLeft: 4, topRight: 4, bottomLeft: 0, bottomRight: 0 } : 0, maxBarThickness: 28, categoryPercentage: 0.6, barPercentage: 0.85 };
         return {
             label: s.label,
             data: s.data,

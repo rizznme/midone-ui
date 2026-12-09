@@ -10,17 +10,19 @@ const classes = {
   controls: "absolute end-3 top-3 z-10 flex flex-col divide-y divide-border overflow-hidden rounded-control border border-border bg-popover shadow-popup",
   control: "flex size-8 cursor-pointer items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset [&>svg]:size-4",
   marker: "group flex size-4 cursor-pointer items-center justify-center rounded-full outline-none",
-  dot: "size-4 rounded-full border-2 border-card bg-primary shadow-control ring-4 ring-primary/25 transition-transform group-hover:scale-110 group-data-[state=open]:scale-125",
+  dot: "size-4 rounded-full border border-primary/90 bg-card bg-linear-to-r from-primary/40 to-primary/40 shadow-control ring-4 ring-primary/12 transition-transform group-hover:scale-110 group-data-[state=open]:scale-125",
   card: "absolute bottom-full left-1/2 mb-3 hidden w-max max-w-56 -translate-x-1/2 flex-col gap-0.5 rounded-control border border-border bg-popover px-3 py-2 text-start shadow-popup group-data-[state=open]:flex",
   cardTitle: "text-sm font-medium text-foreground",
   cardText: "text-xs text-muted-foreground",
 } as const;
 // @end
 
-const props = defineProps<{ center?: [number, number]; zoom?: number; markers?: MapMarker[]; styles?: { light: string; dark: string }; class?: string }>();
+// controls: the zoom and Show all buttons (true); a small map reads better without them.
+// detailed: every layer of the style (small streets, rails, buildings).
+const props = withDefaults(defineProps<{ center?: [number, number]; zoom?: number; markers?: MapMarker[]; styles?: { light: string; dark: string }; controls?: boolean; detailed?: boolean; class?: string }>(), { controls: true });
 const el = ref<HTMLDivElement>();
 let map: ReturnType<typeof createMap> | null = null;
-const options = () => ({ center: props.center, zoom: props.zoom, markers: props.markers, styles: props.styles });
+const options = () => ({ center: props.center, zoom: props.zoom, markers: props.markers, styles: props.styles, detailed: props.detailed });
 onMounted(() => (map = createMap(el.value!, options(), classes)));
 watch(() => JSON.stringify(props.markers ?? []), () => map?.update(options()));
 onBeforeUnmount(() => map?.destroy());
@@ -30,7 +32,7 @@ onBeforeUnmount(() => map?.destroy());
 <template>
   <div data-midone="map" :class="cn(classes.root, props.class)">
     <div ref="el" :class="classes.canvas" />
-    <div :class="classes.controls">
+    <div v-if="controls" :class="classes.controls">
       <button type="button" aria-label="Zoom in" :class="classes.control" @click="map?.zoomIn()">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
       </button>

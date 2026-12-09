@@ -65,6 +65,7 @@
   --color-border: color-mix(in oklab, var(--color-foreground) 12%, transparent);
   --color-input: color-mix(in oklab, var(--color-foreground) 18%, transparent);
   --color-ring: color-mix(in oklab, var(--color-foreground) 18%, transparent);
+
 }
 
 .dark {
@@ -108,5 +109,45 @@
     font-size: var(--text-sm);
     letter-spacing: var(--tracking-wide);
     -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* A raised Box: cards stacked behind it, like a deck. Each card behind is the whole card
+   shape (round corners all round), narrower and a shade dimmer, cut so only the part
+   below the Box shows; that part is darker at the top, where the Box's shadow falls.
+   box-stack is one card behind, box-stack-2 two. */
+@utility box-stack {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    /* From the padding box: 1px more down clears the Box's own bottom border. */
+    inset: 12px 12px -11px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid var(--color-border);
+    border-radius: inherit;
+    background:
+      linear-gradient(color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent) bottom / 100% 10px no-repeat,
+      color-mix(in oklab, var(--color-card) 97%, var(--color-foreground));
+    box-shadow: var(--shadow-box);
+    clip-path: inset(calc(100% - 10px) -24px -24px -24px);
+  }
+}
+@utility box-stack-2 {
+  @apply box-stack;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 24px 24px -19px;
+    z-index: -2;
+    pointer-events: none;
+    border: 1px solid var(--color-border);
+    border-radius: inherit;
+    background:
+      linear-gradient(color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent) bottom / 100% 8px no-repeat,
+      color-mix(in oklab, var(--color-card) 93%, var(--color-foreground));
+    box-shadow: var(--shadow-box);
+    clip-path: inset(calc(100% - 8px) -24px -24px -24px);
   }
 }

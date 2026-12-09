@@ -11,6 +11,7 @@ import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
+  layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: {
     right: "fixed inset-0 z-70 flex justify-end p-3",
@@ -37,8 +38,10 @@ export { classes };
 let count = 0;
 
 /** Starts the sheet in `root` (a <div data-midone="sheet">). */
-export function initSheet(root, { onOpenChange } = {}) {
-  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
+export function initSheet(root, { onOpenChange, portal = true } = {}) {
+  // Parts are found in the root, or in the layer once it has gone to <body>.
+  const layer = root.querySelector('[data-midone-part="layer"]');
+  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`) ?? layer?.querySelector(`[data-midone-part="${name}"]`);
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-sheet-${++count}`,
     defaultOpen: root.hasAttribute("data-default-open"),
@@ -60,12 +63,15 @@ export function initSheet(root, { onOpenChange } = {}) {
   };
   const onClose = (event) => event.target.closest("[data-midone-close]") && service.send({ type: "CLOSE" });
   content.addEventListener("click", onClose);
+  // A blurred or transformed parent would hold the fixed backdrop inside itself, so the
+  // layer goes to the end of <body>.
+  if (portal && layer) document.body.append(layer);
   render();
   service.subscribe(render);
   service.start();
   return {
     open: () => service.send({ type: "OPEN" }),
     close: () => service.send({ type: "CLOSE" }),
-    stop: () => { content.removeEventListener("click", onClose); service.stop(); },
+    stop: () => { content.removeEventListener("click", onClose); service.stop(); if (portal && layer) layer.remove(); },
   };
 }

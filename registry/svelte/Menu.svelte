@@ -12,18 +12,26 @@
     item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
     shortcut: "ms-auto ps-4 text-xs text-muted-foreground",
     separator: "my-1.5 border-border",
+    check: "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input bg-card text-primary-foreground in-data-[state=checked]:border-primary in-data-[state=checked]:bg-primary [&_svg]:size-3",
   } as const;
   // @end
 
-  type MenuItem = { value: string; label: string; shortcut?: string; disabled?: boolean } | { type: "separator" };
+  type MenuItem = { value: string; label: string; shortcut?: string; disabled?: boolean; type?: "checkbox" } | { type: "separator" };
   type Props = {
     items: MenuItem[];
     /** The button that opens it: {#snippet trigger(props)}<Button {...props}>Actions</Button>{/snippet} */
     trigger: Snippet<[HTMLButtonAttributes]>;
     onSelect?: (value: string) => void;
+    /** The ticked checkbox items (their values); bind:checked to keep them. */
+    checked?: string[];
+    onCheckedChange?: (values: string[]) => void;
     class?: string;
   };
-  let { items, trigger, onSelect, class: className = "" }: Props = $props();
+  let { items, trigger, onSelect, checked = $bindable([]), onCheckedChange, class: className = "" }: Props = $props();
+  const tick = (value: string, on: boolean) => {
+    checked = on ? [...checked, value] : checked.filter((v) => v !== value);
+    onCheckedChange?.(checked);
+  };
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({ id, onSelect: (details: { value: string }) => onSelect?.(details.value) }));
@@ -38,9 +46,16 @@
 {@render trigger(api.getTriggerProps())}
 <div {...api.getPositionerProps()} class={classes.positioner}>
   <div {...api.getContentProps()} data-midone="menu" class={cn(classes.content, className)}>
-    {#each items as item, i ("type" in item ? i : item.value)}
-      {#if "type" in item}
+    {#each items as item, i (item.type === "separator" ? i : item.value)}
+      {#if item.type === "separator"}
         <hr {...api.getSeparatorProps()} class={classes.separator} />
+      {:else if item.type === "checkbox"}
+        <div {...api.getOptionItemProps({ type: "checkbox", value: item.value, disabled: item.disabled, closeOnSelect: false, checked: checked.includes(item.value), onCheckedChange: (on: boolean) => tick(item.value, on) })} class={classes.item}>
+          <span class={classes.check}>
+            <span {...api.getItemIndicatorProps({ value: item.value, checked: checked.includes(item.value) })}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+          </span>
+          {item.label}
+        </div>
       {:else}
         <div {...api.getItemProps({ value: item.value, disabled: item.disabled })} class={classes.item}>
           {item.label}{#if item.shortcut}<span class={classes.shortcut}>{item.shortcut}</span>{/if}

@@ -63,7 +63,7 @@ const demos: Record<string, () => string> = {
   dialog: () => {
     const x = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
     return `<div data-midone="dialog"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ variant: "danger" })}">Delete file</button>
-      <div data-midone-part="backdrop" class="${dl.backdrop}"></div>
+      <div data-midone-part="layer" class="${dl.layer}"><div data-midone-part="backdrop" class="${dl.backdrop}"></div>
       <div data-midone-part="positioner" class="${dl.positioner}"><div data-midone-part="content" class="${dl.content}">
         <h2 data-midone-part="title" class="${dl.title}">Delete this file?</h2>
         <p data-midone-part="description" class="${dl.description}">It goes for good, with its history.</p>
@@ -72,11 +72,12 @@ const demos: Record<string, () => string> = {
           <button type="button" data-midone="button" data-midone-close class="${buttonClass({ variant: "danger" })}">Delete</button>
         </div></div>
         <button data-midone-part="close" class="${dl.close}">${x}</button>
-      </div></div></div>`;
+      </div></div></div></div>`;
   },
   menu: () => `<div data-midone="menu"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ look: "outline", variant: "ghost" })}">Actions</button>
     <div data-midone-part="positioner" class="${mn.positioner}"><div data-midone-part="content" class="${mn.content}">${MENU.map((i) =>
-      "type" in i ? `<hr data-midone-part="separator" class="${mn.separator}">`
+      i.type === "separator" ? `<hr data-midone-part="separator" class="${mn.separator}">`
+        : i.type === "checkbox" ? `<div data-midone-part="item" data-type="checkbox" data-value="${i.value}" class="${mn.item}"><span class="${mn.check}"><span data-midone-part="indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>${i.label}</div>`
         : `<div data-midone-part="item" data-value="${i.value}" ${i.disabled ? "data-disabled" : ""} class="${mn.item}">${i.label}${i.shortcut ? `<span class="${mn.shortcut}">${i.shortcut}</span>` : ""}</div>`).join("")}</div></div></div>`,
   select: () => {
     const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -156,11 +157,11 @@ const demos: Record<string, () => string> = {
   sheet: () => {
     const x = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
     return `<div data-midone="sheet"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ look: "outline", variant: "ghost" })}">Filters</button>
-      <div data-midone-part="backdrop" class="${sh.backdrop}"></div>
+      <div data-midone-part="layer" class="${sh.layer}"><div data-midone-part="backdrop" class="${sh.backdrop}"></div>
       <div data-midone-part="positioner" class="${sh.positioner.right}"><div data-midone-part="content" class="${sh.content} ${sh.side.right}">
         <h2 data-midone-part="title" class="${sh.title}">Filters</h2><p data-midone-part="description" class="${sh.description}">Narrow the orders down.</p>
         <div class="${sh.body}"><button type="button" data-midone="button" data-midone-close class="${buttonClass()}">Show 12 orders</button></div>
-        <button data-midone-part="close" class="${sh.close}">${x}</button></div></div></div>`;
+        <button data-midone-part="close" class="${sh.close}">${x}</button></div></div></div></div>`;
   },
   slider: () => {
     const one = (text: string, value: string, attrs = "", name = "") => {
@@ -201,13 +202,17 @@ const demos: Record<string, () => string> = {
         <div data-midone-part="control" class="${dp.control}"><input data-midone-part="input" class="${dp.input} ${dp.size[size]}"><button data-midone-part="trigger" class="${dp.trigger}">${cal}</button></div>
         <div data-midone-part="positioner" class="${dp.positioner}"><div data-midone-part="content" class="${dp.content}"></div></div>
         ${name ? `<input type="hidden" data-midone-part="value" name="${name}">` : ""}</div>`;
-    return `<div class="flex flex-col gap-4 max-w-md">${one("Delivery date", "md", "", "delivery_date")}${one("Sale ends", "lg", 'data-default-value="2026-12-24" data-min="2026-12-10" data-locale="id-ID"')}</div>`;
+    const period = `<div data-midone="date-picker" data-range data-default-value="2026-12-08/2026-12-14" class="${dp.root}"><label data-midone-part="label" class="${dp.label}">Period</label>
+        <div data-midone-part="control" class="${dp.control}"><div class="${dp.rangeField} ${dp.size.md}"><input data-midone-part="input" class="${dp.rangeInput}"><span class="${dp.rangeDash}">–</span><input data-midone-part="input" class="${dp.rangeInput}"></div><button data-midone-part="trigger" class="${dp.trigger}">${cal}</button></div>
+        <div data-midone-part="positioner" class="${dp.positioner}"><div data-midone-part="content" class="${dp.content}"></div></div>
+        <input type="hidden" data-midone-part="value" name="period"></div>`;
+    return `<div class="flex flex-col gap-4 max-w-md">${one("Delivery date", "md", "", "delivery_date")}${one("Sale ends", "lg", 'data-default-value="2026-12-24" data-min="2026-12-10" data-locale="id-ID"')}${period}</div>`;
   },
   chart: () => {
     const attr = (v: unknown) => JSON.stringify(v).replace(/'/g, "&#39;");
     const one = (type: string, labels: string[], series: unknown, height: number, extra = "", inner = "", cls = "") =>
       `<div data-midone="chart" data-type="${type}" data-labels='${attr(labels)}' data-series='${attr(series)}' ${extra} class="${ch.root}${cls ? " " + cls : ""}"><div data-midone-part="canvas" class="${ch.canvas}" style="height: ${height}px"><canvas></canvas>${inner}</div><ul data-midone-part="legend" class="${type === "doughnut" ? ch.legend.list : ch.legend.row}"></ul></div>`;
-    return `<div class="grid gap-10">${one("area", MONTHS, SALES, 260, 'data-prefix="$"')}${one("bar", MONTHS, BY_CHANNEL, 220, "data-stacked")}${one("doughnut", SHARE.labels, SHARE.series, 200, `data-colors='${attr(SHARE.colors)}'`, `<div class="${ch.center}"><span class="${ch.centerValue}">1,304</span><span class="${ch.centerLabel}">orders</span></div>`, "max-w-xs")}</div>`;
+    return `<div class="grid gap-10">${one("area", MONTHS, SALES, 260, 'data-prefix="$"')}${one("bar", MONTHS, BY_CHANNEL, 220, "data-stacked")}${one("doughnut", SHARE.labels, SHARE.series, 200, `data-colors='${attr(SHARE.colors)}'`, `<div class="${ch.center}"><span class="${ch.centerLabel}">orders</span><span class="${ch.centerValue}">1,304</span></div>`, "max-w-xs")}</div>`;
   },
   map: () => {
     const icon = (d: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -221,8 +226,8 @@ const demos: Record<string, () => string> = {
     return `<div data-midone="command"><button data-midone-part="trigger" type="button" aria-label="Search" class="${cm.trigger}">${search}<span>⌘K</span></button><div data-midone-part="layer" class="${cm.layer}"><div data-midone-part="backdrop" class="${cm.backdrop}"></div><div data-midone-part="positioner" class="${cm.positioner}"><div data-midone-part="content" class="${cm.content}"><h2 data-midone-part="title" class="${cm.title}">Search</h2><div class="${cm.search}">${search}<input data-midone-part="input" type="text" placeholder="Search..." class="${cm.input}" /></div><div data-midone-part="list" class="${cm.list}">${list}<div data-midone-part="empty" class="${cm.empty}">Nothing found.</div></div></div></div></div></div>`;
   },
   "file-icon": () => {
-    const file = (name: string, size = "md") => `<div data-midone="file-icon" data-name="${name}" data-size="${size}" class="${fi.root} ${fi.size[size as "md"]}"><div data-midone-part="sheet" class="${fi.sheet}"></div><span data-midone-part="tag"></span></div>`;
-    const folder = (size = "md") => `<div data-midone="file-icon" class="${fi.root} ${fi.size[size as "md"]}"><svg viewBox="0 0 40 32" class="${fi.folder}"><path class="${fi.folderBack}" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/><path class="${fi.folderFront}" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/></svg></div>`;
+    const file = (name: string, size = "md") => `<div data-midone="file-icon" data-name="${name}" data-size="${size}" class="${fi.root} ${fi.size[size as "md"]}"><div data-midone-part="sheet" class="${fi.sheet}"><svg viewBox="0 0 40 50" class="${fi.page}"><path class="${fi.pageBody}" stroke-width="1.5" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z"/><path class="${fi.pageFold}" stroke-width="1.5" stroke-linejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8"/></svg></div><span data-midone-part="tag"></span></div>`;
+    const folder = (size = "md") => `<div data-midone="file-icon" class="${fi.root} ${fi.size[size as "md"]}"><svg viewBox="0 0 40 32" class="${fi.folder}"><path class="${fi.folderBack}" stroke-width="1.5" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/><path class="${fi.folderFront}" stroke-width="1.5" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/></svg></div>`;
     const picture = `<div data-midone="file-icon" class="${fi.root} ${fi.size.md}"><div data-midone-part="sheet" class="${fi.sheet}"><img src="${PHOTO}" alt="avatar.svg" class="${fi.image}"></div></div>`;
     return `<div class="flex flex-col gap-6"><div class="flex flex-wrap items-end gap-5">${FILES.map((f) => file(f)).join("")}${picture}${folder()}</div><div class="flex items-end gap-5">${file("a.pdf", "sm")}${file("a.pdf")}${file("a.pdf", "lg")}${folder("lg")}</div></div>`;
   },
@@ -247,12 +252,12 @@ const init: Record<string, (root: HTMLElement) => void> = {
     root.querySelectorAll<HTMLElement>('[data-midone="popover"]').forEach((el) => initPopover(el));
     root.querySelectorAll<HTMLElement>('[data-midone="tooltip"]').forEach((el) => initTooltip(el));
   },
-  sheet: (root) => root.querySelectorAll<HTMLElement>('[data-midone="sheet"]').forEach((el) => initSheet(el)),
+  sheet: (root) => root.querySelectorAll<HTMLElement>('[data-midone="sheet"]').forEach((el) => initSheet(el, { portal: false })),
   avatar: (root) => root.querySelectorAll<HTMLElement>('[data-midone="avatar"]').forEach((el) => initAvatar(el)),
   select: (root) => root.querySelectorAll<HTMLElement>('[data-midone="select"]').forEach((el) => initSelect(el)),
   menu: (root) => root.querySelectorAll<HTMLElement>('[data-midone="menu"]').forEach((el) => initMenu(el)),
   breadcrumb: (root) => root.querySelectorAll<HTMLElement>('[data-midone="breadcrumb"]').forEach((el) => initBreadcrumb(el)),
-  dialog: (root) => root.querySelectorAll<HTMLElement>('[data-midone="dialog"]').forEach((el) => initDialog(el)),
+  dialog: (root) => root.querySelectorAll<HTMLElement>('[data-midone="dialog"]').forEach((el) => initDialog(el, { portal: false })),
   tabs: (root) => root.querySelectorAll<HTMLElement>('[data-midone="tabs"]').forEach((el) => initTabs(el)),
   checkbox: (root) => {
     root.querySelectorAll<HTMLElement>('[data-midone="checkbox"]').forEach((el) => initCheckbox(el));

@@ -1,10 +1,12 @@
 import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "./cn";
 
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
+  layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
   content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
@@ -25,6 +27,8 @@ export type DialogProps = {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** It goes to the end of <body> (true), or stays where it is written. */
+  portal?: boolean;
   className?: string;
 };
 
@@ -33,7 +37,9 @@ export type DialogProps = {
  *   {(close) => <Button onClick={close}>Cancel</Button>}
  * </Dialog>
  */
-export function Dialog({ title, description, trigger, children, open, defaultOpen, onOpenChange, className }: DialogProps) {
+export function Dialog({ title, description, trigger, children, open, defaultOpen, onOpenChange, portal = true, className }: DialogProps) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const service = useMachine(zag.machine, {
     id: useId(),
     open,
@@ -42,9 +48,10 @@ export function Dialog({ title, description, trigger, children, open, defaultOpe
   });
   const api = zag.connect(service, normalizeProps);
   const close = () => api.setOpen(false);
-  return (
-    <>
-      {trigger?.(api.getTriggerProps())}
+  // A blurred or transformed parent would hold the fixed backdrop inside itself, so it
+  // goes to the end of <body>.
+  const layer = (
+    <div className={classes.layer}>
       <div {...api.getBackdropProps()} className={classes.backdrop} />
       <div {...api.getPositionerProps()} className={classes.positioner}>
         <div {...api.getContentProps()} data-midone="dialog" className={cn(classes.content, className)}>
@@ -56,6 +63,12 @@ export function Dialog({ title, description, trigger, children, open, defaultOpe
           </button>
         </div>
       </div>
+    </div>
+  );
+  return (
+    <>
+      {trigger?.(api.getTriggerProps())}
+      {portal ? (mounted ? createPortal(layer, document.body) : null) : layer}
     </>
   );
 }

@@ -8,8 +8,8 @@ const classes = {
   head: "flex items-center justify-between text-xs",
   label: "font-medium",
   value: "text-muted-foreground tabular-nums",
-  track: "h-1.5 w-full overflow-hidden rounded-full bg-muted",
-  range: "h-full rounded-full bg-primary transition-all duration-500",
+  track: "h-2 w-full overflow-hidden rounded-full bg-muted",
+  range: "h-full rounded-full border border-primary/90 bg-primary/40 transition-all duration-500",
   circle: {
     root: "relative inline-flex shrink-0 items-center justify-center",
     size: {

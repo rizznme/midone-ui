@@ -10,25 +10,28 @@
       md: "w-12",
       lg: "w-16",
     },
-    sheet: "relative aspect-[4/5] w-full overflow-hidden rounded-item bg-linear-to-b from-input to-muted [clip-path:polygon(0_0,70%_0,100%_24%,100%_100%,0_100%)] before:absolute before:top-0 before:right-0 before:h-[24%] before:w-[30%] before:rounded-bl-[calc(var(--radius-item)*0.6)] before:bg-muted-foreground/35",
-    image: "size-full object-cover",
-    tag: "absolute -start-1 bottom-[18%] rounded-[calc(var(--radius-item)*0.5)] font-semibold tracking-normal uppercase shadow-control",
+    sheet: "relative aspect-[4/5] w-full",
+    page: "size-full overflow-visible",
+    pageBody: "fill-card stroke-input",
+    pageFold: "fill-muted stroke-input",
+    image: "size-full rounded-item object-cover",
+    tag: "absolute -start-1 bottom-[18%] rounded-[calc(var(--radius-item)*0.5)] border bg-card font-semibold tracking-normal uppercase",
     tagSize: {
       sm: "px-1 py-px text-[0.5rem]",
       md: "px-1.5 py-0.5 text-[0.625rem]",
       lg: "px-2 py-0.5 text-xs",
     },
     kind: {
-      pdf: "bg-danger text-danger-foreground",
-      doc: "bg-primary text-primary-foreground",
-      sheet: "bg-success text-success-foreground",
-      slide: "bg-pending text-pending-foreground",
-      archive: "bg-warning text-warning-foreground",
-      file: "bg-secondary text-secondary-foreground",
+      pdf: "border-danger/30 bg-linear-to-r from-danger/12 to-danger/12 text-danger",
+      doc: "border-primary/30 bg-linear-to-r from-primary/12 to-primary/12 text-primary",
+      sheet: "border-success/30 bg-linear-to-r from-success/12 to-success/12 text-success",
+      slide: "border-pending/30 bg-linear-to-r from-pending/12 to-pending/12 text-pending",
+      archive: "border-warning/30 bg-linear-to-r from-warning/12 to-warning/12 text-warning",
+      file: "border-secondary/30 bg-linear-to-r from-secondary/12 to-secondary/12 text-secondary",
     },
-    folder: "w-full",
-    folderBack: "fill-primary/40",
-    folderFront: "fill-primary/75",
+    folder: "w-full overflow-visible",
+    folderBack: "fill-primary/10 stroke-primary/50",
+    folderFront: "fill-primary/15 stroke-primary",
   } as const;
   // @end
 
@@ -52,11 +55,20 @@
 <div data-midone="file-icon" class={cn(classes.root, classes.size[size], className)}>
   {#if folder}
     <svg viewBox="0 0 40 32" class={classes.folder}>
-      <path class={classes.folderBack} d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
-      <path class={classes.folderFront} d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
+      <path class={classes.folderBack} stroke-width="1.5" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
+      <path class={classes.folderFront} stroke-width="1.5" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
     </svg>
   {:else}
-    <div class={classes.sheet}>{#if src}<img {src} alt={name ?? ""} class={classes.image} />{/if}</div>
+    <div class={classes.sheet}>
+      {#if src}
+        <img {src} alt={name ?? ""} class={classes.image} />
+      {:else}
+        <svg viewBox="0 0 40 50" class={classes.page}>
+          <path class={classes.pageBody} stroke-width="1.5" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z" />
+          <path class={classes.pageFold} stroke-width="1.5" stroke-linejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8" />
+        </svg>
+      {/if}
+    </div>
     {#if !src && tag}<span class={cn(classes.tag, classes.tagSize[size], classes.kind[info.kind])}>{tag}</span>{/if}
   {/if}
 </div>
