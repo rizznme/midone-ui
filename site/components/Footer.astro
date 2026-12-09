@@ -1,0 +1,31 @@
+---
+import Logo from "./Logo.astro";
+import { GROUPS, label } from "../lib/catalog";
+const heading = "mb-3 font-medium text-foreground";
+const item = "text-muted-foreground hover:text-foreground";
+---
+<footer class="mt-24 border-t border-border">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
+    <div class="flex flex-col gap-3">
+      <a href="/" class="flex items-center gap-2 text-base font-semibold text-foreground"><Logo />Midone UI</a>
+      <p class="max-w-xs text-muted-foreground">The Midone look as free components for React, Vue, Svelte and plain HTML.</p>
+    </div>
+    <div class="flex flex-col gap-2">
+      <p class={heading}>Midone UI</p>
+      <a href="/docs/" class={item}>Start here</a>
+      <a href="/#components" class={item}>Components</a>
+      <a href="https://github.com/rizznme/midone-ui" class={item}>GitHub</a>
+      <a href="https://www.npmjs.com/package/midone-ui" class={item}>CLI on npm</a>
+    </div>
+    {GROUPS.map((g) => (
+      <div class="flex flex-col gap-2">
+        <p class={heading}>{g.title}</p>
+        {g.names.map((n) => <a href={`/docs/${n}/`} class={item}>{label(n)}</a>)}
+      </div>
+    ))}
+  </div>
+  <div class="mx-auto flex max-w-7xl justify-between border-t border-border px-4 py-6 text-xs text-muted-foreground sm:px-6">
+    <span>MIT License</span>
+    <span>&copy; 2026 Left4code</span>
+  </div>
+</footer>

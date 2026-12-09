@@ -1,0 +1,55 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import Command from "../../components/Command.astro";
+import LiveDemo from "../../components/LiveDemo.astro";
+import StackSwitch from "../../components/StackSwitch.astro";
+import { STACKS, entries, type Entry } from "../../lib/catalog";
+import { classes as box } from "../../../registry/vanilla/box.js";
+
+export const getStaticPaths = () => entries().map((entry) => ({ params: { name: entry.name }, props: { entry } }));
+const { entry } = Astro.props as { entry: Entry };
+const all = entries();
+const at = all.findIndex((e) => e.name === entry.name);
+const [prev, next] = [all[at - 1], all[at + 1]];
+const USAGE_LANG = { react: "tsx", vue: "vue", svelte: "svelte", vanilla: "text" } as const;
+const h2 = "mt-14 mb-3 text-lg font-semibold text-foreground";
+---
+<Docs title={`${entry.label} - Midone UI`} description={entry.description} current={entry.name}>
+  <p class="text-xs font-medium tracking-wider text-muted-foreground uppercase">{entry.group}</p>
+  <h1 class="mt-2 text-3xl font-semibold tracking-tight text-foreground">{entry.label}</h1>
+  <p class="mt-3 max-w-2xl text-base text-muted-foreground">{entry.description}</p>
+
+  <div class="mt-10 flex flex-wrap items-center justify-between gap-3">
+    <StackSwitch />
+    <span class="text-xs text-muted-foreground">Live: click it, type in it, open it.</span>
+  </div>
+  <div class={`${box.base} mt-3 flex min-h-72 items-center justify-center p-8 sm:p-12`}>
+    <LiveDemo demo={entry.demo} class="w-full max-w-2xl [&>div>*]:mx-auto" />
+  </div>
+
+  <h2 class={h2}>Install</h2>
+  <p class="mb-4 text-muted-foreground">Run it in your project's folder. It finds your stack and writes the files where they belong.</p>
+  <Command command={`npx midone-ui add ${entry.name}`} />
+  {STACKS.map((s) => entry.installs[s.id].length > 0 && <p data-stack-only={s.id} class="mt-3 text-xs text-muted-foreground">Installs {entry.installs[s.id].join(", ")}.</p>)}
+
+  <h2 class={h2}>Usage</h2>
+  {STACKS.map((s) => (
+    <div data-stack-only={s.id}>
+      <CodeBlock code={entry.usage[s.id]} lang={USAGE_LANG[s.id]} title={s.label} />
+    </div>
+  ))}
+
+  <h2 class={h2}>Source</h2>
+  <p class="mb-4 text-muted-foreground">The whole component, as it lands in your project. Its classes are written out, so this is the file you change.</p>
+  {STACKS.map((s) => (
+    <div data-stack-only={s.id} class="flex flex-col gap-4">
+      {entry.files[s.id].map((f) => <CodeBlock code={f.code} lang={f.lang} title={f.path} tall />)}
+    </div>
+  ))}
+
+  <nav class="mt-16 flex justify-between gap-4 border-t border-border pt-6">
+    {prev ? <a href={`/docs/${prev.name}/`} class="text-muted-foreground hover:text-foreground"><span class="block text-xs text-muted-foreground">Previous</span>{prev.label}</a> : <span />}
+    {next && <a href={`/docs/${next.name}/`} class="text-end text-muted-foreground hover:text-foreground"><span class="block text-xs text-muted-foreground">Next</span>{next.label}</a>}
+  </nav>
+</Docs>

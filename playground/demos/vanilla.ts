@@ -160,7 +160,7 @@ const demos: Record<string, () => string> = {
     return `<div class="flex flex-col gap-6 max-w-md">${one("Volume", "40", "", "volume")}${one("Price", "20 80")}${one("Locked", "60", "data-disabled")}</div>`;
   },
   pagination: () => `<nav data-midone="pagination" data-count="120" data-page-size="10"></nav>`,
-  "scroll-area": () => `<div data-midone="scroll-area" class="${sa.root} h-40 max-w-md rounded-xl border border-foreground/10"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="flex flex-col">${ROWS.map((r) => `<div class="px-4 py-2 border-b border-foreground/5">${r}</div>`).join("")}</div></div></div>
+  "scroll-area": () => `<div data-midone="scroll-area" class="${sa.root} h-40 max-w-md rounded-box border border-border"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="flex flex-col">${ROWS.map((r) => `<div class="px-4 py-2 border-b border-border">${r}</div>`).join("")}</div></div></div>
     <div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
     <div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
     <div data-midone-part="corner" class="${sa.corner}"></div></div>`,
@@ -222,6 +222,13 @@ const init: Record<string, (root: HTMLElement) => void> = {
   },
   switch: (root) => root.querySelectorAll<HTMLElement>('[data-midone="switch"]').forEach((el) => initSwitch(el)),
 };
+/** One demo into `el`; returns what takes it out again. */
+export function mountVanillaDemo(name: string, el: HTMLElement) {
+  el.innerHTML = demos[name]();
+  init[name]?.(el);
+  return () => (el.innerHTML = "");
+}
+
 export function mountVanilla() {
   for (const [name, demo] of Object.entries(demos)) {
     const root = document.getElementById(`${name}-vanilla`)!;

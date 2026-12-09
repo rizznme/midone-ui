@@ -1,0 +1,107 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import Command from "../../components/Command.astro";
+
+const h2 = "mt-14 mb-3 text-lg font-semibold text-foreground";
+const p = "mb-4 max-w-2xl text-muted-foreground leading-relaxed";
+const WHERE = [
+  ["React, Next.js", "src/components/ui"],
+  ["Vue, Nuxt", "src/components/ui"],
+  ["Svelte, SvelteKit", "src/lib/components/ui"],
+  ["Laravel", "resources/js/midone"],
+  ["Django", "static/midone"],
+  ["HTML with Vite", "src/midone"],
+];
+const TOKENS = [
+  ["bg-primary, text-primary-foreground", "The main color, and text on it. Also secondary, success, danger, pending, warning. What is on, checked or picked is primary."],
+  ["bg-background", "The page."],
+  ["bg-card, bg-popover", "Cards and fields; popups, menus and dialogs."],
+  ["text-foreground, text-muted-foreground", "Text, and quieter text and icons."],
+  ["border-border, border-input", "Lines; the edges of what you fill in or click."],
+  ["bg-accent, bg-muted, ring-ring", "Hover and the highlighted item; quiet fills such as tracks; the focus ring."],
+  ["rounded-item, rounded-control, rounded-box", "Corners inside popups; of buttons and fields; of cards and popups. All three follow --radius."],
+  ["shadow-control, shadow-box, shadow-popup", "Three heights."],
+];
+const themes = `<html data-theme="sky">          <!-- midnight, sky, cyan, indigo, graphite -->
+<html class="dark" data-theme="sky">`;
+const vanilla = `import { initDialog } from "./midone/dialog.js";
+
+document.querySelectorAll('[data-midone="dialog"]').forEach((el) => initDialog(el));`;
+---
+<Docs title="Start here - Midone UI" description="Add Midone UI components to a React, Vue, Svelte, Laravel, Django or HTML project with one command." current="start">
+  <h1 class="text-3xl font-semibold tracking-tight text-foreground">Start here</h1>
+  <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
+    Midone UI is the look of the Midone template as components for React, Vue, Svelte and plain HTML. They are free under the MIT license and written in Tailwind CSS utilities, so there are no class names to learn: every class sits in the component's own file.
+  </p>
+
+  <h2 class={h2}>Add components</h2>
+  <p class={p}>Run it in your project's folder, with the components you want, or all of them.</p>
+  <div class="flex flex-col gap-3">
+    <Command command="npx midone-ui add button dialog select" />
+    <Command command="npx midone-ui add --all" />
+  </div>
+  <p class={`${p} mt-6`}>The first time, it sets the project up without asking anything. It finds what the project is and puts the components where that kind of project keeps them:</p>
+  <div class="max-w-2xl overflow-hidden rounded-box border border-border">
+    <table class="w-full text-start">
+      <tbody>
+        {WHERE.map(([kind, dir]) => (
+          <tr class="border-b border-border last:border-0">
+            <td class="px-4 py-2.5 text-foreground">{kind}</td>
+            <td class="px-4 py-2.5 font-mono text-[13px] text-muted-foreground">{dir}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class={`${p} mt-6`}>
+    Next to the stylesheet that imports Tailwind it writes <code class="font-mono text-[13px] text-foreground">midone.css</code> with the colors, and imports it. It installs the few packages the components need, and writes <code class="font-mono text-[13px] text-foreground">midone.json</code> so the next run knows the setup. It needs Tailwind CSS 4; a plain Vite project gets it added.
+  </p>
+
+  <h2 class={h2}>Building with AI</h2>
+  <p class={p}>
+    It also writes <code class="font-mono text-[13px] text-foreground">MIDONE.md</code>: which components the project has and how each one is used, for your stack. Tell the AI you build with to read it first, and new screens use these components instead of new ones. Adding components writes it again.
+  </p>
+
+  <h2 class={h2}>Colors, corners and shadows</h2>
+  <p class={p}>
+    Components never hold a value of their own. They use these names, set in <code class="font-mono text-[13px] text-foreground">midone.css</code>, so a change there shows everywhere. The quiet colors are made from the text color, so they follow dark mode and every theme by themselves. Use the same names in your own screens.
+  </p>
+  <div class="max-w-3xl overflow-hidden rounded-box border border-border bg-card">
+    <table class="w-full text-start">
+      <tbody>
+        {TOKENS.map(([name, use]) => (
+          <tr class="border-b border-border align-top last:border-0">
+            <td class="w-72 px-4 py-3 font-mono text-[12.5px] text-foreground">{name}</td>
+            <td class="px-4 py-3 text-muted-foreground">{use}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class={`${p} mt-6`}>
+    Dark mode is the <code class="font-mono text-[13px] text-foreground">dark</code> class on <code class="font-mono text-[13px] text-foreground">&lt;html&gt;</code>. The template's color themes change the primary color, each tuned for light and for dark; try them with the dot at the top of this page.
+  </p>
+  <CodeBlock code={themes} lang="html" title="index.html" />
+
+  <h2 class={h2}>Plain HTML, Laravel Blade and Django</h2>
+  <p class={p}>
+    Each component comes as markup to copy into a page and, for those that do something, a script that starts it. The scripts use Zag.js, so the page's JavaScript is built with Vite, which Laravel uses already, or another bundler.
+  </p>
+  <CodeBlock code={vanilla} lang="js" title="app.js" />
+
+  <h2 class={h2}>Commands</h2>
+  <CodeBlock
+    lang="bash"
+    title="terminal"
+    code={`npx midone-ui add <name...>     # components, and what they need
+npx midone-ui add --all
+npx midone-ui init              # only the setup: theme, midone.json, MIDONE.md
+npx midone-ui list              # every component
+npx midone-ui guide             # write MIDONE.md again
+
+--framework <react|vue|svelte|vanilla>   instead of what it finds
+--dir <path>       where the components go
+--overwrite        replace files that are there already`}
+  />
+</Docs>

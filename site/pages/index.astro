@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import Command from "../components/Command.astro";
+import LiveDemo from "../components/LiveDemo.astro";
+import HeroShowcase from "../islands/HeroShowcase";
+import CardPreview from "../islands/cards";
+import { GROUPS, STACKS, entries } from "../lib/catalog";
+import { buttonClass } from "../../registry/vanilla/button.js";
+import { classes as box } from "../../registry/vanilla/box.js";
+
+const all = entries();
+const byName = Object.fromEntries(all.map((e) => [e.name, e]));
+const STEPS = [
+  { title: "Add them", text: "One command finds your stack, Laravel and Django included, and writes the components into your project.", code: "npx midone-ui add dialog select" },
+  { title: "Your AI reads MIDONE.md", text: "A short guide to the components you added, so new screens are built from them instead of from scratch.", code: "Read MIDONE.md before building any interface." },
+  { title: "Change anything", text: "Every class is written out in the component's file. Change it there, or pass a class where you use it.", code: '<Button className="w-full">Pay now</Button>' },
+];
+---
+<Base title="Midone UI - Components for React, Vue, Svelte and HTML" description="The Midone look as 31 free components for React, Vue, Svelte and plain HTML, in Tailwind CSS. Add them with one command; your AI reads how to use them.">
+  <section class="relative overflow-hidden border-b border-border">
+    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-foreground)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-foreground)_1px,transparent_1px)] bg-size-[48px_48px] opacity-[0.035] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-4 pt-20 pb-32 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pt-28 lg:pb-40">
+      <div class="min-w-0">
+        <p class="text-sm font-medium text-primary">Free and open source, MIT</p>
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl sm:leading-[1.1]">One set of components for React, Vue, Svelte and HTML</h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+          The look of the Midone template as {all.length} components in Tailwind CSS. Each one is a file in your project with its classes written out, so you and your AI can read it and change it.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#components" class={buttonClass({ size: "lg" })}>Browse components</a>
+          <a href="/docs/" class={buttonClass({ size: "lg", look: "outline", variant: "ghost" })}>Read the docs</a>
+        </div>
+        <div class="mt-8 max-w-md">
+          <Command command="npx midone-ui add --all" />
+        </div>
+        <p class="mt-6 text-xs text-muted-foreground">Works with React, Next.js, Vue, Nuxt, Svelte, SvelteKit, Laravel, Django and plain HTML.</p>
+      </div>
+      <div class="min-w-0 lg:ps-6">
+        <HeroShowcase client:load />
+      </div>
+    </div>
+  </section>
+
+  <section id="components" class="mx-auto max-w-7xl scroll-mt-20 px-4 pt-24 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Components <span class="ms-1 text-base font-normal text-muted-foreground">{all.length}</span></h2>
+        <p class="mt-2 text-muted-foreground">Every card is the real component. Open its page to see it in your stack, with the code.</p>
+      </div>
+    </div>
+    {GROUPS.map((g) => (
+      <div class="mt-14">
+        <h3 class="mb-5 text-xs font-medium tracking-wider text-muted-foreground uppercase">{g.title}</h3>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {g.names.map((name) => (
+            <div class="group flex flex-col rounded-box border border-border bg-card shadow-box">
+              <div class="flex h-52 items-center justify-center rounded-t-box bg-background p-6">
+                <CardPreview client:visible name={name} />
+              </div>
+              <a href={`/docs/${name}/`} class="flex flex-1 flex-col gap-1.5 rounded-b-box border-t border-border p-4 hover:bg-accent">
+                <span class="font-medium text-foreground">{byName[name].label}</span>
+                <span class="line-clamp-2 text-muted-foreground">{byName[name].description}</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pt-32 sm:px-6">
+    <h2 class="text-2xl font-semibold tracking-tight text-foreground">Same component, every stack</h2>
+    <p class="mt-2 max-w-2xl text-muted-foreground">Four Date Pickers, each from its own stack's file. They look and behave the same; tests compare all four, element by element, after every click.</p>
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {STACKS.map((s) => (
+        <div class={`${box.base} flex flex-col gap-4`}>
+          <span class="text-xs font-medium tracking-wider text-muted-foreground uppercase">{s.label}</span>
+          <LiveDemo demo="date-picker" stack={s.id} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pt-32 sm:px-6">
+    <h2 class="text-2xl font-semibold tracking-tight text-foreground">How it works</h2>
+    <p class="mt-2 text-muted-foreground">Three steps from here to your app.</p>
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {STEPS.map((step, i) => (
+        <div class={`${box.base} flex min-w-0 flex-col gap-3`}>
+          <span class="text-xs font-medium text-primary">0{i + 1}</span>
+          <p class="text-base font-medium text-foreground">{step.title}</p>
+          <p class="text-muted-foreground leading-relaxed">{step.text}</p>
+          <code class="mt-auto truncate rounded-item border border-border bg-background px-3 py-2 font-mono text-[12px] text-muted-foreground">{step.code}</code>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

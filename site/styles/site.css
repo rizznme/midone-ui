@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "../../registry/theme.css";
+@source "../../registry";
+@source "../../playground/demos";
+@source "../";
+
+/* Every block written for one stack shows only while that stack is picked. */
+html[data-stack="react"] [data-stack-only]:not([data-stack-only="react"]),
+html[data-stack="vue"] [data-stack-only]:not([data-stack-only="vue"]),
+html[data-stack="svelte"] [data-stack-only]:not([data-stack-only="svelte"]),
+html[data-stack="vanilla"] [data-stack-only]:not([data-stack-only="vanilla"]) {
+  display: none;
+}
+
+/* Code: Shiki writes both themes; the dark one shows under .dark. */
+.astro-code {
+  background-color: transparent !important;
+}
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}

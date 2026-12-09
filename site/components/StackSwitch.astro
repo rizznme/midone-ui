@@ -1,0 +1,16 @@
+---
+// Which stack the page shows its demos and code in; remembered across pages.
+import { STACKS } from "../lib/catalog";
+// Written out whole so Tailwind finds them: each lights up while its stack is picked.
+const ON: Record<string, string> = {
+  react: "in-data-[stack=react]:bg-card in-data-[stack=react]:text-foreground in-data-[stack=react]:shadow-control dark:in-data-[stack=react]:bg-input",
+  vue: "in-data-[stack=vue]:bg-card in-data-[stack=vue]:text-foreground in-data-[stack=vue]:shadow-control dark:in-data-[stack=vue]:bg-input",
+  svelte: "in-data-[stack=svelte]:bg-card in-data-[stack=svelte]:text-foreground in-data-[stack=svelte]:shadow-control dark:in-data-[stack=svelte]:bg-input",
+  vanilla: "in-data-[stack=vanilla]:bg-card in-data-[stack=vanilla]:text-foreground in-data-[stack=vanilla]:shadow-control dark:in-data-[stack=vanilla]:bg-input",
+};
+---
+<div role="group" aria-label="Stack" class="inline-flex rounded-box border border-border bg-muted p-1">
+  {STACKS.map((s) => (
+    <button type="button" data-set-stack={s.id} class={`h-7 cursor-pointer rounded-item px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground ${ON[s.id]}`}>{s.label}</button>
+  ))}
+</div>

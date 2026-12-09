@@ -18,4 +18,4 @@ export const FAQ = [{ value: "shipping", title: "How long does shipping take?", 
 export const ROWS = Array.from({ length: 24 }, (_, i) => `Order #${1304 - i}`);
 export const CITIES = [{ value: "jakarta", label: "Jakarta" }, { value: "surabaya", label: "Surabaya" }, { value: "bandung", label: "Bandung" }, { value: "medan", label: "Medan" }, { value: "semarang", label: "Semarang" }, { value: "makassar", label: "Makassar", disabled: true }, { value: "yogyakarta", label: "Yogyakarta" }];
 export const SLIDES = ["Spring sale", "New arrivals", "Free shipping", "Gift cards", "Members only"];
-export const SLIDE_CLASS = "flex h-36 items-center justify-center bg-foreground/5 text-lg font-medium";
+export const SLIDE_CLASS = "flex h-36 items-center justify-center bg-muted text-lg font-medium";

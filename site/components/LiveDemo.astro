@@ -1,0 +1,5 @@
+---
+// A component's demo, live, in the picked stack (or always in `stack`).
+const { demo, stack, class: className = "" } = Astro.props as { demo: string; stack?: string; class?: string };
+---
+<div data-live-demo={demo} data-fixed-stack={stack} class={className}></div>

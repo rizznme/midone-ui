@@ -1,0 +1,35 @@
+---
+import "../styles/site.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+const { title, description, current } = Astro.props as { title: string; description: string; current?: string };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Before the page paints, so it never flashes the other theme or stack.
+      (() => {
+        const html = document.documentElement;
+        let theme = null, stack = null, color = null;
+        try { theme = localStorage.getItem("midone-theme"); stack = localStorage.getItem("midone-stack"); color = localStorage.getItem("midone-color"); } catch {}
+        if (color && color !== "default") html.dataset.theme = color;
+        if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) html.classList.add("dark");
+        html.dataset.stack = ["react", "vue", "svelte", "vanilla"].includes(stack) ? stack : "react";
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <Header current={current} />
+    <slot />
+    <Footer />
+    <script>
+      import "../lib/client";
+    </script>
+  </body>
+</html>

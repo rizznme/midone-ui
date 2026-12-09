@@ -182,8 +182,8 @@ const demos: Record<string, () => JSX.Element> = {
   ),
   pagination: () => <Pagination count={120} pageSize={10} />,
   "scroll-area": () => (
-    <ScrollArea className="h-40 max-w-md rounded-xl border border-foreground/10">
-      <div className="flex flex-col">{ROWS.map((r) => <div key={r} className="px-4 py-2 border-b border-foreground/5">{r}</div>)}</div>
+    <ScrollArea className="h-40 max-w-md rounded-box border border-border">
+      <div className="flex flex-col">{ROWS.map((r) => <div key={r} className="px-4 py-2 border-b border-border">{r}</div>)}</div>
     </ScrollArea>
   ),
   toast: () => (
@@ -211,6 +211,14 @@ const demos: Record<string, () => JSX.Element> = {
     </div>
   ),
 };
+
+/** One demo into `el`; returns what takes it out again. */
+export function mountReactDemo(name: string, el: HTMLElement) {
+  const root = createRoot(el);
+  const Demo = demos[name];
+  root.render(<Demo />);
+  return () => root.unmount();
+}
 
 export function mountReact() {
   for (const [name, Demo] of Object.entries(demos)) createRoot(document.getElementById(`${name}-react`)!).render(<Demo />);

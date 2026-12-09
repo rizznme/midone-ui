@@ -1,4 +1,4 @@
-import { mount, type Component } from "svelte";
+import { mount, unmount, type Component } from "svelte";
 import ButtonDemo from "./ButtonDemo.svelte";
 import InputDemo from "./InputDemo.svelte";
 import SwitchDemo from "./SwitchDemo.svelte";
@@ -27,6 +27,12 @@ import CarouselDemo from "./CarouselDemo.svelte";
 import DatePickerDemo from "./DatePickerDemo.svelte";
 
 const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo };
+/** One demo into `el`; returns what takes it out again. */
+export function mountSvelteDemo(name: string, el: HTMLElement) {
+  const demo = mount(demos[name], { target: el });
+  return () => unmount(demo);
+}
+
 export function mountSvelte() {
   for (const [name, demo] of Object.entries(demos)) mount(demo, { target: document.getElementById(`${name}-svelte`)! });
 }

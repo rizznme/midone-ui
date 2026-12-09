@@ -27,6 +27,15 @@ import CarouselDemo from "./CarouselDemo.vue";
 import DatePickerDemo from "./DatePickerDemo.vue";
 
 const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo };
+let mounted = 0;
+/** One demo into `el`; returns what takes it out again. */
+export function mountVueDemo(name: string, el: HTMLElement) {
+  const app = createApp(demos[name]);
+  app.config.idPrefix = `${name}-${++mounted}`;
+  app.mount(el);
+  return () => app.unmount();
+}
+
 export function mountVue() {
   for (const [name, demo] of Object.entries(demos)) {
     // Several Vue apps on one page each count useId() from 0; a prefix keeps their ids

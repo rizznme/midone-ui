@@ -1,0 +1,178 @@
+// A small live preview of each component for its card on the home page: the real
+// component, cut down to what a card has room for.
+import type { JSX } from "react";
+import { Button } from "../../registry/react/button";
+import { Input, Textarea } from "../../registry/react/input";
+import { Switch } from "../../registry/react/switch";
+import { Checkbox } from "../../registry/react/checkbox";
+import { RadioGroup } from "../../registry/react/radio-group";
+import { Tabs } from "../../registry/react/tabs";
+import { Dialog } from "../../registry/react/dialog";
+import { Menu } from "../../registry/react/menu";
+import { Select } from "../../registry/react/select";
+import { Badge } from "../../registry/react/badge";
+import { Alert } from "../../registry/react/alert";
+import { Box } from "../../registry/react/box";
+import { Separator } from "../../registry/react/separator";
+import { Breadcrumb } from "../../registry/react/breadcrumb";
+import { Avatar } from "../../registry/react/avatar";
+import { Field } from "../../registry/react/field";
+import { NativeSelect } from "../../registry/react/native-select";
+import { Progress, ProgressCircle } from "../../registry/react/progress";
+import { Table } from "../../registry/react/table";
+import { Accordion } from "../../registry/react/accordion";
+import { Popover } from "../../registry/react/popover";
+import { Tooltip } from "../../registry/react/tooltip";
+import { Sheet } from "../../registry/react/sheet";
+import { Slider } from "../../registry/react/slider";
+import { Pagination } from "../../registry/react/pagination";
+import { ScrollArea } from "../../registry/react/scroll-area";
+import { Toaster, toaster } from "../../registry/react/toast";
+import { Combobox } from "../../registry/react/combobox";
+import { Carousel } from "../../registry/react/carousel";
+import { DatePicker } from "../../registry/react/date-picker";
+import { PLANS, MENU, CRUMBS, PHOTO, CITIES, ROWS } from "../../playground/components";
+
+const ORDERS = [
+  { id: "#1304", buyer: "Marcus Hale", total: "$73.90" },
+  { id: "#1303", buyer: "Rina Putri", total: "$48.90" },
+];
+const narrow = "w-full max-w-64";
+
+export const CARDS: Record<string, () => JSX.Element> = {
+  button: () => (
+    <div className="flex flex-wrap justify-center gap-2">
+      <Button>Save</Button>
+      <Button look="outline" variant="ghost">Cancel</Button>
+      <Button variant="success" look="flat">Publish</Button>
+    </div>
+  ),
+  menu: () => <Menu items={MENU} trigger={(props) => <Button {...props} look="outline" variant="ghost">Actions</Button>} />,
+  pagination: () => <Pagination count={50} pageSize={10} />,
+  breadcrumb: () => <Breadcrumb items={CRUMBS} />,
+  input: () => <Input className={narrow} placeholder="Store name" />,
+  textarea: () => <Textarea className={narrow} placeholder="A note for the buyer" />,
+  field: () => (
+    <Field className={narrow} label="Email" htmlFor="card-email" description="Receipts go here.">
+      <Input id="card-email" placeholder="you@store.com" />
+    </Field>
+  ),
+  select: () => <Select className={narrow} placeholder="Pick a plan" items={PLANS} />,
+  "native-select": () => (
+    <NativeSelect className={narrow} defaultValue="Indonesia" aria-label="Country">
+      <option>Indonesia</option>
+      <option>Malaysia</option>
+      <option>Singapore</option>
+    </NativeSelect>
+  ),
+  combobox: () => <Combobox className={narrow} placeholder="Search a city" items={CITIES} />,
+  checkbox: () => (
+    <div className="flex flex-col gap-3">
+      <Checkbox label="Accept the terms" defaultChecked />
+      <Checkbox label="Send me news" />
+    </div>
+  ),
+  "radio-group": () => <RadioGroup label="Billing" items={PLANS} defaultValue="yearly" />,
+  switch: () => (
+    <div className="flex flex-col gap-3">
+      <Switch label="Accept orders" defaultChecked />
+      <Switch label="Holiday mode" />
+    </div>
+  ),
+  slider: () => <Slider className={narrow} label="Price" defaultValue={[20, 70]} />,
+  "date-picker": () => <DatePicker className={narrow} defaultValue="2026-12-24" />,
+  dialog: () => (
+    <Dialog title="Delete this file?" description="It goes for good, with its history." trigger={(props) => <Button {...props} variant="danger">Delete file</Button>}>
+      {(close) => (
+        <div className="flex justify-end gap-2">
+          <Button look="outline" variant="ghost" onClick={close}>Cancel</Button>
+          <Button variant="danger" onClick={close}>Delete</Button>
+        </div>
+      )}
+    </Dialog>
+  ),
+  sheet: () => (
+    <Sheet title="Filters" description="Narrow the orders down." trigger={(props) => <Button {...props} look="outline" variant="ghost">Filters</Button>}>
+      {(close) => <Button onClick={close}>Show 12 orders</Button>}
+    </Sheet>
+  ),
+  popover: () => (
+    <Popover title="Share this store" description="Anyone with the link can see it." trigger={(props) => <Button {...props} look="outline" variant="ghost">Share</Button>}>
+      {(close) => <Button size="sm" onClick={close}>Copy link</Button>}
+    </Popover>
+  ),
+  tooltip: () => <Tooltip content="Saves without closing" trigger={(props) => <Button {...props}>Hover me</Button>} />,
+  toast: () => <Button onClick={() => toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" })}>Show a toast</Button>,
+  box: () => <Box raised="double" className="w-full max-w-60 text-center">Orders today</Box>,
+  separator: () => (
+    <div className="flex w-full max-w-60 flex-col gap-3">
+      <span>Sales</span>
+      <Separator />
+      <div className="flex h-5 items-center gap-3"><span>Today</span><Separator orientation="vertical" /><span>This week</span></div>
+    </div>
+  ),
+  tabs: () => (
+    <Tabs
+      className="w-full max-w-72"
+      items={[
+        { value: "overview", label: "Overview", content: <p className="p-2 text-muted-foreground">Sales are up 12%.</p> },
+        { value: "orders", label: "Orders", content: <p className="p-2 text-muted-foreground">1,304 orders.</p> },
+      ]}
+    />
+  ),
+  accordion: () => (
+    <Accordion
+      className="w-full max-w-72"
+      defaultValue={["shipping"]}
+      items={[
+        { value: "shipping", title: "How long is shipping?", content: "Two to four days." },
+        { value: "returns", title: "Can I return it?", content: "Within 14 days." },
+      ]}
+    />
+  ),
+  table: () => <Table className="w-full max-w-80" columns={[{ key: "id", label: "Order" }, { key: "buyer", label: "Buyer" }, { key: "total", label: "Total", align: "end" }]} rows={ORDERS} />,
+  avatar: () => (
+    <div className="flex items-end gap-3">
+      <Avatar src={PHOTO} alt="Rina Putri" fallback="RP" size="sm" />
+      <Avatar src={PHOTO} alt="Rina Putri" fallback="RP" />
+      <Avatar fallback="ML" size="lg" />
+    </div>
+  ),
+  badge: () => (
+    <div className="flex flex-wrap justify-center gap-2">
+      <Badge variant="success" look="outline">Paid</Badge>
+      <Badge variant="pending" look="outline">Waiting</Badge>
+      <Badge variant="danger" look="outline">Refunded</Badge>
+    </div>
+  ),
+  alert: () => <Alert className="w-full max-w-72" variant="pending" look="outline" title="8 orders waiting">Confirm them to start packing.</Alert>,
+  progress: () => (
+    <div className="flex w-full max-w-64 items-center gap-4">
+      <Progress className="flex-1" value={64} label="Upload" />
+      <ProgressCircle value={64} />
+    </div>
+  ),
+  "scroll-area": () => (
+    <ScrollArea className="h-32 w-full max-w-60 rounded-box border border-border">
+      <div className="flex flex-col">{ROWS.map((r) => <div key={r} className="border-b border-border px-3 py-1.5">{r}</div>)}</div>
+    </ScrollArea>
+  ),
+  carousel: () => (
+    <Carousel
+      className="w-full max-w-64"
+      loop
+      slides={["Spring sale", "New arrivals", "Free shipping"].map((t) => <div className="flex h-20 items-center justify-center bg-muted font-medium">{t}</div>)}
+    />
+  ),
+};
+
+/** One card's preview. The Toaster rides along with the toast card only. */
+export default function CardPreview({ name }: { name: string }) {
+  const Preview = CARDS[name];
+  return (
+    <>
+      <Preview />
+      {name === "toast" && <Toaster />}
+    </>
+  );
+}
