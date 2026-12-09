@@ -1,0 +1,23 @@
+<!-- popover: copy what you need. Written by npm run sync from spec/popover.js. -->
+<!-- popover -->
+<div data-midone="popover">
+  <button data-midone-part="trigger" type="button">Share</button>
+  <div data-midone-part="positioner" class="z-50">
+    <div data-midone-part="content" class="w-72 rounded-2xl border border-foreground/10 bg-background p-4 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+      <div data-midone-part="arrow" class="[--arrow-size:10px] [--arrow-background:var(--color-background)]"><div data-midone-part="arrow-tip" class="border-s border-t border-foreground/10"></div></div>
+      <div data-midone-part="title" class="text-base font-medium">Share this store</div>
+      <div data-midone-part="description" class="mt-1 opacity-80">Anyone with the link can see it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- tooltip -->
+<div data-midone="tooltip">
+  <button data-midone-part="trigger" type="button">Save</button>
+  <div data-midone-part="positioner" class="z-50">
+    <div data-midone-part="content" class="max-w-xs rounded-xl border border-foreground/10 bg-background px-3 py-1.5 text-xs shadow-md/5 data-[state=open]:animate-in data-[state=open]:fade-in-0">
+      <div data-midone-part="arrow" class="[--arrow-size:10px] [--arrow-background:var(--color-background)]"><div data-midone-part="arrow-tip" class="border-s border-t border-foreground/10"></div></div>
+      Saves without closing (Ctrl S)
+    </div>
+  </div>
+</div>

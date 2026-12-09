@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import * as zag from "@zag-js/tooltip";
+import { normalizeProps, useMachine } from "@zag-js/vue";
+import { computed, useId } from "vue";
+import { cn } from "./cn";
+
+// @midone-classes popover (written by npm run sync from spec/popover.js: change them there)
+const classes = {
+  popover: {
+    positioner: "z-50",
+    content: "w-72 rounded-2xl border border-foreground/10 bg-background p-4 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+    arrow: "[--arrow-size:10px] [--arrow-background:var(--color-background)]",
+    tip: "border-s border-t border-foreground/10",
+    title: "text-base font-medium",
+    description: "mt-1 opacity-80",
+    body: "mt-3",
+  },
+  tooltip: {
+    positioner: "z-50",
+    content: "max-w-xs rounded-xl border border-foreground/10 bg-background px-3 py-1.5 text-xs shadow-md/5 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+    arrow: "[--arrow-size:10px] [--arrow-background:var(--color-background)]",
+    tip: "border-s border-t border-foreground/10",
+  },
+} as const;
+// @end
+
+const props = withDefaults(defineProps<{ content: string; placement?: "top" | "bottom" | "left" | "right"; openDelay?: number; class?: string }>(), { placement: "top", openDelay: 300 });
+const id = useId()!;
+const service = useMachine(zag.machine, () => ({ id, openDelay: props.openDelay, closeDelay: 100, positioning: { placement: props.placement } }));
+const api = computed(() => zag.connect(service, normalizeProps));
+const c = classes.tooltip;
+</script>
+
+<!-- <Tooltip content="Saves without closing"><template #trigger="{ props }"><Button v-bind="props">Save</Button></template></Tooltip> -->
+<template>
+  <slot name="trigger" :props="api.getTriggerProps()" />
+  <div v-bind="api.getPositionerProps()" :class="c.positioner">
+    <div v-bind="api.getContentProps()" data-midone="tooltip" :class="cn(c.content, props.class)">
+      <div v-bind="api.getArrowProps()" :class="c.arrow"><div v-bind="api.getArrowTipProps()" :class="c.tip" /></div>
+      {{ content }}
+    </div>
+  </div>
+</template>

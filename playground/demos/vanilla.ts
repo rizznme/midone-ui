@@ -17,7 +17,10 @@ import { classes as fd } from "../../registry/vanilla/field.js";
 import { classes as ns } from "../../registry/vanilla/native-select.js";
 import { classes as pg } from "../../registry/vanilla/progress.js";
 import { classes as tbl } from "../../registry/vanilla/table.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, label } from "../components";
+import { classes as ac, initAccordion } from "../../registry/vanilla/accordion.js";
+import { classes as po, initPopover, initTooltip } from "../../registry/vanilla/popover.js";
+import { classes as sh, initSheet } from "../../registry/vanilla/sheet.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -117,8 +120,39 @@ const demos: Record<string, () => string> = {
     };
     return `<div class="flex flex-col gap-6">${table("default", "none")}${table("boxed", "single")}</div>`;
   },
+  accordion: () => {
+    const ch = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+    const one = (variant: "default" | "boxed", attrs: string) => `<div data-midone="accordion" ${attrs} class="${ac.root[variant]}">${FAQ.map((f) =>
+      `<div data-midone-part="item" data-value="${f.value}" ${f.disabled ? "data-disabled" : ""} class="${ac.item[variant]}"><button data-midone-part="trigger" class="${ac.trigger}">${f.title}<span data-midone-part="indicator" class="${ac.indicator}">${ch}</span></button><div data-midone-part="content" class="${ac.content}">${f.text}</div></div>`).join("")}</div>`;
+    return `<div class="flex flex-col gap-6 max-w-lg">${one("default", 'data-default-value="shipping"')}${one("boxed", "data-multiple")}</div>`;
+  },
+  popover: () => {
+    const p = po.popover, t = po.tooltip;
+    return `<div class="flex gap-3">
+      <div data-midone="popover"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ look: "outline", variant: "ghost" })}">Share</button>
+        <div data-midone-part="positioner" class="${p.positioner}"><div data-midone-part="content" class="${p.content}"><div data-midone-part="arrow" class="${p.arrow}"><div data-midone-part="arrow-tip" class="${p.tip}"></div></div>
+          <div data-midone-part="title" class="${p.title}">Share this store</div><div data-midone-part="description" class="${p.description}">Anyone with the link can see it.</div>
+          <div class="${p.body}"><button type="button" data-midone="button" data-midone-close class="${buttonClass({ size: "sm" })}">Copy link</button></div></div></div></div>
+      <div data-midone="tooltip"><button type="button" data-midone-part="trigger" data-midone="button" class="${buttonClass()}">Save</button>
+        <div data-midone-part="positioner" class="${t.positioner}"><div data-midone-part="content" class="${t.content}"><div data-midone-part="arrow" class="${t.arrow}"><div data-midone-part="arrow-tip" class="${t.tip}"></div></div>Saves without closing</div></div></div></div>`;
+  },
+  sheet: () => {
+    const x = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+    return `<div data-midone="sheet"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ look: "outline", variant: "ghost" })}">Filters</button>
+      <div data-midone-part="backdrop" class="${sh.backdrop}"></div>
+      <div data-midone-part="positioner" class="${sh.positioner.right}"><div data-midone-part="content" class="${sh.content} ${sh.side.right}">
+        <h2 data-midone-part="title" class="${sh.title}">Filters</h2><p data-midone-part="description" class="${sh.description}">Narrow the orders down.</p>
+        <div class="${sh.body}"><button type="button" data-midone="button" data-midone-close class="${buttonClass()}">Show 12 orders</button></div>
+        <button data-midone-part="close" class="${sh.close}">${x}</button></div></div></div>`;
+  },
 };
 const init: Record<string, (root: HTMLElement) => void> = {
+  accordion: (root) => root.querySelectorAll<HTMLElement>('[data-midone="accordion"]').forEach((el) => initAccordion(el)),
+  popover: (root) => {
+    root.querySelectorAll<HTMLElement>('[data-midone="popover"]').forEach((el) => initPopover(el));
+    root.querySelectorAll<HTMLElement>('[data-midone="tooltip"]').forEach((el) => initTooltip(el));
+  },
+  sheet: (root) => root.querySelectorAll<HTMLElement>('[data-midone="sheet"]').forEach((el) => initSheet(el)),
   avatar: (root) => root.querySelectorAll<HTMLElement>('[data-midone="avatar"]').forEach((el) => initAvatar(el)),
   select: (root) => root.querySelectorAll<HTMLElement>('[data-midone="select"]').forEach((el) => initSelect(el)),
   menu: (root) => root.querySelectorAll<HTMLElement>('[data-midone="menu"]').forEach((el) => initMenu(el)),

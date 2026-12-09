@@ -6,6 +6,46 @@
 export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
 
 export const components = {
+  accordion: {
+    description: "questions that open to their answers, divided by lines or as cards",
+    files: { react: ["accordion.tsx"], vue: ["Accordion.vue"], svelte: ["Accordion.svelte"], vanilla: ["accordion.js", "accordion.html"] },
+    usage: {
+      react: `<Accordion items={[{ value: "shipping", title: "How long does shipping take?", content: "Two to four days." }]} variant="boxed" />`,
+      vue: `<Accordion :items="[{ value: 'shipping', title: 'How long does shipping take?' }]"><template #shipping>Two to four days.</template></Accordion>`,
+      svelte: `<Accordion items={[{ value: "shipping", title: "How long does shipping take?" }]}>{#snippet content(value)}Two to four days.{/snippet}</Accordion>`,
+      vanilla: `Copy from accordion.html, then initAccordion(el).`,
+    },
+  },
+  popover: {
+    description: "a floating card with an arrow, opened by a click, for a little more than a tooltip holds",
+    files: { react: ["popover.tsx"], vue: ["Popover.vue"], svelte: ["Popover.svelte"], vanilla: ["popover.js", "popover.html"] },
+    usage: {
+      react: `<Popover title="Share this store" trigger={(props) => <Button {...props}>Share</Button>}>{link}</Popover>`,
+      vue: `<Popover title="Share this store"><template #trigger="{ props }"><Button v-bind="props">Share</Button></template>...</Popover>`,
+      svelte: `<Popover title="Share this store">{#snippet trigger(props)}<Button {...props}>Share</Button>{/snippet}</Popover>`,
+      vanilla: `Copy the popover from popover.html, then initPopover(el).`,
+    },
+  },
+  tooltip: {
+    description: "a short note that shows on hover or focus",
+    files: { react: ["tooltip.tsx"], vue: ["Tooltip.vue"], svelte: ["Tooltip.svelte"], vanilla: ["popover.js", "popover.html"] },
+    usage: {
+      react: `<Tooltip content="Saves without closing" trigger={(props) => <Button {...props}>Save</Button>} />`,
+      vue: `<Tooltip content="Saves without closing"><template #trigger="{ props }"><Button v-bind="props">Save</Button></template></Tooltip>`,
+      svelte: `<Tooltip content="Saves without closing">{#snippet trigger(props)}<Button {...props}>Save</Button>{/snippet}</Tooltip>`,
+      vanilla: `Copy the tooltip from popover.html, then initTooltip(el).`,
+    },
+  },
+  sheet: {
+    description: "a dialog that slides in from an edge of the screen, for filters, details and menus on phones",
+    files: { react: ["sheet.tsx"], vue: ["Sheet.vue"], svelte: ["Sheet.svelte"], vanilla: ["sheet.js", "sheet.html"] },
+    usage: {
+      react: `<Sheet title="Filters" side="right" trigger={(props) => <Button {...props}>Filters</Button>}>{(close) => ...}</Sheet>`,
+      vue: `<Sheet title="Filters" side="right"><template #trigger="{ props }"><Button v-bind="props">Filters</Button></template>...</Sheet>`,
+      svelte: `<Sheet title="Filters" side="right">{#snippet trigger(props)}<Button {...props}>Filters</Button>{/snippet}</Sheet>`,
+      vanilla: `Copy from sheet.html, then initSheet(el); data-midone-close inside closes it.`,
+    },
+  },
   field: {
     description: "a label over a control, with a hint under it and an error that replaces the hint; Label is the label on its own",
     files: { react: ["field.tsx"], vue: ["Field.vue", "Label.vue"], svelte: ["Field.svelte", "Label.svelte"], vanilla: ["field.js", "field.html"] },

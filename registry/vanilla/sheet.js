@@ -1,0 +1,71 @@
+// Sheet for plain HTML, Laravel Blade and Django. Copy the markup from sheet.html,
+// then start every dialog once:
+//
+//   import { initSheet } from "./sheet.js";
+//   document.querySelectorAll('[data-midone="sheet"]').forEach((el) => initSheet(el));
+//
+// Anything inside it with data-midone-close closes it. data-default-open on the root opens it at once.
+// From code: const sheet = initSheet(el); sheet.open(); sheet.close(); sheet.stop();
+import * as zag from "@zag-js/dialog";
+import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
+
+// @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
+const classes = {
+  backdrop: "fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  positioner: {
+    right: "fixed inset-0 z-70 flex justify-end p-3",
+    left: "fixed inset-0 z-70 flex justify-start p-3",
+    top: "fixed inset-0 z-70 flex flex-col justify-start p-3",
+    bottom: "fixed inset-0 z-70 flex flex-col justify-end p-3",
+  },
+  content: "relative flex flex-col rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
+  side: {
+    right: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right",
+    left: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-left",
+    top: "w-full data-[state=open]:slide-in-from-top",
+    bottom: "w-full data-[state=open]:slide-in-from-bottom",
+  },
+  title: "pe-6 text-lg font-medium",
+  description: "mt-1.5 opacity-80",
+  body: "mt-5 flex-1 overflow-y-auto",
+  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+};
+// @end
+
+export { classes };
+
+let count = 0;
+
+/** Starts the sheet in `root` (a <div data-midone="sheet">). */
+export function initSheet(root, { onOpenChange } = {}) {
+  const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
+  const service = new VanillaMachine(zag.machine, {
+    id: root.id || `midone-sheet-${++count}`,
+    defaultOpen: root.hasAttribute("data-default-open"),
+    onOpenChange: (details) => onOpenChange?.(details.open),
+  });
+  // The data-midone marker moves to the card, as the other stacks have it.
+  const content = part("content");
+  root.removeAttribute("data-midone");
+  content.setAttribute("data-midone", "sheet");
+  const render = () => {
+    const api = zag.connect(service.service, normalizeProps);
+    if (part("trigger")) spreadProps(part("trigger"), api.getTriggerProps());
+    spreadProps(part("backdrop"), api.getBackdropProps());
+    spreadProps(part("positioner"), api.getPositionerProps());
+    spreadProps(content, api.getContentProps());
+    spreadProps(part("title"), api.getTitleProps());
+    if (part("description")) spreadProps(part("description"), api.getDescriptionProps());
+    spreadProps(part("close"), api.getCloseTriggerProps());
+  };
+  const onClose = (event) => event.target.closest("[data-midone-close]") && service.send({ type: "CLOSE" });
+  content.addEventListener("click", onClose);
+  render();
+  service.subscribe(render);
+  service.start();
+  return {
+    open: () => service.send({ type: "OPEN" }),
+    close: () => service.send({ type: "CLOSE" }),
+    stop: () => { content.removeEventListener("click", onClose); service.stop(); },
+  };
+}

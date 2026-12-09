@@ -1,0 +1,19 @@
+{
+  "name": "tooltip",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Tooltip.vue",
+      "content": "<script setup lang=\"ts\">\nimport * as zag from \"@zag-js/tooltip\";\nimport { normalizeProps, useMachine } from \"@zag-js/vue\";\nimport { computed, useId } from \"vue\";\nimport { cn } from \"./cn\";\n\n// @midone-classes popover (written by npm run sync from spec/popover.js: change them there)\nconst classes = {\n  popover: {\n    positioner: \"z-50\",\n    content: \"w-72 rounded-2xl border border-foreground/10 bg-background p-4 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95\",\n    arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-background)]\",\n    tip: \"border-s border-t border-foreground/10\",\n    title: \"text-base font-medium\",\n    description: \"mt-1 opacity-80\",\n    body: \"mt-3\",\n  },\n  tooltip: {\n    positioner: \"z-50\",\n    content: \"max-w-xs rounded-xl border border-foreground/10 bg-background px-3 py-1.5 text-xs shadow-md/5 data-[state=open]:animate-in data-[state=open]:fade-in-0\",\n    arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-background)]\",\n    tip: \"border-s border-t border-foreground/10\",\n  },\n} as const;\n// @end\n\nconst props = withDefaults(defineProps<{ content: string; placement?: \"top\" | \"bottom\" | \"left\" | \"right\"; openDelay?: number; class?: string }>(), { placement: \"top\", openDelay: 300 });\nconst id = useId()!;\nconst service = useMachine(zag.machine, () => ({ id, openDelay: props.openDelay, closeDelay: 100, positioning: { placement: props.placement } }));\nconst api = computed(() => zag.connect(service, normalizeProps));\nconst c = classes.tooltip;\n</script>\n\n<!-- <Tooltip content=\"Saves without closing\"><template #trigger=\"{ props }\"><Button v-bind=\"props\">Save</Button></template></Tooltip> -->\n<template>\n  <slot name=\"trigger\" :props=\"api.getTriggerProps()\" />\n  <div v-bind=\"api.getPositionerProps()\" :class=\"c.positioner\">\n    <div v-bind=\"api.getContentProps()\" data-midone=\"tooltip\" :class=\"cn(c.content, props.class)\">\n      <div v-bind=\"api.getArrowProps()\" :class=\"c.arrow\"><div v-bind=\"api.getArrowTipProps()\" :class=\"c.tip\" /></div>\n      {{ content }}\n    </div>\n  </div>\n</template>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/tooltip": "^1.49.1",
+    "@zag-js/vue": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

@@ -66,6 +66,40 @@ export const interactions = {
     },
   ],
   alert: [{ label: "first one closed", run: (page, cell) => nth(page, cell, '[data-part="close"]').click() }],
+  accordion: [
+    { label: "first one closed, second opened", run: async (page, cell) => { await nth(page, cell, '[data-part="item-trigger"]').click(); await nth(page, cell, '[data-part="item-trigger"]', 1).click(); } },
+    { label: "boxed: two open at once", run: async (page, cell) => { await nth(page, cell, '[data-part="item-trigger"]', 3).click(); await nth(page, cell, '[data-part="item-trigger"]', 4).click(); } },
+  ],
+  popover: [
+    {
+      label: "popover open",
+      keepFocus: true,
+      run: (page, cell) => nth(page, cell, '[data-scope="popover"][data-part="trigger"]').click(),
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "tooltip shown on hover",
+      keepFocus: true,
+      // A pointer that travels onto it, as a hand does: Zag waits for movement, not a jump.
+      run: async (page, cell) => {
+        const t = nth(page, cell, '[data-scope="tooltip"][data-part="trigger"]');
+        await t.scrollIntoViewIfNeeded();
+        const box = await t.boundingBox();
+        await page.mouse.move(box.x - 30, box.y + box.height / 2);
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
+        await page.waitForTimeout(600);
+      },
+      after: (page) => page.mouse.move(0, 0, { steps: 4 }),
+    },
+  ],
+  sheet: [
+    {
+      label: "open",
+      keepFocus: true,
+      run: (page, cell) => nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click(),
+      after: (page) => page.keyboard.press("Escape"),
+    },
+  ],
   tabs: [
     { label: "orders tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 1).click() },
     { label: "settings tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 2).click() },

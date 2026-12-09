@@ -18,7 +18,11 @@ import { Field, Label } from "../../registry/react/field";
 import { NativeSelect } from "../../registry/react/native-select";
 import { Progress, ProgressCircle } from "../../registry/react/progress";
 import { Table } from "../../registry/react/table";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, label } from "../components";
+import { Accordion } from "../../registry/react/accordion";
+import { Popover } from "../../registry/react/popover";
+import { Tooltip } from "../../registry/react/tooltip";
+import { Sheet } from "../../registry/react/sheet";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -137,6 +141,29 @@ const demos: Record<string, () => JSX.Element> = {
     <div className="flex flex-col gap-6">
       <Table columns={COLUMNS} rows={ORDERS} />
       <Table columns={COLUMNS} rows={ORDERS} variant="boxed" raised="single" />
+    </div>
+  ),
+  accordion: () => (
+    <div className="flex flex-col gap-6 max-w-lg">
+      <Accordion items={FAQ.map((f) => ({ ...f, content: f.text }))} defaultValue={["shipping"]} />
+      <Accordion items={FAQ.map((f) => ({ ...f, content: f.text }))} variant="boxed" multiple />
+    </div>
+  ),
+  popover: () => (
+    <div className="flex gap-3">
+      <div>
+        <Popover title="Share this store" description="Anyone with the link can see it." trigger={(props) => <Button {...props} look="outline" variant="ghost">Share</Button>}>
+          {(close) => <Button size="sm" onClick={close}>Copy link</Button>}
+        </Popover>
+      </div>
+      <div><Tooltip content="Saves without closing" trigger={(props) => <Button {...props}>Save</Button>} /></div>
+    </div>
+  ),
+  sheet: () => (
+    <div>
+      <Sheet title="Filters" description="Narrow the orders down." trigger={(props) => <Button {...props} look="outline" variant="ghost">Filters</Button>}>
+        {(close) => <Button onClick={close}>Show 12 orders</Button>}
+      </Sheet>
     </div>
   ),
 };

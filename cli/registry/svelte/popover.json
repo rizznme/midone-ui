@@ -1,0 +1,19 @@
+{
+  "name": "popover",
+  "stack": "svelte",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Popover.svelte",
+      "content": "<script lang=\"ts\">\n  import * as zag from \"@zag-js/popover\";\n  import { normalizeProps, useMachine } from \"@zag-js/svelte\";\n  import type { Snippet } from \"svelte\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes popover (written by npm run sync from spec/popover.js: change them there)\n  const classes = {\n    popover: {\n      positioner: \"z-50\",\n      content: \"w-72 rounded-2xl border border-foreground/10 bg-background p-4 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95\",\n      arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-background)]\",\n      tip: \"border-s border-t border-foreground/10\",\n      title: \"text-base font-medium\",\n      description: \"mt-1 opacity-80\",\n      body: \"mt-3\",\n    },\n    tooltip: {\n      positioner: \"z-50\",\n      content: \"max-w-xs rounded-xl border border-foreground/10 bg-background px-3 py-1.5 text-xs shadow-md/5 data-[state=open]:animate-in data-[state=open]:fade-in-0\",\n      arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-background)]\",\n      tip: \"border-s border-t border-foreground/10\",\n    },\n  } as const;\n  // @end\n\n  type Props = {\n    trigger: Snippet<[Record<string, unknown>]>;\n    title?: string;\n    description?: string;\n    children?: Snippet<[() => void]>;\n    placement?: \"top\" | \"bottom\" | \"left\" | \"right\" | \"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\";\n    open?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    class?: string;\n  };\n  let { trigger, title, description, children, placement = \"bottom\", open = $bindable(), onOpenChange, class: className = \"\" }: Props = $props();\n\n  const id = $props.id();\n  const service = useMachine(zag.machine, () => ({ id, open, positioning: { placement }, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));\n  const api = $derived(zag.connect(service, normalizeProps));\n  const c = classes.popover;\n</script>\n\n<!-- <Popover title=\"Share this store\">{#snippet trigger(props)}<Button {...props}>Share</Button>{/snippet}</Popover> -->\n{@render trigger(api.getTriggerProps())}\n<div {...api.getPositionerProps()} class={c.positioner}>\n  <div {...api.getContentProps()} data-midone=\"popover\" class={cn(c.content, className)}>\n    <div {...api.getArrowProps()} class={c.arrow}><div {...api.getArrowTipProps()} class={c.tip}></div></div>\n    {#if title}<div {...api.getTitleProps()} class={c.title}>{title}</div>{/if}\n    {#if description}<div {...api.getDescriptionProps()} class={c.description}>{description}</div>{/if}\n    {#if children}<div class={title || description ? c.body : undefined}>{@render children(() => api.setOpen(false))}</div>{/if}\n  </div>\n</div>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/popover": "^1.49.1",
+    "@zag-js/svelte": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

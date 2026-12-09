@@ -31,8 +31,10 @@ try {
   // What a stack rendered, as one string: tags, sorted classes, and the attributes that
   // carry meaning. Ids and the attributes that hold them differ per framework, so they stay
   // out, and so do data-side and data-placement: where a popup opens depends on the room
-  // around each stack's cell on this page, not on the component.
-  const KEEP = /^(data-(midone|part|scope|state|disabled|checked|selected|orientation|highlighted|focus|invalid|readonly|required|value|type|align)|aria-(checked|selected|expanded|disabled|haspopup|hidden|invalid|modal|orientation|pressed|required)|role|type|disabled|tabindex|hidden|name|value|placeholder|dir)$/;
+  // around each stack's cell on this page, not on the component. data-value too: plain HTML
+  // takes an item's value in it, which Zag doesn't always write back; the states the value
+  // drives (data-state, aria-selected, aria-expanded) are compared.
+  const KEEP = /^(data-(midone|part|scope|state|disabled|checked|selected|orientation|highlighted|focus|invalid|readonly|required|type|align)|aria-(checked|selected|expanded|disabled|haspopup|hidden|invalid|modal|orientation|pressed|required)|role|type|disabled|tabindex|hidden|name|value|placeholder|dir)$/;
   const shape = (stack, name) => page.evaluate(({ stack, name, keep }) => {
     const re = new RegExp(keep);
     const walk = (el, depth) => {

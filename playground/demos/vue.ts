@@ -15,8 +15,17 @@ import AvatarDemo from "./AvatarDemo.vue";
 import FieldDemo from "./FieldDemo.vue";
 import ProgressDemo from "./ProgressDemo.vue";
 import TableDemo from "./TableDemo.vue";
+import AccordionDemo from "./AccordionDemo.vue";
+import PopoverDemo from "./PopoverDemo.vue";
+import SheetDemo from "./SheetDemo.vue";
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo };
 export function mountVue() {
-  for (const [name, demo] of Object.entries(demos)) createApp(demo).mount(`#${name}-vue`);
+  for (const [name, demo] of Object.entries(demos)) {
+    // Several Vue apps on one page each count useId() from 0; a prefix keeps their ids
+    // apart, or Zag finds another app's element by the same id.
+    const app = createApp(demo);
+    app.config.idPrefix = name;
+    app.mount(`#${name}-vue`);
+  }
 }

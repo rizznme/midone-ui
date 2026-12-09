@@ -1,0 +1,19 @@
+{
+  "name": "accordion",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "accordion.tsx",
+      "content": "import * as zag from \"@zag-js/accordion\";\nimport { normalizeProps, useMachine } from \"@zag-js/react\";\nimport { useId, type ReactNode } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes accordion (written by npm run sync from spec/accordion.js: change them there)\nconst classes = {\n  root: {\n    default: \"flex flex-col\",\n    boxed: \"flex flex-col gap-3\",\n  },\n  item: {\n    default: \"border-b border-foreground/10 last:border-b-transparent\",\n    boxed: \"rounded-xl border border-foreground/10 bg-background bg-linear-to-b from-transparent to-foreground/3 px-4 shadow-md/5 dark:to-foreground/5\",\n  },\n  trigger: \"flex w-full cursor-pointer items-center gap-2 rounded-md py-4 text-start font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n  indicator: \"ms-auto flex opacity-70 transition [&>svg]:size-4 data-[state=open]:rotate-180\",\n  content: \"pb-4 opacity-80 data-[state=open]:animate-in data-[state=open]:fade-in-0\",\n} as const;\n// @end\n\nexport type AccordionItem = { value: string; title: ReactNode; content: ReactNode; disabled?: boolean };\nexport type AccordionProps = {\n  items: AccordionItem[];\n  variant?: \"default\" | \"boxed\";\n  /** Several open at once. */\n  multiple?: boolean;\n  /** The open one can be closed again (always true with multiple). */\n  collapsible?: boolean;\n  value?: string[];\n  defaultValue?: string[];\n  onValueChange?: (value: string[]) => void;\n  className?: string;\n};\n\n/** <Accordion items={[{ value: \"shipping\", title: \"How long does shipping take?\", content: \"Two to four days.\" }]} collapsible /> */\nexport function Accordion({ items, variant = \"default\", multiple, collapsible = true, value, defaultValue, onValueChange, className }: AccordionProps) {\n  const service = useMachine(zag.machine, { id: useId(), multiple, collapsible, value, defaultValue, onValueChange: (d) => onValueChange?.(d.value) });\n  const api = zag.connect(service, normalizeProps);\n  return (\n    <div {...api.getRootProps()} data-midone=\"accordion\" className={cn(classes.root[variant], className)}>\n      {items.map((item) => (\n        <div key={item.value} {...api.getItemProps({ value: item.value, disabled: item.disabled })} className={classes.item[variant]}>\n          <button {...api.getItemTriggerProps({ value: item.value, disabled: item.disabled })} className={classes.trigger}>\n            {item.title}\n            <span {...api.getItemIndicatorProps({ value: item.value, disabled: item.disabled })} className={classes.indicator}>\n              <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><path d=\"m6 9 6 6 6-6\" /></svg>\n            </span>\n          </button>\n          <div {...api.getItemContentProps({ value: item.value, disabled: item.disabled })} className={classes.content}>{item.content}</div>\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/accordion": "^1.49.1",
+    "@zag-js/react": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

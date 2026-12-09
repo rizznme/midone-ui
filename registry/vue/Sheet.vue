@@ -1,0 +1,52 @@
+<script setup lang="ts">
+import * as zag from "@zag-js/dialog";
+import { normalizeProps, useMachine } from "@zag-js/vue";
+import { computed, useId } from "vue";
+import { cn } from "./cn";
+
+// @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
+const classes = {
+  backdrop: "fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  positioner: {
+    right: "fixed inset-0 z-70 flex justify-end p-3",
+    left: "fixed inset-0 z-70 flex justify-start p-3",
+    top: "fixed inset-0 z-70 flex flex-col justify-start p-3",
+    bottom: "fixed inset-0 z-70 flex flex-col justify-end p-3",
+  },
+  content: "relative flex flex-col rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
+  side: {
+    right: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right",
+    left: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-left",
+    top: "w-full data-[state=open]:slide-in-from-top",
+    bottom: "w-full data-[state=open]:slide-in-from-bottom",
+  },
+  title: "pe-6 text-lg font-medium",
+  description: "mt-1.5 opacity-80",
+  body: "mt-5 flex-1 overflow-y-auto",
+  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+} as const;
+// @end
+
+const props = withDefaults(defineProps<{ title: string; description?: string; side?: keyof typeof classes.side; defaultOpen?: boolean; class?: string }>(), { side: "right" });
+const open = defineModel<boolean>("open", { default: undefined });
+const id = useId()!;
+const service = useMachine(zag.machine, () => ({ id, open: open.value, defaultOpen: props.defaultOpen, onOpenChange: (d: { open: boolean }) => (open.value = d.open) }));
+const api = computed(() => zag.connect(service, normalizeProps));
+const close = () => api.value.setOpen(false);
+</script>
+
+<!-- <Sheet title="Filters" side="right"><template #trigger="{ props }"><Button v-bind="props">Filters</Button></template>...</Sheet> -->
+<template>
+  <slot name="trigger" :props="api.getTriggerProps()" />
+  <div v-bind="api.getBackdropProps()" :class="classes.backdrop" />
+  <div v-bind="api.getPositionerProps()" :class="classes.positioner[side]">
+    <div v-bind="api.getContentProps()" data-midone="sheet" :class="cn(classes.content, classes.side[side], props.class)">
+      <h2 v-bind="api.getTitleProps()" :class="classes.title">{{ title }}</h2>
+      <p v-if="description" v-bind="api.getDescriptionProps()" :class="classes.description">{{ description }}</p>
+      <div v-if="$slots.default" :class="classes.body"><slot :close="close" /></div>
+      <button v-bind="api.getCloseTriggerProps()" :class="classes.close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+  </div>
+</template>

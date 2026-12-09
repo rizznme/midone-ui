@@ -1,0 +1,60 @@
+<script lang="ts">
+  import * as zag from "@zag-js/dialog";
+  import { normalizeProps, useMachine } from "@zag-js/svelte";
+  import type { Snippet } from "svelte";
+  import { cn } from "./cn";
+
+  // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
+  const classes = {
+    backdrop: "fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
+    positioner: {
+      right: "fixed inset-0 z-70 flex justify-end p-3",
+      left: "fixed inset-0 z-70 flex justify-start p-3",
+      top: "fixed inset-0 z-70 flex flex-col justify-start p-3",
+      bottom: "fixed inset-0 z-70 flex flex-col justify-end p-3",
+    },
+    content: "relative flex flex-col rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
+    side: {
+      right: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right",
+      left: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-left",
+      top: "w-full data-[state=open]:slide-in-from-top",
+      bottom: "w-full data-[state=open]:slide-in-from-bottom",
+    },
+    title: "pe-6 text-lg font-medium",
+    description: "mt-1.5 opacity-80",
+    body: "mt-5 flex-1 overflow-y-auto",
+    close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4",
+  } as const;
+  // @end
+
+  type Props = {
+    title: string;
+    description?: string;
+    side?: keyof typeof classes.side;
+    trigger?: Snippet<[Record<string, unknown>]>;
+    children?: Snippet<[() => void]>;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    class?: string;
+  };
+  let { title, description, side = "right", trigger, children, open = $bindable(), defaultOpen, onOpenChange, class: className = "" }: Props = $props();
+
+  const id = $props.id();
+  const service = useMachine(zag.machine, () => ({ id, open, defaultOpen, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));
+  const api = $derived(zag.connect(service, normalizeProps));
+</script>
+
+<!-- <Sheet title="Filters" side="right">{#snippet trigger(props)}<Button {...props}>Filters</Button>{/snippet}</Sheet> -->
+{@render trigger?.(api.getTriggerProps())}
+<div {...api.getBackdropProps()} class={classes.backdrop}></div>
+<div {...api.getPositionerProps()} class={classes.positioner[side]}>
+  <div {...api.getContentProps()} data-midone="sheet" class={cn(classes.content, classes.side[side], className)}>
+    <h2 {...api.getTitleProps()} class={classes.title}>{title}</h2>
+    {#if description}<p {...api.getDescriptionProps()} class={classes.description}>{description}</p>{/if}
+    {#if children}<div class={classes.body}>{@render children(() => api.setOpen(false))}</div>{/if}
+    <button {...api.getCloseTriggerProps()} class={classes.close}>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    </button>
+  </div>
+</div>

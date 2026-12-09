@@ -7,7 +7,8 @@ const example = (dir, file) => `./${dir.replace(/^src\//, "")}${file ? "/" + fil
 
 const STACK_NOTES = {
   react: (dir) => `They live in \`${dir}\`. Import them by path, e.g. from \`src/App.tsx\`: \`import { Button } from "${example(dir, "button")}"\`.`,
-  vue: (dir) => `They live in \`${dir}\`. Import them by path, e.g. from \`src/App.vue\`: \`import Button from "${example(dir, "Button.vue")}"\`.`,
+  vue: (dir) =>
+    `They live in \`${dir}\`. Import them by path, e.g. from \`src/App.vue\`: \`import Button from "${example(dir, "Button.vue")}"\`. Several Vue apps on one page (islands in Blade, say) need \`app.config.idPrefix\` set differently on each, or their components' ids clash.`,
   svelte: (dir) => `They live in \`${dir}\`. Import them by path, e.g. \`import Button from "${dir.startsWith("src/lib/") ? "$lib/" + dir.slice(8) : example(dir, "")}/Button.svelte"\`.`.replace("//Button", "/Button"),
   vanilla: (dir) =>
     `They live in \`${dir}\`. Each has a \`<name>.html\` with the markup to copy into a page (Blade, Django template or HTML) and, for those that do something, a \`<name>.js\` that starts them: \`initDialog(el)\` for each \`[data-midone="dialog"]\`. The scripts import \`@zag-js\` packages, so the page's JavaScript is built with Vite (Laravel's default) or another bundler.`,

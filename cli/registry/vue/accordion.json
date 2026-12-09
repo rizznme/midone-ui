@@ -1,0 +1,19 @@
+{
+  "name": "accordion",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Accordion.vue",
+      "content": "<script setup lang=\"ts\">\nimport * as zag from \"@zag-js/accordion\";\nimport { normalizeProps, useMachine } from \"@zag-js/vue\";\nimport { computed, useId } from \"vue\";\nimport { cn } from \"./cn\";\n\n// @midone-classes accordion (written by npm run sync from spec/accordion.js: change them there)\nconst classes = {\n  root: {\n    default: \"flex flex-col\",\n    boxed: \"flex flex-col gap-3\",\n  },\n  item: {\n    default: \"border-b border-foreground/10 last:border-b-transparent\",\n    boxed: \"rounded-xl border border-foreground/10 bg-background bg-linear-to-b from-transparent to-foreground/3 px-4 shadow-md/5 dark:to-foreground/5\",\n  },\n  trigger: \"flex w-full cursor-pointer items-center gap-2 rounded-md py-4 text-start font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/15 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n  indicator: \"ms-auto flex opacity-70 transition [&>svg]:size-4 data-[state=open]:rotate-180\",\n  content: \"pb-4 opacity-80 data-[state=open]:animate-in data-[state=open]:fade-in-0\",\n} as const;\n// @end\n\nexport type AccordionItem = { value: string; title: string; disabled?: boolean };\nconst props = withDefaults(\n  defineProps<{ items: AccordionItem[]; variant?: \"default\" | \"boxed\"; multiple?: boolean; collapsible?: boolean; defaultValue?: string[]; class?: string }>(),\n  { variant: \"default\", collapsible: true },\n);\nconst value = defineModel<string[]>({ default: undefined });\nconst emit = defineEmits<{ valueChange: [value: string[]] }>();\nconst id = useId()!;\nconst service = useMachine(zag.machine, () => ({\n  id,\n  multiple: props.multiple,\n  collapsible: props.collapsible,\n  value: value.value,\n  defaultValue: props.defaultValue,\n  onValueChange: (d: { value: string[] }) => { value.value = d.value; emit(\"valueChange\", d.value); },\n}));\nconst api = computed(() => zag.connect(service, normalizeProps));\n</script>\n\n<!-- <Accordion :items=\"[{ value: 'shipping', title: 'How long does shipping take?' }]\"><template #shipping>Two to four days.</template></Accordion> -->\n<template>\n  <div v-bind=\"api.getRootProps()\" data-midone=\"accordion\" :class=\"cn(classes.root[variant], props.class)\">\n    <div v-for=\"item in items\" :key=\"item.value\" v-bind=\"api.getItemProps({ value: item.value, disabled: item.disabled })\" :class=\"classes.item[variant]\">\n      <button v-bind=\"api.getItemTriggerProps({ value: item.value, disabled: item.disabled })\" :class=\"classes.trigger\">\n        {{ item.title }}\n        <span v-bind=\"api.getItemIndicatorProps({ value: item.value, disabled: item.disabled })\" :class=\"classes.indicator\">\n          <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\" /></svg>\n        </span>\n      </button>\n      <div v-bind=\"api.getItemContentProps({ value: item.value, disabled: item.disabled })\" :class=\"classes.content\"><slot :name=\"item.value\" /></div>\n    </div>\n  </div>\n</template>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/accordion": "^1.49.1",
+    "@zag-js/vue": "1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "tooltip",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "tooltip.tsx",
+      "content": "import * as zag from \"@zag-js/tooltip\";\nimport { normalizeProps, useMachine } from \"@zag-js/react\";\nimport { useId, type ReactNode } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes popover (written by npm run sync from spec/popover.js: change them there)\nconst classes = {\n  popover: {\n    positioner: \"z-50\",\n    content: \"w-72 rounded-2xl border border-foreground/10 bg-background p-4 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95\",\n    arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-background)]\",\n    tip: \"border-s border-t border-foreground/10\",\n    title: \"text-base font-medium\",\n    description: \"mt-1 opacity-80\",\n    body: \"mt-3\",\n  },\n  tooltip: {\n    positioner: \"z-50\",\n    content: \"max-w-xs rounded-xl border border-foreground/10 bg-background px-3 py-1.5 text-xs shadow-md/5 data-[state=open]:animate-in data-[state=open]:fade-in-0\",\n    arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-background)]\",\n    tip: \"border-s border-t border-foreground/10\",\n  },\n} as const;\n// @end\n\nexport type TooltipProps = {\n  /** What it explains: trigger={(props) => <Button {...props}>Save</Button>} */\n  trigger: (props: Record<string, unknown>) => ReactNode;\n  content: ReactNode;\n  placement?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  /** Milliseconds of hovering before it shows. */\n  openDelay?: number;\n  className?: string;\n};\n\n/** <Tooltip content=\"Saves without closing\" trigger={(props) => <Button {...props}>Save</Button>} /> */\nexport function Tooltip({ trigger, content, placement = \"top\", openDelay = 300, className }: TooltipProps) {\n  const service = useMachine(zag.machine, { id: useId(), openDelay, closeDelay: 100, positioning: { placement } });\n  const api = zag.connect(service, normalizeProps);\n  const c = classes.tooltip;\n  return (\n    <>\n      {trigger(api.getTriggerProps())}\n      <div {...api.getPositionerProps()} className={c.positioner}>\n        <div {...api.getContentProps()} data-midone=\"tooltip\" className={cn(c.content, className)}>\n          <div {...api.getArrowProps()} className={c.arrow}><div {...api.getArrowTipProps()} className={c.tip} /></div>\n          {content}\n        </div>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/react": "1.49.1",
+    "@zag-js/tooltip": "^1.49.1",
+    "tailwind-merge": "^3.7.3"
+  }
+}

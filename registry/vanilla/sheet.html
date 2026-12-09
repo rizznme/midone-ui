@@ -1,0 +1,15 @@
+<!-- sheet: copy what you need. Written by npm run sync from spec/sheet.js. -->
+<!-- sheet, from the right; for another edge use that side's positioner and side classes.
+     Anything with data-midone-close inside it closes it. -->
+<div data-midone="sheet">
+  <button data-midone-part="trigger" type="button">Filters</button>
+  <div data-midone-part="backdrop" class="fixed inset-0 z-70 bg-black/60 backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0"></div>
+  <div data-midone-part="positioner" class="fixed inset-0 z-70 flex justify-end p-3">
+    <div data-midone-part="content" class="relative flex flex-col rounded-2xl border border-foreground/10 bg-background px-6 pt-6 pb-7 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300 h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right">
+      <h2 data-midone-part="title" class="pe-6 text-lg font-medium">Filters</h2>
+      <p data-midone-part="description" class="mt-1.5 opacity-80">Narrow the orders down.</p>
+      <div class="mt-5 flex-1 overflow-y-auto"></div>
+      <button data-midone-part="close" class="absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-background shadow-md outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-foreground/15 [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
