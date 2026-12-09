@@ -15,6 +15,7 @@ import { Alert } from "../../registry/react/alert";
 import { Box } from "../../registry/react/box";
 import { Separator } from "../../registry/react/separator";
 import { Breadcrumb } from "../../registry/react/breadcrumb";
+import { Command } from "../../registry/react/command";
 import { Avatar } from "../../registry/react/avatar";
 import { Field } from "../../registry/react/field";
 import { NativeSelect } from "../../registry/react/native-select";
@@ -34,7 +35,7 @@ import { DatePicker } from "../../registry/react/date-picker";
 import { Chart } from "../../registry/react/chart";
 import { MapView } from "../../registry/react/map";
 import { FileIcon } from "../../registry/react/file-icon";
-import { PLANS, MENU, CRUMBS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES } from "../../playground/components";
+import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES } from "../../playground/components";
 
 const ORDERS = [
   { id: "#1304", buyer: "Marcus Hale", total: "$73.90" },
@@ -53,6 +54,7 @@ export const CARDS: Record<string, () => JSX.Element> = {
   menu: () => <Menu items={MENU} trigger={(props) => <Button {...props} look="outline" variant="ghost">Actions</Button>} />,
   pagination: () => <Pagination count={50} pageSize={10} />,
   breadcrumb: () => <Breadcrumb items={CRUMBS} />,
+  command: () => <Command items={COMMANDS} shortcut={false} />,
   input: () => <Input className={narrow} placeholder="Store name" />,
   textarea: () => <Textarea className={narrow} placeholder="A note for the buyer" />,
   field: () => (

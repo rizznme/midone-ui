@@ -30,7 +30,8 @@ import { classes as dp, initDatePicker } from "../../registry/vanilla/date-picke
 import { classes as ch, initChart } from "../../registry/vanilla/chart.js";
 import { classes as mp, initMap } from "../../registry/vanilla/map.js";
 import { classes as fi, initFileIcon } from "../../registry/vanilla/file-icon.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
+import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -212,6 +213,13 @@ const demos: Record<string, () => string> = {
     const icon = (d: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     return `<div data-midone="map" data-markers='${JSON.stringify(STORES)}' class="${mp.root}"><div data-midone-part="canvas" class="${mp.canvas}"></div><div data-midone-part="controls" class="${mp.controls}"><button type="button" data-midone-part="zoom-in" aria-label="Zoom in" class="${mp.control}">${icon('<path d="M5 12h14"/><path d="M12 5v14"/>')}</button><button type="button" data-midone-part="zoom-out" aria-label="Zoom out" class="${mp.control}">${icon('<path d="M5 12h14"/>')}</button><button type="button" data-midone-part="fit" aria-label="Show all" class="${mp.control}">${icon('<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>')}</button></div></div>`;
   },
+  command: () => {
+    const search = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>`;
+    const groups = [...new Set(COMMANDS.map((c) => c.group))];
+    const item = (c: (typeof COMMANDS)[number]) => `<div data-midone-part="item" data-value="${c.value}"${"keywords" in c ? ` data-keywords="${c.keywords!.join(" ")}"` : ""}${"disabled" in c ? " data-disabled" : ""} class="${cm.item}">${c.label}${"hint" in c ? `<span class="${cm.hint}">${c.hint}</span>` : ""}</div>`;
+    const list = groups.map((g) => `<div data-midone-part="group"><div class="${cm.groupLabel}">${g}</div>${COMMANDS.filter((c) => c.group === g).map(item).join("")}</div>`).join("");
+    return `<div data-midone="command"><button data-midone-part="trigger" type="button" aria-label="Search" class="${cm.trigger}">${search}<span>⌘K</span></button><div data-midone-part="layer" class="${cm.layer}"><div data-midone-part="backdrop" class="${cm.backdrop}"></div><div data-midone-part="positioner" class="${cm.positioner}"><div data-midone-part="content" class="${cm.content}"><h2 data-midone-part="title" class="${cm.title}">Search</h2><div class="${cm.search}">${search}<input data-midone-part="input" type="text" placeholder="Search..." class="${cm.input}" /></div><div data-midone-part="list" class="${cm.list}">${list}<div data-midone-part="empty" class="${cm.empty}">Nothing found.</div></div></div></div></div></div>`;
+  },
   "file-icon": () => {
     const file = (name: string, size = "md") => `<div data-midone="file-icon" data-name="${name}" data-size="${size}" class="${fi.root} ${fi.size[size as "md"]}"><div data-midone-part="sheet" class="${fi.sheet}"></div><span data-midone-part="tag"></span></div>`;
     const folder = (size = "md") => `<div data-midone="file-icon" class="${fi.root} ${fi.size[size as "md"]}"><svg viewBox="0 0 40 32" class="${fi.folder}"><path class="${fi.folderBack}" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/><path class="${fi.folderFront}" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/></svg></div>`;
@@ -222,6 +230,7 @@ const demos: Record<string, () => string> = {
 const init: Record<string, (root: HTMLElement) => void> = {
   chart: (root) => root.querySelectorAll<HTMLElement>('[data-midone="chart"]').forEach((el) => initChart(el)),
   map: (root) => root.querySelectorAll<HTMLElement>('[data-midone="map"]').forEach((el) => initMap(el)),
+  command: (root) => root.querySelectorAll<HTMLElement>('[data-midone="command"]').forEach((el) => initCommand(el, { portal: false })),
   "file-icon": (root) => root.querySelectorAll<HTMLElement>('[data-midone="file-icon"][data-name]').forEach((el) => initFileIcon(el)),
   "date-picker": (root) => root.querySelectorAll<HTMLElement>('[data-midone="date-picker"]').forEach((el) => initDatePicker(el)),
   combobox: (root) => root.querySelectorAll<HTMLElement>('[data-midone="combobox"]').forEach((el) => initCombobox(el)),

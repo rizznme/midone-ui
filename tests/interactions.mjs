@@ -61,6 +61,44 @@ export const interactions = {
       after: (page) => page.keyboard.press("Escape"),
     },
   ],
+  command: [
+    {
+      label: "open, first item highlighted",
+      keepFocus: true,
+      run: (page, cell) => nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click(),
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "typed, filtered, moved down past the disabled one",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await page.keyboard.type("o");
+        await page.keyboard.press("ArrowDown");
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "nothing matches",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await page.keyboard.type("zzz");
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "picked with Enter, closed",
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+      },
+    },
+  ],
   select: [
     {
       label: "open",

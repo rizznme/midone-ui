@@ -36,6 +36,16 @@ export const components = {
       vanilla: `Copy from file-icon.html; files take data-name and initFileIcon(el).`,
     },
   },
+  command: {
+    description: "a search pill that opens a palette (also with ⌘K): type to find pages or actions in groups, pick with the arrow keys and Enter",
+    files: { react: ["command.tsx", "command-core.ts"], vue: ["Command.vue", "command-core.ts"], svelte: ["Command.svelte", "command-core.ts"], vanilla: ["command.js", "command-core.js", "command.html"] },
+    usage: {
+      react: `<Command items={[{ value: "/orders", label: "Orders", group: "Pages", hint: "/orders" }]} onSelect={(to) => router.push(to)} />`,
+      vue: `<Command :items="[{ value: '/orders', label: 'Orders', group: 'Pages' }]" @select="(to) => router.push(to)" />`,
+      svelte: `<Command items={[{ value: "/orders", label: "Orders", group: "Pages" }]} onSelect={(to) => goto(to)} />`,
+      vanilla: `Copy from command.html, then initCommand(el, { onSelect: (value) => ... }).`,
+    },
+  },
   "date-picker": {
     description: "a date field that opens a calendar; days, months and years, dates in and out as 2026-12-24",
     files: { react: ["date-picker.tsx"], vue: ["DatePicker.vue"], svelte: ["DatePicker.svelte"], vanilla: ["date-picker.js", "date-picker.html"] },

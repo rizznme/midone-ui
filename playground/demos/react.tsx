@@ -32,7 +32,8 @@ import { DatePicker } from "../../registry/react/date-picker";
 import { Chart } from "../../registry/react/chart";
 import { MapView } from "../../registry/react/map";
 import { FileIcon } from "../../registry/react/file-icon";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
+import { Command } from "../../registry/react/command";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -221,6 +222,7 @@ const demos: Record<string, () => JSX.Element> = {
     </div>
   ),
   map: () => <MapView markers={STORES} />,
+  command: () => <div><Command items={COMMANDS} portal={false} /></div>,
   "file-icon": () => (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end gap-5">

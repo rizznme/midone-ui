@@ -6,8 +6,8 @@ const classes = {
   base: "relative rounded-box border border-border bg-card bg-linear-to-b from-transparent to-accent shadow-box p-5 outline-none",
   raised: {
     none: "",
-    single: "mb-3 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-box before:border-x before:border-b before:border-border before:bg-card before:opacity-60 before:shadow-box dark:before:opacity-100",
-    double: "mb-5 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-box before:border-x before:border-b before:border-border before:bg-card before:opacity-60 before:shadow-box dark:before:opacity-100 after:absolute after:inset-x-5 after:-bottom-[21px] after:-z-2 after:h-[10px] after:rounded-b-box after:border-x after:border-b after:border-border after:bg-card after:opacity-50 after:shadow-box dark:after:opacity-90",
+    single: "isolate mb-3 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-box before:border-x before:border-b before:border-border before:bg-card before:bg-linear-to-b before:from-accent before:to-accent before:shadow-box",
+    double: "isolate mb-5 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-box before:border-x before:border-b before:border-border before:bg-card before:bg-linear-to-b before:from-accent before:to-accent before:shadow-box after:absolute after:inset-x-5 after:-bottom-[21px] after:-z-2 after:h-[10px] after:rounded-b-box after:border-x after:border-b after:border-border after:bg-card after:bg-linear-to-b after:from-accent after:to-accent after:opacity-70 after:shadow-box",
   },
 };
 // @end

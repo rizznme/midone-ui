@@ -1,0 +1,23 @@
+<!-- command: copy what you need. Written by npm run sync from spec/command.js. -->
+<!-- command: items are data-midone-part="item" with a data-value (and data-disabled to turn one off);
+     a group is a data-midone-part="group" whose first child is its label. initCommand(el, { onSelect }) -->
+<div data-midone="command">
+  <button data-midone-part="trigger" type="button" aria-label="Search" class="flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>⌘K</span></button>
+  <div data-midone-part="layer" class="contents">
+  <div data-midone-part="backdrop" class="fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0"></div>
+  <div data-midone-part="positioner" class="fixed inset-0 z-70 flex items-start justify-center px-4 pt-[12vh]">
+    <div data-midone-part="content" class="w-full max-w-lg overflow-hidden rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+      <h2 data-midone-part="title" class="sr-only">Search</h2>
+      <div class="flex items-center gap-2.5 border-b border-border px-4 text-muted-foreground [&>svg]:size-4 [&>svg]:shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input data-midone-part="input" type="text" placeholder="Search..." class="h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" /></div>
+      <div data-midone-part="list" class="max-h-80 scroll-py-1.5 overflow-y-auto p-1.5">
+        <div data-midone-part="group">
+          <div class="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground">Pages</div>
+          <div data-midone-part="item" data-value="/orders" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Orders<span class="ms-auto truncate ps-4 text-xs text-muted-foreground">/orders</span></div>
+          <div data-midone-part="item" data-value="/products" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Products<span class="ms-auto truncate ps-4 text-xs text-muted-foreground">/products</span></div>
+        </div>
+        <div data-midone-part="empty" class="px-2.5 py-8 text-center text-muted-foreground">Nothing found.</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
