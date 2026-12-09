@@ -31,7 +31,10 @@ import { Toaster, toaster } from "../../registry/react/toast";
 import { Combobox } from "../../registry/react/combobox";
 import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
-import { PLANS, MENU, CRUMBS, PHOTO, CITIES, ROWS } from "../../playground/components";
+import { Chart } from "../../registry/react/chart";
+import { MapView } from "../../registry/react/map";
+import { FileIcon } from "../../registry/react/file-icon";
+import { PLANS, MENU, CRUMBS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES } from "../../playground/components";
 
 const ORDERS = [
   { id: "#1304", buyer: "Marcus Hale", total: "$73.90" },
@@ -157,6 +160,16 @@ export const CARDS: Record<string, () => JSX.Element> = {
       <div className="flex flex-col">{ROWS.map((r) => <div key={r} className="border-b border-border px-3 py-1.5">{r}</div>)}</div>
     </ScrollArea>
   ),
+  "file-icon": () => (
+    <div className="flex items-end gap-4">
+      <FileIcon name="report.pdf" />
+      <FileIcon name="orders.xlsx" />
+      <FileIcon name="photos.zip" />
+      <FileIcon folder />
+    </div>
+  ),
+  chart: () => <Chart className="w-full" type="area" labels={MONTHS} series={SALES} prefix="$" height={130} legend={false} />,
+  map: () => <MapView className="h-40" markers={STORES} />,
   carousel: () => (
     <Carousel
       className="w-full max-w-64"

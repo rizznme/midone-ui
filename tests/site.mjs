@@ -18,5 +18,5 @@ for (const name of Object.keys(components)) {
     if (!ok || errors.length) { bad++; console.log("BAD", name, stack, JSON.stringify(r), errors.splice(0).join(" | ")); }
   }
 }
-console.log(bad ? `${bad} bad` : "all 31 pages x 4 stacks ok");
+console.log(bad ? `${bad} bad` : `all ${Object.keys(components).length} pages x 4 stacks ok`);
 await b.close();
