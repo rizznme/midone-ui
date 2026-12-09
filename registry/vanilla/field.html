@@ -1,0 +1,14 @@
+<!-- field: copy what you need. Written by npm run sync from spec/field.js. -->
+<!-- field: give the control an id and the label its for -->
+<div data-midone="field" class="flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger">
+  <label data-part="label" for="email" class="font-medium">Email</label>
+  <input id="email" type="email" />
+  <p data-part="description" class="text-sm leading-normal text-foreground/70">Receipts go here.</p>
+</div>
+
+<!-- with an error: data-invalid on the root, aria-invalid on the control -->
+<div data-midone="field" data-invalid class="flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger">
+  <label data-part="label" for="phone" class="font-medium">Phone</label>
+  <input id="phone" type="tel" aria-invalid="true" />
+  <p data-part="error" class="text-sm text-danger">Enter a phone number with its country code.</p>
+</div>

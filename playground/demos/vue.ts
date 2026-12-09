@@ -12,8 +12,11 @@ import AlertDemo from "./AlertDemo.vue";
 import BoxDemo from "./BoxDemo.vue";
 import BreadcrumbDemo from "./BreadcrumbDemo.vue";
 import AvatarDemo from "./AvatarDemo.vue";
+import FieldDemo from "./FieldDemo.vue";
+import ProgressDemo from "./ProgressDemo.vue";
+import TableDemo from "./TableDemo.vue";
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo };
 export function mountVue() {
   for (const [name, demo] of Object.entries(demos)) createApp(demo).mount(`#${name}-vue`);
 }

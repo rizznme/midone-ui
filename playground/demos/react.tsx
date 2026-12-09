@@ -14,7 +14,11 @@ import { Box } from "../../registry/react/box";
 import { Separator } from "../../registry/react/separator";
 import { Breadcrumb } from "../../registry/react/breadcrumb";
 import { Avatar } from "../../registry/react/avatar";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, label } from "../components";
+import { Field, Label } from "../../registry/react/field";
+import { NativeSelect } from "../../registry/react/native-select";
+import { Progress, ProgressCircle } from "../../registry/react/progress";
+import { Table } from "../../registry/react/table";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -112,6 +116,27 @@ const demos: Record<string, () => JSX.Element> = {
       <Avatar src={PHOTO} alt="Rina Putri" fallback="RP" />
       <Avatar fallback="ML" size="lg" />
       <Avatar fallback="SL" bordered={false} />
+    </div>
+  ),
+  field: () => (
+    <div className="flex flex-col gap-5 max-w-md">
+      <Field label="Email" htmlFor="f-email-react" description="Receipts go here."><Input id="f-email-react" placeholder="you@store.com" /></Field>
+      <Field label="Phone" htmlFor="f-phone-react" error="Enter a phone number with its country code."><Input id="f-phone-react" aria-invalid="true" /></Field>
+      <Field label="Country" htmlFor="f-country-react"><NativeSelect id="f-country-react" defaultValue="Malaysia"><option>Indonesia</option><option>Malaysia</option><option>Singapore</option></NativeSelect></Field>
+      <Label htmlFor="f-email-react">A label on its own</Label>
+    </div>
+  ),
+  progress: () => (
+    <div className="flex flex-col gap-5 max-w-md">
+      <Progress value={64} label="Upload" />
+      <Progress value={30} max={40} label="Storage" />
+      <div className="flex items-center gap-4"><ProgressCircle value={64} size="sm" /><ProgressCircle value={25} /><ProgressCircle value={90} size="lg" /></div>
+    </div>
+  ),
+  table: () => (
+    <div className="flex flex-col gap-6">
+      <Table columns={COLUMNS} rows={ORDERS} />
+      <Table columns={COLUMNS} rows={ORDERS} variant="boxed" raised="single" />
     </div>
   ),
 };

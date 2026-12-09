@@ -1,0 +1,15 @@
+<!-- progress: copy what you need. Written by npm run sync from spec/progress.js. -->
+<!-- progress: set aria-valuenow and the bar's width together -->
+<div data-midone="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-label="Upload" class="flex w-full flex-col gap-2">
+  <div class="flex items-center justify-between text-xs"><span class="font-medium">Upload</span><span class="text-foreground/70 tabular-nums">64%</span></div>
+  <div class="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10"><div class="h-full rounded-full bg-foreground/70 transition-all duration-500" style="width: 64%"></div></div>
+</div>
+
+<!-- progress ring: stroke-dashoffset is 100 - the percentage -->
+<div data-midone="progress-circle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" class="relative inline-flex shrink-0 items-center justify-center size-14">
+  <svg viewBox="0 0 36 36" class="absolute inset-0 size-full -rotate-90">
+    <circle cx="18" cy="18" r="15.915" fill="none" stroke-width="3" class="stroke-foreground/10" />
+    <circle cx="18" cy="18" r="15.915" fill="none" stroke-width="3" stroke-dasharray="100" stroke-dashoffset="36" class="stroke-foreground/70 transition-all duration-500 [stroke-linecap:round]" />
+  </svg>
+  <span class="text-xs font-medium tabular-nums">64%</span>
+</div>

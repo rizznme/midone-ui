@@ -1,0 +1,21 @@
+{
+  "name": "field",
+  "stack": "svelte",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Field.svelte",
+      "content": "<script lang=\"ts\">\n  import type { Snippet } from \"svelte\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes field (written by npm run sync from spec/field.js: change them there)\n  const classes = {\n    root: \"flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger\",\n    label: \"font-medium\",\n    description: \"text-sm leading-normal text-foreground/70\",\n    error: \"text-sm text-danger\",\n  } as const;\n  // @end\n\n  type Props = { label?: string; for?: string; description?: string; error?: string; children: Snippet; class?: string };\n  let { label, for: htmlFor, description, error, children, class: className = \"\" }: Props = $props();\n</script>\n\n<!-- <Field label=\"Email\" for=\"email\" description=\"Receipts go here.\" error={errors.email}><Input id=\"email\" /></Field> -->\n<div data-midone=\"field\" data-invalid={error ? \"\" : undefined} class={cn(classes.root, className)}>\n  {#if label}<label data-part=\"label\" for={htmlFor} class={classes.label}>{label}</label>{/if}\n  {@render children()}\n  {#if error}<p data-part=\"error\" class={classes.error}>{error}</p>{:else if description}<p data-part=\"description\" class={classes.description}>{description}</p>{/if}\n</div>\n"
+    },
+    {
+      "path": "Label.svelte",
+      "content": "<script lang=\"ts\">\n  import type { HTMLLabelAttributes } from \"svelte/elements\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes field (written by npm run sync from spec/field.js: change them there)\n  const classes = {\n    root: \"flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger\",\n    label: \"font-medium\",\n    description: \"text-sm leading-normal text-foreground/70\",\n    error: \"text-sm text-danger\",\n  } as const;\n  // @end\n\n  let { class: className = \"\", children, ...rest }: HTMLLabelAttributes = $props();\n</script>\n\n<!-- <Label for=\"email\">Email</Label> -->\n<label data-midone=\"label\" class={cn(classes.label, className)} {...rest}>{@render children?.()}</label>\n"
+    }
+  ],
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
+  }
+}

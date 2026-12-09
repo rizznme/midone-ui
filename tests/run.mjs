@@ -41,7 +41,8 @@ try {
       if (el.tagName === "SELECT") attrs.push(`(value)=${el.value}`);
       attrs.sort();
       const cls = [...el.classList].sort().join(" ");
-      const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).filter(Boolean).join(" ");
+      // Text a framework splits into several nodes ({p}%) reads as one.
+      const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").replace(/\s+/g, " ").trim();
       const self = `${"  ".repeat(depth)}<${el.tagName.toLowerCase()}${attrs.length ? " " + attrs.join(" ") : ""}${cls ? ` class="${cls}"` : ""}>${text}`;
       return [self, ...[...el.children].filter((c) => c.tagName !== "SCRIPT" && c.tagName !== "TEMPLATE").map((c) => walk(c, depth + 1))].join("\n");
     };

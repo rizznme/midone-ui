@@ -13,7 +13,11 @@ import { classes as bx } from "../../registry/vanilla/box.js";
 import { classes as sp } from "../../registry/vanilla/separator.js";
 import { classes as bc } from "../../registry/vanilla/breadcrumb.js";
 import { classes as av, initAvatar } from "../../registry/vanilla/avatar.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, label } from "../components";
+import { classes as fd } from "../../registry/vanilla/field.js";
+import { classes as ns } from "../../registry/vanilla/native-select.js";
+import { classes as pg } from "../../registry/vanilla/progress.js";
+import { classes as tbl } from "../../registry/vanilla/table.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, COLUMNS, ORDERS, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -91,6 +95,27 @@ const demos: Record<string, () => string> = {
     const one = (size: keyof typeof av.size, fallback: string, src = "", bordered = true) =>
       `<div data-midone="avatar" class="${[av.root, av.size[size], bordered ? av.bordered : ""].filter(Boolean).join(" ")}">${src ? `<img data-midone-part="image" src="${src}" alt="Rina Putri" class="${av.image}">` : ""}<span data-midone-part="fallback" class="${av.fallback}">${fallback}</span></div>`;
     return `<div class="flex items-end gap-4">${one("sm", "RP", PHOTO)}${one("md", "RP", PHOTO)}${one("lg", "ML")}${one("md", "SL", "", false)}</div>`;
+  },
+  field: () => {
+    const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+    return `<div class="flex flex-col gap-5 max-w-md">
+      <div data-midone="field" class="${fd.root}"><label data-part="label" for="f-email-vanilla" class="${fd.label}">Email</label><input type="text" data-midone="input" id="f-email-vanilla" placeholder="you@store.com" class="${inputClass()}"><p data-part="description" class="${fd.description}">Receipts go here.</p></div>
+      <div data-midone="field" data-invalid="" class="${fd.root}"><label data-part="label" for="f-phone-vanilla" class="${fd.label}">Phone</label><input type="text" data-midone="input" id="f-phone-vanilla" aria-invalid="true" class="${inputClass()}"><p data-part="error" class="${fd.error}">Enter a phone number with its country code.</p></div>
+      <div data-midone="field" class="${fd.root}"><label data-part="label" for="f-country-vanilla" class="${fd.label}">Country</label><span data-midone="native-select" class="${ns.root}"><select id="f-country-vanilla" class="${ns.select} ${ns.size.md}"><option>Indonesia</option><option selected>Malaysia</option><option>Singapore</option></select><span aria-hidden="true" class="${ns.chevron}">${chevron}</span></span></div>
+      <label data-midone="label" for="f-email-vanilla" class="${fd.label}">A label on its own</label></div>`;
+  },
+  progress: () => {
+    const bar = (value: number, max: number, text: string) => { const p = Math.round((value / max) * 100); return `<div data-midone="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}" aria-label="${text}" class="${pg.root}"><div class="${pg.head}"><span class="${pg.label}">${text}</span><span class="${pg.value}">${p}%</span></div><div class="${pg.track}"><div class="${pg.range}" style="width: ${p}%"></div></div></div>`; };
+    const ring = (p: number, size: keyof typeof pg.circle.size) => `<div data-midone="progress-circle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" class="${pg.circle.root} ${pg.circle.size[size]}"><svg viewBox="0 0 36 36" class="${pg.circle.svg}"><circle cx="18" cy="18" r="15.915" fill="none" stroke-width="3" class="${pg.circle.track}"></circle><circle cx="18" cy="18" r="15.915" fill="none" stroke-width="3" stroke-dasharray="100" stroke-dashoffset="${100 - p}" class="${pg.circle.range}"></circle></svg><span class="${pg.circle.value}">${p}%</span></div>`;
+    return `<div class="flex flex-col gap-5 max-w-md">${bar(64, 100, "Upload")}${bar(30, 40, "Storage")}<div class="flex items-center gap-4">${ring(64, "sm")}${ring(25, "md")}${ring(90, "lg")}</div></div>`;
+  },
+  table: () => {
+    const table = (variant: "default" | "boxed", raised: keyof typeof tbl.raised) => {
+      const align = (a?: string) => ` ${tbl.align[(a ?? "start") as keyof typeof tbl.align]}`;
+      const cell = (a?: string) => `${tbl.cell[variant]}${variant === "boxed" && tbl.raised[raised] ? " " + tbl.raised[raised] : ""}${align(a)}`;
+      return `<div data-midone="table" class="${tbl.wrap}"><table class="${tbl.table[variant]}${variant === "boxed" ? " " + tbl.spacing[raised] : ""}"><thead><tr${tbl.headRow[variant] ? ` class="${tbl.headRow[variant]}"` : ""}>${COLUMNS.map((c) => `<th class="${tbl.head}${align(c.align)}">${c.label}</th>`).join("")}</tr></thead><tbody>${ORDERS.map((o) => `<tr${tbl.row[variant] ? ` class="${tbl.row[variant]}"` : ""}>${COLUMNS.map((c) => `<td class="${cell(c.align)}">${(o as Record<string, string>)[c.key]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    };
+    return `<div class="flex flex-col gap-6">${table("default", "none")}${table("boxed", "single")}</div>`;
   },
 };
 const init: Record<string, (root: HTMLElement) => void> = {

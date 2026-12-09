@@ -1,0 +1,21 @@
+{
+  "name": "field",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Field.vue",
+      "content": "<script setup lang=\"ts\">\nimport { cn } from \"./cn\";\n\n// @midone-classes field (written by npm run sync from spec/field.js: change them there)\nconst classes = {\n  root: \"flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger\",\n  label: \"font-medium\",\n  description: \"text-sm leading-normal text-foreground/70\",\n  error: \"text-sm text-danger\",\n} as const;\n// @end\n\nconst props = defineProps<{ label?: string; for?: string; description?: string; error?: string; class?: string }>();\n</script>\n\n<!-- <Field label=\"Email\" for=\"email\" description=\"Receipts go here.\" :error=\"errors.email\"><Input id=\"email\" /></Field> -->\n<template>\n  <div data-midone=\"field\" :data-invalid=\"error ? '' : undefined\" :class=\"cn(classes.root, props.class)\">\n    <label v-if=\"label\" data-part=\"label\" :for=\"props.for\" :class=\"classes.label\">{{ label }}</label>\n    <slot />\n    <p v-if=\"error\" data-part=\"error\" :class=\"classes.error\">{{ error }}</p>\n    <p v-else-if=\"description\" data-part=\"description\" :class=\"classes.description\">{{ description }}</p>\n  </div>\n</template>\n"
+    },
+    {
+      "path": "Label.vue",
+      "content": "<script setup lang=\"ts\">\nimport { cn } from \"./cn\";\n\n// @midone-classes field (written by npm run sync from spec/field.js: change them there)\nconst classes = {\n  root: \"flex w-full flex-col gap-2 data-invalid:[&_[data-part=label]]:text-danger\",\n  label: \"font-medium\",\n  description: \"text-sm leading-normal text-foreground/70\",\n  error: \"text-sm text-danger\",\n} as const;\n// @end\n\nconst props = defineProps<{ for?: string; class?: string }>();\n</script>\n\n<!-- <Label for=\"email\">Email</Label> -->\n<template>\n  <label data-midone=\"label\" :for=\"props.for\" :class=\"cn(classes.label, props.class)\"><slot /></label>\n</template>\n"
+    }
+  ],
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
+  }
+}

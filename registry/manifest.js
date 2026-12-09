@@ -6,6 +6,46 @@
 export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
 
 export const components = {
+  field: {
+    description: "a label over a control, with a hint under it and an error that replaces the hint; Label is the label on its own",
+    files: { react: ["field.tsx"], vue: ["Field.vue", "Label.vue"], svelte: ["Field.svelte", "Label.svelte"], vanilla: ["field.js", "field.html"] },
+    usage: {
+      react: `<Field label="Email" htmlFor="email" description="Receipts go here." error={errors.email}><Input id="email" aria-invalid={!!errors.email} /></Field>`,
+      vue: `<Field label="Email" for="email" description="Receipts go here." :error="errors.email"><Input id="email" /></Field>`,
+      svelte: `<Field label="Email" for="email" description="Receipts go here." error={errors.email}><Input id="email" /></Field>`,
+      vanilla: `Copy from field.html; data-invalid on the root and aria-invalid on the control show an error.`,
+    },
+  },
+  "native-select": {
+    description: "the browser's own select, dressed like Input; for short lists and mobile",
+    files: { react: ["native-select.tsx"], vue: ["NativeSelect.vue"], svelte: ["NativeSelect.svelte"], vanilla: ["native-select.js", "native-select.html"] },
+    usage: {
+      react: `<NativeSelect name="country"><option>Indonesia</option></NativeSelect>`,
+      vue: `<NativeSelect v-model="country"><option>Indonesia</option></NativeSelect>`,
+      svelte: `<NativeSelect bind:value={country}><option>Indonesia</option></NativeSelect>`,
+      vanilla: `Copy from native-select.html.`,
+    },
+  },
+  progress: {
+    description: "a bar (Progress) or a ring (ProgressCircle) that fills to a value",
+    files: { react: ["progress.tsx"], vue: ["Progress.vue", "ProgressCircle.vue"], svelte: ["Progress.svelte", "ProgressCircle.svelte"], vanilla: ["progress.js", "progress.html"] },
+    usage: {
+      react: `<Progress value={64} label="Upload" />   <ProgressCircle value={64} size="lg" />`,
+      vue: `<Progress :value="64" label="Upload" />   <ProgressCircle :value="64" size="lg" />`,
+      svelte: `<Progress value={64} label="Upload" />   <ProgressCircle value={64} size="lg" />`,
+      vanilla: `Copy from progress.html; setProgress(el, 80) moves it.`,
+    },
+  },
+  table: {
+    description: "rows of data, plain or boxed (each row a card), boxed rows optionally raised",
+    files: { react: ["table.tsx"], vue: ["Table.vue"], svelte: ["Table.svelte"], vanilla: ["table.js", "table.html"] },
+    usage: {
+      react: `<Table columns={[{ key: "id", label: "Order" }, { key: "total", label: "Total", align: "end", render: (o) => money(o.total) }]} rows={orders} variant="boxed" />`,
+      vue: `<Table :columns="columns" :rows="orders" variant="boxed"><template #cell-total="{ row }">{{ money(row.total) }}</template></Table>`,
+      svelte: `<Table {columns} rows={orders} variant="boxed">{#snippet cell(row, key)}...{/snippet}</Table>`,
+      vanilla: `Copy the <table> from table.html.`,
+    },
+  },
   badge: {
     description: "a small label in the Button's seven colors and four looks",
     files: { react: ["badge.tsx"], vue: ["Badge.vue"], svelte: ["Badge.svelte"], vanilla: ["badge.js", "badge.html"] },

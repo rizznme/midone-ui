@@ -1,0 +1,15 @@
+{
+  "name": "native-select",
+  "stack": "vanilla",
+  "files": [
+    {
+      "path": "native-select.js",
+      "content": "// For plain HTML, Laravel Blade and Django: no script needed, copy the markup from\n// native-select.html. The classes are here for pages that build it in JavaScript.\n\n// @midone-classes native-select (written by npm run sync from spec/native-select.js: change them there)\nconst classes = {\n  root: \"relative flex w-full\",\n  select: \"flex w-full min-w-0 rounded-xl border border-foreground/15 bg-background shadow-sm/5 backdrop-blur-lg transition-[color,box-shadow] outline-none placeholder:text-foreground/60 selection:bg-foreground/70 selection:text-background focus-visible:border-foreground/30 focus-visible:ring-3 focus-visible:ring-foreground/10 aria-invalid:border-danger aria-invalid:ring-danger/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 file:me-3 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground appearance-none cursor-pointer ps-3 pe-9\",\n  size: {\n    sm: \"h-8 text-xs\",\n    md: \"h-9 text-sm\",\n    lg: \"h-10 text-base\",\n    xl: \"h-12 text-lg\",\n  },\n  chevron: \"pointer-events-none absolute inset-y-0 end-3 my-auto flex items-center opacity-60 [&>svg]:size-4\",\n};\n// @end\n\nexport { classes };\n"
+    },
+    {
+      "path": "native-select.html",
+      "content": "<!-- native-select: copy what you need. Written by npm run sync from spec/native-select.js. -->\n<span data-midone=\"native-select\" class=\"relative flex w-full\">\n  <select name=\"country\" class=\"flex w-full min-w-0 rounded-xl border border-foreground/15 bg-background shadow-sm/5 backdrop-blur-lg transition-[color,box-shadow] outline-none placeholder:text-foreground/60 selection:bg-foreground/70 selection:text-background focus-visible:border-foreground/30 focus-visible:ring-3 focus-visible:ring-foreground/10 aria-invalid:border-danger aria-invalid:ring-danger/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 file:me-3 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground appearance-none cursor-pointer ps-3 pe-9 h-9 text-sm\">\n    <option>Indonesia</option>\n    <option>Malaysia</option>\n    <option>Singapore</option>\n  </select>\n  <span aria-hidden=\"true\" class=\"pointer-events-none absolute inset-y-0 end-3 my-auto flex items-center opacity-60 [&>svg]:size-4\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></span>\n</span>\n"
+    }
+  ],
+  "dependencies": {}
+}
