@@ -7,8 +7,13 @@ import TabsDemo from "./TabsDemo.svelte";
 import DialogDemo from "./DialogDemo.svelte";
 import MenuDemo from "./MenuDemo.svelte";
 import SelectDemo from "./SelectDemo.svelte";
+import BadgeDemo from "./BadgeDemo.svelte";
+import AlertDemo from "./AlertDemo.svelte";
+import BoxDemo from "./BoxDemo.svelte";
+import BreadcrumbDemo from "./BreadcrumbDemo.svelte";
+import AvatarDemo from "./AvatarDemo.svelte";
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo };
 export function mountSvelte() {
   for (const [name, demo] of Object.entries(demos)) mount(demo, { target: document.getElementById(`${name}-svelte`)! });
 }

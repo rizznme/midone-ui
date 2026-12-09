@@ -65,6 +65,7 @@ export const interactions = {
       },
     },
   ],
+  alert: [{ label: "first one closed", run: (page, cell) => nth(page, cell, '[data-part="close"]').click() }],
   tabs: [
     { label: "orders tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 1).click() },
     { label: "settings tab picked", run: (page, cell) => nth(page, cell, '[data-part="trigger"]', 2).click() },

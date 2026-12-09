@@ -6,6 +6,56 @@
 export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
 
 export const components = {
+  badge: {
+    description: "a small label in the Button's seven colors and four looks",
+    files: { react: ["badge.tsx"], vue: ["Badge.vue"], svelte: ["Badge.svelte"], vanilla: ["badge.js", "badge.html"] },
+    usage: {
+      react: `<Badge variant="success">Paid</Badge>`,
+      vue: `<Badge variant="success">Paid</Badge>`,
+      svelte: `<Badge variant="success">Paid</Badge>`,
+      vanilla: `Copy a <span> from badge.html.`,
+    },
+  },
+  alert: {
+    description: "a message in the Button's colors and looks, with an optional icon and a close button",
+    files: { react: ["alert.tsx"], vue: ["Alert.vue"], svelte: ["Alert.svelte"], vanilla: ["alert.js", "alert.html"] },
+    usage: {
+      react: `<Alert variant="success" title="Store is live" closable>Buyers can order from now on.</Alert>`,
+      vue: `<Alert variant="success" title="Store is live" closable>Buyers can order from now on.</Alert>`,
+      svelte: `<Alert variant="success" title="Store is live" closable>Buyers can order from now on.</Alert>`,
+      vanilla: `Copy from alert.html; its close button removes it.`,
+    },
+  },
+  box: {
+    description: "Midone's card: a bordered panel, optionally raised with one or two layers under it",
+    files: { react: ["box.tsx"], vue: ["Box.vue"], svelte: ["Box.svelte"], vanilla: ["box.js", "box.html"] },
+    usage: { react: `<Box raised="single">...</Box>`, vue: `<Box raised="single">...</Box>`, svelte: `<Box raised="single">...</Box>`, vanilla: `Copy a <div> from box.html.` },
+  },
+  separator: {
+    description: "a hairline between things, across or down",
+    files: { react: ["separator.tsx"], vue: ["Separator.vue"], svelte: ["Separator.svelte"], vanilla: ["separator.js", "separator.html"] },
+    usage: { react: `<Separator orientation="vertical" />`, vue: `<Separator orientation="vertical" />`, svelte: `<Separator orientation="vertical" />`, vanilla: `Copy from separator.html.` },
+  },
+  breadcrumb: {
+    description: "where the page sits, as links, the last one being the page itself",
+    files: { react: ["breadcrumb.tsx"], vue: ["Breadcrumb.vue"], svelte: ["Breadcrumb.svelte"], vanilla: ["breadcrumb.js", "breadcrumb.html"] },
+    usage: {
+      react: `<Breadcrumb items={[{ label: "Store", href: "/" }, { label: "Inventory" }]} />`,
+      vue: `<Breadcrumb :items="[{ label: 'Store', href: '/' }, { label: 'Inventory' }]" />`,
+      svelte: `<Breadcrumb items={[{ label: "Store", href: "/" }, { label: "Inventory" }]} />`,
+      vanilla: `Copy the <nav> from breadcrumb.html.`,
+    },
+  },
+  avatar: {
+    description: "a picture, or initials while it loads or when there is none, in three sizes",
+    files: { react: ["avatar.tsx"], vue: ["Avatar.vue"], svelte: ["Avatar.svelte"], vanilla: ["avatar.js", "avatar.html"] },
+    usage: {
+      react: `<Avatar src={user.photo} alt={user.name} fallback="RP" />`,
+      vue: `<Avatar :src="user.photo" :alt="user.name" fallback="RP" />`,
+      svelte: `<Avatar src={user.photo} alt={user.name} fallback="RP" />`,
+      vanilla: `Copy from avatar.html, then initAvatar(el).`,
+    },
+  },
   button: {
     description: "a button in seven colors (primary, secondary, success, danger, pending, warning, ghost), four looks (filled, outline, flat, text) and four sizes",
     files: { react: ["button.tsx"], vue: ["Button.vue"], svelte: ["Button.svelte"], vanilla: ["button.js", "button.html"] },

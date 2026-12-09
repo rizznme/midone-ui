@@ -2,6 +2,66 @@
   "version": "0.1.0",
   "components": [
     {
+      "name": "badge",
+      "description": "a small label in the Button's seven colors and four looks",
+      "usage": {
+        "react": "<Badge variant=\"success\">Paid</Badge>",
+        "vue": "<Badge variant=\"success\">Paid</Badge>",
+        "svelte": "<Badge variant=\"success\">Paid</Badge>",
+        "vanilla": "Copy a <span> from badge.html."
+      }
+    },
+    {
+      "name": "alert",
+      "description": "a message in the Button's colors and looks, with an optional icon and a close button",
+      "usage": {
+        "react": "<Alert variant=\"success\" title=\"Store is live\" closable>Buyers can order from now on.</Alert>",
+        "vue": "<Alert variant=\"success\" title=\"Store is live\" closable>Buyers can order from now on.</Alert>",
+        "svelte": "<Alert variant=\"success\" title=\"Store is live\" closable>Buyers can order from now on.</Alert>",
+        "vanilla": "Copy from alert.html; its close button removes it."
+      }
+    },
+    {
+      "name": "box",
+      "description": "Midone's card: a bordered panel, optionally raised with one or two layers under it",
+      "usage": {
+        "react": "<Box raised=\"single\">...</Box>",
+        "vue": "<Box raised=\"single\">...</Box>",
+        "svelte": "<Box raised=\"single\">...</Box>",
+        "vanilla": "Copy a <div> from box.html."
+      }
+    },
+    {
+      "name": "separator",
+      "description": "a hairline between things, across or down",
+      "usage": {
+        "react": "<Separator orientation=\"vertical\" />",
+        "vue": "<Separator orientation=\"vertical\" />",
+        "svelte": "<Separator orientation=\"vertical\" />",
+        "vanilla": "Copy from separator.html."
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "description": "where the page sits, as links, the last one being the page itself",
+      "usage": {
+        "react": "<Breadcrumb items={[{ label: \"Store\", href: \"/\" }, { label: \"Inventory\" }]} />",
+        "vue": "<Breadcrumb :items=\"[{ label: 'Store', href: '/' }, { label: 'Inventory' }]\" />",
+        "svelte": "<Breadcrumb items={[{ label: \"Store\", href: \"/\" }, { label: \"Inventory\" }]} />",
+        "vanilla": "Copy the <nav> from breadcrumb.html."
+      }
+    },
+    {
+      "name": "avatar",
+      "description": "a picture, or initials while it loads or when there is none, in three sizes",
+      "usage": {
+        "react": "<Avatar src={user.photo} alt={user.name} fallback=\"RP\" />",
+        "vue": "<Avatar :src=\"user.photo\" :alt=\"user.name\" fallback=\"RP\" />",
+        "svelte": "<Avatar src={user.photo} alt={user.name} fallback=\"RP\" />",
+        "vanilla": "Copy from avatar.html, then initAvatar(el)."
+      }
+    },
+    {
       "name": "button",
       "description": "a button in seven colors (primary, secondary, success, danger, pending, warning, ghost), four looks (filled, outline, flat, text) and four sizes",
       "usage": {

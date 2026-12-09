@@ -7,7 +7,13 @@ import { classes as tb, initTabs } from "../../registry/vanilla/tabs.js";
 import { classes as dl, initDialog } from "../../registry/vanilla/dialog.js";
 import { classes as mn, initMenu } from "../../registry/vanilla/menu.js";
 import { classes as sl, initSelect } from "../../registry/vanilla/select.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, label } from "../components";
+import { classes as bd } from "../../registry/vanilla/badge.js";
+import { classes as al } from "../../registry/vanilla/alert.js";
+import { classes as bx } from "../../registry/vanilla/box.js";
+import { classes as sp } from "../../registry/vanilla/separator.js";
+import { classes as bc } from "../../registry/vanilla/breadcrumb.js";
+import { classes as av, initAvatar } from "../../registry/vanilla/avatar.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -65,8 +71,30 @@ const demos: Record<string, () => string> = {
         <select data-midone-part="hidden-select" ${name ? `name="${name}"` : ""}></select></div>`;
     return `<div class="flex flex-col gap-4 max-w-md">${one("Plan", PLANS, "md", 'data-placeholder="Pick a plan"', "plan")}${one("Size", SIZES_T, "lg", 'data-default-value="m"')}</div>`;
   },
+  badge: () => `<div class="flex flex-col gap-2">${BUTTON_LOOKS.map((look) => `<div class="flex flex-wrap gap-2">${BUTTON_VARIANTS.map((v) => `<span data-midone="badge" class="${bd.base} ${bd.look[look]} ${bd.variant[look][v]}">${label(v)}</span>`).join("")}</div>`).join("")}</div>`,
+  alert: () => {
+    const x = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+    const one = (variant: keyof typeof al.variant.filled, look: keyof typeof al.look, title: string, text: string, closable = false) =>
+      `<div role="alert" data-midone="alert" class="${al.base} ${al.look[look]} ${al.variant[look][variant]}">${title ? `<div data-part="title" class="${al.title}">${title}</div>` : ""}<div data-part="description" class="${al.description}">${text}</div>${closable ? `<button type="button" data-part="close" aria-label="Close" onclick="this.closest('[data-midone=alert]').remove()" class="${al.close}">${x}</button>` : ""}</div>`;
+    return `<div class="flex flex-col gap-3 max-w-lg">${one("primary", "filled", "Store is live", "Buyers can order from now on.", true)}${one("pending", "outline", "8 orders waiting", "Confirm them to start packing.")}${one("danger", "flat", "", "Payments are off until the bank account is checked.")}</div>`;
+  },
+  box: () => {
+    const box = (raised: keyof typeof bx.raised, text: string) => `<div data-midone="box" class="${[bx.base, bx.raised[raised]].filter(Boolean).join(" ")}">${text}</div>`;
+    const sep = (o: string) => `<div data-midone="separator" role="separator" aria-orientation="${o}" data-orientation="${o}" class="${sp.base}"></div>`;
+    return `<div class="flex flex-col gap-6 max-w-lg">${box("none", "Sales this month")}${box("single", "Orders today")}${box("double", "Customers")}<div class="flex h-10 items-center gap-4"><span>Left</span>${sep("vertical")}<span>Right</span></div>${sep("horizontal")}</div>`;
+  },
+  breadcrumb: () => {
+    const ch = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+    return `<nav data-midone="breadcrumb" aria-label="Breadcrumb"><ol class="${bc.list}">${CRUMBS.map((c, i) => `${i ? `<li role="presentation" aria-hidden="true" class="${bc.separator}">${ch}</li>` : ""}<li class="${bc.item}">${i === CRUMBS.length - 1 ? `<span aria-current="page" class="${bc.current}">${c.label}</span>` : `<a href="${c.href}" class="${bc.link}">${c.label}</a>`}</li>`).join("")}</ol></nav>`;
+  },
+  avatar: () => {
+    const one = (size: keyof typeof av.size, fallback: string, src = "", bordered = true) =>
+      `<div data-midone="avatar" class="${[av.root, av.size[size], bordered ? av.bordered : ""].filter(Boolean).join(" ")}">${src ? `<img data-midone-part="image" src="${src}" alt="Rina Putri" class="${av.image}">` : ""}<span data-midone-part="fallback" class="${av.fallback}">${fallback}</span></div>`;
+    return `<div class="flex items-end gap-4">${one("sm", "RP", PHOTO)}${one("md", "RP", PHOTO)}${one("lg", "ML")}${one("md", "SL", "", false)}</div>`;
+  },
 };
 const init: Record<string, (root: HTMLElement) => void> = {
+  avatar: (root) => root.querySelectorAll<HTMLElement>('[data-midone="avatar"]').forEach((el) => initAvatar(el)),
   select: (root) => root.querySelectorAll<HTMLElement>('[data-midone="select"]').forEach((el) => initSelect(el)),
   menu: (root) => root.querySelectorAll<HTMLElement>('[data-midone="menu"]').forEach((el) => initMenu(el)),
   dialog: (root) => root.querySelectorAll<HTMLElement>('[data-midone="dialog"]').forEach((el) => initDialog(el)),

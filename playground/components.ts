@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar"] as const;
 export const INPUT_SIZES = ["sm", "md", "lg", "xl"] as const;
 // The same buttons in every stack: each look in each color, then each size.
 export const BUTTON_LOOKS = ["filled", "outline", "flat", "text"] as const;
@@ -10,3 +10,5 @@ export const PLANS = [{ value: "monthly", label: "Monthly" }, { value: "yearly",
 export const SIZES_T = [{ value: "s", label: "Small" }, { value: "m", label: "Medium" }, { value: "l", label: "Large" }];
 export const TABS = [{ value: "overview", label: "Overview", text: "Sales are up 12% on last month." }, { value: "orders", label: "Orders", text: "1,304 orders, 8 waiting." }, { value: "settings", label: "Settings", text: "Store name, address and payments." }, { value: "archive", label: "Archive", text: "Old orders.", disabled: true }];
 export const MENU = [{ value: "edit", label: "Edit", shortcut: "⌘E" }, { value: "duplicate", label: "Duplicate", shortcut: "⌘D" }, { value: "archive", label: "Archive", disabled: true }, { type: "separator" as const }, { value: "delete", label: "Delete" }];
+export const CRUMBS = [{ label: "Store", href: "#store" }, { label: "Products", href: "#products" }, { label: "Inventory" }];
+export const PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1e3a8a"/><circle cx="20" cy="16" r="7" fill="#bfdbfe"/><rect x="8" y="26" width="24" height="14" rx="7" fill="#bfdbfe"/></svg>');

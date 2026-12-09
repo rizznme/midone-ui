@@ -8,7 +8,13 @@ import { Tabs } from "../../registry/react/tabs";
 import { Dialog } from "../../registry/react/dialog";
 import { Menu } from "../../registry/react/menu";
 import { Select } from "../../registry/react/select";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, label } from "../components";
+import { Badge } from "../../registry/react/badge";
+import { Alert } from "../../registry/react/alert";
+import { Box } from "../../registry/react/box";
+import { Separator } from "../../registry/react/separator";
+import { Breadcrumb } from "../../registry/react/breadcrumb";
+import { Avatar } from "../../registry/react/avatar";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, PHOTO, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -74,6 +80,38 @@ const demos: Record<string, () => JSX.Element> = {
     <div className="flex flex-col gap-4 max-w-md">
       <Select label="Plan" placeholder="Pick a plan" items={PLANS} name="plan" />
       <Select label="Size" items={SIZES_T} defaultValue="m" size="lg" />
+    </div>
+  ),
+  badge: () => (
+    <div className="flex flex-col gap-2">
+      {BUTTON_LOOKS.map((look) => (
+        <div key={look} className="flex flex-wrap gap-2">{BUTTON_VARIANTS.map((v) => <Badge key={v} look={look} variant={v}>{label(v)}</Badge>)}</div>
+      ))}
+    </div>
+  ),
+  alert: () => (
+    <div className="flex flex-col gap-3 max-w-lg">
+      <Alert variant="primary" title="Store is live" closable>Buyers can order from now on.</Alert>
+      <Alert variant="pending" look="outline" title="8 orders waiting">Confirm them to start packing.</Alert>
+      <Alert variant="danger" look="flat">Payments are off until the bank account is checked.</Alert>
+    </div>
+  ),
+  box: () => (
+    <div className="flex flex-col gap-6 max-w-lg">
+      <Box>Sales this month</Box>
+      <Box raised="single">Orders today</Box>
+      <Box raised="double">Customers</Box>
+      <div className="flex h-10 items-center gap-4"><span>Left</span><Separator orientation="vertical" /><span>Right</span></div>
+      <Separator />
+    </div>
+  ),
+  breadcrumb: () => <Breadcrumb items={CRUMBS} />,
+  avatar: () => (
+    <div className="flex items-end gap-4">
+      <Avatar src={PHOTO} alt="Rina Putri" fallback="RP" size="sm" />
+      <Avatar src={PHOTO} alt="Rina Putri" fallback="RP" />
+      <Avatar fallback="ML" size="lg" />
+      <Avatar fallback="SL" bordered={false} />
     </div>
   ),
 };

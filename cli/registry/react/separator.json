@@ -1,0 +1,17 @@
+{
+  "name": "separator",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "separator.tsx",
+      "content": "import { cn } from \"./cn\";\n\n// @midone-classes separator (written by npm run sync from spec/separator.js: change them there)\nconst classes = {\n  base: \"shrink-0 bg-foreground/15 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n} as const;\n// @end\n\n/** <Separator /> · <Separator orientation=\"vertical\" /> */\nexport function Separator({ orientation = \"horizontal\", className }: { orientation?: \"horizontal\" | \"vertical\"; className?: string }) {\n  return <div data-midone=\"separator\" role=\"separator\" aria-orientation={orientation} data-orientation={orientation} className={cn(classes.base, className)} />;\n}\n"
+    }
+  ],
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
+  }
+}

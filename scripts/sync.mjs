@@ -21,7 +21,7 @@ const files = ["react", "vue", "svelte", "vanilla"].flatMap((dir) =>
   readdirSync(join(ROOT, "registry", dir)).map((f) => join(ROOT, "registry", dir, f)),
 );
 let stale = [];
-for (const specFile of readdirSync(join(ROOT, "spec")).filter((f) => f.endsWith(".js"))) {
+for (const specFile of readdirSync(join(ROOT, "spec")).filter((f) => f.endsWith(".js") && !f.startsWith("_"))) {
   const spec = await import(pathToFileURL(join(ROOT, "spec", specFile)).href);
   // Every combination must hold no two classes that clash, so Vanilla (which only joins
   // them) draws what React, Vue and Svelte (which merge them) draw.

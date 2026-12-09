@@ -123,6 +123,8 @@ test("running it again keeps edited files, and names what it doesn't know", () =
   rmSync(dir, { recursive: true, force: true });
 });
 
-test("every component is in the registry", () => {
-  assert.deepEqual(NAMES.sort(), ["button", "checkbox", "dialog", "input", "menu", "radio-group", "select", "switch", "tabs", "textarea"]);
+test("every component in the manifest is in the registry, for every stack", async () => {
+  const { components } = await import(join(ROOT, "registry/manifest.js"));
+  assert.deepEqual([...NAMES].sort(), Object.keys(components).sort());
+  for (const stack of ["react", "vue", "svelte", "vanilla"]) for (const name of NAMES) assert.ok(existsSync(join(ROOT, "cli/registry", stack, `${name}.json`)), `${stack}/${name}`);
 });

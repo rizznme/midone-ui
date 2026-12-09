@@ -1,0 +1,17 @@
+{
+  "name": "box",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "box.tsx",
+      "content": "import type { HTMLAttributes } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes box (written by npm run sync from spec/box.js: change them there)\nconst classes = {\n  base: \"relative rounded-xl border border-foreground/10 bg-background bg-linear-to-b from-transparent to-foreground/3 p-5 shadow-md/5 outline-none dark:to-foreground/5\",\n  raised: {\n    none: \"\",\n    single: \"mb-3 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-xl before:border-x before:border-b before:border-foreground/10 before:bg-background before:opacity-60 before:shadow-md/5 dark:before:opacity-100\",\n    double: \"mb-5 before:absolute before:inset-x-2.5 before:-bottom-[11px] before:-z-1 before:h-[10px] before:rounded-b-xl before:border-x before:border-b before:border-foreground/10 before:bg-background before:opacity-60 before:shadow-md/5 dark:before:opacity-100 after:absolute after:inset-x-5 after:-bottom-[21px] after:-z-2 after:h-[10px] after:rounded-b-xl after:border-x after:border-b after:border-foreground/10 after:bg-background after:opacity-50 after:shadow-md/5 dark:after:opacity-90\",\n  },\n} as const;\n// @end\n\n/** <Box>...</Box> · <Box raised=\"double\">...</Box> */\nexport function Box({ raised = \"none\", className, ...props }: HTMLAttributes<HTMLDivElement> & { raised?: keyof typeof classes.raised }) {\n  return <div data-midone=\"box\" className={cn(classes.base, classes.raised[raised], className)} {...props} />;\n}\n"
+    }
+  ],
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
+  }
+}

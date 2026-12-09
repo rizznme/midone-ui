@@ -1,0 +1,15 @@
+{
+  "name": "separator",
+  "stack": "vanilla",
+  "files": [
+    {
+      "path": "separator.js",
+      "content": "// Separator for plain HTML, Laravel Blade and Django: no script needed, copy the markup\n// from separator.html. The classes are here for pages that build it in JavaScript.\n\n// @midone-classes separator (written by npm run sync from spec/separator.js: change them there)\nconst classes = {\n  base: \"shrink-0 bg-foreground/15 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n};\n// @end\n\nexport { classes };\n"
+    },
+    {
+      "path": "separator.html",
+      "content": "<!-- separator: copy what you need. Written by npm run sync from spec/separator.js. -->\n<div data-midone=\"separator\" role=\"separator\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\" class=\"shrink-0 bg-foreground/15 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\"></div>\n\n<div data-midone=\"separator\" role=\"separator\" aria-orientation=\"vertical\" data-orientation=\"vertical\" class=\"shrink-0 bg-foreground/15 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\"></div>\n"
+    }
+  ],
+  "dependencies": {}
+}
