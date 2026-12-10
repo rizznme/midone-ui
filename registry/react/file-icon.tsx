@@ -10,7 +10,7 @@ const classes = {
     lg: "w-16",
   },
   sheet: "relative aspect-[4/5] w-full",
-  page: "size-full overflow-visible",
+  page: "size-full overflow-visible [&_*]:[vector-effect:non-scaling-stroke]",
   pageBody: "fill-card stroke-input",
   pageFold: "fill-muted stroke-input",
   image: "size-full rounded-item object-cover",
@@ -28,7 +28,7 @@ const classes = {
     archive: "border-warning/30 bg-linear-to-r from-warning/12 to-warning/12 text-warning",
     file: "border-secondary/30 bg-linear-to-r from-secondary/12 to-secondary/12 text-secondary",
   },
-  folder: "w-full overflow-visible",
+  folder: "w-full overflow-visible [&_*]:[vector-effect:non-scaling-stroke]",
   folderBack: "fill-muted stroke-input",
   folderFront: "fill-card stroke-input",
 } as const;
@@ -53,8 +53,8 @@ export function FileIcon({ name, src, folder, label, size = "md", className }: F
     <div data-midone="file-icon" className={cn(classes.root, classes.size[size], className)}>
       {folder ? (
         <svg viewBox="0 0 40 32" className={classes.folder}>
-          <path className={classes.folderBack} strokeWidth="1.5" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
-          <path className={classes.folderFront} strokeWidth="1.5" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
+          <path className={classes.folderBack} strokeWidth="1" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
+          <path className={classes.folderFront} strokeWidth="1" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
         </svg>
       ) : (
         <>
@@ -63,8 +63,8 @@ export function FileIcon({ name, src, folder, label, size = "md", className }: F
               <img src={src} alt={name ?? ""} className={classes.image} />
             ) : (
               <svg viewBox="0 0 40 50" className={classes.page}>
-                <path className={classes.pageBody} strokeWidth="1.5" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z" />
-                <path className={classes.pageFold} strokeWidth="1.5" strokeLinejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8" />
+                <path className={classes.pageBody} strokeWidth="1" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z" />
+                <path className={classes.pageFold} strokeWidth="1" strokeLinejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8" />
               </svg>
             )}
           </div>

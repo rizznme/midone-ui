@@ -12,7 +12,7 @@ const classes = {
     lg: "w-16",
   },
   sheet: "relative aspect-[4/5] w-full",
-  page: "size-full overflow-visible",
+  page: "size-full overflow-visible [&_*]:[vector-effect:non-scaling-stroke]",
   pageBody: "fill-card stroke-input",
   pageFold: "fill-muted stroke-input",
   image: "size-full rounded-item object-cover",
@@ -30,7 +30,7 @@ const classes = {
     archive: "border-warning/30 bg-linear-to-r from-warning/12 to-warning/12 text-warning",
     file: "border-secondary/30 bg-linear-to-r from-secondary/12 to-secondary/12 text-secondary",
   },
-  folder: "w-full overflow-visible",
+  folder: "w-full overflow-visible [&_*]:[vector-effect:non-scaling-stroke]",
   folderBack: "fill-muted stroke-input",
   folderFront: "fill-card stroke-input",
 } as const;
@@ -58,15 +58,15 @@ const tag = computed(() => props.label ?? info.value.ext);
 <template>
   <div data-midone="file-icon" :class="cn(classes.root, classes.size[size], props.class)">
     <svg v-if="folder" viewBox="0 0 40 32" :class="classes.folder">
-      <path :class="classes.folderBack" stroke-width="1.5" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
-      <path :class="classes.folderFront" stroke-width="1.5" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
+      <path :class="classes.folderBack" stroke-width="1" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
+      <path :class="classes.folderFront" stroke-width="1" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" />
     </svg>
     <template v-else>
       <div :class="classes.sheet">
         <img v-if="src" :src="src" :alt="name ?? ''" :class="classes.image" />
         <svg v-else viewBox="0 0 40 50" :class="classes.page">
-          <path :class="classes.pageBody" stroke-width="1.5" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z" />
-          <path :class="classes.pageFold" stroke-width="1.5" stroke-linejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8" />
+          <path :class="classes.pageBody" stroke-width="1" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z" />
+          <path :class="classes.pageFold" stroke-width="1" stroke-linejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8" />
         </svg>
       </div>
       <span v-if="!src && tag" :class="cn(classes.tag, classes.tagSize[size], classes.kind[info.kind])">{{ tag }}</span>

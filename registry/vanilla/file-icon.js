@@ -16,7 +16,7 @@ const classes = {
     lg: "w-16",
   },
   sheet: "relative aspect-[4/5] w-full",
-  page: "size-full overflow-visible",
+  page: "size-full overflow-visible [&_*]:[vector-effect:non-scaling-stroke]",
   pageBody: "fill-card stroke-input",
   pageFold: "fill-muted stroke-input",
   image: "size-full rounded-item object-cover",
@@ -34,7 +34,7 @@ const classes = {
     archive: "border-warning/30 bg-linear-to-r from-warning/12 to-warning/12 text-warning",
     file: "border-secondary/30 bg-linear-to-r from-secondary/12 to-secondary/12 text-secondary",
   },
-  folder: "w-full overflow-visible",
+  folder: "w-full overflow-visible [&_*]:[vector-effect:non-scaling-stroke]",
   folderBack: "fill-muted stroke-input",
   folderFront: "fill-card stroke-input",
 };
