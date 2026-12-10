@@ -13,9 +13,12 @@ export const classes = {
   radio: {
     root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
     label: "mb-0.5 font-medium",
-    item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    control: `${box} size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100`,
+    // The dot sits on the first line, so an option with a description reads as one block.
+    item: "inline-flex items-start gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: `${box} mt-0.5 size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100`,
     text: "select-none",
+    // An option's line of explanation under its name.
+    description: "mt-0.5 block text-xs text-muted-foreground",
   },
 };
 
@@ -47,6 +50,6 @@ export const snippets = (c) => `<!-- checkbox -->
   <label data-midone-part="item" class="${c.radio.item}">
     <input data-midone-part="input" name="plan" value="yearly" />
     <span data-midone-part="control" class="${c.radio.control}"></span>
-    <span data-midone-part="text" class="${c.radio.text}">Yearly</span>
+    <span data-midone-part="text" class="${c.radio.text}">Yearly<span data-midone-part="description" class="${c.radio.description}">Two months free</span></span>
   </label>
 </div>`;

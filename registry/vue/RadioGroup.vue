@@ -15,14 +15,15 @@ const classes = {
   radio: {
     root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
     label: "mb-0.5 font-medium",
-    item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    control: "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100",
+    item: "inline-flex items-start gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring mt-0.5 size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100",
     text: "select-none",
+    description: "mt-0.5 block text-xs text-muted-foreground",
   },
 } as const;
 // @end
 
-export type RadioItem = { value: string; label: string; disabled?: boolean };
+export type RadioItem = { value: string; label: string; description?: string; disabled?: boolean };
 const props = withDefaults(
   defineProps<{ items: RadioItem[]; label?: string; defaultValue?: string | null; name?: string; orientation?: "vertical" | "horizontal"; disabled?: boolean; class?: string }>(),
   { orientation: "vertical" },
@@ -53,7 +54,7 @@ const api = computed(() => zag.connect(service, normalizeProps));
     <label v-for="item in items" :key="item.value" v-bind="api.getItemProps(item)" :class="classes.radio.item">
       <input v-bind="api.getItemHiddenInputProps(item)" />
       <span v-bind="api.getItemControlProps(item)" :class="classes.radio.control" />
-      <span v-bind="api.getItemTextProps(item)" :class="classes.radio.text">{{ item.label }}</span>
+      <span v-bind="api.getItemTextProps(item)" :class="classes.radio.text">{{ item.label }}<span v-if="item.description" data-midone-part="description" :class="classes.radio.description">{{ item.description }}</span></span>
     </label>
   </div>
 </template>

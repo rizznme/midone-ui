@@ -11,14 +11,14 @@
 <!-- radio group: one item per option, set up on its input like any radio button -->
 <div data-midone="radio-group" class="flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full">
   <span data-midone-part="label" class="mb-0.5 font-medium">Plan</span>
-  <label data-midone-part="item" class="inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50">
+  <label data-midone-part="item" class="inline-flex items-start gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50">
     <input data-midone-part="input" name="plan" value="monthly" checked />
-    <span data-midone-part="control" class="relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100"></span>
+    <span data-midone-part="control" class="relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring mt-0.5 size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100"></span>
     <span data-midone-part="text" class="select-none">Monthly</span>
   </label>
-  <label data-midone-part="item" class="inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50">
+  <label data-midone-part="item" class="inline-flex items-start gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50">
     <input data-midone-part="input" name="plan" value="yearly" />
-    <span data-midone-part="control" class="relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100"></span>
-    <span data-midone-part="text" class="select-none">Yearly</span>
+    <span data-midone-part="control" class="relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring mt-0.5 size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100"></span>
+    <span data-midone-part="text" class="select-none">Yearly<span data-midone-part="description" class="mt-0.5 block text-xs text-muted-foreground">Two months free</span></span>
   </label>
 </div>

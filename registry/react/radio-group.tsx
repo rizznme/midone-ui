@@ -14,14 +14,15 @@ const classes = {
   radio: {
     root: "flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-5 [&>[data-part=label]]:basis-full",
     label: "mb-0.5 font-medium",
-    item: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    control: "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100",
+    item: "inline-flex items-start gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    control: "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring mt-0.5 size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100",
     text: "select-none",
+    description: "mt-0.5 block text-xs text-muted-foreground",
   },
 } as const;
 // @end
 
-export type RadioItem = { value: string; label: string; disabled?: boolean };
+export type RadioItem = { value: string; label: string; description?: string; disabled?: boolean };
 export type RadioGroupProps = {
   items: RadioItem[];
   label?: string;
@@ -53,7 +54,10 @@ export function RadioGroup({ items, label, value, defaultValue, name, orientatio
         <label key={item.value} {...api.getItemProps(item)} className={classes.radio.item}>
           <input {...api.getItemHiddenInputProps(item)} />
           <span {...api.getItemControlProps(item)} className={classes.radio.control} />
-          <span {...api.getItemTextProps(item)} className={classes.radio.text}>{item.label}</span>
+          <span {...api.getItemTextProps(item)} className={classes.radio.text}>
+            {item.label}
+            {item.description && <span data-midone-part="description" className={classes.radio.description}>{item.description}</span>}
+          </span>
         </label>
       ))}
     </div>
