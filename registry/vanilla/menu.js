@@ -7,7 +7,9 @@
 //
 // Each item is a data-midone-part="item" with its data-value; data-disabled turns one off.
 // A checkbox item has data-type="checkbox" (data-checked when ticked) and a
-// data-midone-part="indicator" inside; onCheckedChange gets the ticked values.
+// data-midone-part="indicator" inside; onCheckedChange gets the ticked values. An icon is an
+// <svg> in a span with classes.icon before the label, and a header is a div with
+// classes.header first in the content: both are plain markup, nothing to start.
 import * as zag from "@zag-js/menu";
 import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
 
@@ -17,6 +19,8 @@ const classes = {
   content: "min-w-48 p-1.5 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
   shortcut: "ms-auto ps-4 text-xs text-muted-foreground",
+  icon: "flex size-4 shrink-0 items-center justify-center text-muted-foreground [&>svg]:size-4",
+  header: "mb-1.5 border-b border-border px-2.5 pt-1.5 pb-2.5",
   separator: "my-1.5 border-border",
   check: "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input bg-card text-primary-foreground in-data-[state=checked]:border-primary in-data-[state=checked]:bg-primary [&_svg]:size-3",
 };

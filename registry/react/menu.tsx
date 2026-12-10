@@ -9,17 +9,22 @@ const classes = {
   content: "min-w-48 p-1.5 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
   shortcut: "ms-auto ps-4 text-xs text-muted-foreground",
+  icon: "flex size-4 shrink-0 items-center justify-center text-muted-foreground [&>svg]:size-4",
+  header: "mb-1.5 border-b border-border px-2.5 pt-1.5 pb-2.5",
   separator: "my-1.5 border-border",
   check: "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input bg-card text-primary-foreground in-data-[state=checked]:border-primary in-data-[state=checked]:bg-primary [&_svg]:size-3",
 } as const;
 // @end
 
-export type MenuItem = { value: string; label: string; shortcut?: string; disabled?: boolean; type?: "checkbox" } | { type: "separator" };
+/** icon: drawn before the label, e.g. icon: <User />. */
+export type MenuItem = { value: string; label: string; shortcut?: string; icon?: ReactNode; disabled?: boolean; type?: "checkbox" } | { type: "separator" };
 export type MenuProps = {
   items: MenuItem[];
   /** The button that opens it: trigger={(props) => <Button {...props}>Actions</Button>} */
   trigger: (props: Record<string, unknown>) => ReactNode;
   onSelect?: (value: string) => void;
+  /** Sits above the items, ruled off from them: who is signed in, say. */
+  header?: ReactNode;
   /** The ticked checkbox items (their values), and what to do when that changes. */
   checked?: string[];
   defaultChecked?: string[];
@@ -28,7 +33,7 @@ export type MenuProps = {
 };
 
 /** <Menu items={[{ value: "edit", label: "Edit" }, { type: "separator" }, { value: "delete", label: "Delete" }]} trigger={(props) => <Button {...props}>Actions</Button>} onSelect={run} /> */
-export function Menu({ items, trigger, onSelect, checked, defaultChecked = [], onCheckedChange, className }: MenuProps) {
+export function Menu({ items, trigger, onSelect, header, checked, defaultChecked = [], onCheckedChange, className }: MenuProps) {
   const [own, setOwn] = useState(defaultChecked);
   const ticked = checked ?? own;
   const tick = (value: string, on: boolean) => {
@@ -43,6 +48,7 @@ export function Menu({ items, trigger, onSelect, checked, defaultChecked = [], o
       {trigger(api.getTriggerProps())}
       <div {...api.getPositionerProps()} className={classes.positioner}>
         <div {...api.getContentProps()} data-midone="menu" className={cn(classes.content, className)}>
+          {header && <div className={classes.header}>{header}</div>}
           {items.map((item, i) =>
             item.type === "separator" ? (
               <hr key={i} {...api.getSeparatorProps()} className={classes.separator} />
@@ -55,6 +61,7 @@ export function Menu({ items, trigger, onSelect, checked, defaultChecked = [], o
               </div>
             ) : (
               <div key={item.value} {...api.getItemProps({ value: item.value, disabled: item.disabled })} className={classes.item}>
+                {item.icon && <span className={classes.icon}>{item.icon}</span>}
                 {item.label}
                 {item.shortcut && <span className={classes.shortcut}>{item.shortcut}</span>}
               </div>

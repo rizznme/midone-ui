@@ -2,7 +2,7 @@
   import type { HTMLButtonAttributes } from "svelte/elements";
   import * as zag from "@zag-js/menu";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
-  import type { Snippet } from "svelte";
+  import type { Component, Snippet } from "svelte";
   import { cn } from "./cn";
 
   // @midone-classes menu (written by npm run sync from spec/menu.js: change them there)
@@ -11,23 +11,28 @@
     content: "min-w-48 p-1.5 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
     item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
     shortcut: "ms-auto ps-4 text-xs text-muted-foreground",
+    icon: "flex size-4 shrink-0 items-center justify-center text-muted-foreground [&>svg]:size-4",
+    header: "mb-1.5 border-b border-border px-2.5 pt-1.5 pb-2.5",
     separator: "my-1.5 border-border",
     check: "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input bg-card text-primary-foreground in-data-[state=checked]:border-primary in-data-[state=checked]:bg-primary [&_svg]:size-3",
   } as const;
   // @end
 
-  type MenuItem = { value: string; label: string; shortcut?: string; disabled?: boolean; type?: "checkbox" } | { type: "separator" };
+  // icon: a component drawn before the label, e.g. icon: User from @lucide/svelte.
+  type MenuItem = { value: string; label: string; shortcut?: string; icon?: Component; disabled?: boolean; type?: "checkbox" } | { type: "separator" };
   type Props = {
     items: MenuItem[];
     /** The button that opens it: {#snippet trigger(props)}<Button {...props}>Actions</Button>{/snippet} */
     trigger: Snippet<[HTMLButtonAttributes]>;
     onSelect?: (value: string) => void;
+    /** Sits above the items, ruled off from them: who is signed in, say. */
+    header?: Snippet;
     /** The ticked checkbox items (their values); bind:checked to keep them. */
     checked?: string[];
     onCheckedChange?: (values: string[]) => void;
     class?: string;
   };
-  let { items, trigger, onSelect, checked = $bindable([]), onCheckedChange, class: className = "" }: Props = $props();
+  let { items, trigger, onSelect, header, checked = $bindable([]), onCheckedChange, class: className = "" }: Props = $props();
   const tick = (value: string, on: boolean) => {
     checked = on ? [...checked, value] : checked.filter((v) => v !== value);
     onCheckedChange?.(checked);
@@ -46,6 +51,7 @@
 {@render trigger(api.getTriggerProps())}
 <div {...api.getPositionerProps()} class={classes.positioner}>
   <div {...api.getContentProps()} data-midone="menu" class={cn(classes.content, className)}>
+    {#if header}<div class={classes.header}>{@render header()}</div>{/if}
     {#each items as item, i (item.type === "separator" ? i : item.value)}
       {#if item.type === "separator"}
         <hr {...api.getSeparatorProps()} class={classes.separator} />
@@ -58,7 +64,7 @@
         </div>
       {:else}
         <div {...api.getItemProps({ value: item.value, disabled: item.disabled })} class={classes.item}>
-          {item.label}{#if item.shortcut}<span class={classes.shortcut}>{item.shortcut}</span>{/if}
+          {#if item.icon}<span class={classes.icon}><item.icon /></span>{/if}{item.label}{#if item.shortcut}<span class={classes.shortcut}>{item.shortcut}</span>{/if}
         </div>
       {/if}
     {/each}

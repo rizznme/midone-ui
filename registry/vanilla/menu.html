@@ -4,7 +4,10 @@
   <button data-midone-part="trigger" type="button">Actions</button>
   <div data-midone-part="positioner" class="z-50">
     <div data-midone-part="content" class="min-w-48 p-1.5 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
-      <div data-midone-part="item" data-value="edit" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Edit <span class="ms-auto ps-4 text-xs text-muted-foreground">⌘E</span></div>
+      <!-- optional: a header above the items -->
+      <div data-midone-part="header" class="mb-1.5 border-b border-border px-2.5 pt-1.5 pb-2.5">Signed in as Rina</div>
+      <!-- an icon leads an item from its own span -->
+      <div data-midone-part="item" data-value="edit" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50"><span class="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Edit <span class="ms-auto ps-4 text-xs text-muted-foreground">⌘E</span></div>
       <div data-midone-part="item" data-value="duplicate" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Duplicate</div>
       <hr data-midone-part="separator" class="my-1.5 border-border" />
       <div data-midone-part="item" data-value="delete" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Delete</div>
