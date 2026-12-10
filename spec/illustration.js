@@ -4,9 +4,11 @@
 export const name = "illustration";
 
 export const classes = {
-  root: "relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-control",
+  // The tile, with a fine ring standing a little off it (the gap in the card's color), like Avatar.
+  root: "relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-control ring-1 ring-border ring-offset-2 ring-offset-card",
   size: { sm: "size-10", md: "size-16", lg: "size-24", xl: "size-40" },
-  svg: "size-full",
+  // Lines keep one width on screen whatever the size (non-scaling strokes, 1px wide).
+  svg: "size-full [&_*]:[vector-effect:non-scaling-stroke]",
   // The tile's tint, a quiet step of each dish's main color.
   tint: {
     burger: "bg-art-bun/18",

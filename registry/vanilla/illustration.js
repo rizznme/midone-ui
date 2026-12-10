@@ -9,14 +9,14 @@ import { ILLUSTRATIONS } from "./illustration-core.js";
 
 // @midone-classes illustration (written by npm run sync from spec/illustration.js: change them there)
 const classes = {
-  root: "relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-control",
+  root: "relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-control ring-1 ring-border ring-offset-2 ring-offset-card",
   size: {
     sm: "size-10",
     md: "size-16",
     lg: "size-24",
     xl: "size-40",
   },
-  svg: "size-full",
+  svg: "size-full [&_*]:[vector-effect:non-scaling-stroke]",
   tint: {
     burger: "bg-art-bun/18",
     latte: "bg-art-coffee/12",
@@ -47,5 +47,5 @@ export function initIllustration(root) {
   root.classList.add(...classes.tint[name].split(" "));
   if (!root.hasAttribute("role")) root.setAttribute("role", "img");
   if (!root.hasAttribute("aria-label")) root.setAttribute("aria-label", name);
-  root.innerHTML = `<svg viewBox="0 0 64 64" fill="none" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class="${classes.svg}">${ILLUSTRATIONS[name]}</svg>`;
+  root.innerHTML = `<svg viewBox="0 0 64 64" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class="${classes.svg}">${ILLUSTRATIONS[name]}</svg>`;
 }

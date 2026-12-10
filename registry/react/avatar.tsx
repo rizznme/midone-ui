@@ -11,7 +11,7 @@ const classes = {
     md: "size-14 rounded-control text-sm",
     lg: "size-20 rounded-box text-lg",
   },
-  bordered: "border-3 border-transparent ring-1 ring-input",
+  bordered: "ring-1 ring-border ring-offset-2 ring-offset-card",
   image: "absolute inset-0 size-full object-cover",
   fallback: "font-medium",
 } as const;

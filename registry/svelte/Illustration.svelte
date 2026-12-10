@@ -4,14 +4,14 @@
 
   // @midone-classes illustration (written by npm run sync from spec/illustration.js: change them there)
   const classes = {
-    root: "relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-control",
+    root: "relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-control ring-1 ring-border ring-offset-2 ring-offset-card",
     size: {
       sm: "size-10",
       md: "size-16",
       lg: "size-24",
       xl: "size-40",
     },
-    svg: "size-full",
+    svg: "size-full [&_*]:[vector-effect:non-scaling-stroke]",
     tint: {
       burger: "bg-art-bun/18",
       latte: "bg-art-coffee/12",
@@ -46,5 +46,5 @@
 
 <!-- <Illustration name="burger" size="lg" /> -->
 <div data-midone="illustration" role="img" aria-label={label ?? name} class={cn(classes.root, classes.size[size], classes.tint[name], className)}>
-  <svg viewBox="0 0 64 64" fill="none" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class={classes.svg}>{@html ILLUSTRATIONS[name]}</svg>
+  <svg viewBox="0 0 64 64" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class={classes.svg}>{@html ILLUSTRATIONS[name]}</svg>
 </div>

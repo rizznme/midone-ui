@@ -4,7 +4,8 @@ export const name = "avatar";
 export const classes = {
   root: "relative flex shrink-0 items-center justify-center overflow-hidden bg-muted",
   size: { sm: "size-9 rounded-item text-xs", md: "size-14 rounded-control text-sm", lg: "size-20 rounded-box text-lg" },
-  bordered: "border-3 border-transparent ring-1 ring-input",
+  // A fine ring standing a little off the picture, the gap in the card's color.
+  bordered: "ring-1 ring-border ring-offset-2 ring-offset-card",
   image: "absolute inset-0 size-full object-cover",
   fallback: "font-medium",
 };
