@@ -28,7 +28,7 @@ export { classes };
 export function initMap(root) {
   const d = root.dataset;
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
-  const map = createMap(part("canvas"), { markers: d.markers ? JSON.parse(d.markers) : [], center: d.center ? JSON.parse(d.center) : undefined, zoom: d.zoom ? Number(d.zoom) : undefined, detailed: "detailed" in d }, classes);
+  const map = createMap(part("canvas"), { markers: d.markers ? JSON.parse(d.markers) : [], center: d.center ? JSON.parse(d.center) : undefined, zoom: d.zoom ? Number(d.zoom) : undefined, detailed: "detailed" in d, labels: d.labels !== "false" }, classes);
   part("zoom-in")?.addEventListener("click", map.zoomIn);
   part("zoom-out")?.addEventListener("click", map.zoomOut);
   part("fit")?.addEventListener("click", map.fit);

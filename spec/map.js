@@ -26,8 +26,8 @@ const FIT = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="n
 
 export const snippets = (c) => `<!-- map: markers in data-markers (JSON), each { lng, lat, title, description }.
      Optional data-center ("[106.84, -6.21]") and data-zoom; without a center it fits the markers.
-     data-detailed shows every layer (small streets, rails, buildings). Leave out the controls
-     for a small map. -->
+     data-detailed shows every layer (small streets, rails, buildings); data-labels="false" hides
+     the map's own place names, so the markers carry them. Leave out the controls for a small map. -->
 <div data-midone="map" data-markers='[{"lng":106.8227,"lat":-6.1944,"title":"Jakarta store","description":"Open 9 to 21"},{"lng":106.8456,"lat":-6.2297,"title":"Warehouse"}]' class="${c.root}">
   <div data-midone-part="canvas" class="${c.canvas}"></div>
   <div data-midone-part="controls" class="${c.controls}">

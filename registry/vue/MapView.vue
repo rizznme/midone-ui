@@ -19,10 +19,11 @@ const classes = {
 
 // controls: the zoom and Show all buttons (true); a small map reads better without them.
 // detailed: every layer of the style (small streets, rails, buildings).
-const props = withDefaults(defineProps<{ center?: [number, number]; zoom?: number; markers?: MapMarker[]; styles?: { light: string; dark: string }; controls?: boolean; detailed?: boolean; class?: string }>(), { controls: true });
+// labels: the map's own place names (true); off, the markers carry the names.
+const props = withDefaults(defineProps<{ center?: [number, number]; zoom?: number; markers?: MapMarker[]; styles?: { light: string; dark: string }; controls?: boolean; detailed?: boolean; labels?: boolean; class?: string }>(), { controls: true, labels: true });
 const el = ref<HTMLDivElement>();
 let map: ReturnType<typeof createMap> | null = null;
-const options = () => ({ center: props.center, zoom: props.zoom, markers: props.markers, styles: props.styles, detailed: props.detailed });
+const options = () => ({ center: props.center, zoom: props.zoom, markers: props.markers, styles: props.styles, detailed: props.detailed, labels: props.labels });
 onMounted(() => (map = createMap(el.value!, options(), classes)));
 watch(() => JSON.stringify(props.markers ?? []), () => map?.update(options()));
 onBeforeUnmount(() => map?.destroy());

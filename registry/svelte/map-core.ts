@@ -17,6 +17,9 @@ export type MapOptions = {
   /** Every layer of the style: small streets, rails, buildings, every place name. Off by
    *  default: the map keeps water, the main roads and the city names, so its markers lead. */
   detailed?: boolean;
+  /** The map's own place names (true). Off, the markers carry the names, and none sits
+   *  under a marker. */
+  labels?: boolean;
 };
 export type MapClasses = { marker: string; dot: string; card: string; cardTitle: string; cardText: string };
 
@@ -70,10 +73,13 @@ export function createMap(container: HTMLElement, options: MapOptions, classes: 
   // The credits start open; folded to their (i) they don't cover a small map.
   map.once("load", () => container.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
   map.on("click", close);
-  // A plain map: hide the detail layers each time a style loads (dark mode loads another).
+  // A plain map: hide the detail layers, and the place names when asked, each time a style
+  // loads (dark mode loads another).
   map.on("styledata", () => {
-    if (current.detailed) return;
-    for (const layer of map.getStyle()?.layers ?? []) if (DETAIL.test(layer.id) && map.getLayoutProperty(layer.id, "visibility") !== "none") map.setLayoutProperty(layer.id, "visibility", "none");
+    for (const layer of map.getStyle()?.layers ?? []) {
+      const hide = (!current.detailed && DETAIL.test(layer.id)) || (current.labels === false && layer.type === "symbol");
+      if (hide && map.getLayoutProperty(layer.id, "visibility") !== "none") map.setLayoutProperty(layer.id, "visibility", "none");
+    }
   });
 
   // Dark mode lives on <html> (or a parent): the map follows it.
