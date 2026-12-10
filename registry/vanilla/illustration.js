@@ -47,5 +47,5 @@ export function initIllustration(root) {
   root.classList.add(...classes.tint[name].split(" "));
   if (!root.hasAttribute("role")) root.setAttribute("role", "img");
   if (!root.hasAttribute("aria-label")) root.setAttribute("aria-label", name);
-  root.innerHTML = `<svg viewBox="0 0 64 64" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class="${classes.svg}">${ILLUSTRATIONS[name]}</svg>`;
+  root.innerHTML = `<svg viewBox="0 0 64 64" fill="none" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class="${classes.svg}">${ILLUSTRATIONS[name]}</svg>`;
 }

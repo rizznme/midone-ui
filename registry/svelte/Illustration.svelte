@@ -46,5 +46,5 @@
 
 <!-- <Illustration name="burger" size="lg" /> -->
 <div data-midone="illustration" role="img" aria-label={label ?? name} class={cn(classes.root, classes.size[size], classes.tint[name], className)}>
-  <svg viewBox="0 0 64 64" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class={classes.svg}>{@html ILLUSTRATIONS[name]}</svg>
+  <svg viewBox="0 0 64 64" fill="none" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" class={classes.svg}>{@html ILLUSTRATIONS[name]}</svg>
 </div>

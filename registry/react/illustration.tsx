@@ -48,7 +48,7 @@ export function Illustration({ name, size = "md", label, className }: Illustrati
       <svg
         viewBox="0 0 64 64"
         fill="none"
-        strokeWidth="1"
+        strokeWidth="0.6"
         strokeLinejoin="round"
         strokeLinecap="round"
         aria-hidden="true"

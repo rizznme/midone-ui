@@ -1,4 +1,4 @@
-// Illustrations: sixteen dishes and drinks drawn on a 64 x 64 grid, each a fill in its own
+// Illustrations: sixteen dishes and drinks drawn on a 64 x 64 grid (fine lines, 0.6 wide), each a fill in its own
 // lively food color (the art-* tokens in theme.css) with a line a step darker, made to sit
 // on a tinted tile (the Illustration component's tint). One source for every stack: the
 // markup inside an <svg viewBox="0 0 64 64">. Class names are written out in full so
