@@ -35,6 +35,7 @@ import { DatePicker } from "../../registry/react/date-picker";
 import { Chart } from "../../registry/react/chart";
 import { MapView } from "../../registry/react/map";
 import { FileIcon } from "../../registry/react/file-icon";
+import { Illustration } from "../../registry/react/illustration";
 import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES } from "../../playground/components";
 
 const ORDERS = [
@@ -161,6 +162,13 @@ export const CARDS: Record<string, () => JSX.Element> = {
     <ScrollArea className="h-32 w-full max-w-60 rounded-box border border-border">
       <div className="flex flex-col">{ROWS.map((r) => <div key={r} className="border-b border-border px-3 py-1.5">{r}</div>)}</div>
     </ScrollArea>
+  ),
+  illustration: () => (
+    <div className="flex items-center gap-2">
+      <Illustration name="burger" />
+      <Illustration name="latte" />
+      <Illustration name="donut" />
+    </div>
   ),
   "file-icon": () => (
     <div className="flex items-end gap-4">
