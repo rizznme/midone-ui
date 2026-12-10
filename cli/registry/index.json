@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "components": [
     {
       "name": "chart",
@@ -29,6 +29,16 @@
         "vue": "<FileIcon name=\"report.pdf\" />   <FileIcon folder />   <FileIcon :src=\"photo.url\" size=\"lg\" />",
         "svelte": "<FileIcon name=\"report.pdf\" />   <FileIcon folder />   <FileIcon src={photo.url} size=\"lg\" />",
         "vanilla": "Copy from file-icon.html; files take data-name and initFileIcon(el)."
+      }
+    },
+    {
+      "name": "illustration",
+      "description": "a dish or drink drawn in the Midone style on a tinted tile, in place of a product photo: burger, latte, fries, pasta, donut, milkshake, sandwich, curry, wings, hotdog, cupcake, lemonade, coldbrew, noodles, salad, tea",
+      "usage": {
+        "react": "<Illustration name=\"burger\" />   <Illustration name=\"latte\" size=\"xl\" />",
+        "vue": "<Illustration name=\"burger\" />   <Illustration name=\"latte\" size=\"xl\" />",
+        "svelte": "<Illustration name=\"burger\" />   <Illustration name=\"latte\" size=\"xl\" />",
+        "vanilla": "Copy from illustration.html, set data-name, then initIllustration(el)."
       }
     },
     {

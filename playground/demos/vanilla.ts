@@ -30,8 +30,9 @@ import { classes as dp, initDatePicker } from "../../registry/vanilla/date-picke
 import { classes as ch, initChart } from "../../registry/vanilla/chart.js";
 import { classes as mp, initMap } from "../../registry/vanilla/map.js";
 import { classes as fi, initFileIcon } from "../../registry/vanilla/file-icon.js";
+import { classes as il, initIllustration } from "../../registry/vanilla/illustration.js";
 import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 const demos: Record<string, () => string> = {
@@ -225,6 +226,10 @@ const demos: Record<string, () => string> = {
     const list = groups.map((g) => `<div data-midone-part="group"><div class="${cm.groupLabel}">${g}</div>${COMMANDS.filter((c) => c.group === g).map(item).join("")}</div>`).join("");
     return `<div data-midone="command"><button data-midone-part="trigger" type="button" aria-label="Search" class="${cm.trigger}">${search}<span>⌘K</span></button><div data-midone-part="layer" class="${cm.layer}"><div data-midone-part="backdrop" class="${cm.backdrop}"></div><div data-midone-part="positioner" class="${cm.positioner}"><div data-midone-part="content" class="${cm.content}"><h2 data-midone-part="title" class="${cm.title}">Search</h2><div class="${cm.search}">${search}<input data-midone-part="input" type="text" placeholder="Search..." class="${cm.input}" /></div><div data-midone-part="list" class="${cm.list}">${list}<div data-midone-part="empty" class="${cm.empty}">Nothing found.</div></div></div></div></div></div>`;
   },
+  illustration: () => {
+    const tile = (name: string, size = "md") => `<div data-midone="illustration" data-name="${name}" class="${il.root} ${il.size[size as "md"]}"></div>`;
+    return `<div class="flex flex-col gap-6"><div class="flex flex-wrap gap-3">${DISHES.map((d) => tile(d)).join("")}</div><div class="flex items-end gap-4">${["sm", "md", "lg", "xl"].map((s) => tile("burger", s)).join("")}</div></div>`;
+  },
   "file-icon": () => {
     const file = (name: string, size = "md") => `<div data-midone="file-icon" data-name="${name}" data-size="${size}" class="${fi.root} ${fi.size[size as "md"]}"><div data-midone-part="sheet" class="${fi.sheet}"><svg viewBox="0 0 40 50" class="${fi.page}"><path class="${fi.pageBody}" stroke-width="1.5" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z"/><path class="${fi.pageFold}" stroke-width="1.5" stroke-linejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8"/></svg></div><span data-midone-part="tag"></span></div>`;
     const folder = (size = "md") => `<div data-midone="file-icon" class="${fi.root} ${fi.size[size as "md"]}"><svg viewBox="0 0 40 32" class="${fi.folder}"><path class="${fi.folderBack}" stroke-width="1.5" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/><path class="${fi.folderFront}" stroke-width="1.5" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/></svg></div>`;
@@ -236,6 +241,7 @@ const init: Record<string, (root: HTMLElement) => void> = {
   chart: (root) => root.querySelectorAll<HTMLElement>('[data-midone="chart"]').forEach((el) => initChart(el)),
   map: (root) => root.querySelectorAll<HTMLElement>('[data-midone="map"]').forEach((el) => initMap(el)),
   command: (root) => root.querySelectorAll<HTMLElement>('[data-midone="command"]').forEach((el) => initCommand(el, { portal: false })),
+  illustration: (root) => root.querySelectorAll<HTMLElement>('[data-midone="illustration"]').forEach((el) => initIllustration(el)),
   "file-icon": (root) => root.querySelectorAll<HTMLElement>('[data-midone="file-icon"][data-name]').forEach((el) => initFileIcon(el)),
   "date-picker": (root) => root.querySelectorAll<HTMLElement>('[data-midone="date-picker"]').forEach((el) => initDatePicker(el)),
   combobox: (root) => root.querySelectorAll<HTMLElement>('[data-midone="combobox"]').forEach((el) => initCombobox(el)),

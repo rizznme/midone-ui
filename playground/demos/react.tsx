@@ -32,8 +32,9 @@ import { DatePicker } from "../../registry/react/date-picker";
 import { Chart } from "../../registry/react/chart";
 import { MapView } from "../../registry/react/map";
 import { FileIcon } from "../../registry/react/file-icon";
+import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, label } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label } from "../components";
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -224,6 +225,19 @@ const demos: Record<string, () => JSX.Element> = {
   ),
   map: () => <MapView markers={STORES} />,
   command: () => <div><Command items={COMMANDS} portal={false} /></div>,
+  illustration: () => (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap gap-3">
+        {DISHES.map((d) => <Illustration key={d} name={d} />)}
+      </div>
+      <div className="flex items-end gap-4">
+        <Illustration name="burger" size="sm" />
+        <Illustration name="burger" />
+        <Illustration name="burger" size="lg" />
+        <Illustration name="burger" size="xl" />
+      </div>
+    </div>
+  ),
   "file-icon": () => (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end gap-5">

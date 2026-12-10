@@ -8,7 +8,9 @@
    Colors      bg-primary text-primary-foreground (also secondary, success, danger,
                pending, warning), bg-background (the page), bg-card, bg-popover,
                text-foreground, text-muted-foreground, bg-muted, bg-accent (hover),
-               border-border, border-input, ring-ring, bg-overlay.
+               border-border, border-input, ring-ring, bg-overlay. Illustrations: art-bun,
+               art-yellow, art-orange, art-brown, art-coffee, art-red, art-pink, art-green,
+               art-cream, art-blue (each with -line), art-ink.
    Corners     rounded-item (inside a popup), rounded-control (buttons, fields),
                rounded-box (cards, popups). All three follow --radius.
    Shadows     shadow-control, shadow-box, shadow-popup; shadow-raised and shadow-pressed
@@ -110,6 +112,59 @@
     letter-spacing: var(--tracking-wide);
     -webkit-font-smoothing: antialiased;
   }
+}
+
+/* Illustration colors: lively food hues of their own, apart from the UI's quiet status
+   colors, for the Illustration component. Each has a line a step darker in light mode (mixed with
+   a warm ink) and a step lighter in dark mode. */
+:root {
+  --art-bun: oklch(0.8 0.12 70);
+  --art-yellow: oklch(0.88 0.15 95);
+  --art-orange: oklch(0.74 0.16 55);
+  --art-brown: oklch(0.6 0.1 50);
+  --art-coffee: oklch(0.47 0.07 50);
+  --art-red: oklch(0.65 0.19 28);
+  --art-pink: oklch(0.83 0.1 5);
+  --art-green: oklch(0.76 0.16 138);
+  --art-cream: oklch(0.97 0.02 85);
+  --art-blue: oklch(0.85 0.07 230);
+  --art-ink: oklch(0.3 0.05 50);
+}
+.dark {
+  --art-bun: oklch(0.72 0.11 70);
+  --art-yellow: oklch(0.8 0.14 95);
+  --art-orange: oklch(0.68 0.15 55);
+  --art-brown: oklch(0.55 0.09 50);
+  --art-coffee: oklch(0.44 0.06 50);
+  --art-red: oklch(0.6 0.17 28);
+  --art-pink: oklch(0.74 0.1 5);
+  --art-green: oklch(0.68 0.14 138);
+  --art-cream: oklch(0.88 0.02 85);
+  --art-blue: oklch(0.72 0.07 230);
+  --art-ink: oklch(0.2 0.03 50);
+}
+@theme inline {
+  --color-art-bun: var(--art-bun);
+  --color-art-yellow: var(--art-yellow);
+  --color-art-orange: var(--art-orange);
+  --color-art-brown: var(--art-brown);
+  --color-art-coffee: var(--art-coffee);
+  --color-art-red: var(--art-red);
+  --color-art-pink: var(--art-pink);
+  --color-art-green: var(--art-green);
+  --color-art-cream: var(--art-cream);
+  --color-art-blue: var(--art-blue);
+  --color-art-ink: var(--art-ink);
+  --color-art-bun-line: color-mix(in oklab, var(--art-bun) 45%, var(--art-ink));
+  --color-art-yellow-line: color-mix(in oklab, var(--art-yellow) 45%, var(--art-ink));
+  --color-art-orange-line: color-mix(in oklab, var(--art-orange) 45%, var(--art-ink));
+  --color-art-brown-line: color-mix(in oklab, var(--art-brown) 45%, var(--art-ink));
+  --color-art-coffee-line: color-mix(in oklab, var(--art-coffee) 55%, var(--art-ink));
+  --color-art-red-line: color-mix(in oklab, var(--art-red) 50%, var(--art-ink));
+  --color-art-pink-line: color-mix(in oklab, var(--art-pink) 45%, var(--art-ink));
+  --color-art-green-line: color-mix(in oklab, var(--art-green) 45%, var(--art-ink));
+  --color-art-cream-line: color-mix(in oklab, var(--art-cream) 50%, var(--art-ink));
+  --color-art-blue-line: color-mix(in oklab, var(--art-blue) 45%, var(--art-ink));
 }
 
 /* A raised Box: cards stacked behind it, like a deck. Each card behind is the whole card

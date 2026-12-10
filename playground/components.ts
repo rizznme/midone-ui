@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "command"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "command"] as const;
 export const INPUT_SIZES = ["sm", "md", "lg", "xl"] as const;
 // The same buttons in every stack: each look in each color, then each size.
 export const BUTTON_LOOKS = ["filled", "outline", "flat", "text"] as const;
@@ -32,4 +32,6 @@ export const SALES = [{ label: "This year", data: [320, 410, 380, 520, 610, 580,
 export const BY_CHANNEL = [{ label: "Store", data: [120, 150, 140, 180, 210, 190, 230, 250] }, { label: "Marketplace", data: [80, 95, 110, 105, 140, 160, 150, 175] }];
 export const SHARE = { labels: ["Paid", "Waiting", "Refunded"], series: [{ label: "Orders", data: [62, 28, 10] }], colors: ["success" as const, "pending" as const, "danger" as const] };
 export const STORES = [{ lng: 106.8227, lat: -6.1944, title: "Jakarta store", description: "Open 9 to 21" }, { lng: 106.8456, lat: -6.2297, title: "Warehouse", description: "Ships by 15:00" }, { lng: 106.7942, lat: -6.2615, title: "Pickup point" }];
+// The illustrations shown in the demo, every one of them.
+export const DISHES = ["burger", "latte", "fries", "pasta", "donut", "milkshake", "sandwich", "curry", "wings", "hotdog", "cupcake", "lemonade", "coldbrew", "noodles", "salad", "tea"] as const;
 export const FILES = ["Q3 report.pdf", "Contract.docx", "Orders.xlsx", "Pitch.pptx", "Photos.zip", "notes.txt"];

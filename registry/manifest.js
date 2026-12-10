@@ -36,6 +36,16 @@ export const components = {
       vanilla: `Copy from file-icon.html; files take data-name and initFileIcon(el).`,
     },
   },
+  illustration: {
+    description: "a dish or drink drawn in the Midone style on a tinted tile, in place of a product photo: burger, latte, fries, pasta, donut, milkshake, sandwich, curry, wings, hotdog, cupcake, lemonade, coldbrew, noodles, salad, tea",
+    files: { react: ["illustration.tsx", "illustration-core.ts"], vue: ["Illustration.vue", "illustration-core.ts"], svelte: ["Illustration.svelte", "illustration-core.ts"], vanilla: ["illustration.js", "illustration-core.js", "illustration.html"] },
+    usage: {
+      react: `<Illustration name="burger" />   <Illustration name="latte" size="xl" />`,
+      vue: `<Illustration name="burger" />   <Illustration name="latte" size="xl" />`,
+      svelte: `<Illustration name="burger" />   <Illustration name="latte" size="xl" />`,
+      vanilla: `Copy from illustration.html, set data-name, then initIllustration(el).`,
+    },
+  },
   command: {
     description: "a search pill that opens a palette (also with ⌘K): type to find pages or actions in groups, pick with the arrow keys and Enter",
     files: { react: ["command.tsx", "command-core.ts"], vue: ["Command.vue", "command-core.ts"], svelte: ["Command.svelte", "command-core.ts"], vanilla: ["command.js", "command-core.js", "command.html"] },
