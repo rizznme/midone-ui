@@ -1,12 +1,17 @@
 // The look and colors Button, Badge and Alert share: four looks (how it is drawn) and
 // seven colors per look. Not a component itself (sync skips files starting with _).
 
+// A filled color's ::before. Light mode: an even 8% white over the color (14% on hover), so it
+// reads as one flat color next to an outline button. Dark mode: a sheen fading down the button.
+const SHEEN =
+  "before:from-white/8 before:to-white/8 hover:before:from-white/14 hover:before:to-white/14 dark:before:from-white/12 dark:before:to-transparent dark:hover:before:from-white/20 dark:hover:before:to-transparent";
+
 export const surface = () => ({
   // How it is drawn, whatever its color.
   look: {
-    // A solid color, lit along its top edge and shaded along its bottom one, a little
-    // off the page; pressed, it sinks. The sheen is the ::before, its color per variant.
-    filled: "shadow-raised before:inset-0 before:bg-linear-to-b before:to-transparent active:translate-y-px active:shadow-pressed active:before:opacity-0",
+    // A solid color with a fine rim drawn inside its box (so it is exactly as tall as an
+    // outline button), lit along its top edge; pressed, it sinks. The ::before tints it, per variant.
+    filled: "shadow-raised before:inset-0 before:bg-linear-to-b active:translate-y-px active:shadow-pressed active:before:opacity-0",
     outline: "shadow-control bg-card before:inset-0 before:border",
     // The same solid color, without the depth.
     flat: "shadow-none before:inset-0",
@@ -15,12 +20,12 @@ export const surface = () => ({
   // Its color, per look. Tints are the color at 10% (15% on hover) with a 30% edge.
   variant: {
     filled: {
-      primary: "bg-primary text-primary-foreground before:from-white/12 hover:before:from-white/20",
-      secondary: "bg-secondary text-secondary-foreground before:from-white/12 hover:before:from-white/20",
-      success: "bg-success text-success-foreground before:from-white/12 hover:before:from-white/20",
-      danger: "bg-danger text-danger-foreground before:from-white/12 hover:before:from-white/20",
-      pending: "bg-pending text-pending-foreground before:from-white/12 hover:before:from-white/20",
-      warning: "bg-warning text-warning-foreground before:from-white/12 hover:before:from-white/20",
+      primary: `bg-primary text-primary-foreground ${SHEEN}`,
+      secondary: `bg-secondary text-secondary-foreground ${SHEEN}`,
+      success: `bg-success text-success-foreground ${SHEEN}`,
+      danger: `bg-danger text-danger-foreground ${SHEEN}`,
+      pending: `bg-pending text-pending-foreground ${SHEEN}`,
+      warning: `bg-warning text-warning-foreground ${SHEEN}`,
       ghost: "bg-card text-foreground before:from-transparent hover:before:bg-accent",
     },
     outline: {

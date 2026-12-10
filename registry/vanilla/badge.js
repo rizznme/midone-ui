@@ -5,19 +5,19 @@
 const classes = {
   base: "relative isolate inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-item px-2 py-0.5 text-xs font-medium [&_svg]:size-3.5 [&_svg]:shrink-0 before:absolute before:-z-1 before:rounded-[inherit]",
   look: {
-    filled: "shadow-raised before:inset-0 before:bg-linear-to-b before:to-transparent",
+    filled: "shadow-raised before:inset-0 before:bg-linear-to-b",
     outline: "shadow-control bg-card before:inset-0 before:border",
     flat: "shadow-none before:inset-0",
     text: "shadow-none bg-transparent before:hidden",
   },
   variant: {
     filled: {
-      primary: "bg-primary text-primary-foreground before:from-white/12",
-      secondary: "bg-secondary text-secondary-foreground before:from-white/12",
-      success: "bg-success text-success-foreground before:from-white/12",
-      danger: "bg-danger text-danger-foreground before:from-white/12",
-      pending: "bg-pending text-pending-foreground before:from-white/12",
-      warning: "bg-warning text-warning-foreground before:from-white/12",
+      primary: "bg-primary text-primary-foreground before:from-white/8 before:to-white/8 dark:before:from-white/12 dark:before:to-transparent",
+      secondary: "bg-secondary text-secondary-foreground before:from-white/8 before:to-white/8 dark:before:from-white/12 dark:before:to-transparent",
+      success: "bg-success text-success-foreground before:from-white/8 before:to-white/8 dark:before:from-white/12 dark:before:to-transparent",
+      danger: "bg-danger text-danger-foreground before:from-white/8 before:to-white/8 dark:before:from-white/12 dark:before:to-transparent",
+      pending: "bg-pending text-pending-foreground before:from-white/8 before:to-white/8 dark:before:from-white/12 dark:before:to-transparent",
+      warning: "bg-warning text-warning-foreground before:from-white/8 before:to-white/8 dark:before:from-white/12 dark:before:to-transparent",
       ghost: "bg-card text-foreground before:from-transparent",
     },
     outline: {

@@ -12,19 +12,19 @@
       xl: "h-12 px-5.5 text-lg",
     },
     look: {
-      filled: "shadow-raised before:inset-0 before:bg-linear-to-b before:to-transparent active:translate-y-px active:shadow-pressed active:before:opacity-0",
+      filled: "shadow-raised before:inset-0 before:bg-linear-to-b active:translate-y-px active:shadow-pressed active:before:opacity-0",
       outline: "shadow-control bg-card before:inset-0 before:border",
       flat: "shadow-none before:inset-0",
       text: "shadow-none bg-transparent before:hidden hover:bg-accent",
     },
     variant: {
       filled: {
-        primary: "bg-primary text-primary-foreground before:from-white/12 hover:before:from-white/20",
-        secondary: "bg-secondary text-secondary-foreground before:from-white/12 hover:before:from-white/20",
-        success: "bg-success text-success-foreground before:from-white/12 hover:before:from-white/20",
-        danger: "bg-danger text-danger-foreground before:from-white/12 hover:before:from-white/20",
-        pending: "bg-pending text-pending-foreground before:from-white/12 hover:before:from-white/20",
-        warning: "bg-warning text-warning-foreground before:from-white/12 hover:before:from-white/20",
+        primary: "bg-primary text-primary-foreground before:from-white/8 before:to-white/8 hover:before:from-white/14 hover:before:to-white/14 dark:before:from-white/12 dark:before:to-transparent dark:hover:before:from-white/20 dark:hover:before:to-transparent",
+        secondary: "bg-secondary text-secondary-foreground before:from-white/8 before:to-white/8 hover:before:from-white/14 hover:before:to-white/14 dark:before:from-white/12 dark:before:to-transparent dark:hover:before:from-white/20 dark:hover:before:to-transparent",
+        success: "bg-success text-success-foreground before:from-white/8 before:to-white/8 hover:before:from-white/14 hover:before:to-white/14 dark:before:from-white/12 dark:before:to-transparent dark:hover:before:from-white/20 dark:hover:before:to-transparent",
+        danger: "bg-danger text-danger-foreground before:from-white/8 before:to-white/8 hover:before:from-white/14 hover:before:to-white/14 dark:before:from-white/12 dark:before:to-transparent dark:hover:before:from-white/20 dark:hover:before:to-transparent",
+        pending: "bg-pending text-pending-foreground before:from-white/8 before:to-white/8 hover:before:from-white/14 hover:before:to-white/14 dark:before:from-white/12 dark:before:to-transparent dark:hover:before:from-white/20 dark:hover:before:to-transparent",
+        warning: "bg-warning text-warning-foreground before:from-white/8 before:to-white/8 hover:before:from-white/14 hover:before:to-white/14 dark:before:from-white/12 dark:before:to-transparent dark:hover:before:from-white/20 dark:hover:before:to-transparent",
         ghost: "bg-card text-foreground before:from-transparent hover:before:bg-accent",
       },
       outline: {

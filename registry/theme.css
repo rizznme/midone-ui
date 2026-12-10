@@ -34,9 +34,10 @@
   --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-box: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 4px 12px -2px rgb(0 0 0 / 0.05);
   --shadow-popup: 0 4px 8px -4px rgb(0 0 0 / 0.06), 0 16px 32px -8px rgb(0 0 0 / 0.16);
-  /* A filled button: light on the top edge, shade on the bottom one, a darker rim; and pressed. */
-  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.14);
-  --shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.22), 0 0 0 1px rgb(0 0 0 / 0.1);
+  /* A filled button: light on the top edge, a darker rim inside the box (outside it, the button
+     would look 2px bigger than an outline one); and pressed. Dark mode has its own, below. */
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.22), inset 0 0 0 1px rgb(0 0 0 / 0.16);
 
   --color-primary: var(--color-blue-900);
   --color-primary-foreground: var(--color-blue-50);
@@ -71,6 +72,9 @@
 }
 
 .dark {
+  /* Raised with a shade along the bottom too; its outer rim vanishes on the dark page. */
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.14);
+  --shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.22), 0 0 0 1px rgb(0 0 0 / 0.1);
   --color-primary: #4874f6;
   --color-secondary: #acb7c9;
   --color-secondary-foreground: var(--color-slate-900);
