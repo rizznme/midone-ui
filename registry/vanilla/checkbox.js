@@ -38,7 +38,8 @@ const MINUS = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill=
 let count = 0;
 const flag = (el, name) => el.hasAttribute(name);
 
-/** Starts the checkbox in `root` (a <label data-midone="checkbox">). Returns a function that stops it. */
+/** Starts the checkbox in `root` (a <label data-midone="checkbox">). Returns a function that stops it;
+ *  its setChecked(true | false | "indeterminate") ticks it from code (a "select all", say). */
 export function initCheckbox(root, { onCheckedChange } = {}) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
   const input = part("input");
@@ -68,7 +69,15 @@ export function initCheckbox(root, { onCheckedChange } = {}) {
   render();
   service.subscribe(render);
   service.start();
-  return () => service.stop();
+  const stop = () => service.stop();
+  // Straight to the machine, the form's input set by hand: api.setChecked() sends a change
+  // through the input, which comes back as a click and undoes "indeterminate".
+  stop.setChecked = (value) => {
+    if (checkbox.connect(service.service, normalizeProps).checkedState === value) return;
+    service.send({ type: "CHECKED.SET", checked: value, isTrusted: true });
+    input.checked = value === true;
+  };
+  return stop;
 }
 
 /** Starts the radio group in `root` (a <div data-midone="radio-group">). Returns a function that stops it. */

@@ -46,8 +46,9 @@ function start(root, machine, connect, props, marker) {
     spreadProps(part("trigger"), api.getTriggerProps());
     spreadProps(part("positioner"), api.getPositionerProps());
     spreadProps(content, api.getContentProps());
-    spreadProps(part("arrow"), api.getArrowProps());
-    spreadProps(part("arrow-tip"), api.getArrowTipProps());
+    // The arrow is optional: a popover without one (a menu-like panel) leaves it out.
+    if (part("arrow")) spreadProps(part("arrow"), api.getArrowProps());
+    if (part("arrow-tip")) spreadProps(part("arrow-tip"), api.getArrowTipProps());
     if (part("title")) spreadProps(part("title"), api.getTitleProps());
     if (part("description")) spreadProps(part("description"), api.getDescriptionProps());
   };

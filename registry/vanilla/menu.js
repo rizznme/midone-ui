@@ -30,7 +30,8 @@ export { classes };
 
 let count = 0;
 
-/** Starts the menu in `root` (a <div data-midone="menu">). Returns a function that stops it. */
+/** Starts the menu in `root` (a <div data-midone="menu">). Returns a function that stops it;
+ *  its setChecked(values) sets which checkbox items are ticked from code (a "clear filters"). */
 export function initMenu(root, { onSelect, onCheckedChange } = {}) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
   const service = new VanillaMachine(zag.machine, {
@@ -66,5 +67,10 @@ export function initMenu(root, { onSelect, onCheckedChange } = {}) {
   render();
   service.subscribe(render);
   service.start();
-  return () => service.stop();
+  const stop = () => service.stop();
+  stop.setChecked = (values) => {
+    ticked = [...values];
+    render();
+  };
+  return stop;
 }
