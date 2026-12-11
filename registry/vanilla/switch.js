@@ -24,7 +24,9 @@ const classes = {
 
 let count = 0;
 
-/** Starts the switch in `root` (a <label data-midone="switch">). Returns a function that stops it. */
+/** Starts the switch in `root` (a <label data-midone="switch">). Returns a function that stops it;
+ *  its setChecked(true | false) turns it from code (several at once, say), and
+ *  setDisabled(true | false) rests it or wakes it. */
 export function initSwitch(root, { onCheckedChange } = {}) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
   const input = part("input");
@@ -48,5 +50,13 @@ export function initSwitch(root, { onCheckedChange } = {}) {
   render();
   service.subscribe(render);
   service.start();
-  return () => service.stop();
+  // Straight to the machine, the form's input set by hand, as the checkbox does.
+  const stop = () => service.stop();
+  stop.setChecked = (value) => {
+    if (zag.connect(service.service, normalizeProps).checked === value) return;
+    service.send({ type: "CHECKED.SET", checked: value, isTrusted: true });
+    input.checked = value;
+  };
+  stop.setDisabled = (value) => service.updateProps({ disabled: value });
+  return stop;
 }
