@@ -8,7 +8,7 @@
     },
     {
       "path": "Box.vue",
-      "content": "<script setup lang=\"ts\">\nimport { cn } from \"./cn\";\n\n// @midone-classes box (written by npm run sync from spec/box.js: change them there)\nconst classes = {\n  base: \"relative rounded-box border border-border bg-card bg-linear-to-b from-transparent to-accent shadow-box p-5 outline-none\",\n  raised: {\n    none: \"\",\n    single: \"mb-2.5 box-stack\",\n    double: \"mb-[18px] box-stack-2\",\n  },\n} as const;\n// @end\n\nconst props = withDefaults(defineProps<{ raised?: keyof typeof classes.raised; class?: string }>(), { raised: \"none\" });\n</script>\n\n<!-- <Box raised=\"double\">...</Box> -->\n<template>\n  <div data-midone=\"box\" :class=\"cn(classes.base, classes.raised[props.raised], props.class)\"><slot /></div>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport { cn } from \"./cn\";\n\n// @midone-classes box (written by npm run sync from spec/box.js: change them there)\nconst classes = {\n  base: \"relative rounded-box border border-border bg-card bg-linear-to-b from-transparent to-accent shadow-box p-5 outline-none\",\n  raised: {\n    none: \"\",\n    single: \"mb-2.5 box-stack\",\n    double: \"mb-5 box-stack-2\",\n  },\n} as const;\n// @end\n\nconst props = withDefaults(defineProps<{ raised?: keyof typeof classes.raised; class?: string }>(), { raised: \"none\" });\n</script>\n\n<!-- <Box raised=\"double\">...</Box> -->\n<template>\n  <div data-midone=\"box\" :class=\"cn(classes.base, classes.raised[props.raised], props.class)\"><slot /></div>\n</template>\n"
     }
   ],
   "dependencies": {

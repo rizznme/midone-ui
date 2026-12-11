@@ -9,7 +9,7 @@ export const classes = {
   raised: {
     none: "",
     single: "mb-2.5 box-stack",
-    double: "mb-[18px] box-stack-2",
+    double: "mb-5 box-stack-2",
   },
 };
 

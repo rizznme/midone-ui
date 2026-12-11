@@ -175,6 +175,18 @@
    shape (round corners all round), narrower and a shade dimmer, cut so only the part
    below the Box shows; that part is darker at the top, where the Box's shadow falls.
    box-stack is one card behind, box-stack-2 two. */
+/* The cards behind: in light both the same, halfway from the card to the page, so the
+   shadow each casts on the next reads the same; in dark a shade lighter each. */
+:root {
+  --box-stack-1: color-mix(in oklab, var(--color-card) 50%, var(--color-background));
+  --box-stack-2: var(--box-stack-1);
+  --box-stack-shade: color-mix(in oklab, var(--color-foreground) 4%, transparent);
+}
+.dark {
+  --box-stack-1: color-mix(in oklab, var(--color-card) 97%, var(--color-foreground));
+  --box-stack-2: color-mix(in oklab, var(--color-card) 95%, var(--color-foreground));
+  --box-stack-shade: color-mix(in oklab, var(--color-foreground) 7%, transparent);
+}
 @utility box-stack {
   isolation: isolate;
   &::before {
@@ -187,9 +199,11 @@
     border: 1px solid var(--color-border);
     border-radius: inherit;
     background:
-      linear-gradient(color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent) bottom / 100% 10px no-repeat,
-      color-mix(in oklab, var(--color-card) 97%, var(--color-foreground));
-    box-shadow: var(--shadow-box);
+      linear-gradient(var(--box-stack-shade), transparent) bottom / 100% 10px no-repeat,
+      var(--box-stack-1);
+    /* No shadow of its own: what would fall on the card behind makes the two strips
+       differ. Both carry the same shade at the top instead. */
+    box-shadow: none;
     clip-path: inset(calc(100% - 10px) -24px -24px -24px);
   }
 }
@@ -198,15 +212,17 @@
   &::after {
     content: "";
     position: absolute;
-    inset: 24px 24px -19px;
+    /* The same 10px strip as the card in front, so both show the same curve; a shade
+       dimmer again, and a lighter shadow, so the deck ends softly. */
+    inset: 24px 24px -21px;
     z-index: -2;
     pointer-events: none;
     border: 1px solid var(--color-border);
     border-radius: inherit;
     background:
-      linear-gradient(color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent) bottom / 100% 8px no-repeat,
-      color-mix(in oklab, var(--color-card) 93%, var(--color-foreground));
-    box-shadow: var(--shadow-box);
-    clip-path: inset(calc(100% - 8px) -24px -24px -24px);
+      linear-gradient(var(--box-stack-shade), transparent) bottom / 100% 10px no-repeat,
+      var(--box-stack-2);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+    clip-path: inset(calc(100% - 10px) -24px -24px -24px);
   }
 }
