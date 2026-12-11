@@ -12,8 +12,8 @@
     }
   ],
   "dependencies": {
-    "@zag-js/popover": "^1.49.1",
-    "@zag-js/tooltip": "^1.49.1",
-    "@zag-js/vanilla": "1.49.1"
+    "@zag-js/popover": "^1.49.2",
+    "@zag-js/tooltip": "^1.49.2",
+    "@zag-js/vanilla": "^1.49.2"
   }
 }

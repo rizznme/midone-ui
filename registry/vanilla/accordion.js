@@ -29,7 +29,8 @@ export { classes };
 
 let count = 0;
 
-/** Starts the accordion in `root` (a <div data-midone="accordion">). Returns a function that stops it. */
+/** Starts the accordion in `root` (a <div data-midone="accordion">). Returns a function that stops it;
+ *  its setValue(values) opens those items, and only those, from code (a search result, say). */
 export function initAccordion(root, { onValueChange } = {}) {
   const items = [...root.querySelectorAll(':scope > [data-midone-part="item"]')].map((el) => ({
     el,
@@ -56,5 +57,7 @@ export function initAccordion(root, { onValueChange } = {}) {
   render();
   service.subscribe(render);
   service.start();
-  return () => service.stop();
+  const stop = () => service.stop();
+  stop.setValue = (values) => zag.connect(service.service, normalizeProps).setValue(values);
+  return stop;
 }

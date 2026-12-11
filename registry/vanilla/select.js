@@ -36,7 +36,8 @@ export { classes };
 
 let count = 0;
 
-/** Starts the select in `root` (a <div data-midone="select">). Returns a function that stops it. */
+/** Starts the select in `root` (a <div data-midone="select">). Returns a function that stops it;
+ *  its setValue(value) picks that item from code (undoing an edit, say). */
 export function initSelect(root, { onValueChange } = {}) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
   const nodes = [...root.querySelectorAll('[data-midone-part="item"]')];
@@ -81,5 +82,7 @@ export function initSelect(root, { onValueChange } = {}) {
   render();
   service.subscribe(render);
   service.start();
-  return () => service.stop();
+  const stop = () => service.stop();
+  stop.setValue = (value) => zag.connect(service.service, normalizeProps).setValue(value == null ? [] : [value]);
+  return stop;
 }

@@ -16,7 +16,7 @@
     }
   ],
   "dependencies": {
-    "@zag-js/dialog": "1.49.1",
-    "@zag-js/vanilla": "1.49.1"
+    "@zag-js/dialog": "^1.49.2",
+    "@zag-js/vanilla": "^1.49.2"
   }
 }

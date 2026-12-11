@@ -19,8 +19,10 @@ const classes = {
 export function ScrollArea({ children, className, style, onScroll, viewportRef }: { children: ReactNode; className?: string; style?: CSSProperties; onScroll?: (event: UIEvent<HTMLDivElement>) => void; viewportRef?: Ref<HTMLDivElement> }) {
   const service = useMachine(zag.machine, { id: useId() });
   const api = zag.connect(service, normalizeProps);
+  const rootProps = api.getRootProps();
   return (
-    <div {...api.getRootProps()} data-midone="scroll-area" className={cn(classes.root, className)} style={style}>
+    // The root's own style carries the thumb's size (--thumb-height...); a style passed in adds to it.
+    <div {...rootProps} data-midone="scroll-area" className={cn(classes.root, className)} style={{ ...(rootProps.style as CSSProperties | undefined), ...style }}>
       <div {...api.getViewportProps()} ref={viewportRef} className={classes.viewport} onScroll={onScroll}>
         <div {...api.getContentProps()} className={classes.content}>{children}</div>
       </div>

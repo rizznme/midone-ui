@@ -80,7 +80,8 @@ export function initCheckbox(root, { onCheckedChange } = {}) {
   return stop;
 }
 
-/** Starts the radio group in `root` (a <div data-midone="radio-group">). Returns a function that stops it. */
+/** Starts the radio group in `root` (a <div data-midone="radio-group">). Returns a function that stops it;
+ *  its setValue(value) picks that item from code. */
 export function initRadioGroup(root, { onValueChange } = {}) {
   const items = [...root.querySelectorAll('[data-midone-part="item"]')].map((el) => {
     const input = el.querySelector('[data-midone-part="input"]');
@@ -111,5 +112,7 @@ export function initRadioGroup(root, { onValueChange } = {}) {
   render();
   service.subscribe(render);
   service.start();
-  return () => service.stop();
+  const stop = () => service.stop();
+  stop.setValue = (value) => radio.connect(service.service, normalizeProps).setValue(value);
+  return stop;
 }

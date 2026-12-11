@@ -16,8 +16,8 @@
     }
   ],
   "dependencies": {
-    "@zag-js/dialog": "1.49.1",
-    "@zag-js/react": "1.49.1",
+    "@zag-js/dialog": "^1.49.2",
+    "@zag-js/react": "^1.49.2",
     "react-dom": "^19.2.0",
     "tailwind-merge": "^3.7.3"
   }

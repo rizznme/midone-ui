@@ -20,8 +20,8 @@
     }
   ],
   "dependencies": {
-    "@zag-js/toast": "^1.49.1",
-    "@zag-js/vue": "1.49.1",
+    "@zag-js/toast": "^1.49.2",
+    "@zag-js/vue": "^1.49.2",
     "tailwind-merge": "^3.7.3"
   }
 }

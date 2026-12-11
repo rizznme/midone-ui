@@ -12,8 +12,8 @@
     }
   ],
   "dependencies": {
-    "@zag-js/react": "1.49.1",
-    "@zag-js/tooltip": "^1.49.1",
+    "@zag-js/react": "^1.49.2",
+    "@zag-js/tooltip": "^1.49.2",
     "tailwind-merge": "^3.7.3"
   }
 }

@@ -12,7 +12,7 @@
     }
   ],
   "dependencies": {
-    "@zag-js/avatar": "^1.49.1",
-    "@zag-js/vanilla": "1.49.1"
+    "@zag-js/avatar": "^1.49.2",
+    "@zag-js/vanilla": "^1.49.2"
   }
 }
