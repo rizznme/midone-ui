@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import * as zag from "@zag-js/scroll-area";
 import { normalizeProps, useMachine } from "@zag-js/vue";
-import { computed, useId } from "vue";
+import { computed, ref, useId } from "vue";
 import { cn } from "./cn";
 
 // @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)
@@ -16,15 +16,19 @@ const classes = {
 // @end
 
 const props = defineProps<{ class?: string }>();
+const emit = defineEmits<{ scroll: [event: Event] }>();
+/** The element that scrolls, for code that reads or sets its scroll position. */
+const viewport = ref<HTMLElement>();
+defineExpose({ viewport });
 const id = useId()!;
 const service = useMachine(zag.machine, { id });
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 
-<!-- <ScrollArea class="h-72">...</ScrollArea> -->
+<!-- <ScrollArea class="h-72" @scroll="onScroll">...</ScrollArea>; ref.viewport is the element that scrolls -->
 <template>
   <div v-bind="api.getRootProps()" data-midone="scroll-area" :class="cn(classes.root, props.class)">
-    <div v-bind="api.getViewportProps()" :class="classes.viewport">
+    <div ref="viewport" v-bind="api.getViewportProps()" :class="classes.viewport" @scroll.passive="emit('scroll', $event)">
       <div v-bind="api.getContentProps()" :class="classes.content"><slot /></div>
     </div>
     <div v-bind="api.getScrollbarProps({ orientation: 'vertical' })" :class="classes.scrollbar"><div v-bind="api.getThumbProps({ orientation: 'vertical' })" :class="classes.thumb" /></div>

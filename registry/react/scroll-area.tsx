@@ -1,6 +1,6 @@
 import * as zag from "@zag-js/scroll-area";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useId, type ReactNode } from "react";
+import { useId, type ReactNode, type CSSProperties, type Ref, type UIEvent } from "react";
 import { cn } from "./cn";
 
 // @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)
@@ -15,12 +15,13 @@ const classes = {
 // @end
 
 /** <ScrollArea className="h-72">{longList}</ScrollArea> */
-export function ScrollArea({ children, className }: { children: ReactNode; className?: string }) {
+/** <ScrollArea className="h-72" onScroll={...} viewportRef={ref}>...</ScrollArea>; viewportRef is the element that scrolls. */
+export function ScrollArea({ children, className, style, onScroll, viewportRef }: { children: ReactNode; className?: string; style?: CSSProperties; onScroll?: (event: UIEvent<HTMLDivElement>) => void; viewportRef?: Ref<HTMLDivElement> }) {
   const service = useMachine(zag.machine, { id: useId() });
   const api = zag.connect(service, normalizeProps);
   return (
-    <div {...api.getRootProps()} data-midone="scroll-area" className={cn(classes.root, className)}>
-      <div {...api.getViewportProps()} className={classes.viewport}>
+    <div {...api.getRootProps()} data-midone="scroll-area" className={cn(classes.root, className)} style={style}>
+      <div {...api.getViewportProps()} ref={viewportRef} className={classes.viewport} onScroll={onScroll}>
         <div {...api.getContentProps()} className={classes.content}>{children}</div>
       </div>
       <div {...api.getScrollbarProps({ orientation: "vertical" })} className={classes.scrollbar}><div {...api.getThumbProps({ orientation: "vertical" })} className={classes.thumb} /></div>

@@ -15,15 +15,16 @@
   } as const;
   // @end
 
-  let { children, class: className = "" }: { children: Snippet; class?: string } = $props();
+  // viewport (bind:viewport) is the element that scrolls; onscroll hears it scroll.
+  let { children, class: className = "", style, onscroll, viewport = $bindable() }: { children: Snippet; class?: string; style?: string; onscroll?: (event: Event) => void; viewport?: HTMLElement } = $props();
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({ id }));
   const api = $derived(zag.connect(service, normalizeProps));
 </script>
 
 <!-- <ScrollArea class="h-72">...</ScrollArea> -->
-<div {...api.getRootProps()} data-midone="scroll-area" class={cn(classes.root, className)}>
-  <div {...api.getViewportProps()} class={classes.viewport}>
+<div {...api.getRootProps()} data-midone="scroll-area" class={cn(classes.root, className)} {style}>
+  <div {...api.getViewportProps()} bind:this={viewport} class={classes.viewport} {onscroll}>
     <div {...api.getContentProps()} class={classes.content}>{@render children()}</div>
   </div>
   <div {...api.getScrollbarProps({ orientation: "vertical" })} class={classes.scrollbar}><div {...api.getThumbProps({ orientation: "vertical" })} class={classes.thumb}></div></div>
