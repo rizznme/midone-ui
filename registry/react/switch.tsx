@@ -24,11 +24,13 @@ export type SwitchProps = {
   disabled?: boolean;
   name?: string;
   onCheckedChange?: (checked: boolean) => void;
+  /** Its name for screen readers when there is no label, as Vue passes it on to the root. */
+  "aria-label"?: string;
   className?: string;
 };
 
 /** <Switch label="Autopilot" defaultChecked onCheckedChange={(on) => save(on)} /> */
-export function Switch({ label, size = "md", checked, defaultChecked, disabled, name, onCheckedChange, className }: SwitchProps) {
+export function Switch({ label, size = "md", checked, defaultChecked, disabled, name, onCheckedChange, "aria-label": ariaLabel, className }: SwitchProps) {
   const service = useMachine(zag.machine, {
     id: useId(),
     checked,
@@ -39,7 +41,7 @@ export function Switch({ label, size = "md", checked, defaultChecked, disabled, 
   });
   const api = zag.connect(service, normalizeProps);
   return (
-    <label {...api.getRootProps()} data-midone="switch" className={cn(classes.root, className)}>
+    <label {...api.getRootProps()} data-midone="switch" aria-label={ariaLabel} className={cn(classes.root, className)}>
       <input {...api.getHiddenInputProps()} />
       <span {...api.getControlProps()} className={cn(classes.control, classes.size[size])}>
         <span {...api.getThumbProps()} className={classes.thumb} />

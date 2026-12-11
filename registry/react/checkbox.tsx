@@ -30,11 +30,13 @@ export type CheckboxProps = {
   name?: string;
   value?: string;
   onCheckedChange?: (checked: boolean | "indeterminate") => void;
+  /** Its name for screen readers when there is no label, as Vue passes it on to the root. */
+  "aria-label"?: string;
   className?: string;
 };
 
 /** <Checkbox label="Accept the terms" onCheckedChange={(checked) => ...} /> */
-export function Checkbox({ label, checked, defaultChecked, disabled, name, value, onCheckedChange, className }: CheckboxProps) {
+export function Checkbox({ label, checked, defaultChecked, disabled, name, value, onCheckedChange, "aria-label": ariaLabel, className }: CheckboxProps) {
   const service = useMachine(zag.machine, {
     id: useId(),
     checked,
@@ -46,7 +48,7 @@ export function Checkbox({ label, checked, defaultChecked, disabled, name, value
   });
   const api = zag.connect(service, normalizeProps);
   return (
-    <label {...api.getRootProps()} data-midone="checkbox" className={cn(classes.checkbox.root, className)}>
+    <label {...api.getRootProps()} data-midone="checkbox" aria-label={ariaLabel} className={cn(classes.checkbox.root, className)}>
       <input {...api.getHiddenInputProps()} />
       <span {...api.getControlProps()} className={classes.checkbox.control}>
         <span {...api.getIndicatorProps()} className={classes.checkbox.indicator}>
