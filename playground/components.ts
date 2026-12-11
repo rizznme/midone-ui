@@ -11,15 +11,16 @@ export const SIZES_T = [{ value: "s", label: "Small" }, { value: "m", label: "Me
 export const TABS = [{ value: "overview", label: "Overview", text: "Sales are up 12% on last month." }, { value: "orders", label: "Orders", text: "1,304 orders, 8 waiting." }, { value: "settings", label: "Settings", text: "Store name, address and payments." }, { value: "archive", label: "Archive", text: "Old orders.", disabled: true }];
 export const MENU = [{ value: "edit", label: "Edit", shortcut: "⌘E" }, { value: "duplicate", label: "Duplicate", shortcut: "⌘D" }, { value: "archive", label: "Archive", disabled: true }, { type: "separator" as const }, { value: "delete", label: "Delete" }, { type: "separator" as const }, { value: "archived", label: "Show archived", type: "checkbox" as const }, { value: "drafts", label: "Show drafts", type: "checkbox" as const }];
 export const CRUMBS = [{ label: "Store", href: "#store" }, { label: "Products", href: "#products" }, { label: "Inventory" }];
+export const PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1e3a8a"/><circle cx="20" cy="16" r="7" fill="#bfdbfe"/><rect x="8" y="26" width="24" height="14" rx="7" fill="#bfdbfe"/></svg>');
 export const COMMANDS = [
-  { value: "/orders", label: "Orders", group: "Pages", hint: "/orders" },
-  { value: "/products", label: "Products", group: "Pages", hint: "/products", keywords: ["catalog"] },
+  { value: "/orders", label: "Orders", group: "Pages", description: "Every order today", hint: "/orders" },
+  { value: "/products", label: "Products", group: "Pages", description: "The catalog", hint: "/products", keywords: ["catalog"] },
   { value: "/customers", label: "Customers", group: "Pages", hint: "/customers", disabled: true },
+  { value: "rina", label: "Rina Putri", group: "People", description: "Manager", image: PHOTO },
   { value: "new-product", label: "Add a product", group: "Actions" },
   { value: "export", label: "Export orders", group: "Actions", hint: "CSV" },
 ];
 export const LONG_CRUMBS = [{ label: "Store", href: "#store" }, { label: "Products", href: "#products" }, { label: "Shoes", href: "#shoes" }, { label: "Running", href: "#running" }, { label: "Inventory" }];
-export const PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1e3a8a"/><circle cx="20" cy="16" r="7" fill="#bfdbfe"/><rect x="8" y="26" width="24" height="14" rx="7" fill="#bfdbfe"/></svg>');
 export const COLUMNS = [{ key: "id", label: "Order" }, { key: "buyer", label: "Buyer" }, { key: "status", label: "Status" }, { key: "total", label: "Total", align: "end" as const }];
 export const ORDERS = [{ id: "#1304", buyer: "Marcus Hale", status: "Waiting", total: "$73.90" }, { id: "#1303", buyer: "Rina Putri", status: "Paid", total: "$48.90" }, { id: "#1302", buyer: "Sarah Lee", status: "Shipped", total: "$120.00" }];
 export const FAQ = [{ value: "shipping", title: "How long does shipping take?", text: "Two to four days in Java, a week elsewhere." }, { value: "returns", title: "Can I return an order?", text: "Within 14 days, unworn and with its tags." }, { value: "gift", title: "Can I send it as a gift?", text: "Yes, add a note at checkout.", disabled: true }];

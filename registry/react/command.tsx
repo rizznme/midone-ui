@@ -1,31 +1,43 @@
 import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "./cn";
-import { commandGroups, commandMatches, commandStep, type CommandItem } from "./command-core";
+import { commandGroups, commandStep, commandView, type CommandItem } from "./command-core";
 
 // @midone-classes command (written by npm run sync from spec/command.js: change them there)
 const classes = {
   trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
   layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
-  positioner: "fixed inset-0 z-70 flex items-start justify-center px-4 pt-[12vh]",
-  content: "w-full max-w-lg overflow-hidden rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  positioner: "fixed inset-0 z-70 flex items-start justify-center px-4 pt-[10vh]",
+  content: "w-full max-w-2xl overflow-hidden rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   title: "sr-only",
-  search: "flex items-center gap-2.5 border-b border-border px-4 text-muted-foreground [&>svg]:size-4 [&>svg]:shrink-0",
-  input: "h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground",
-  list: "max-h-80 scroll-py-1.5 overflow-y-auto p-1.5",
-  groupLabel: "px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground",
-  item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  hint: "ms-auto truncate ps-4 text-xs text-muted-foreground",
-  empty: "px-2.5 py-8 text-center text-muted-foreground",
+  search: "flex items-center gap-3 px-5 text-muted-foreground [&>svg]:size-[1.125rem] [&>svg]:shrink-0",
+  input: "h-14 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground",
+  close: "flex h-6 shrink-0 cursor-pointer items-center rounded-md border border-border px-1.5 text-xs text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring",
+  filters: "flex flex-wrap gap-2 border-t border-dashed border-border px-5 py-3.5",
+  filter: "flex h-8 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-selected:border-primary/30 data-selected:bg-primary/8 data-selected:text-primary [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:stroke-[1.5]",
+  list: "max-h-[min(60vh,34rem)] scroll-py-2 overflow-y-auto border-t border-dashed border-border",
+  group: "border-dashed border-border px-3 py-3 [[role=group]:not([hidden])~&]:border-t",
+  groupHead: "flex items-center justify-between gap-3 px-2.5 pb-2",
+  groupLabel: "text-xs tracking-wider text-muted-foreground uppercase",
+  seeAll: "cursor-pointer text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:underline",
+  item: "flex cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  media: "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-control border border-border bg-muted text-muted-foreground [&>img]:size-full [&>img]:object-cover [&>svg]:size-4 [&>svg]:stroke-[1.5]",
+  text: "flex min-w-0 flex-1 items-baseline gap-2",
+  label: "shrink-0 text-sm text-foreground",
+  description: "truncate text-sm text-muted-foreground",
+  hint: "ms-auto shrink-0 ps-4 text-xs text-muted-foreground",
+  empty: "px-2.5 py-10 text-center text-muted-foreground",
 } as const;
 // @end
 
 export type { CommandItem };
+/** An item, with an icon (any element, like a Lucide one) when it has no picture. */
+export type CommandEntry = CommandItem & { icon?: ReactNode };
 export type CommandProps = {
-  items: CommandItem[];
+  items: CommandEntry[];
   onSelect?: (value: string) => void;
   placeholder?: string;
   /** Read out to screen readers as the palette's name. */
@@ -34,22 +46,38 @@ export type CommandProps = {
   empty?: string;
   /** The letter that opens it with ⌘ or Ctrl; false for none. */
   shortcut?: string | false;
+  /** A chip per group above the list, to search in that group only. */
+  filters?: boolean;
+  /** An icon for a group's chip, by the group's name. */
+  groupIcons?: Record<string, ReactNode>;
+  /** How many items each group shows before its "See all" (0 for all of them). */
+  limit?: number;
+  /** The "See all" link's words. */
+  seeAll?: string;
   /** The palette goes to the end of <body> (true), or stays where it is written. */
   portal?: boolean;
   className?: string;
 };
 
-/** <Command items={[{ value: "/orders", label: "Orders", group: "Pages", hint: "/orders" }]} onSelect={(to) => router.push(to)} /> */
-export function Command({ items, onSelect, placeholder = "Search...", title = "Search", empty = "Nothing found.", shortcut = "k", portal = true, className }: CommandProps) {
+/** <Command items={[{ value: "/orders", label: "Orders", group: "Pages", description: "Every order today", icon: <ReceiptText /> }]} filters limit={3} onSelect={(to) => router.push(to)} /> */
+export function Command({ items, onSelect, placeholder = "Search...", title = "Search", empty = "Nothing found.", shortcut = "k", filters = false, groupIcons, limit = 0, seeAll = "See all", portal = true, className }: CommandProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const id = useId();
   const [query, setQuery] = useState("");
+  const [group, setGroup] = useState<string | null>(null);
   const [active, setActive] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   const groups = commandGroups(items);
+  const labels = groups.map((g) => g.label).filter(Boolean);
   const order = groups.flatMap((g) => g.items.map((x) => x.index));
-  const usableFor = (q: string) => (i: number) => commandMatches(items[i], q) && !items[i].disabled;
+  const viewOf = (q: string, g: string | null) => commandView(items, q, g, limit);
+  const view = viewOf(query, group);
+  const firstOf = (q: string, g: string | null) => {
+    const v = viewOf(q, g);
+    return commandStep(order, (i) => v.shown[i] && !items[i].disabled, -1, 1);
+  };
+  const usable = (i: number) => view.shown[i] && !items[i].disabled;
   const optionId = (i: number) => `${id}-option-${i}`;
 
   const service = useMachine(zag.machine, {
@@ -58,14 +86,20 @@ export function Command({ items, onSelect, placeholder = "Search...", title = "S
     onOpenChange: ({ open }) => {
       if (!open) return;
       setQuery("");
-      setActive(commandStep(order, usableFor(""), -1, 1));
+      setGroup(null);
+      setActive(firstOf("", null));
     },
   });
   const api = zag.connect(service, normalizeProps);
 
   const search = (q: string) => {
     setQuery(q);
-    setActive(commandStep(order, usableFor(q), -1, 1));
+    setActive(firstOf(q, group));
+  };
+  const narrow = (g: string | null) => {
+    setGroup(g);
+    setActive(firstOf(query, g));
+    input.current?.focus();
   };
   const pick = (i: number) => {
     if (i < 0 || items[i].disabled) return;
@@ -75,10 +109,12 @@ export function Command({ items, onSelect, placeholder = "Search...", title = "S
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      setActive(commandStep(order, usableFor(query), active, event.key === "ArrowDown" ? 1 : -1));
+      setActive(commandStep(order, usable, active, event.key === "ArrowDown" ? 1 : -1));
     } else if (event.key === "Enter") {
       event.preventDefault();
       pick(active);
+    } else if (event.key === "Backspace" && !query && group !== null) {
+      narrow(null);
     }
   };
   useEffect(() => {
@@ -95,7 +131,7 @@ export function Command({ items, onSelect, placeholder = "Search...", title = "S
     return () => window.removeEventListener("keydown", onKey);
   }, [shortcut]);
 
-  const nothing = !items.some((it) => commandMatches(it, query));
+  const nothing = !view.shown.some(Boolean);
   return (
     <>
       <button {...api.getTriggerProps()} aria-label={title} className={cn(classes.trigger, className)}>
@@ -127,11 +163,34 @@ export function Command({ items, onSelect, placeholder = "Search...", title = "S
               onKeyDown={onKeyDown}
               className={classes.input}
             />
+            <button type="button" aria-label="Close" className={classes.close} onClick={() => api.setOpen(false)}>esc</button>
           </div>
+          {filters && labels.length > 0 && (
+            <div role="group" aria-label="Search in" className={classes.filters}>
+              {labels.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  aria-pressed={group === g ? "true" : "false"}
+                  data-selected={group === g ? "" : undefined}
+                  className={classes.filter}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => narrow(group === g ? null : g)}
+                >
+                  {groupIcons?.[g]}{g}
+                </button>
+              ))}
+            </div>
+          )}
           <div role="listbox" id={`${id}-list`} aria-label={title} className={classes.list}>
             {groups.map((g, gi) => (
-              <div key={gi} role="group" hidden={!g.items.some((x) => commandMatches(x.item, query))}>
-                {g.label && <div className={classes.groupLabel}>{g.label}</div>}
+              <div key={gi} role="group" hidden={!g.items.some((x) => view.shown[x.index])} className={classes.group}>
+                {g.label && (
+                  <div className={classes.groupHead}>
+                    <span className={classes.groupLabel}>{g.label}</span>
+                    {limit > 0 && <button type="button" tabIndex={-1} hidden={!view.more[g.label]} className={classes.seeAll} onMouseDown={(e) => e.preventDefault()} onClick={() => narrow(g.label)}>{seeAll}</button>}
+                  </div>
+                )}
                 {g.items.map(({ item, index }) => (
                   <div
                     key={index}
@@ -141,14 +200,15 @@ export function Command({ items, onSelect, placeholder = "Search...", title = "S
                     aria-disabled={item.disabled || undefined}
                     data-highlighted={index === active ? "" : undefined}
                     data-disabled={item.disabled ? "" : undefined}
-                    hidden={!commandMatches(item, query)}
+                    hidden={!view.shown[index]}
                     tabIndex={-1}
                     className={classes.item}
                     onPointerMove={() => !item.disabled && index !== active && setActive(index)}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => pick(index)}
                   >
-                    {item.label}
+                    {(item.image || item.icon) && <span className={classes.media}>{item.image ? <img src={item.image} alt="" /> : item.icon}</span>}
+                    <span className={classes.text}><span className={classes.label}>{item.label}</span>{item.description && <span className={classes.description}>{item.description}</span>}</span>
                     {item.hint && <span className={classes.hint}>{item.hint}</span>}
                   </div>
                 ))}

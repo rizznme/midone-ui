@@ -100,6 +100,28 @@ export const interactions = {
       after: (page) => page.keyboard.press("Escape"),
     },
     {
+      label: "narrowed to People by its chip",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[aria-label="Search in"] button', 1).click();
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "See all on Pages, then Backspace back to every group",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[role="group"]:not([hidden]) button[tabindex="-1"]').click();
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Backspace");
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
       label: "picked with Enter, closed",
       run: async (page, cell) => {
         await nth(page, cell, '[data-scope="dialog"][data-part="trigger"]').click();

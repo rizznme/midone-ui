@@ -1,32 +1,44 @@
 <script setup lang="ts">
 import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/vue";
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch, type Component } from "vue";
 import { cn } from "./cn";
-import { commandGroups, commandMatches, commandStep, type CommandItem } from "./command-core";
+import { commandGroups, commandStep, commandView, type CommandItem } from "./command-core";
 
 // @midone-classes command (written by npm run sync from spec/command.js: change them there)
 const classes = {
   trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
   layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
-  positioner: "fixed inset-0 z-70 flex items-start justify-center px-4 pt-[12vh]",
-  content: "w-full max-w-lg overflow-hidden rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  positioner: "fixed inset-0 z-70 flex items-start justify-center px-4 pt-[10vh]",
+  content: "w-full max-w-2xl overflow-hidden rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   title: "sr-only",
-  search: "flex items-center gap-2.5 border-b border-border px-4 text-muted-foreground [&>svg]:size-4 [&>svg]:shrink-0",
-  input: "h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground",
-  list: "max-h-80 scroll-py-1.5 overflow-y-auto p-1.5",
-  groupLabel: "px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground",
-  item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  hint: "ms-auto truncate ps-4 text-xs text-muted-foreground",
-  empty: "px-2.5 py-8 text-center text-muted-foreground",
+  search: "flex items-center gap-3 px-5 text-muted-foreground [&>svg]:size-[1.125rem] [&>svg]:shrink-0",
+  input: "h-14 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground",
+  close: "flex h-6 shrink-0 cursor-pointer items-center rounded-md border border-border px-1.5 text-xs text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring",
+  filters: "flex flex-wrap gap-2 border-t border-dashed border-border px-5 py-3.5",
+  filter: "flex h-8 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-selected:border-primary/30 data-selected:bg-primary/8 data-selected:text-primary [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:stroke-[1.5]",
+  list: "max-h-[min(60vh,34rem)] scroll-py-2 overflow-y-auto border-t border-dashed border-border",
+  group: "border-dashed border-border px-3 py-3 [[role=group]:not([hidden])~&]:border-t",
+  groupHead: "flex items-center justify-between gap-3 px-2.5 pb-2",
+  groupLabel: "text-xs tracking-wider text-muted-foreground uppercase",
+  seeAll: "cursor-pointer text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:underline",
+  item: "flex cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  media: "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-control border border-border bg-muted text-muted-foreground [&>img]:size-full [&>img]:object-cover [&>svg]:size-4 [&>svg]:stroke-[1.5]",
+  text: "flex min-w-0 flex-1 items-baseline gap-2",
+  label: "shrink-0 text-sm text-foreground",
+  description: "truncate text-sm text-muted-foreground",
+  hint: "ms-auto shrink-0 ps-4 text-xs text-muted-foreground",
+  empty: "px-2.5 py-10 text-center text-muted-foreground",
 } as const;
 // @end
 
 export type { CommandItem };
+/** An item, with an icon (any component, like a Lucide one) when it has no picture. */
+export type CommandEntry = CommandItem & { icon?: Component };
 const props = withDefaults(
   defineProps<{
-    items: CommandItem[];
+    items: CommandEntry[];
     placeholder?: string;
     /** Read out to screen readers as the palette's name. */
     title?: string;
@@ -34,23 +46,36 @@ const props = withDefaults(
     empty?: string;
     /** The letter that opens it with ⌘ or Ctrl; false for none. */
     shortcut?: string | false;
+    /** A chip per group above the list, to search in that group only. */
+    filters?: boolean;
+    /** An icon for a group's chip, by the group's name. */
+    groupIcons?: Record<string, Component>;
+    /** How many items each group shows before its "See all" (0 for all of them). */
+    limit?: number;
+    /** The "See all" link's words. */
+    seeAll?: string;
     /** The palette goes to the end of <body> (true), or stays where it is written. */
     portal?: boolean;
     class?: string;
   }>(),
-  { placeholder: "Search...", title: "Search", empty: "Nothing found.", shortcut: "k", portal: true },
+  { placeholder: "Search...", title: "Search", empty: "Nothing found.", shortcut: "k", filters: false, limit: 0, seeAll: "See all", portal: true },
 );
 const emit = defineEmits<{ select: [value: string] }>();
 
 const id = useId()!;
 const query = ref("");
+const group = ref<string | null>(null);
 const active = ref(-1);
 const input = ref<HTMLInputElement>();
 const groups = computed(() => commandGroups(props.items));
+const labels = computed(() => groups.value.map((g) => g.label).filter(Boolean));
 const order = computed(() => groups.value.flatMap((g) => g.items.map((x) => x.index)));
-const usableFor = (q: string) => (i: number) => commandMatches(props.items[i], q) && !props.items[i].disabled;
+const view = computed(() => commandView(props.items, query.value, group.value, props.limit));
+const usable = (i: number) => view.value.shown[i] && !props.items[i].disabled;
 const optionId = (i: number) => `${id}-option-${i}`;
-const nothing = computed(() => !props.items.some((it) => commandMatches(it, query.value)));
+const nothing = computed(() => !view.value.shown.some(Boolean));
+// The highlight goes back to the first usable item whenever what shows changes.
+const restart = () => (active.value = commandStep(order.value, usable, -1, 1));
 
 const service = useMachine(zag.machine, computed(() => ({
   id,
@@ -58,14 +83,20 @@ const service = useMachine(zag.machine, computed(() => ({
   onOpenChange: ({ open }: { open: boolean }) => {
     if (!open) return;
     query.value = "";
-    active.value = commandStep(order.value, usableFor(""), -1, 1);
+    group.value = null;
+    restart();
   },
 })));
 const api = computed(() => zag.connect(service, normalizeProps));
 
 const search = (q: string) => {
   query.value = q;
-  active.value = commandStep(order.value, usableFor(q), -1, 1);
+  restart();
+};
+const narrow = (g: string | null) => {
+  group.value = g;
+  restart();
+  input.value?.focus();
 };
 const pick = (i: number) => {
   if (i < 0 || props.items[i].disabled) return;
@@ -75,10 +106,12 @@ const pick = (i: number) => {
 const onKeyDown = (event: KeyboardEvent) => {
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
-    active.value = commandStep(order.value, usableFor(query.value), active.value, event.key === "ArrowDown" ? 1 : -1);
+    active.value = commandStep(order.value, usable, active.value, event.key === "ArrowDown" ? 1 : -1);
   } else if (event.key === "Enter") {
     event.preventDefault();
     pick(active.value);
+  } else if (event.key === "Backspace" && !query.value && group.value !== null) {
+    narrow(null);
   }
 };
 watch(active, (i) => nextTick(() => document.getElementById(optionId(i))?.scrollIntoView({ block: "nearest" })));
@@ -91,7 +124,7 @@ onMounted(() => window.addEventListener("keydown", onShortcut));
 onBeforeUnmount(() => window.removeEventListener("keydown", onShortcut));
 </script>
 
-<!-- <Command :items="[{ value: '/orders', label: 'Orders', group: 'Pages', hint: '/orders' }]" @select="(to) => router.push(to)" /> -->
+<!-- <Command :items="[{ value: '/orders', label: 'Orders', group: 'Pages', description: 'Every order today', icon: ReceiptText }]" filters :limit="3" @select="(to) => router.push(to)" /> -->
 <template>
   <button v-bind="api.getTriggerProps()" :aria-label="title" :class="cn(classes.trigger, props.class)">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
@@ -121,10 +154,28 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onShortcut));
           @input="search(($event.target as HTMLInputElement).value)"
           @keydown="onKeyDown"
         />
+        <button type="button" aria-label="Close" :class="classes.close" @click="api.setOpen(false)">esc</button>
+      </div>
+      <div v-if="filters && labels.length" role="group" aria-label="Search in" :class="classes.filters">
+        <button
+          v-for="g in labels"
+          :key="g"
+          type="button"
+          :aria-pressed="group === g ? 'true' : 'false'"
+          :data-selected="group === g ? '' : undefined"
+          :class="classes.filter"
+          @mousedown.prevent
+          @click="narrow(group === g ? null : g)"
+        >
+          <component :is="groupIcons[g]" v-if="groupIcons?.[g]" />{{ g }}
+        </button>
       </div>
       <div role="listbox" :id="`${id}-list`" :aria-label="title" :class="classes.list">
-        <div v-for="(g, gi) in groups" :key="gi" role="group" :hidden="!g.items.some((x) => commandMatches(x.item, query))">
-          <div v-if="g.label" :class="classes.groupLabel">{{ g.label }}</div>
+        <div v-for="(g, gi) in groups" :key="gi" role="group" :hidden="!g.items.some((x) => view.shown[x.index])" :class="classes.group">
+          <div v-if="g.label" :class="classes.groupHead">
+            <span :class="classes.groupLabel">{{ g.label }}</span>
+            <button v-if="limit" type="button" tabindex="-1" :hidden="!view.more[g.label]" :class="classes.seeAll" @mousedown.prevent @click="narrow(g.label)">{{ seeAll }}</button>
+          </div>
           <div
             v-for="{ item, index } in g.items"
             :key="index"
@@ -134,14 +185,16 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onShortcut));
             :aria-disabled="item.disabled || undefined"
             :data-highlighted="index === active ? '' : undefined"
             :data-disabled="item.disabled ? '' : undefined"
-            :hidden="!commandMatches(item, query)"
+            :hidden="!view.shown[index]"
             tabindex="-1"
             :class="classes.item"
             @pointermove="!item.disabled && index !== active && (active = index)"
             @mousedown.prevent
             @click="pick(index)"
           >
-            {{ item.label }}<span v-if="item.hint" :class="classes.hint">{{ item.hint }}</span>
+            <span v-if="item.image || item.icon" :class="classes.media"><img v-if="item.image" :src="item.image" alt="" /><component :is="item.icon" v-else /></span>
+            <span :class="classes.text"><span :class="classes.label">{{ item.label }}</span><span v-if="item.description" :class="classes.description">{{ item.description }}</span></span>
+            <span v-if="item.hint" :class="classes.hint">{{ item.hint }}</span>
           </div>
         </div>
         <div :hidden="!nothing" :class="classes.empty">{{ empty }}</div>

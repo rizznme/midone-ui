@@ -1,21 +1,31 @@
 <!-- command: copy what you need. Written by npm run sync from spec/command.js. -->
-<!-- command: items are data-midone-part="item" with a data-value (and data-disabled to turn one off);
-     a group is a data-midone-part="group" whose first child is its label. initCommand(el, { onSelect }) -->
+<!-- command: a group is a data-midone-part="group" with its label in data-midone-part="group-label"
+     (and, with a limit, a data-midone-part="see-all"); items are data-midone-part="item" with a
+     data-value (data-keywords adds words that find it, data-disabled turns it off). The filters
+     row is optional: one data-midone-part="filter" per group, its data-value the group's label.
+     initCommand(el, { onSelect, limit: 3 }) -->
 <div data-midone="command">
   <button data-midone-part="trigger" type="button" aria-label="Search" class="flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>⌘K</span></button>
   <div data-midone-part="layer" class="contents">
   <div data-midone-part="backdrop" class="fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0"></div>
-  <div data-midone-part="positioner" class="fixed inset-0 z-70 flex items-start justify-center px-4 pt-[12vh]">
-    <div data-midone-part="content" class="w-full max-w-lg overflow-hidden rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+  <div data-midone-part="positioner" class="fixed inset-0 z-70 flex items-start justify-center px-4 pt-[10vh]">
+    <div data-midone-part="content" class="w-full max-w-2xl overflow-hidden rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
       <h2 data-midone-part="title" class="sr-only">Search</h2>
-      <div class="flex items-center gap-2.5 border-b border-border px-4 text-muted-foreground [&>svg]:size-4 [&>svg]:shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input data-midone-part="input" type="text" placeholder="Search..." class="h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" /></div>
-      <div data-midone-part="list" class="max-h-80 scroll-py-1.5 overflow-y-auto p-1.5">
-        <div data-midone-part="group">
-          <div class="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground">Pages</div>
-          <div data-midone-part="item" data-value="/orders" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Orders<span class="ms-auto truncate ps-4 text-xs text-muted-foreground">/orders</span></div>
-          <div data-midone-part="item" data-value="/products" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Products<span class="ms-auto truncate ps-4 text-xs text-muted-foreground">/products</span></div>
+      <div class="flex items-center gap-3 px-5 text-muted-foreground [&>svg]:size-[1.125rem] [&>svg]:shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input data-midone-part="input" type="text" placeholder="Search..." class="h-14 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" /><button data-midone-part="close" type="button" aria-label="Close" class="flex h-6 shrink-0 cursor-pointer items-center rounded-md border border-border px-1.5 text-xs text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring">esc</button></div>
+      <div data-midone-part="filters" role="group" aria-label="Search in" class="flex flex-wrap gap-2 border-t border-dashed border-border px-5 py-3.5">
+        <button data-midone-part="filter" data-value="Pages" type="button" aria-pressed="false" class="flex h-8 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-selected:border-primary/30 data-selected:bg-primary/8 data-selected:text-primary [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:stroke-[1.5]">Pages</button>
+        <button data-midone-part="filter" data-value="People" type="button" aria-pressed="false" class="flex h-8 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-selected:border-primary/30 data-selected:bg-primary/8 data-selected:text-primary [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:stroke-[1.5]">People</button>
+      </div>
+      <div data-midone-part="list" class="max-h-[min(60vh,34rem)] scroll-py-2 overflow-y-auto border-t border-dashed border-border">
+        <div data-midone-part="group" class="border-dashed border-border px-3 py-3 [[role=group]:not([hidden])~&]:border-t">
+          <div class="flex items-center justify-between gap-3 px-2.5 pb-2"><span data-midone-part="group-label" class="text-xs tracking-wider text-muted-foreground uppercase">Pages</span><button data-midone-part="see-all" type="button" tabindex="-1" class="cursor-pointer text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:underline">See all</button></div>
+          <div data-midone-part="item" data-value="/orders" class="flex cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50"><span class="flex min-w-0 flex-1 items-baseline gap-2"><span data-midone-part="label" class="shrink-0 text-sm text-foreground">Orders</span><span data-midone-part="description" class="truncate text-sm text-muted-foreground">Every order today</span></span><span data-midone-part="hint" class="ms-auto shrink-0 ps-4 text-xs text-muted-foreground">/orders</span></div>
         </div>
-        <div data-midone-part="empty" class="px-2.5 py-8 text-center text-muted-foreground">Nothing found.</div>
+        <div data-midone-part="group" class="border-dashed border-border px-3 py-3 [[role=group]:not([hidden])~&]:border-t">
+          <div class="flex items-center justify-between gap-3 px-2.5 pb-2"><span data-midone-part="group-label" class="text-xs tracking-wider text-muted-foreground uppercase">People</span><button data-midone-part="see-all" type="button" tabindex="-1" class="cursor-pointer text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:underline">See all</button></div>
+          <div data-midone-part="item" data-value="rina" class="flex cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50"><span class="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-control border border-border bg-muted text-muted-foreground [&>img]:size-full [&>img]:object-cover [&>svg]:size-4 [&>svg]:stroke-[1.5]"><img src="/rina.jpg" alt="" /></span><span class="flex min-w-0 flex-1 items-baseline gap-2"><span data-midone-part="label" class="shrink-0 text-sm text-foreground">Rina Putri</span><span data-midone-part="description" class="truncate text-sm text-muted-foreground">Manager</span></span></div>
+        </div>
+        <div data-midone-part="empty" class="px-2.5 py-10 text-center text-muted-foreground">Nothing found.</div>
       </div>
     </div>
   </div>

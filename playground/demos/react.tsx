@@ -224,7 +224,7 @@ const demos: Record<string, () => JSX.Element> = {
     </div>
   ),
   map: () => <MapView markers={STORES} />,
-  command: () => <div><Command items={COMMANDS} portal={false} /></div>,
+  command: () => <div><Command items={COMMANDS} filters limit={2} portal={false} /></div>,
   illustration: () => (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap gap-3">

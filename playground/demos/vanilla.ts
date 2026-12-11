@@ -222,9 +222,15 @@ const demos: Record<string, () => string> = {
   command: () => {
     const search = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>`;
     const groups = [...new Set(COMMANDS.map((c) => c.group))];
-    const item = (c: (typeof COMMANDS)[number]) => `<div data-midone-part="item" data-value="${c.value}"${"keywords" in c ? ` data-keywords="${c.keywords!.join(" ")}"` : ""}${"disabled" in c ? " data-disabled" : ""} class="${cm.item}">${c.label}${"hint" in c ? `<span class="${cm.hint}">${c.hint}</span>` : ""}</div>`;
-    const list = groups.map((g) => `<div data-midone-part="group"><div class="${cm.groupLabel}">${g}</div>${COMMANDS.filter((c) => c.group === g).map(item).join("")}</div>`).join("");
-    return `<div data-midone="command"><button data-midone-part="trigger" type="button" aria-label="Search" class="${cm.trigger}">${search}<span>⌘K</span></button><div data-midone-part="layer" class="${cm.layer}"><div data-midone-part="backdrop" class="${cm.backdrop}"></div><div data-midone-part="positioner" class="${cm.positioner}"><div data-midone-part="content" class="${cm.content}"><h2 data-midone-part="title" class="${cm.title}">Search</h2><div class="${cm.search}">${search}<input data-midone-part="input" type="text" placeholder="Search..." class="${cm.input}" /></div><div data-midone-part="list" class="${cm.list}">${list}<div data-midone-part="empty" class="${cm.empty}">Nothing found.</div></div></div></div></div></div>`;
+    const item = (c: (typeof COMMANDS)[number]) =>
+      `<div data-midone-part="item" data-value="${c.value}"${"keywords" in c ? ` data-keywords="${c.keywords!.join(" ")}"` : ""}${"disabled" in c ? " data-disabled" : ""} class="${cm.item}">` +
+      ("image" in c ? `<span class="${cm.media}"><img src="${c.image}" alt="" /></span>` : "") +
+      `<span class="${cm.text}"><span data-midone-part="label" class="${cm.label}">${c.label}</span>${"description" in c ? `<span data-midone-part="description" class="${cm.description}">${c.description}</span>` : ""}</span>` +
+      ("hint" in c ? `<span data-midone-part="hint" class="${cm.hint}">${c.hint}</span>` : "") +
+      `</div>`;
+    const list = groups.map((g) => `<div data-midone-part="group" class="${cm.group}"><div class="${cm.groupHead}"><span data-midone-part="group-label" class="${cm.groupLabel}">${g}</span><button data-midone-part="see-all" type="button" tabindex="-1" class="${cm.seeAll}">See all</button></div>${COMMANDS.filter((c) => c.group === g).map(item).join("")}</div>`).join("");
+    const filters = `<div data-midone-part="filters" role="group" aria-label="Search in" class="${cm.filters}">${groups.map((g) => `<button data-midone-part="filter" data-value="${g}" type="button" aria-pressed="false" class="${cm.filter}">${g}</button>`).join("")}</div>`;
+    return `<div data-midone="command"><button data-midone-part="trigger" type="button" aria-label="Search" class="${cm.trigger}">${search}<span>⌘K</span></button><div data-midone-part="layer" class="${cm.layer}"><div data-midone-part="backdrop" class="${cm.backdrop}"></div><div data-midone-part="positioner" class="${cm.positioner}"><div data-midone-part="content" class="${cm.content}"><h2 data-midone-part="title" class="${cm.title}">Search</h2><div class="${cm.search}">${search}<input data-midone-part="input" type="text" placeholder="Search..." class="${cm.input}" /><button data-midone-part="close" type="button" aria-label="Close" class="${cm.close}">esc</button></div>${filters}<div data-midone-part="list" class="${cm.list}">${list}<div data-midone-part="empty" class="${cm.empty}">Nothing found.</div></div></div></div></div></div>`;
   },
   illustration: () => {
     const tile = (name: string, size = "md") => `<div data-midone="illustration" data-name="${name}" class="${il.root} ${il.size[size as "md"]}"></div>`;
@@ -240,7 +246,7 @@ const demos: Record<string, () => string> = {
 const init: Record<string, (root: HTMLElement) => void> = {
   chart: (root) => root.querySelectorAll<HTMLElement>('[data-midone="chart"]').forEach((el) => initChart(el)),
   map: (root) => root.querySelectorAll<HTMLElement>('[data-midone="map"]').forEach((el) => initMap(el)),
-  command: (root) => root.querySelectorAll<HTMLElement>('[data-midone="command"]').forEach((el) => initCommand(el, { portal: false })),
+  command: (root) => root.querySelectorAll<HTMLElement>('[data-midone="command"]').forEach((el) => initCommand(el, { portal: false, limit: 2 })),
   illustration: (root) => root.querySelectorAll<HTMLElement>('[data-midone="illustration"]').forEach((el) => initIllustration(el)),
   "file-icon": (root) => root.querySelectorAll<HTMLElement>('[data-midone="file-icon"][data-name]').forEach((el) => initFileIcon(el)),
   "date-picker": (root) => root.querySelectorAll<HTMLElement>('[data-midone="date-picker"]').forEach((el) => initDatePicker(el)),

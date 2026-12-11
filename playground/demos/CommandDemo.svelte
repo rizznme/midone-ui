@@ -3,4 +3,4 @@
   import { COMMANDS } from "../components";
 </script>
 
-<div><Command items={COMMANDS} portal={false} /></div>
+<div><Command items={COMMANDS} filters limit={2} portal={false} /></div>
