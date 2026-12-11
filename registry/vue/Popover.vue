@@ -8,7 +8,7 @@ import { cn } from "./cn";
 const classes = {
   popover: {
     positioner: "z-50",
-    content: "w-72 p-4 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+    content: "w-72 p-4 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
     arrow: "[--arrow-size:10px] [--arrow-background:var(--color-popover)]",
     tip: "border-s border-t border-border",
     title: "text-base font-medium",
@@ -17,7 +17,7 @@ const classes = {
   },
   tooltip: {
     positioner: "z-50",
-    content: "max-w-xs rounded-control border border-border bg-popover px-3 py-1.5 text-xs shadow-popup data-[state=open]:animate-in data-[state=open]:fade-in-0",
+    content: "max-w-xs rounded-control border border-border bg-popover text-foreground px-3 py-1.5 text-xs shadow-popup data-[state=open]:animate-in data-[state=open]:fade-in-0",
     arrow: "[--arrow-size:10px] [--arrow-background:var(--color-popover)]",
     tip: "border-s border-t border-border",
   },

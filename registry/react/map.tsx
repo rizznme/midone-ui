@@ -10,7 +10,7 @@ const classes = {
   control: "flex size-8 cursor-pointer items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset [&>svg]:size-4",
   marker: "group flex size-4 cursor-pointer items-center justify-center rounded-full outline-none",
   dot: "size-4 rounded-full border border-primary/90 bg-card bg-linear-to-r from-primary/40 to-primary/40 shadow-control ring-4 ring-primary/12 transition-transform group-hover:scale-110 group-data-[state=open]:scale-125",
-  card: "absolute bottom-full left-1/2 mb-3 hidden w-max max-w-56 -translate-x-1/2 flex-col gap-0.5 rounded-control border border-border bg-popover px-3 py-2 text-start shadow-popup group-data-[state=open]:flex",
+  card: "absolute bottom-full left-1/2 mb-3 hidden w-max max-w-56 -translate-x-1/2 flex-col gap-0.5 rounded-control border border-border bg-popover text-foreground px-3 py-2 text-start shadow-popup group-data-[state=open]:flex",
   cardTitle: "text-sm font-medium text-foreground",
   cardText: "text-xs text-muted-foreground",
 } as const;

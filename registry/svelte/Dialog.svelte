@@ -10,7 +10,7 @@
     layer: "contents",
     backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
     positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
-    content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+    content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
     title: "pe-6 text-base font-medium",
     description: "mt-1.5 text-muted-foreground",
     body: "mt-5",

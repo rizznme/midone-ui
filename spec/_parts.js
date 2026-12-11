@@ -19,7 +19,7 @@ export const fieldSize = { sm: "h-8 text-xs", md: "h-9 text-sm", lg: "h-10 text-
 
 export const card = "rounded-box border border-border bg-card bg-linear-to-b from-transparent to-accent shadow-box";
 
-export const popup = "rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
+export const popup = "rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
 
 export const item = "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50";
 

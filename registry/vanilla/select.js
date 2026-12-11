@@ -25,7 +25,7 @@ const classes = {
   valueText: "flex-1 truncate",
   indicator: "flex shrink-0 text-muted-foreground transition data-[state=open]:rotate-180 [&>svg]:size-4",
   positioner: "z-50",
-  content: "max-h-72 min-w-(--reference-width) overflow-y-auto p-1.5 rounded-box border border-border bg-popover shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  content: "max-h-72 min-w-(--reference-width) overflow-y-auto p-1.5 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   item: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50",
   itemText: "flex-1",
   itemIndicator: "flex text-primary [&>svg]:size-3.5",
