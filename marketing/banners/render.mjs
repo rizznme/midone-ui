@@ -55,6 +55,17 @@ const COVERS = [
     ],
   },
   {
+    id: "svelte", name: "Midone Svelte", logo: "svelte", pill: "SvelteKit 3 + Svelte 5", shot: "theme-enigma-side-dark", phone: "enigma-dark",
+    // Lying flat, seen from high above, turned the other way from React's.
+    laptop: { left: 860, top: 120, width: 740, turn: "rotateX(40deg) rotateZ(22deg)" },
+    phoneAt: { left: 820, top: 560, width: 190, turn: "rotateX(40deg) rotateZ(22deg)" },
+    callouts: [
+      { at: [1180, 40], to: [1250, 270], value: "Svelte 5 runes", label: "$state, $derived, $props" },
+      { at: [540, 890], to: [1120, 830], value: "Static build", label: "Any host can serve it" },
+      { at: [1230, 890], to: [1330, 760], value: "SvelteKit 3", label: "One folder per page" },
+    ],
+  },
+  {
     id: "html", name: "Midone HTML", logo: "vanilla", pill: "Plain HTML + JavaScript", shot: "theme-icewall-side-light", phone: "icewall-light",
     // Turned away to the right, seen from above: the deck runs out towards the lower left.
     laptop: { left: 840, top: 150, width: 760, turn: "rotateX(28deg) rotateY(24deg)" },

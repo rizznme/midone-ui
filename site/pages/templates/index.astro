@@ -1,5 +1,5 @@
 ---
-// The store: Midone Templates, the Midone admin template in Vue, React, HTML and Laravel for one
+// The store: Midone Templates, the Midone admin template in Vue, React, Svelte, HTML and Laravel for one
 // price. The opening on the frame, then the templates listed as a marketplace lists items, with
 // a filter by stack. What it says comes from lib/store.ts.
 import Base from "../../layouts/Base.astro";
@@ -12,8 +12,8 @@ import { PRICE, TEMPLATES } from "../../lib/store";
 const FILTERS = [["all", "All templates"], ...TEMPLATES.map((t) => [t.id, t.name.replace("Midone ", "")])];
 ---
 <Base
-  title="Midone Templates - The Midone admin dashboard in Vue, React, HTML and Laravel"
-  description={`45 pages, four themes, light and dark, in Vue, React, HTML and Laravel. One payment of ${PRICE} gets every version and every Midone template that comes after.`}
+  title="Midone Templates - The Midone admin dashboard in Vue, React, Svelte, HTML and Laravel"
+  description={`45 pages, four themes, light and dark, in Vue, React, Svelte, HTML and Laravel. One payment of ${PRICE} gets every version and every Midone template that comes after.`}
   current="templates"
 >
   <StoreHero slot="hero" />

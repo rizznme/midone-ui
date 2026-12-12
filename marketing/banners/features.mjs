@@ -30,6 +30,7 @@ const device = (name) => url(`marketing/banners/phones/${name}.png`);
 const TEMPLATES = [
   { id: "vue", name: "Midone Vue", stack: "Vue", logo: "vue", theme: "rubick", mode: "light" },
   { id: "react", name: "Midone React", stack: "React", logo: "react", theme: "enigma", mode: "light" },
+  { id: "svelte", name: "Midone Svelte", stack: "Svelte", logo: "svelte", theme: "enigma", mode: "dark" },
   { id: "html", name: "Midone HTML", stack: "HTML", logo: "vanilla", theme: "icewall", mode: "light" },
   { id: "laravel", name: "Midone Laravel", stack: "Laravel", logo: "laravel", theme: "tinker", mode: "dark" },
 ];

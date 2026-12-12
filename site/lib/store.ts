@@ -15,7 +15,7 @@ export const DOCS_URL = "https://midone-ui.com/templates";
 
 /** INCLUDED, short enough for one line each in a template page's price card. */
 export const INCLUDED_SHORT = [
-  "All four stacks, 45 pages each",
+  "All five stacks, 45 pages each",
   "Every future Midone template",
   "Unlimited projects, client work too",
   "Updates in a private GitHub repo",
@@ -24,7 +24,7 @@ export const INCLUDED_SHORT = [
 ];
 
 export const INCLUDED = [
-  "Vue, React, HTML and Laravel versions of all 45 pages",
+  "Vue, React, Svelte, HTML and Laravel versions of all 45 pages",
   "Every Midone template that comes later, at no extra cost",
   "Unlimited projects, client and commercial work",
   "Updates in a private GitHub repository",
@@ -131,6 +131,25 @@ export const TEMPLATES: Template[] = [
     deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, GitHub Pages, nginx, Apache or shared hosting. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
     specs: [["Framework", "React 19"], ["Router", "React Router 7"], ["Language", "TypeScript 5.9"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "TSX, TS, CSS"]],
     tags: ["react", "react 19", "typescript", "admin dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "svelte", name: "Midone Svelte", title: "Midone Svelte: Admin Dashboard Template", keyword: "Svelte admin dashboard template", theme: "enigma",
+    tagline: "The Midone admin dashboard in SvelteKit 3 and Svelte 5: 45 finished pages, four themes, light and dark.",
+    created: "Jul 2023",
+    keyFeatures: ["45 SvelteKit 3 pages in Svelte 5 and Tailwind", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Midone Svelte is a Svelte admin dashboard template built with SvelteKit 3, Svelte 5, TypeScript and Vite 8, styled with Tailwind CSS 4. It gives you the whole back office of a business, ready to make your own: 45 pages, from analytics and sales dashboards to orders, a point of sale, an inbox, a chat and a calendar.",
+      "Every page is a route folder with its own +page.svelte, written with Svelte 5's runes, and each one loads only when it is opened. It builds to static files, so any host can serve it. The pages are built from Midone UI's components, which sit in your project as plain files you own: change any of them and every page follows.",
+      "Pick one of four themes, a side or a top menu, light or dark mode and one of six colours, and every page, chart and map follows. Swap the demo data for your API and the dashboard is yours.",
+    ],
+    files: ["Svelte components (.svelte)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["SvelteKit 3, each page loaded on demand", "Svelte 5 with runes", "TypeScript 6", "Vite 8", "Tailwind CSS 4", "Chart.js 4", "Midone UI components"],
+    setup: { needs: "Node.js 22.17 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  routes/             one folder per page (orders/+page.svelte, ...)\n  lib/layouts/        the side menu, top menu and header\n  lib/components/ui/  the Midone UI components\n  lib/                shared data and helpers\n  lib/menu.ts         the menu: groups, entries, icons\n  midone.css          the colours, corners and shadows",
+    deploy: "`npm run build` makes a static site in `build/` that any host serves: Netlify, Vercel, Cloudflare Pages, GitHub Pages, nginx, Apache or shared hosting. The build checks the TypeScript and Svelte files first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "SvelteKit 3"], ["UI", "Svelte 5"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "Svelte, TS, CSS"]],
+    tags: ["svelte", "sveltekit", "svelte 5", "typescript", "admin dashboard", "tailwind css"],
   },
   {
     id: "html", name: "Midone HTML", title: "Midone HTML: Admin Dashboard Template", keyword: "HTML admin dashboard template", theme: "icewall",
@@ -240,6 +259,12 @@ export const STACKS = [
     points: ["Plain function components and hooks", "Each page loads when it is opened", "Works with TanStack Query and the like"],
   },
   {
+    id: "svelte",
+    name: "Svelte",
+    tech: "SvelteKit 3, Svelte 5, TypeScript, Vite",
+    points: ["Svelte 5 runes, one folder per page", "Each page loads when it is opened", "Builds to static files for any host"],
+  },
+  {
     id: "html",
     name: "HTML",
     tech: "Plain HTML, JavaScript, Tailwind CSS",
@@ -274,11 +299,11 @@ export type Question = { q: string; a: string };
 export const FAQ: Question[] = [
   {
     q: "What exactly do I get?",
-    a: "The full source of the Midone admin template in four versions: Vue, React, plain HTML and Laravel. Each has all 45 pages, the four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js.",
+    a: "The full source of the Midone admin template in five versions: Vue, React, Svelte, plain HTML and Laravel. Each has all 45 pages, the four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js.",
   },
   {
     q: "Is it the same as Midone on ThemeForest?",
-    a: "It is the new Midone, rebuilt from scratch in 2026 on Tailwind CSS 4 and Midone UI. Here you get all four versions for one price, and every Midone template made after it.",
+    a: "It is the new Midone, rebuilt from scratch in 2026 on Tailwind CSS 4 and Midone UI. Here you get all five versions for one price, and every Midone template made after it.",
   },
   {
     q: "Which AI tools does it work with?",

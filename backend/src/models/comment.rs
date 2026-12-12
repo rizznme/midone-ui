@@ -15,4 +15,4 @@ pub struct Comment {
 }
 
 /// The templates that have a discussion.
-pub const TEMPLATES: [&str; 4] = ["vue", "react", "html", "laravel"];
+pub const TEMPLATES: [&str; 5] = ["vue", "react", "svelte", "html", "laravel"];

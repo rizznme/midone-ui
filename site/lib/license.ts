@@ -1,5 +1,5 @@
 // The Midone Templates license, in plain words: what a purchase on this site allows. One
-// license for all four templates, held by one person. /templates/license/ shows it, and
+// license for all five templates, held by one person. /templates/license/ shows it, and
 // the same text goes into LICENSE.md in the buyers' repository (midone-docs/publish-repo.sh).
 // Copies bought on ThemeForest come under Envato's own license instead.
 export const LICENSE_UPDATED = "December 12, 2026";
@@ -29,7 +29,7 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
   {
     title: "What it covers",
     text: [
-      "Midone Vue, Midone React, Midone HTML and Midone Laravel, any Midone template added later, and their updates, for as long as you hold the license. The free Midone UI component library stays under its own MIT license. A copy bought on ThemeForest comes under Envato's license, not this one.",
+      "Midone Vue, Midone React, Midone Svelte, Midone HTML and Midone Laravel, any Midone template added later, and their updates, for as long as you hold the license. The free Midone UI component library stays under its own MIT license. A copy bought on ThemeForest comes under Envato's license, not this one.",
     ],
   },
   {
