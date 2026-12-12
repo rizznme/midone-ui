@@ -18,6 +18,16 @@ export async function readDependencies(cwd) {
   }
 }
 
+/** How SvelteKit code reaches src/lib: "#lib" when package.json's "imports" maps it (SvelteKit 3), else "$lib". */
+export async function libAlias(cwd) {
+  try {
+    const imports = JSON.parse((await readText(join(cwd, "package.json"))) || "{}").imports ?? {};
+    return "#lib/*" in imports || "#lib" in imports ? "#lib" : "$lib";
+  } catch {
+    return "$lib";
+  }
+}
+
 /**
  * The stack and where things go.
  * @returns {{ stack: "react"|"vue"|"svelte"|"vanilla", kind: string, dir: string, client: boolean }}

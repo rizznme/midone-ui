@@ -12,7 +12,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { findTailwind, importPath, inspectProject, packageManager, planTailwind, readDependencies } from "./project.js";
+import { findTailwind, importPath, inspectProject, libAlias, packageManager, planTailwind, readDependencies } from "./project.js";
 import { guide } from "./guide.js";
 
 const REGISTRY = join(dirname(fileURLToPath(import.meta.url)), "..", "registry");
@@ -128,7 +128,7 @@ function install(cwd, packages, flags) {
 
 async function writeGuide(cwd, config, idx) {
   const names = await installed(cwd, config, idx);
-  await writeFile(join(cwd, "MIDONE.md"), guide({ ...config, installed: names, index: idx }));
+  await writeFile(join(cwd, "MIDONE.md"), guide({ ...config, lib: await libAlias(cwd), installed: names, index: idx }));
   ok(`MIDONE.md ${c.dim("(how to use them, for you or your AI)")}`);
 }
 

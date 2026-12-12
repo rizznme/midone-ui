@@ -9,12 +9,13 @@ const STACK_NOTES = {
   react: (dir) => `They live in \`${dir}\`. Import them by path, e.g. from \`src/App.tsx\`: \`import { Button } from "${example(dir, "button")}"\`.`,
   vue: (dir) =>
     `They live in \`${dir}\`. Import them by path, e.g. from \`src/App.vue\`: \`import Button from "${example(dir, "Button.vue")}"\`. Several Vue apps on one page (islands in Blade, say) need \`app.config.idPrefix\` set differently on each, or their components' ids clash.`,
-  svelte: (dir) => `They live in \`${dir}\`. Import them by path, e.g. \`import Button from "${dir.startsWith("src/lib/") ? "$lib/" + dir.slice(8) : example(dir, "")}/Button.svelte"\`.`.replace("//Button", "/Button"),
+  // SvelteKit 2 reaches src/lib as $lib; SvelteKit 3 dropped it for package.json's "#lib" import.
+  svelte: (dir, lib = "$lib") => `They live in \`${dir}\`. Import them by path, e.g. \`import Button from "${dir.startsWith("src/lib/") ? `${lib}/` + dir.slice(8) : example(dir, "")}/Button.svelte"\`.`.replace("//Button", "/Button"),
   vanilla: (dir) =>
     `They live in \`${dir}\`. Each has a \`<name>.html\` with the markup to copy into a page (Blade, Django template or HTML) and, for those that do something, a \`<name>.js\` that starts them: \`initDialog(el)\` for each \`[data-midone="dialog"]\`. The scripts import \`@zag-js\` packages, so the page's JavaScript is built with Vite (Laravel's default) or another bundler.`,
 };
 
-export function guide({ stack, kind, dir, installed, index }) {
+export function guide({ stack, kind, dir, lib, installed, index }) {
   const rows = index.components.filter((c) => installed.includes(c.name));
   const rest = index.components.filter((c) => !installed.includes(c.name)).map((c) => `\`${c.name}\``);
   return `# Midone UI
@@ -26,7 +27,7 @@ Written by \`npx midone-ui\`; run \`npx midone-ui guide\` to write it again.
 
 - Use these components for everything they cover. Don't write your own button, field,
   dialog, dropdown or tabs, and don't add another component library.
-- ${STACK_NOTES[stack](dir)}
+- ${STACK_NOTES[stack](dir, lib)}
 - The components are yours to change: their classes are written out in each file.
   To adjust one where it is used, pass classes (\`class\`/\`className\`), they win over the built-in ones.
 - Colors come from \`midone.css\`, never as raw values or opacities of your own:
