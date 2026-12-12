@@ -1,0 +1,89 @@
+---
+// The store's opening, on the frame like the home page's: what Midone Templates is and what it
+// costs, then, past a dashed line, a box filled with the template's real screens (every theme,
+// light and dark, and its pages) on a tilted wall whose columns drift on without end.
+import { Picture } from "astro:assets";
+import FrameOutline from "../FrameOutline.astro";
+import { buttonClass } from "../../../registry/vanilla/button.js";
+import { RAIL_INSET } from "../../lib/rail";
+import { shot } from "../../lib/shots";
+import { CHECKOUT_URL, DEMO_URL, PRICE, TAX_NOTE } from "../../lib/store";
+
+// Five columns of screens; every other column runs the other way. Each is drawn three times,
+// one copy under the next, and moves by one copy's height, which brings it back to where it
+// began; three copies keep the box full at both ends of that move.
+const COLUMNS = [
+  ["theme-rubick-side-light", "page-pos", "page-calendar", "theme-enigma-side-dark", "page-wizard", "page-users"],
+  ["theme-enigma-top-light", "page-inbox", "theme-icewall-side-dark", "page-finance", "theme-tinker-top-light", "page-login"],
+  ["page-orders", "theme-tinker-side-light", "page-chat", "theme-rubick-top-dark", "page-invoice", "theme-icewall-top-light"],
+  ["theme-icewall-side-light", "page-sales", "theme-tinker-side-dark", "page-products", "theme-enigma-side-light", "page-profile"],
+  ["page-files", "theme-rubick-side-dark", "page-order-detail", "theme-enigma-top-dark", "page-pricing", "theme-rubick-top-light"],
+];
+const square = "absolute size-[7px] -translate-1/2 border border-frame-foreground/45 bg-frame";
+---
+<FrameOutline reachTop class="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+  <div class={`${RAIL_INSET} relative z-10 flex min-w-0 flex-col justify-center py-24 lg:py-36`}>
+    <p class="text-sm font-medium text-frame-foreground/80">Midone Templates</p>
+    <h1 class="mt-6 text-4xl font-semibold tracking-tight text-balance text-frame-foreground sm:text-5xl sm:leading-[1.1]">The Midone admin dashboard, in Vue, React, HTML and Laravel</h1>
+    <p class="mt-8 max-w-xl text-base leading-relaxed text-frame-foreground/75">
+      45 finished pages, four themes, a side or a top menu, light and dark. Pay once and get every version, and every Midone template that comes after.
+    </p>
+    <div class="mt-12 flex flex-wrap gap-3">
+      <a href={CHECKOUT_URL || "#templates"} class={buttonClass({ size: "lg", variant: "ghost" })}>Get all templates · {PRICE}</a>
+      <a href={`${DEMO_URL}/vue/`} class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">See the live demo</a>
+    </div>
+    <p class="mt-10 text-xs text-frame-foreground/65">One-time payment, {TAX_NOTE}. Free updates.</p>
+  </div>
+
+  <!-- The box of screens, set off by a dashed line: across its top on a phone, down its side
+       on a wide screen, with a small square where that line meets the outline. -->
+  <div class="relative h-[26rem] min-w-0 border-t border-dashed border-frame-foreground/22 sm:h-[34rem] lg:h-auto lg:border-s lg:border-t-0" aria-hidden="true">
+    <div class="absolute inset-0 overflow-hidden [perspective:2400px]">
+      <div class="wall absolute top-1/2 left-1/2 grid w-[100rem] grid-cols-5 gap-5">
+        {COLUMNS.map((column, i) => (
+          <div class:list={["wall-column flex flex-col", i % 2 && "wall-column-down"]} style={`--wall-time: ${64 + i * 9}s`}>
+            {[0, 1, 2].map((copy) => (
+              <div class="flex flex-col gap-5 pb-5">
+                {column.map((name) => (
+                  <Picture src={shot(name)} alt="" formats={["avif", "webp"]} widths={[480, 720]} sizes="20rem" loading={copy ? "lazy" : "eager"} class="block h-auto w-full rounded-md border border-frame-foreground/20 shadow-popup" />
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <span class:list={[square, "top-0 left-0 lg:hidden"]}></span>
+    <span class:list={[square, "top-0 left-full lg:hidden"]}></span>
+    <span class:list={[square, "top-0 left-0 max-lg:hidden"]}></span>
+    <span class:list={[square, "top-full left-0 max-lg:hidden"]}></span>
+  </div>
+</FrameOutline>
+
+<style>
+  /* The wall lies back and turns, as if on a table seen from above. */
+  .wall {
+    /* The box's centre falls one copy down the wall, so a column moving up or down by one
+       copy always has screens above and below it. */
+    transform-origin: 50% 33.333%;
+    transform: translate(-50%, -33.333%) rotateX(48deg) rotateZ(-36deg);
+  }
+  /* One copy's height is a third of the column, so moving by a third loops without a seam. */
+  .wall-column {
+    animation: wall-up var(--wall-time) linear infinite;
+  }
+  .wall-column-down {
+    animation-name: wall-down;
+  }
+  @keyframes wall-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-33.333%); }
+  }
+  @keyframes wall-down {
+    from { transform: translateY(-33.333%); }
+    to { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wall-column { animation: none; }
+  }
+</style>

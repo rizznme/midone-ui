@@ -7,6 +7,7 @@ import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+  site: "https://midone-ui.com",
   srcDir: "./site",
   publicDir: "./site/public",
   outDir: "./dist",

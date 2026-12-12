@@ -1,0 +1,311 @@
+---
+// One template's page in the store, laid out as a marketplace item: its name on the frame, then
+// a gallery and an overview written for people and search engines alike (what it is, its pages,
+// features, stack, setup, structure, deploy, licence, questions), with a sidebar beside them: the
+// price and licence, the maker, and the item's details. Structured data (Product, Breadcrumb,
+// FAQ) tells search engines the same. What it says comes from lib/store.ts.
+import { Picture, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Base from "../../layouts/Base.astro";
+import FrameOutline from "../../components/FrameOutline.astro";
+import { buttonClass } from "../../../registry/vanilla/button.js";
+import { RAIL_INSET } from "../../lib/rail";
+import { shot } from "../../lib/shots";
+import { STACK_LOGOS } from "../../lib/stack-logos";
+import symbol from "../../assets/brand/midone-template-symbol.svg?raw";
+import {
+  CHECKOUT_URL, COMMON_SPECS, CREATED, CREDITS, DEMO_URL, DOCS_URL, FAQ, FEATURES, INCLUDED_SHORT, LAST_UPDATE, MAKER, PAGE_GROUPS, PRICE, TAX_NOTE, TEMPLATES,
+} from "../../lib/store";
+
+export function getStaticPaths() {
+  return TEMPLATES.map((t) => ({ params: { id: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: (typeof TEMPLATES)[number] };
+
+const covers = import.meta.glob<{ default: ImageMetadata }>("../../assets/covers/*.webp", { eager: true });
+const cover = covers[`../../assets/covers/${t.id}.webp`]!.default;
+const logo = STACK_LOGOS[t.id === "html" ? "vanilla" : t.id];
+// The feature banners, right after the overview's opening (marketing/banners/features.mjs), in their order.
+const BANNERS: [string, string][] = [
+  ["highlights", "highlights: 45 pages, 4 themes, light and dark, a side or top menu, 6 colours, ready for AI tools"],
+  ["bento", "in numbers: 45 pages, 6 colours, 4 themes and the Midone UI components"],
+  ["zoom", "a close look at the dashboard's stat cards, filled with believable data"],
+  ["pages", "45 pages, ready to ship, in 4 themes, 2 menus, light and dark"],
+  ["modes", "every page in light and dark mode"],
+  ["devices", "every page laid out for desktop, tablet and phone, with a side or top menu"],
+  ["ai", "AGENTS.md and MIDONE.md for Claude Code, Cursor, Codex and Copilot"],
+];
+const bannerFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/features/*.webp", { eager: true });
+const banners = BANNERS.flatMap(([name, alt]) => {
+  const image = bannerFiles[`../../assets/features/${t.id}-${name}.webp`]?.default;
+  return image ? [{ image, alt: `${t.name}, ${alt}` }] : [];
+});
+const demo = `${DEMO_URL}/${t.id}/`;
+const guide = `${DOCS_URL}/${t.id}/docs/`;
+
+// The gallery: the cover, the template's own theme in both menus and modes, then pages.
+const GALLERY: [ImageMetadata, string][] = [
+  [cover, `${t.name} cover`],
+  [shot(`theme-${t.theme}-side-light`), "Analytics dashboard, side menu, light"],
+  [shot(`theme-${t.theme}-side-dark`), "Analytics dashboard, side menu, dark"],
+  [shot(`theme-${t.theme}-top-light`), "Analytics dashboard, top menu, light"],
+  [shot("page-sales"), "Sales dashboard"],
+  [shot("page-pos"), "Point of sale"],
+  [shot("page-inbox"), "Inbox"],
+  [shot("page-calendar"), "Calendar"],
+];
+const DETAILS: [string, string][] = [["Last update", LAST_UPDATE], ["Created", CREATED], ...t.specs, ...COMMON_SPECS];
+
+// What search engines and shared links read: the cover as the picture, and the item as data.
+const page = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL((await getImage({ src: cover, width: 1200, height: 750, format: "jpg" })).src, Astro.site).href;
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: t.title,
+    description: t.about[0],
+    image: og,
+    url: page,
+    brand: { "@type": "Brand", name: "Midone" },
+    category: "Admin dashboard templates",
+    offers: {
+      "@type": "Offer",
+      price: PRICE.replace("$", ""),
+      priceCurrency: "USD",
+      availability: CHECKOUT_URL ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+      url: page,
+      seller: { "@type": "Organization", name: "Left4code" },
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Templates", item: new URL("/templates/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: t.name, item: page },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+
+const card = "rounded-box border border-border bg-card shadow-box";
+// `code` in the copy becomes <code>, as in a README.
+const inline = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/`([^`]+)`/g, "<code>$1</code>");
+// The overview's plain text, styled the way a README renders.
+const md = [
+  "min-w-0 max-w-3xl text-base leading-relaxed text-muted-foreground",
+  "[&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2:not(:first-child)]:mt-12",
+  "[&_h3]:mt-8 [&_h3:first-child]:mt-0 [&_h3]:font-semibold [&_h3]:text-foreground",
+  "[&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-5 [&_li]:mt-1 [&_strong]:font-medium [&_strong]:text-foreground",
+  "[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4",
+  "[&_code]:font-mono [&_code]:text-[0.875em] [&_code]:text-foreground",
+  "[&_pre]:mt-3 [&_pre]:overflow-x-auto [&_pre]:rounded-control [&_pre]:bg-muted [&_pre]:px-4 [&_pre]:py-3 [&_pre]:text-sm [&_pre]:leading-relaxed",
+].join(" ");
+const h2 = "text-xl font-semibold tracking-tight text-foreground";
+const check = "M20 6 9 17l-5-5";
+---
+<Base title={`${t.name} - ${t.keyword.replace(/\b\w/g, (c) => c.toUpperCase())} with Tailwind CSS 4`} description={t.tagline} current="templates" image={og}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <!-- The name on the frame. -->
+  <FrameOutline slot="hero" reachTop class={`${RAIL_INSET} flex flex-col gap-8 py-14 lg:flex-row lg:items-end lg:justify-between lg:py-16`}>
+    <div class="min-w-0">
+      <nav class="flex items-center gap-2 text-sm text-frame-foreground/70" aria-label="Breadcrumb">
+        <a href="/templates/" class="hover:text-frame-foreground">Templates</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-frame-foreground">{t.name}</span>
+      </nav>
+      <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance text-frame-foreground sm:text-5xl sm:leading-[1.1]">{t.title}</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-frame-foreground/75">{t.tagline}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-frame-foreground/75">
+        <span class="flex size-7 items-center justify-center rounded-full bg-white"><svg viewBox="0 0 24 24" class="size-4" fill={logo.hex} aria-hidden="true"><path d={logo.path} /></svg></span>
+        <span class="text-frame-foreground">Left4code</span>
+        <span aria-hidden="true">·</span>
+        <span>Admin templates</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated {LAST_UPDATE}</span>
+      </div>
+    </div>
+    <div class="flex shrink-0 flex-wrap gap-3">
+      <a href={demo} class={buttonClass({ size: "lg", variant: "ghost" })}>Live demo</a>
+      <a href={guide} class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">Guide</a>
+    </div>
+  </FrameOutline>
+
+  <!-- On a phone: the gallery, then the price, then the rest. On a wide screen the sidebar runs
+       down the right beside both. -->
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} grid gap-x-10 gap-y-12 py-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr] lg:gap-y-14 lg:py-14 xl:gap-x-14`}>
+      <!-- The gallery: one big picture, the rest as thumbnails that bring theirs up. -->
+      <section data-gallery class="min-w-0">
+        <div class="overflow-hidden rounded-box border border-border bg-muted shadow-box">
+          {GALLERY.map(([image, alt], i) => (
+            <Picture src={image} alt={alt} data-slide={i} hidden={i > 0} loading={i === 0 ? "eager" : "lazy"} formats={["avif", "webp"]} widths={[800, 1200, 1600]} sizes="(min-width: 1024px) 52rem, 100vw" class="block aspect-[16/10] w-full object-cover" />
+          ))}
+        </div>
+        <div class="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-8">
+          {GALLERY.map(([image, alt], i) => (
+            <button type="button" data-show-slide={i} aria-pressed={i === 0 ? "true" : "false"} aria-label={`Show ${alt}`} class="cursor-pointer overflow-hidden rounded-control border border-border opacity-60 transition outline-none hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-primary">
+              <Picture src={image} alt="" formats={["avif", "webp"]} widths={[200, 320]} sizes="7rem" class="block aspect-[16/10] w-full object-cover" />
+            </button>
+          ))}
+        </div>
+      </section>
+
+    <div class="flex min-w-0 flex-col gap-14 lg:col-start-1 lg:row-start-2">
+      <!-- The overview: plain text, as a README reads (headings, paragraphs, lists, code), with a
+           heading per question a buyer has; the feature banners right after its opening. -->
+      <article class="flex flex-col gap-12">
+        <section class={md}>
+          <h2>Key features</h2>
+          <ul>{t.keyFeatures.map((f) => <li>{f}</li>)}</ul>
+        </section>
+
+        <section class={md}>
+          <h2>Overview</h2>
+          {t.about.map((p) => <p set:html={inline(p)} />)}
+        </section>
+
+        <!-- The feature banners: one picture per thing to know. -->
+        {banners.length > 0 && (
+          <section class="flex flex-col gap-6" aria-label={`${t.name} in pictures`}>
+            {banners.map(({ image, alt }) => (
+              <Picture src={image} alt={alt} formats={["avif", "webp"]} widths={[800, 1200, 1600, 2400]} sizes="(min-width: 1024px) 52rem, 100vw" class="block h-auto w-full rounded-box shadow-box" />
+            ))}
+          </section>
+        )}
+
+        <div class={md}>
+        <h3>45 pages in every theme</h3>
+        <p>The back office of a small café chain, ready to rename and refill with your own data.</p>
+        <ul>
+          {PAGE_GROUPS.map(([group, pages]) => <li><strong>{group}:</strong> {pages.join(", ")}</li>)}
+        </ul>
+
+        <h3>Features</h3>
+        <ul>{FEATURES.map((f) => <li>{f}</li>)}</ul>
+
+        <h3>Built with</h3>
+        <ul>{t.builtWith.map((b) => <li>{b}</li>)}</ul>
+
+        <h3>File formats included</h3>
+        <ul>{t.files.map((f) => <li>{f}</li>)}</ul>
+
+        <h3>Get started in minutes</h3>
+        <p>Install {t.setup.needs}, open the {t.name.toLowerCase().replace(" ", "-")} folder in a terminal and run:</p>
+        <pre><code>{t.setup.commands}</code></pre>
+        <p>Then open <code>{t.setup.opens}</code> and you see the Analytics dashboard. The <a href={guide}>guide</a> walks through every step from zero, then on to themes, colours, your own pages and your own data.</p>
+
+        <h3>Project structure</h3>
+        <p>The folders you work in most; everything else is configuration you rarely touch.</p>
+        <pre><code>{t.structure}</code></pre>
+
+        <h3>Works with your AI coding tool</h3>
+        <p>{t.name} comes with <code>AGENTS.md</code> and <code>MIDONE.md</code>: they tell Claude Code, Cursor, Codex, GitHub Copilot and other tools where things live, which components to use and which colour tokens to keep to. Ask for a new page and it comes out looking like the other 45.</p>
+
+        <h3>Deploy anywhere</h3>
+        <p set:html={inline(t.deploy)} />
+
+        <h3>License, updates and support</h3>
+        <p>One payment of {PRICE} covers {t.name} and the Vue, React, HTML and Laravel versions, in as many projects as you like: your own, your clients' and products you sell. You may not sell or share the template itself. Updates and every Midone template that comes later arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
+
+        <h3>Credits</h3>
+        <ul>{[...CREDITS, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>
+        <p>The café, its people and its numbers are made up.</p>
+
+        <h2>Frequently asked questions</h2>
+        {FAQ.map((f) => (
+          <>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </>
+        ))}
+        </div>
+      </article>
+    </div>
+
+    <!-- The sidebar: price and licence, the maker, the details. -->
+    <aside class="flex flex-col gap-4 self-start lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div class={`${card} p-6`}>
+        <p class="text-sm font-medium text-muted-foreground">All-templates license</p>
+        <p class="mt-2 flex items-baseline gap-2">
+          <span class="text-4xl font-semibold tracking-tight text-foreground">{PRICE}</span>
+          <span class="text-sm text-muted-foreground">one-time</span>
+        </p>
+        <p class="mt-1 text-sm text-muted-foreground">Vue, React, HTML and Laravel</p>
+        <ul class="mt-5 flex flex-col gap-2.5 border-t border-dashed border-border pt-5 text-sm text-foreground">
+          {INCLUDED_SHORT.map((item) => (
+            <li class="flex items-center gap-2.5">
+              <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 flex flex-col gap-2.5">
+          {CHECKOUT_URL ? (
+            <a href={CHECKOUT_URL} class={`${buttonClass({ size: "lg" })} w-full`}>Get all templates</a>
+          ) : (
+            <p class="flex h-10 w-full items-center justify-center rounded-control border border-dashed border-input text-base text-muted-foreground">Checkout opens soon</p>
+          )}
+          <a href={demo} class={`${buttonClass({ size: "lg", look: "outline", variant: "ghost" })} w-full`}>Live demo</a>
+        </div>
+        <p class="mt-4 text-center text-xs text-muted-foreground">US dollars, {TAX_NOTE}.</p>
+      </div>
+
+      <div class={`${card} divide-y divide-dashed divide-border`}>
+        {MAKER.map(([value, label]) => (
+          <div class="flex items-center gap-4 px-5 py-3.5">
+            <span class="w-14 shrink-0 text-lg font-semibold tracking-tight text-foreground">{value}</span>
+            <span class="text-sm text-muted-foreground">{label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class={`${card} p-5`}>
+        <div class="flex items-center gap-4">
+          <span class="flex size-14 shrink-0 items-center justify-center rounded-control bg-primary [&>svg]:size-9" set:html={symbol} />
+          <div>
+            <p class="font-semibold text-foreground">Left4code</p>
+            <p class="text-sm text-muted-foreground">The makers of Midone</p>
+          </div>
+        </div>
+        <a href="/templates/" class={`${buttonClass({ look: "flat", variant: "ghost" })} mt-4 w-full`}>All templates</a>
+      </div>
+
+      <!-- The details, as a spec sheet: a row each, then the tags. -->
+      <div class={`${card} px-5 pt-2 pb-5 text-sm`}>
+        <dl class="divide-y divide-dashed divide-border">
+          {DETAILS.map(([label, value]) => (
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="shrink-0 text-muted-foreground">{label}</dt>
+              <dd class="text-end font-medium text-foreground">{value}</dd>
+            </div>
+          ))}
+          <div class="flex items-baseline justify-between gap-4 py-2.5">
+            <dt class="shrink-0 text-muted-foreground">Documentation</dt>
+            <dd class="text-end"><a href={guide} class="font-medium text-primary hover:underline hover:underline-offset-4">Read the guide</a></dd>
+          </div>
+        </dl>
+        <div class="mt-2 flex flex-wrap gap-1.5 border-t border-dashed border-border pt-4">
+          {t.tags.map((tag) => <span class="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">{tag}</span>)}
+        </div>
+      </div>
+    </aside>
+  </FrameOutline>
+</Base>
+
+<script>
+  // The gallery: a thumbnail brings its picture up.
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((gallery) => {
+    gallery.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-show-slide]");
+      if (!button) return;
+      const index = button.dataset.showSlide;
+      gallery.querySelectorAll("[data-show-slide]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      gallery.querySelectorAll<HTMLElement>("[data-slide]").forEach((slide) => (slide.hidden = slide.dataset.slide !== index));
+    });
+  });
+</script>

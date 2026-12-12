@@ -1,30 +1,39 @@
 ---
+// The foot of every page, on the frame below the sheet: what Midone UI is, its links and every
+// component's page, outlined on the same rail as the sections above.
+import FrameOutline from "./FrameOutline.astro";
 import Logo from "./Logo.astro";
 import { GROUPS, label } from "../lib/catalog";
-const heading = "mb-3 font-medium text-foreground";
-const item = "text-muted-foreground hover:text-foreground";
+import { RAIL, RAIL_INSET } from "../lib/rail";
+
+const heading = "mb-3 font-medium text-frame-foreground";
+const item = "text-frame-foreground/65 transition-colors hover:text-frame-foreground";
 ---
-<footer class="mt-24 border-t border-border">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
-    <div class="flex flex-col gap-3">
-      <a href="/" class="flex items-center gap-2 text-base font-semibold text-foreground"><Logo />Midone UI</a>
-      <p class="max-w-xs text-muted-foreground">The Midone look as free components for React, Vue, Svelte and plain HTML.</p>
-    </div>
-    <div class="flex flex-col gap-2">
-      <p class={heading}>Midone UI</p>
-      <a href="/docs/" class={item}>Start here</a>
-      <a href="/#components" class={item}>Components</a>
-      <a href="https://github.com/rizznme/midone-ui" class={item}>GitHub</a>
-      <a href="https://www.npmjs.com/package/midone-ui" class={item}>CLI on npm</a>
-    </div>
-    {GROUPS.map((g) => (
-      <div class="flex flex-col gap-2">
-        <p class={heading}>{g.title}</p>
-        {g.names.map((n) => <a href={`/docs/${n}/`} class={item}>{label(n)}</a>)}
+<footer>
+  <FrameOutline class={RAIL_INSET}>
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 py-14 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(6,minmax(0,1fr))]">
+      <div class="col-span-2 flex flex-col gap-3 sm:col-span-3 lg:col-span-1">
+        <a href="/" class="flex items-center gap-2.5 text-base font-semibold text-frame-foreground [&_svg]:text-frame-foreground"><Logo />Midone UI</a>
+        <p class="max-w-xs text-frame-foreground/65">The Midone look as free components for React, Vue, Svelte and plain HTML.</p>
       </div>
-    ))}
-  </div>
-  <div class="mx-auto flex max-w-7xl justify-between border-t border-border px-4 py-6 text-xs text-muted-foreground sm:px-6">
+      <div class="flex flex-col gap-2">
+        <p class={heading}>Midone UI</p>
+        <a href="/docs/" class={item}>Start here</a>
+        <a href="/#components" class={item}>Components</a>
+        <a href="/templates/" class={item}>Templates</a>
+        <a href="https://github.com/rizznme/midone-ui" class={item}>GitHub</a>
+        <a href="https://www.npmjs.com/package/midone-ui" class={item}>CLI on npm</a>
+      </div>
+      {GROUPS.map((g) => (
+        <div class="flex flex-col gap-2">
+          <p class={heading}>{g.title}</p>
+          {g.names.map((n) => <a href={`/docs/${n}/`} class={item}>{label(n)}</a>)}
+        </div>
+      ))}
+    </div>
+  </FrameOutline>
+  <!-- The licence and the copyright, under the outline, in the room below its bottom line. -->
+  <div class={`${RAIL} ${RAIL_INSET} -mt-6 flex h-6 items-center justify-between text-xs text-frame-foreground/60 sm:-mt-10 sm:h-10`}>
     <span>MIT License</span>
     <span>&copy; 2026 Left4code</span>
   </div>

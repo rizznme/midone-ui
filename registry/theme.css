@@ -41,16 +41,19 @@
 
   --color-primary: var(--color-blue-900);
   --color-primary-foreground: var(--color-blue-50);
-  --color-secondary: var(--color-slate-600);
-  --color-secondary-foreground: var(--color-slate-50);
-  --color-success: var(--color-emerald-900);
-  --color-success-foreground: var(--color-emerald-50);
-  --color-danger: var(--color-red-900);
-  --color-danger-foreground: var(--color-red-50);
-  --color-pending: var(--color-orange-900);
-  --color-pending-foreground: var(--color-orange-50);
-  --color-warning: var(--color-yellow-900);
-  --color-warning-foreground: var(--color-yellow-50);
+  /* The status colors are one family: the same lightness and a moderate chroma, so none shouts
+     over the others, and each is dark enough for white text on it and for text in its color on
+     the page. */
+  --color-secondary: oklch(0.48 0.03 262);
+  --color-secondary-foreground: white;
+  --color-success: oklch(0.54 0.12 160);
+  --color-success-foreground: white;
+  --color-danger: oklch(0.55 0.18 25);
+  --color-danger-foreground: white;
+  --color-pending: oklch(0.58 0.15 48);
+  --color-pending-foreground: white;
+  --color-warning: oklch(0.6 0.12 75);
+  --color-warning-foreground: white;
 
   --color-background: var(--color-slate-50);
   --color-foreground: var(--color-slate-700);
@@ -79,10 +82,13 @@
   --color-secondary: #acb7c9;
   --color-secondary-foreground: var(--color-slate-900);
   /* Calmer than the light ones' bright counterparts: they sit on a dark page. */
-  --color-success: oklch(0.6 0.11 165);
-  --color-danger: oklch(0.6 0.15 25);
-  --color-pending: oklch(0.65 0.14 50);
-  --color-warning: oklch(0.76 0.12 85);
+  --color-success: oklch(0.68 0.12 160);
+  --color-success-foreground: oklch(0.2 0.04 160);
+  --color-danger: oklch(0.66 0.16 25);
+  --color-danger-foreground: oklch(0.2 0.05 25);
+  --color-pending: oklch(0.7 0.14 50);
+  --color-pending-foreground: oklch(0.22 0.05 50);
+  --color-warning: oklch(0.78 0.12 80);
   --color-warning-foreground: var(--color-yellow-950);
 
   --color-background: #0b0e14;

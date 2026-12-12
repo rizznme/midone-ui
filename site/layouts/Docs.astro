@@ -1,14 +1,16 @@
 ---
 import Base from "./Base.astro";
+import FrameOutline from "../components/FrameOutline.astro";
+import { RAIL_INSET } from "../lib/rail";
 import { GROUPS, label } from "../lib/catalog";
 import ReactReady from "../islands/ReactReady";
 const { title, description, current } = Astro.props as { title: string; description: string; current: string };
 const link = (active: boolean) => `block rounded-item px-3 py-1.5 transition-colors ${active ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:text-foreground"}`;
 ---
 <Base title={title} description={description} current="docs">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)]`}>
     <aside class="hidden lg:block">
-      <nav class="sticky top-14 flex max-h-[calc(100vh-3.5rem)] flex-col gap-6 overflow-y-auto py-10 pe-2">
+      <nav class="sticky top-16 flex max-h-[calc(100vh-4rem)] flex-col gap-6 overflow-y-auto py-10 pe-2">
         <a href="/docs/" class={link(current === "start")}>Start here</a>
         {GROUPS.map((g) => (
           <div class="flex flex-col gap-0.5">
@@ -22,5 +24,5 @@ const link = (active: boolean) => `block rounded-item px-3 py-1.5 transition-col
       <slot />
       <ReactReady client:load />
     </main>
-  </div>
+  </FrameOutline>
 </Base>

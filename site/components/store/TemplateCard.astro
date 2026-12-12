@@ -1,0 +1,32 @@
+---
+// One template in the store's list, as a marketplace shows an item: its cover (a banner made
+// by marketing/banners/render.mjs, in site/assets/covers), then its title and price, who made
+// it, and its guide.
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { DOCS_URL, PRICE } from "../../lib/store";
+
+type Template = { id: string; name: string; title: string };
+const { template: t } = Astro.props as { template: Template };
+const covers = import.meta.glob<{ default: ImageMetadata }>("../../assets/covers/*.webp", { eager: true });
+const cover = covers[`../../assets/covers/${t.id}.webp`]?.default;
+if (!cover) throw new Error(`No cover for "${t.id}" in site/assets/covers: run node marketing/banners/render.mjs`);
+const page = `/templates/${t.id}/`;
+---
+<article data-template={t.id} class="group flex flex-col rounded-[1.25rem] border border-border bg-card p-2 shadow-box transition-shadow hover:shadow-popup">
+  <a href={page} class="block aspect-[16/10] overflow-hidden rounded-[0.85rem] bg-frame outline-none focus-visible:ring-3 focus-visible:ring-ring" aria-label={t.title}>
+    <Picture src={cover} alt={`${t.title}: the cover`} formats={["avif", "webp"]} widths={[640, 960, 1280, 1600]} sizes="(min-width: 768px) 40rem, 100vw" class="block size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]" />
+  </a>
+
+  <!-- Its title and price, then who made it and its guide. The cover and the title open its page. -->
+  <div class="px-3 pt-4 pb-2">
+    <div class="flex items-baseline justify-between gap-4">
+      <h3 class="truncate font-semibold tracking-tight text-foreground"><a href={page} class="hover:underline hover:underline-offset-4">{t.title}</a></h3>
+      <p class="shrink-0 font-semibold text-foreground">{PRICE}</p>
+    </div>
+    <div class="mt-1 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+      <p class="truncate">Left4code · Admin templates</p>
+      <a href={`${DOCS_URL}/${t.id}/docs/`} class="shrink-0 hover:text-foreground">Guide</a>
+    </div>
+  </div>
+</article>

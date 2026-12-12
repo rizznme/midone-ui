@@ -36,4 +36,4 @@ ones that do something (`initDialog(el)`).
 | `--overwrite` | Replace files that are there already (otherwise kept) |
 | `--no-install` | Print the install command instead of running it |
 
-Components: button, input, textarea, switch, checkbox, radio-group, tabs, dialog, menu, select.
+36 components: `npx midone-ui list` shows them all, and https://midone-ui.com/docs/ shows each one live.

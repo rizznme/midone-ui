@@ -1,8 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Command from "../components/Command.astro";
+import FrameOutline from "../components/FrameOutline.astro";
+import { RAIL_INSET } from "../lib/rail";
 import LiveDemo from "../components/LiveDemo.astro";
-import HeroShowcase from "../islands/HeroShowcase";
+import HeroArt from "../components/HeroArt.astro";
+import { STACK_LOGOS } from "../lib/stack-logos";
 import CardPreview from "../islands/cards";
 import { GROUPS, STACKS, entries } from "../lib/catalog";
 import { buttonClass } from "../../registry/vanilla/button.js";
@@ -17,31 +20,26 @@ const STEPS = [
 ];
 ---
 <Base title="Midone UI - Components for React, Vue, Svelte and HTML" description="The Midone look as 31 free components for React, Vue, Svelte and plain HTML, in Tailwind CSS. Add them with one command; your AI reads how to use them.">
-  <section class="relative overflow-hidden border-b border-border">
-    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-foreground)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-foreground)_1px,transparent_1px)] bg-size-[48px_48px] opacity-[0.035] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"></div>
-    <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-4 pt-20 pb-32 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pt-28 lg:pb-40">
-      <div class="min-w-0">
-        <p class="text-sm font-medium text-primary">Free and open source, MIT</p>
-        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl sm:leading-[1.1]">One set of components for React, Vue, Svelte and HTML</h1>
-        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-          The look of the Midone template as {all.length} components in Tailwind CSS. Each one is a file in your project with its classes written out, so you and your AI can read it and change it.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#components" class={buttonClass({ size: "lg" })}>Browse components</a>
-          <a href="/docs/" class={buttonClass({ size: "lg", look: "outline", variant: "ghost" })}>Read the docs</a>
-        </div>
-        <div class="mt-8 max-w-md">
-          <Command command="npx midone-ui add --all" />
-        </div>
-        <p class="mt-6 text-xs text-muted-foreground">Works with React, Next.js, Vue, Nuxt, Svelte, SvelteKit, Laravel, Django and plain HTML.</p>
+  <FrameOutline slot="hero" reachTop class={`${RAIL_INSET} grid items-center gap-16 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-28`}>
+    <div class="min-w-0">
+      <p class="text-sm font-medium text-frame-foreground/80">Free and open source, MIT</p>
+      <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance text-frame-foreground sm:text-5xl sm:leading-[1.1]">One set of components for React, Vue, Svelte and HTML</h1>
+      <p class="mt-7 max-w-xl text-base leading-relaxed text-frame-foreground/75">
+        The look of the Midone template as {all.length} components in Tailwind CSS. Each one is a file in your project with its classes written out, so you and your AI can read it and change it.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#components" class={buttonClass({ size: "lg", variant: "ghost" })}>Browse components</a>
+        <a href="/docs/" class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">Read the docs</a>
       </div>
-      <div class="min-w-0 lg:ps-6">
-        <HeroShowcase client:load />
+      <div class="mt-10 max-w-md">
+        <Command command="npx midone-ui add --all" onFrame />
       </div>
+      <p class="mt-8 text-xs text-frame-foreground/65">Works with React, Next.js, Vue, Nuxt, Svelte, SvelteKit, Laravel, Django and plain HTML.</p>
     </div>
-  </section>
+    <div class="min-w-0"><HeroArt /></div>
+  </FrameOutline>
 
-  <section id="components" class="mx-auto max-w-7xl scroll-mt-20 px-4 pt-24 sm:px-6">
+  <FrameOutline tone="sheet" id="components" class={`${RAIL_INSET} py-14 lg:py-16`}>
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="text-2xl font-semibold tracking-tight text-foreground">Components <span class="ms-1 text-base font-normal text-muted-foreground">{all.length}</span></h2>
@@ -49,39 +47,43 @@ const STEPS = [
       </div>
     </div>
     {GROUPS.map((g) => (
-      <div class="mt-14">
-        <h3 class="mb-5 text-xs font-medium tracking-wider text-muted-foreground uppercase">{g.title}</h3>
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10">
+        <h3 class="mb-4 text-xs font-medium tracking-wider text-muted-foreground uppercase">{g.title}</h3>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {g.names.map((name) => (
             <div class="group flex flex-col rounded-box border border-border bg-card shadow-box">
-              <div class="flex h-52 items-center justify-center rounded-t-box bg-background p-6">
-                <CardPreview client:visible name={name} />
+              <!-- The live component, zoomed out a step so the card stays small. -->
+              <div class="flex h-40 items-center justify-center overflow-hidden rounded-t-box bg-background p-4">
+                <div class="flex w-full justify-center [zoom:0.8]"><CardPreview client:visible name={name} /></div>
               </div>
-              <a href={`/docs/${name}/`} class="flex flex-1 flex-col gap-1.5 rounded-b-box border-t border-border p-4 hover:bg-accent">
-                <span class="font-medium text-foreground">{byName[name].label}</span>
-                <span class="line-clamp-2 text-muted-foreground">{byName[name].description}</span>
+              <a href={`/docs/${name}/`} class="flex flex-1 flex-col gap-1 rounded-b-box border-t border-border px-3.5 py-3 hover:bg-accent">
+                <span class="text-sm font-medium text-foreground">{byName[name].label}</span>
+                <span class="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{byName[name].description}</span>
               </a>
             </div>
           ))}
         </div>
       </div>
     ))}
-  </section>
+  </FrameOutline>
 
-  <section class="mx-auto max-w-7xl px-4 pt-32 sm:px-6">
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-14 lg:py-16`}>
     <h2 class="text-2xl font-semibold tracking-tight text-foreground">Same component, every stack</h2>
     <p class="mt-2 max-w-2xl text-muted-foreground">Four Date Pickers, each from its own stack's file. They look and behave the same; tests compare all four, element by element, after every click.</p>
     <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
       {STACKS.map((s) => (
         <div class={`${box.base} flex flex-col gap-4`}>
-          <span class="text-xs font-medium tracking-wider text-muted-foreground uppercase">{s.label}</span>
+          <span class="flex items-center gap-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
+            <svg viewBox="0 0 24 24" class="size-4.5 shrink-0" fill={STACK_LOGOS[s.id].hex} role="img" aria-label={STACK_LOGOS[s.id].title}><path d={STACK_LOGOS[s.id].path} /></svg>
+            {s.label}
+          </span>
           <LiveDemo demo="date-picker" stack={s.id} />
         </div>
       ))}
     </div>
-  </section>
+  </FrameOutline>
 
-  <section class="mx-auto max-w-7xl px-4 pt-32 sm:px-6">
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-14 lg:py-16`}>
     <h2 class="text-2xl font-semibold tracking-tight text-foreground">How it works</h2>
     <p class="mt-2 text-muted-foreground">Three steps from here to your app.</p>
     <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -94,5 +96,5 @@ const STEPS = [
         </div>
       ))}
     </div>
-  </section>
+  </FrameOutline>
 </Base>

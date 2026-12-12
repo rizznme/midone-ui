@@ -3,3 +3,13 @@ dist
 .DS_Store
 *.log
 .astro
+
+# Render output and inputs that the scripts make again (marketing/*/*.mjs)
+marketing/banners/out/
+marketing/banners/phones/
+marketing/readme/parts/
+marketing/**/.*.html
+# The 3D mockups that were tried and not used
+marketing/mockups/
+# Local Claude Code skills: not shared
+.claude/

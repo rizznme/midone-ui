@@ -1,0 +1,69 @@
+---
+// The search in the top bar (⌘K), on the frame: every component's page, the templates (the store, each
+// live demo and guide) and the docs. Midone UI's own Command, started in lib/client.ts.
+import { classes as c } from "../../registry/vanilla/command.js";
+import { entries } from "../lib/catalog";
+
+const TEMPLATE_STACKS = [
+  ["vue", "Vue"],
+  ["react", "React"],
+  ["html", "HTML"],
+  ["laravel", "Laravel"],
+];
+const groups = [
+  {
+    label: "Templates",
+    items: [
+      { value: "/templates/", label: "Midone Templates", description: "The admin template in Vue, React, HTML and Laravel", keywords: "buy price pricing store dashboard admin" },
+      ...TEMPLATE_STACKS.map(([id, name]) => ({ value: `https://demo.midone-ui.com/${id}/`, label: `${name} demo`, description: `The template live, in ${name}`, keywords: "preview live demo" })),
+      ...TEMPLATE_STACKS.map(([id, name]) => ({ value: `/templates/${id}/docs/`, label: `${name} guide`, description: `Install, customise and deploy Midone ${name}`, keywords: "documentation docs install deploy" })),
+    ],
+  },
+  {
+    label: "Components",
+    items: entries().map((e) => ({ value: `/docs/${e.name}/`, label: e.label, description: e.description, keywords: e.name })),
+  },
+  {
+    label: "Docs",
+    items: [{ value: "/docs/", label: "Start here", description: "Add Midone UI to a project, with your AI", keywords: "install cli setup getting started" }],
+  },
+];
+---
+<div data-midone="command" data-site-search>
+  <button data-midone-part="trigger" type="button" aria-label="Search" class="flex h-9 cursor-pointer items-center gap-2 rounded-control border border-frame-foreground/20 bg-frame-foreground/10 px-2.5 text-sm text-frame-foreground/75 transition-colors outline-none hover:bg-frame-foreground/15 hover:text-frame-foreground focus-visible:ring-3 focus-visible:ring-frame-foreground/30 max-md:w-9 max-md:justify-center md:w-56 md:ps-3">
+    <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <span class="max-md:hidden">Search</span>
+    <kbd class="ms-auto rounded-md border border-frame-foreground/20 bg-frame-foreground/10 px-1.5 py-0.5 font-sans text-[11px] leading-none max-md:hidden">⌘K</kbd>
+  </button>
+  <!-- Closed until the script opens it: without hidden, the palette shows for a moment while
+       the page loads, before initCommand starts and closes it. -->
+  <div data-midone-part="layer" class={c.layer}>
+    <div data-midone-part="backdrop" class={c.backdrop} hidden></div>
+    <div data-midone-part="positioner" class={c.positioner}>
+      <div data-midone-part="content" class={c.content} hidden>
+        <h2 data-midone-part="title" class={c.title}>Search Midone UI</h2>
+        <div class={c.search}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <input data-midone-part="input" type="text" placeholder="Search components, templates and docs" class={c.input} />
+          <button data-midone-part="close" type="button" aria-label="Close" class={c.close}>esc</button>
+        </div>
+        <div data-midone-part="list" class={c.list}>
+          {groups.map((g) => (
+            <div data-midone-part="group" class={c.group}>
+              <div class={c.groupHead}><span data-midone-part="group-label" class={c.groupLabel}>{g.label}</span></div>
+              {g.items.map((it) => (
+                <div data-midone-part="item" data-value={it.value} data-keywords={it.keywords} class={c.item}>
+                  <span class={c.text}>
+                    <span data-midone-part="label" class={c.label}>{it.label}</span>
+                    <span data-midone-part="description" class={c.description}>{it.description}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+          <div data-midone-part="empty" class={c.empty}>Nothing found. Try another word.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

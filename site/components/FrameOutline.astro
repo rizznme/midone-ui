@@ -1,0 +1,41 @@
+---
+// A section outlined like a drawing: dashed lines down its two sides and across its top and
+// bottom, running on to the edges, with a small square where they meet. The lines sit at the
+// content's edges, so the outlines of one page line up from section to section. tone: "frame"
+// for a section on the blue frame, "sheet" for one on the page's sheet. reachTop: the side
+// lines run on up to the top of the page (through the top bar, which draws them too).
+import { RAIL } from "../lib/rail";
+
+const { class: cls = "", tone = "frame", id, reachTop = false } = Astro.props as { class?: string; tone?: "frame" | "sheet"; id?: string; reachTop?: boolean };
+const dashes = tone === "frame" ? "border-dashed border-frame-foreground/22" : "border-dashed border-border";
+const square = `absolute size-[7px] -translate-1/2 border ${tone === "frame" ? "border-frame-foreground/45 bg-frame" : "border-foreground/20 bg-background"}`;
+---
+<!-- Outlined sections one after another on the sheet share a line: the next moves up by the
+     room around both, so its top line falls on the last one's bottom line. -->
+<section
+  id={id}
+  data-outline={tone}
+  class:list={[
+    // A section reaching up to the top bar starts close under it.
+    reachTop ? "pt-2 pb-6 sm:pt-3 sm:pb-10" : "py-6 sm:py-10",
+    // clip, not hidden: a sticky part inside (the docs' menu) keeps sticking to the window.
+    reachTop ? "overflow-x-clip" : "overflow-clip",
+    tone === "sheet" && "[[data-outline=sheet]+&]:-mt-12 sm:[[data-outline=sheet]+&]:-mt-20",
+  ]}
+>
+  <div class={RAIL}>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+      <div class:list={["absolute -inset-y-[100vh] start-0 border-s", dashes]}></div>
+      <div class:list={["absolute -inset-y-[100vh] end-0 border-e", dashes]}></div>
+      <div class:list={["absolute -inset-x-[100vw] top-0 border-t", dashes]}></div>
+      <div class:list={["absolute -inset-x-[100vw] bottom-0 border-b", dashes]}></div>
+      <span class:list={[square, "top-0 left-0"]}></span>
+      <span class:list={[square, "top-0 left-full"]}></span>
+      <span class:list={[square, "top-full left-0"]}></span>
+      <span class:list={[square, "top-full left-full"]}></span>
+    </div>
+    <div class:list={["relative", cls]}>
+      <slot />
+    </div>
+  </div>
+</section>

@@ -24,3 +24,41 @@ html[data-stack="vanilla"] [data-stack-only]:not([data-stack-only="vanilla"]) {
 html {
   scroll-behavior: smooth;
 }
+
+/* The frame the docs sit on, as in Midone's template (Icewall): the primary, a fine grain and
+   blurred streaks of light, with the page as a white sheet on top. In dark it is the page's
+   own colour a step deeper, and the text on it is the page's text. */
+@theme {
+  --color-frame: var(--color-primary);
+  --color-frame-foreground: color-mix(in oklab, white 92%, var(--color-primary));
+}
+.dark {
+  --color-frame: color-mix(in oklab, var(--color-background) 72%, black);
+  --color-frame-foreground: var(--color-foreground);
+}
+@utility bg-noise {
+  background-image: url("/frame/noise.png");
+}
+@utility bg-accent-light {
+  background-image: url("/frame/accent.svg");
+}
+
+/* Under the top bar the frame fades out along an eased curve (not a straight line, which shows
+   as a band), so what scrolls under it melts away softly. */
+@utility mask-fade-down {
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    rgb(0 0 0 / 0.74) 19%,
+    rgb(0 0 0 / 0.54) 34%,
+    rgb(0 0 0 / 0.38) 47%,
+    rgb(0 0 0 / 0.28) 56.5%,
+    rgb(0 0 0 / 0.19) 65%,
+    rgb(0 0 0 / 0.13) 73%,
+    rgb(0 0 0 / 0.08) 80%,
+    rgb(0 0 0 / 0.04) 86%,
+    rgb(0 0 0 / 0.02) 91%,
+    rgb(0 0 0 / 0.008) 95%,
+    transparent 100%
+  );
+}

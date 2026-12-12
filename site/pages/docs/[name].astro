@@ -14,6 +14,9 @@ const at = all.findIndex((e) => e.name === entry.name);
 const [prev, next] = [all[at - 1], all[at + 1]];
 const USAGE_LANG = { react: "tsx", vue: "vue", svelte: "svelte", vanilla: "text" } as const;
 const h2 = "mt-14 mb-3 text-lg font-semibold text-foreground";
+// Demos made of a few small things (a trigger, a row of buttons or icons) take only their own
+// width, so the box can centre them; the rest (fields, tables, charts) keep the box's width.
+const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "sheet", "popover", "toast", "command", "avatar", "badge", "file-icon"]);
 ---
 <Docs title={`${entry.label} - Midone UI`} description={entry.description} current={entry.name}>
   <p class="text-xs font-medium tracking-wider text-muted-foreground uppercase">{entry.group}</p>
@@ -25,7 +28,7 @@ const h2 = "mt-14 mb-3 text-lg font-semibold text-foreground";
     <span class="text-xs text-muted-foreground">Live: click it, type in it, open it.</span>
   </div>
   <div class={`${box.base} mt-3 flex min-h-72 items-center justify-center p-8 sm:p-12`}>
-    <LiveDemo demo={entry.demo} class="w-full max-w-2xl [&>div>*]:mx-auto" />
+    <LiveDemo demo={entry.demo} class={`w-full max-w-2xl [&>div>*]:mx-auto ${SNUG.has(entry.demo) ? "[&>div>*]:w-fit [&>div>*]:max-w-full" : ""}`} />
   </div>
 
   <h2 class={h2}>Install</h2>

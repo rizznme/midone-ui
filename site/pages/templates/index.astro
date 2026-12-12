@@ -1,0 +1,57 @@
+---
+// The store: Midone Templates, the Midone admin template in Vue, React, HTML and Laravel for one
+// price. The opening on the frame, then the templates listed as a marketplace lists items, with
+// a filter by stack. What it says comes from lib/store.ts.
+import Base from "../../layouts/Base.astro";
+import FrameOutline from "../../components/FrameOutline.astro";
+import StoreHero from "../../components/store/StoreHero.astro";
+import TemplateCard from "../../components/store/TemplateCard.astro";
+import { RAIL_INSET } from "../../lib/rail";
+import { PRICE, TEMPLATES } from "../../lib/store";
+
+const FILTERS = [["all", "All templates"], ...TEMPLATES.map((t) => [t.id, t.name.replace("Midone ", "")])];
+---
+<Base
+  title="Midone Templates - The Midone admin dashboard in Vue, React, HTML and Laravel"
+  description={`45 pages, four themes, light and dark, in Vue, React, HTML and Laravel. One payment of ${PRICE} gets every version and every Midone template that comes after.`}
+  current="templates"
+>
+  <StoreHero slot="hero" />
+
+  <FrameOutline tone="sheet" id="templates" class={`${RAIL_INSET} py-14 lg:py-16`}>
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Templates <span class="ms-1 text-base font-normal text-muted-foreground">{TEMPLATES.length}</span></h2>
+        <p class="mt-2 text-muted-foreground">One payment of {PRICE} gets all of them, and every one that comes next.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Show" data-template-filter>
+        {FILTERS.map(([id, label], i) => (
+          <button
+            type="button"
+            data-show={id}
+            aria-pressed={i === 0 ? "true" : "false"}
+            class="h-9 cursor-pointer rounded-full border border-border bg-card px-4 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring aria-pressed:border-primary/40 aria-pressed:bg-primary/8 aria-pressed:font-medium aria-pressed:text-primary"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+      {TEMPLATES.map((t) => <TemplateCard template={t} />)}
+    </div>
+  </FrameOutline>
+</Base>
+
+<script>
+  // The filter: a stack shows only its template; "All templates" shows them all.
+  const filter = document.querySelector<HTMLElement>("[data-template-filter]");
+  filter?.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-show]");
+    if (!button) return;
+    filter.querySelectorAll("[data-show]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    const show = button.dataset.show;
+    document.querySelectorAll<HTMLElement>("[data-template]").forEach((card) => (card.hidden = show !== "all" && card.dataset.template !== show));
+  });
+</script>

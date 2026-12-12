@@ -1,5 +1,7 @@
 // What every page does in the browser: light or dark, the stack you read and see the
 // components in, copy buttons, and the live demos.
+import { initCommand } from "../../registry/vanilla/command.js";
+
 const html = document.documentElement;
 type Stack = "react" | "vue" | "svelte" | "vanilla";
 const save = (key: string, value: string) => {
@@ -16,22 +18,6 @@ document.addEventListener("click", (event) => {
     html.dataset.stack = stack;
     save("midone-stack", stack);
     for (const demo of live) if (!demo.el.dataset.fixedStack) demo.show(stack);
-  }
-  const panel = document.querySelector<HTMLElement>("[data-color-panel]");
-  if (panel) {
-    const toggle = target.closest("[data-color-toggle]");
-    const color = target.closest<HTMLElement>("[data-set-color]")?.dataset.setColor;
-    if (color) {
-      if (color === "default") delete html.dataset.theme;
-      else html.dataset.theme = color;
-      save("midone-color", color);
-      markColor();
-    }
-    const open = Boolean(toggle) && panel.hidden;
-    if (open || !target.closest("[data-color-picker]") || color) {
-      panel.hidden = !open;
-      document.querySelector("[data-color-toggle]")?.setAttribute("aria-expanded", String(open));
-    }
   }
   const copy = target.closest<HTMLElement>("[data-copy]");
   if (copy) copyText(copy);
@@ -56,16 +42,6 @@ async function copyText(button: HTMLElement) {
   setTimeout(() => (label.textContent = before), 1500);
 }
 
-function markColor() {
-  const current = html.dataset.theme ?? "default";
-  document.querySelectorAll<HTMLElement>("[data-set-color]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setColor === current)));
-}
-markColor();
-document.addEventListener("keydown", (event) => {
-  const panel = document.querySelector<HTMLElement>("[data-color-panel]");
-  if (event.key === "Escape" && panel && !panel.hidden) panel.hidden = true;
-});
-
 // Each stack's demos load only when that stack is first shown.
 const loaders: Record<Stack, () => Promise<(name: string, el: HTMLElement) => () => void>> = {
   react: () => import("../../playground/demos/react").then((m) => m.mountReactDemo),
@@ -89,3 +65,27 @@ const live = [...document.querySelectorAll<HTMLElement>("[data-live-demo]")].map
   return { el, show };
 });
 for (const demo of live) demo.show((demo.el.dataset.fixedStack ?? html.dataset.stack ?? "react") as Stack);
+
+// The top bar's search (⌘K): picking an entry opens its page.
+document.querySelectorAll<HTMLElement>("[data-site-search]").forEach((el) => initCommand(el, { onSelect: (value: string) => (location.href = value) }));
+
+// The phone menu closes when you click anywhere else.
+document.addEventListener("click", (event) => {
+  const menu = document.querySelector<HTMLDetailsElement>("[data-site-menu]");
+  if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+});
+
+// The top bar knows when the sheet is passing under it, so the fade under the bar is only drawn
+// over the frame (see Header.astro).
+const bar = document.querySelector<HTMLElement>("[data-top-bar]");
+const sheet = document.querySelector<HTMLElement>("[data-sheet]");
+if (bar && sheet) {
+  const mark = () => {
+    const edge = bar.getBoundingClientRect().bottom;
+    const { top, bottom } = sheet.getBoundingClientRect();
+    bar.toggleAttribute("data-over-sheet", top <= edge && bottom > edge);
+  };
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
+}
