@@ -2,7 +2,9 @@
 # Build midone-ui.com here and send it to the server. Nothing is built on the server
 # and nothing goes through CI.
 #
-#   ./scripts/deploy.sh
+#   ./scripts/deploy.sh            the site
+#   ./scripts/deploy.sh backend    the discussions' backend (backend/), built here for Linux
+#   ./scripts/deploy.sh all        both
 #
 # A failed build sends nothing. After sending, it fetches the live home page and
 # checks that it is the page just built, so "done" means it is what people see.
@@ -17,7 +19,11 @@
 #
 # On the server:
 #   /var/www/midone/site                the built site
-#   /etc/nginx/sites-available/midone   serves it for midone-ui.com (www goes to the bare domain)
+#   /etc/nginx/sites-available/midone   serves it for midone-ui.com (www goes to the bare domain),
+#                                       and passes /api/ and /auth/ to the backend
+#   /var/www/midone/backend             midone-backend, .env, storage/ (the discussions' database:
+#                                       deploys never touch it). Set up once by scripts/server/setup-backend.sh
+#   systemd midone-backend              runs it as user midone on 127.0.0.1:8030
 set -euo pipefail
 HOST="${MIDONE_HOST:-cosmic}"
 SITE_URL="${MIDONE_SITE_URL:-https://midone-ui.com}"
@@ -27,6 +33,31 @@ SITE_IP="${MIDONE_SITE_IP:-103.150.84.94}"
 SITE_HOST="${SITE_URL#*://}"; SITE_HOST="${SITE_HOST%%/*}"
 PIN=(--resolve "$SITE_HOST:443:$SITE_IP" --resolve "$SITE_HOST:80:$SITE_IP")
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+WHAT="${1:-site}"
+TARGET="x86_64-unknown-linux-gnu"
+export PATH="$HOME/.cargo/bin:$PATH"
+case "$WHAT" in all | site | backend) ;; *) echo "usage: $0 [site|backend|all]" >&2; exit 2 ;; esac
+
+if [[ "$WHAT" != site ]]; then
+  echo "== backend: build for Linux"
+  # The server (1 CPU, 1 GB) is too small to build Rust, so it is built here.
+  command -v cargo-zigbuild >/dev/null || { echo "needs cargo-zigbuild and zig: brew install zig && cargo install cargo-zigbuild" >&2; exit 1; }
+  (cd "$ROOT/backend" && cargo test --quiet >/dev/null && cargo zigbuild --release --target "$TARGET.2.39" --quiet)
+  echo "== backend: send and restart"
+  # Next to the running one first, then swapped in, so it never runs half-copied.
+  rsync -az "$ROOT/backend/target/$TARGET/release/midone-backend" "$HOST:/tmp/midone-backend.new"
+  ssh "$HOST" 'set -e
+    cd /var/www/midone/backend
+    sudo install -o midone -g midone -m 755 /tmp/midone-backend.new midone-backend
+    sudo -u midone ./midone-backend migrate --force --quiet
+    sudo systemctl restart midone-backend
+    for i in 1 2 3 4 5 6 7 8 9 10; do curl -sf -o /dev/null http://127.0.0.1:8030/up && exit 0; sleep 1; done
+    echo "backend did not come up:" >&2; sudo journalctl -u midone-backend -n 20 --no-pager >&2; exit 1'
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${PIN[@]}" "$SITE_URL/api/templates/vue/comments")"
+  [[ "$code" == 200 ]] || { echo "the live API answered $code" >&2; exit 1; }
+  echo "backend live: $SITE_URL/api/"
+  [[ "$WHAT" == backend ]] && exit 0
+fi
 
 echo "== build"
 (cd "$ROOT" && npx astro build >/dev/null)

@@ -2,8 +2,10 @@
 // what people ask before paying. The store page and its parts read from here, so they always
 // say the same.
 
-/** Polar's checkout link. Empty until the product is live: the page then offers no checkout. */
-export const CHECKOUT_URL = "";
+/** Polar's checkout link (org left4code-studio, product "Midone Templates"). Empty = the pages offer no checkout. */
+export const CHECKOUT_URL = "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJEN7Kq7dAQEKT8y5Co1oAaAv";
+/** Where buyers find their purchases and connect GitHub (the thanks page passes their session on). */
+export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
 export const PRICE = "$34";
 /** Said wherever PRICE is: Polar adds tax on top, so a buyer in the EU sees about $41. */
 export const TAX_NOTE = "plus local tax where it applies";
@@ -69,6 +71,8 @@ type Template = {
   /** The look its gallery shows (a theme in site/assets/shots). */
   theme: string;
   tagline: string;
+  /** When it first went on sale on ThemeForest (the item's first capture in the Internet Archive). */
+  created: string;
   /** Three selling points for ThemeForest's "key features" field (its rules: 45 characters at most, one comma at most, no colon), also the page's first section. */
   keyFeatures: [string, string, string];
   about: string[];
@@ -93,6 +97,7 @@ export const TEMPLATES: Template[] = [
   {
     id: "vue", name: "Midone Vue", title: "Midone Vue: Admin Dashboard Template", keyword: "Vue admin dashboard template", theme: "rubick",
     tagline: "The Midone admin dashboard in Vue 3 and TypeScript: 45 finished pages, four themes, light and dark.",
+    created: "Aug 2020",
     keyFeatures: ["45 Vue 3 pages in TypeScript and Tailwind 4", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
     about: [
       "Midone Vue is a Vue admin dashboard template built with Vue 3.5, Vue Router 4, TypeScript and Vite 8, styled with Tailwind CSS 4. It gives you the whole back office of a business, ready to make your own: 45 pages, from analytics and sales dashboards to orders, a point of sale, an inbox, a chat and a calendar.",
@@ -111,6 +116,7 @@ export const TEMPLATES: Template[] = [
   {
     id: "react", name: "Midone React", title: "Midone React: Admin Dashboard Template", keyword: "React admin dashboard template", theme: "enigma",
     tagline: "The Midone admin dashboard in React 19 and TypeScript: 45 finished pages, four themes, light and dark.",
+    created: "Apr 2022",
     keyFeatures: ["45 React 19 pages in TypeScript and Tailwind", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
     about: [
       "Midone React is a React admin dashboard template built with React 19, React Router 7, TypeScript and Vite 8, styled with Tailwind CSS 4. It gives you the whole back office of a business, ready to make your own: 45 pages, from analytics and sales dashboards to orders, a point of sale, an inbox, a chat and a calendar.",
@@ -129,6 +135,7 @@ export const TEMPLATES: Template[] = [
   {
     id: "html", name: "Midone HTML", title: "Midone HTML: Admin Dashboard Template", keyword: "HTML admin dashboard template", theme: "icewall",
     tagline: "The Midone admin dashboard as plain HTML and JavaScript, ready for any backend.",
+    created: "Apr 2020",
     keyFeatures: ["45 plain HTML pages that fit any backend", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
     about: [
       "Midone HTML is an HTML admin dashboard template: 45 pages of plain HTML and JavaScript, styled with Tailwind CSS 4. There is no framework to learn, so the pages drop into Django, Rails, Go, PHP or any other backend's templates as they are.",
@@ -147,6 +154,7 @@ export const TEMPLATES: Template[] = [
   {
     id: "laravel", name: "Midone Laravel", title: "Midone Laravel: Admin Dashboard Template", keyword: "Laravel admin dashboard template", theme: "tinker",
     tagline: "The Midone admin dashboard in Laravel 13 and Blade, with no database needed to start.",
+    created: "Apr 2020",
     keyFeatures: ["45 Laravel 13 Blade pages, no database needed", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
     about: [
       "Midone Laravel is a Laravel admin dashboard template built with Laravel 13 and Blade components, styled with Tailwind CSS 4 and built with Vite 8. It gives you the whole back office of a business, ready to make your own: 45 pages, from analytics and sales dashboards to orders, a point of sale, an inbox, a chat and a calendar.",
@@ -217,7 +225,6 @@ export const COMMON_SPECS: [string, string][] = [
   ["Browsers", "Chrome, Safari, Firefox, Edge"],
 ];
 export const LAST_UPDATE = "12 Dec 2026";
-export const CREATED = "Dec 2026";
 
 export const STACKS = [
   {

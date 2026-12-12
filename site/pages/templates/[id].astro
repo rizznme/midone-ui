@@ -8,13 +8,12 @@ import { Picture, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Base from "../../layouts/Base.astro";
 import FrameOutline from "../../components/FrameOutline.astro";
-import { buttonClass } from "../../../registry/vanilla/button.js";
+import ProductHero from "../../components/store/ProductHero.astro";
+import ProductSidebar from "../../components/store/ProductSidebar.astro";
 import { RAIL_INSET } from "../../lib/rail";
 import { shot } from "../../lib/shots";
-import { STACK_LOGOS } from "../../lib/stack-logos";
-import symbol from "../../assets/brand/midone-template-symbol.svg?raw";
 import {
-  CHECKOUT_URL, COMMON_SPECS, CREATED, CREDITS, DEMO_URL, DOCS_URL, FAQ, FEATURES, INCLUDED_SHORT, LAST_UPDATE, MAKER, PAGE_GROUPS, PRICE, TAX_NOTE, TEMPLATES,
+  CHECKOUT_URL, CREDITS, DOCS_URL, FAQ, FEATURES, PAGE_GROUPS, PRICE, TEMPLATES,
 } from "../../lib/store";
 
 export function getStaticPaths() {
@@ -24,7 +23,6 @@ const { t } = Astro.props as { t: (typeof TEMPLATES)[number] };
 
 const covers = import.meta.glob<{ default: ImageMetadata }>("../../assets/covers/*.webp", { eager: true });
 const cover = covers[`../../assets/covers/${t.id}.webp`]!.default;
-const logo = STACK_LOGOS[t.id === "html" ? "vanilla" : t.id];
 // The feature banners, right after the overview's opening (marketing/banners/features.mjs), in their order.
 const BANNERS: [string, string][] = [
   ["highlights", "highlights: 45 pages, 4 themes, light and dark, a side or top menu, 6 colours, ready for AI tools"],
@@ -40,7 +38,6 @@ const banners = BANNERS.flatMap(([name, alt]) => {
   const image = bannerFiles[`../../assets/features/${t.id}-${name}.webp`]?.default;
   return image ? [{ image, alt: `${t.name}, ${alt}` }] : [];
 });
-const demo = `${DEMO_URL}/${t.id}/`;
 const guide = `${DOCS_URL}/${t.id}/docs/`;
 
 // The gallery: the cover, the template's own theme in both menus and modes, then pages.
@@ -54,7 +51,6 @@ const GALLERY: [ImageMetadata, string][] = [
   [shot("page-inbox"), "Inbox"],
   [shot("page-calendar"), "Calendar"],
 ];
-const DETAILS: [string, string][] = [["Last update", LAST_UPDATE], ["Created", CREATED], ...t.specs, ...COMMON_SPECS];
 
 // What search engines and shared links read: the cover as the picture, and the item as data.
 const page = new URL(Astro.url.pathname, Astro.site).href;
@@ -93,7 +89,6 @@ const ld = [
   },
 ];
 
-const card = "rounded-box border border-border bg-card shadow-box";
 // `code` in the copy becomes <code>, as in a README.
 const inline = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/`([^`]+)`/g, "<code>$1</code>");
 // The overview's plain text, styled the way a README renders.
@@ -107,34 +102,10 @@ const md = [
   "[&_pre]:mt-3 [&_pre]:overflow-x-auto [&_pre]:rounded-control [&_pre]:bg-muted [&_pre]:px-4 [&_pre]:py-3 [&_pre]:text-sm [&_pre]:leading-relaxed",
 ].join(" ");
 const h2 = "text-xl font-semibold tracking-tight text-foreground";
-const check = "M20 6 9 17l-5-5";
 ---
 <Base title={`${t.name} - ${t.keyword.replace(/\b\w/g, (c) => c.toUpperCase())} with Tailwind CSS 4`} description={t.tagline} current="templates" image={og}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <!-- The name on the frame. -->
-  <FrameOutline slot="hero" reachTop class={`${RAIL_INSET} flex flex-col gap-8 py-14 lg:flex-row lg:items-end lg:justify-between lg:py-16`}>
-    <div class="min-w-0">
-      <nav class="flex items-center gap-2 text-sm text-frame-foreground/70" aria-label="Breadcrumb">
-        <a href="/templates/" class="hover:text-frame-foreground">Templates</a>
-        <span aria-hidden="true">/</span>
-        <span class="text-frame-foreground">{t.name}</span>
-      </nav>
-      <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance text-frame-foreground sm:text-5xl sm:leading-[1.1]">{t.title}</h1>
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-frame-foreground/75">{t.tagline}</p>
-      <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-frame-foreground/75">
-        <span class="flex size-7 items-center justify-center rounded-full bg-white"><svg viewBox="0 0 24 24" class="size-4" fill={logo.hex} aria-hidden="true"><path d={logo.path} /></svg></span>
-        <span class="text-frame-foreground">Left4code</span>
-        <span aria-hidden="true">·</span>
-        <span>Admin templates</span>
-        <span aria-hidden="true">·</span>
-        <span>Updated {LAST_UPDATE}</span>
-      </div>
-    </div>
-    <div class="flex shrink-0 flex-wrap gap-3">
-      <a href={demo} class={buttonClass({ size: "lg", variant: "ghost" })}>Live demo</a>
-      <a href={guide} class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">Guide</a>
-    </div>
-  </FrameOutline>
+  <ProductHero slot="hero" t={t} active="details" />
 
   <!-- On a phone: the gallery, then the price, then the rest. On a wide screen the sidebar runs
        down the right beside both. -->
@@ -227,73 +198,7 @@ const check = "M20 6 9 17l-5-5";
       </article>
     </div>
 
-    <!-- The sidebar: price and licence, the maker, the details. -->
-    <aside class="flex flex-col gap-4 self-start lg:col-start-2 lg:row-span-2 lg:row-start-1">
-      <div class={`${card} p-6`}>
-        <p class="text-sm font-medium text-muted-foreground">All-templates license</p>
-        <p class="mt-2 flex items-baseline gap-2">
-          <span class="text-4xl font-semibold tracking-tight text-foreground">{PRICE}</span>
-          <span class="text-sm text-muted-foreground">one-time</span>
-        </p>
-        <p class="mt-1 text-sm text-muted-foreground">Vue, React, HTML and Laravel</p>
-        <ul class="mt-5 flex flex-col gap-2.5 border-t border-dashed border-border pt-5 text-sm text-foreground">
-          {INCLUDED_SHORT.map((item) => (
-            <li class="flex items-center gap-2.5">
-              <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
-              {item}
-            </li>
-          ))}
-        </ul>
-        <div class="mt-6 flex flex-col gap-2.5">
-          {CHECKOUT_URL ? (
-            <a href={CHECKOUT_URL} class={`${buttonClass({ size: "lg" })} w-full`}>Get all templates</a>
-          ) : (
-            <p class="flex h-10 w-full items-center justify-center rounded-control border border-dashed border-input text-base text-muted-foreground">Checkout opens soon</p>
-          )}
-          <a href={demo} class={`${buttonClass({ size: "lg", look: "outline", variant: "ghost" })} w-full`}>Live demo</a>
-        </div>
-        <p class="mt-4 text-center text-xs text-muted-foreground">US dollars, {TAX_NOTE}.</p>
-      </div>
-
-      <div class={`${card} divide-y divide-dashed divide-border`}>
-        {MAKER.map(([value, label]) => (
-          <div class="flex items-center gap-4 px-5 py-3.5">
-            <span class="w-14 shrink-0 text-lg font-semibold tracking-tight text-foreground">{value}</span>
-            <span class="text-sm text-muted-foreground">{label}</span>
-          </div>
-        ))}
-      </div>
-
-      <div class={`${card} p-5`}>
-        <div class="flex items-center gap-4">
-          <span class="flex size-14 shrink-0 items-center justify-center rounded-control bg-primary [&>svg]:size-9" set:html={symbol} />
-          <div>
-            <p class="font-semibold text-foreground">Left4code</p>
-            <p class="text-sm text-muted-foreground">The makers of Midone</p>
-          </div>
-        </div>
-        <a href="/templates/" class={`${buttonClass({ look: "flat", variant: "ghost" })} mt-4 w-full`}>All templates</a>
-      </div>
-
-      <!-- The details, as a spec sheet: a row each, then the tags. -->
-      <div class={`${card} px-5 pt-2 pb-5 text-sm`}>
-        <dl class="divide-y divide-dashed divide-border">
-          {DETAILS.map(([label, value]) => (
-            <div class="flex items-baseline justify-between gap-4 py-2.5">
-              <dt class="shrink-0 text-muted-foreground">{label}</dt>
-              <dd class="text-end font-medium text-foreground">{value}</dd>
-            </div>
-          ))}
-          <div class="flex items-baseline justify-between gap-4 py-2.5">
-            <dt class="shrink-0 text-muted-foreground">Documentation</dt>
-            <dd class="text-end"><a href={guide} class="font-medium text-primary hover:underline hover:underline-offset-4">Read the guide</a></dd>
-          </div>
-        </dl>
-        <div class="mt-2 flex flex-wrap gap-1.5 border-t border-dashed border-border pt-4">
-          {t.tags.map((tag) => <span class="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">{tag}</span>)}
-        </div>
-      </div>
-    </aside>
+    <ProductSidebar t={t} class="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
   </FrameOutline>
 </Base>
 

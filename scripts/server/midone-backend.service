@@ -1,0 +1,17 @@
+# The discussions' backend (backend/), on 127.0.0.1:8030; nginx passes /api/ and /auth/ to it.
+# Installed by scripts/server/setup-backend.sh.
+[Unit]
+Description=Midone UI backend (template discussions)
+After=network.target
+
+[Service]
+User=midone
+Group=midone
+WorkingDirectory=/var/www/midone/backend
+ExecStart=/var/www/midone/backend/midone-backend serve
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

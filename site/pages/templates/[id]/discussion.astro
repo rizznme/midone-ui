@@ -1,0 +1,23 @@
+---
+// A template's discussion page: the same top and sidebar as the item page, with the comments
+// where the item's content would be.
+import Base from "../../../layouts/Base.astro";
+import FrameOutline from "../../../components/FrameOutline.astro";
+import ProductHero from "../../../components/store/ProductHero.astro";
+import ProductSidebar from "../../../components/store/ProductSidebar.astro";
+import Discussion from "../../../components/store/Discussion.astro";
+import { RAIL_INSET } from "../../../lib/rail";
+import { TEMPLATES } from "../../../lib/store";
+
+export function getStaticPaths() {
+  return TEMPLATES.map((t) => ({ params: { id: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: (typeof TEMPLATES)[number] };
+---
+<Base title={`${t.name} discussion - questions and answers`} description={`Questions and answers about ${t.name}, the ${t.keyword}, from people using it and from Left4code.`} current="templates">
+  <ProductHero slot="hero" t={t} active="discussion" />
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} grid gap-x-10 gap-y-12 py-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:py-14 xl:gap-x-14`}>
+    <Discussion template={t.id} name={t.name} />
+    <ProductSidebar t={t} />
+  </FrameOutline>
+</Base>

@@ -1,0 +1,80 @@
+---
+// A template page's sidebar, beside its content: the price and licence, the maker, and the
+// item's details as a spec sheet. On the item page and on its discussion.
+import { buttonClass } from "../../../registry/vanilla/button.js";
+import symbol from "../../assets/brand/midone-template-symbol.svg?raw";
+import { CHECKOUT_URL, COMMON_SPECS, DEMO_URL, DOCS_URL, INCLUDED_SHORT, LAST_UPDATE, MAKER, PRICE, TAX_NOTE, TEMPLATES } from "../../lib/store";
+
+const { t, class: cls = "" } = Astro.props as { t: (typeof TEMPLATES)[number]; class?: string };
+const demo = `${DEMO_URL}/${t.id}/`;
+const guide = `${DOCS_URL}/${t.id}/docs/`;
+const DETAILS: [string, string][] = [["Last update", LAST_UPDATE], ["Created", t.created], ...t.specs, ...COMMON_SPECS];
+const card = "rounded-box border border-border bg-card shadow-box";
+const check = "M20 6 9 17l-5-5";
+---
+<aside class:list={["flex flex-col gap-4 self-start", cls]}>
+  <div class={`${card} p-6`}>
+    <p class="text-sm font-medium text-muted-foreground">All-templates license</p>
+    <p class="mt-2 flex items-baseline gap-2">
+      <span class="text-4xl font-semibold tracking-tight text-foreground">{PRICE}</span>
+      <span class="text-sm text-muted-foreground">one-time</span>
+    </p>
+    <p class="mt-1 text-sm text-muted-foreground">Vue, React, HTML and Laravel</p>
+    <ul class="mt-5 flex flex-col gap-2.5 border-t border-dashed border-border pt-5 text-sm text-foreground">
+      {INCLUDED_SHORT.map((item) => (
+        <li class="flex items-center gap-2.5">
+          <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+          {item}
+        </li>
+      ))}
+    </ul>
+    <div class="mt-6 flex flex-col gap-2.5">
+      {CHECKOUT_URL ? (
+        <a href={CHECKOUT_URL} class={`${buttonClass({ size: "lg" })} w-full`}>Get all templates</a>
+      ) : (
+        <p class="flex h-10 w-full items-center justify-center rounded-control border border-dashed border-input text-base text-muted-foreground">Checkout opens soon</p>
+      )}
+      <a href={demo} class={`${buttonClass({ size: "lg", look: "outline", variant: "ghost" })} w-full`}>Live demo</a>
+    </div>
+    <p class="mt-4 text-center text-xs text-muted-foreground">US dollars, {TAX_NOTE}.</p>
+  </div>
+
+  <div class={`${card} divide-y divide-dashed divide-border`}>
+    {MAKER.map(([value, label]) => (
+      <div class="flex items-center gap-4 px-5 py-3.5">
+        <span class="w-14 shrink-0 text-lg font-semibold tracking-tight text-foreground">{value}</span>
+        <span class="text-sm text-muted-foreground">{label}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class={`${card} p-5`}>
+    <div class="flex items-center gap-4">
+      <span class="flex size-14 shrink-0 items-center justify-center rounded-control bg-primary [&>svg]:size-9" set:html={symbol} />
+      <div>
+        <p class="font-semibold text-foreground">Left4code</p>
+        <p class="text-sm text-muted-foreground">The makers of Midone</p>
+      </div>
+    </div>
+    <a href="/templates/" class={`${buttonClass({ look: "flat", variant: "ghost" })} mt-4 w-full`}>All templates</a>
+  </div>
+
+  <!-- The details, as a spec sheet: a row each, then the tags. -->
+  <div class={`${card} px-5 pt-2 pb-5 text-sm`}>
+    <dl class="divide-y divide-dashed divide-border">
+      {DETAILS.map(([label, value]) => (
+        <div class="flex items-baseline justify-between gap-4 py-2.5">
+          <dt class="shrink-0 text-muted-foreground">{label}</dt>
+          <dd class="text-end font-medium text-foreground">{value}</dd>
+        </div>
+      ))}
+      <div class="flex items-baseline justify-between gap-4 py-2.5">
+        <dt class="shrink-0 text-muted-foreground">Documentation</dt>
+        <dd class="text-end"><a href={guide} class="font-medium text-primary hover:underline hover:underline-offset-4">Read the guide</a></dd>
+      </div>
+    </dl>
+    <div class="mt-2 flex flex-wrap gap-1.5 border-t border-dashed border-border pt-4">
+      {t.tags.map((tag) => <span class="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">{tag}</span>)}
+    </div>
+  </div>
+</aside>

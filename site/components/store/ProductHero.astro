@@ -1,0 +1,68 @@
+---
+// A template page's top, on the frame: where it sits in the store, its name and what it is,
+// who made it, the demo and the guide, and the page's tabs (the item, its discussion), the
+// way a marketplace item heads its page. The discussion tab's count is asked of the backend
+// in the browser, so the page stays static.
+import FrameOutline from "../FrameOutline.astro";
+import { buttonClass } from "../../../registry/vanilla/button.js";
+import { RAIL_INSET } from "../../lib/rail";
+import { STACK_LOGOS } from "../../lib/stack-logos";
+import { DEMO_URL, DOCS_URL, LAST_UPDATE, TEMPLATES } from "../../lib/store";
+
+const { t, active } = Astro.props as { t: (typeof TEMPLATES)[number]; active: "details" | "discussion" };
+const logo = STACK_LOGOS[t.id === "html" ? "vanilla" : t.id];
+const TABS = [
+  { id: "details", label: "Item details", href: `/templates/${t.id}/` },
+  { id: "discussion", label: "Discussion", href: `/templates/${t.id}/discussion/` },
+];
+const tab = "flex items-center gap-2 border-b-2 pb-4 text-sm font-medium transition-colors";
+---
+<FrameOutline reachTop class={`${RAIL_INSET} pt-14 lg:pt-16`}>
+  <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <div class="min-w-0">
+      <nav class="flex items-center gap-2 text-sm text-frame-foreground/70" aria-label="Breadcrumb">
+        <a href="/templates/" class="hover:text-frame-foreground">Templates</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-frame-foreground">{t.name}</span>
+      </nav>
+      <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance text-frame-foreground sm:text-5xl sm:leading-[1.1]">{active === "discussion" ? `${t.name} discussion` : t.title}</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-frame-foreground/75">{t.tagline}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-frame-foreground/75">
+        <span class="flex size-7 items-center justify-center rounded-full bg-white"><svg viewBox="0 0 24 24" class="size-4" fill={logo.hex} aria-hidden="true"><path d={logo.path} /></svg></span>
+        <span class="text-frame-foreground">Left4code</span>
+        <span aria-hidden="true">·</span>
+        <span>Admin templates</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated {LAST_UPDATE}</span>
+      </div>
+    </div>
+    <div class="flex shrink-0 flex-wrap gap-3">
+      <a href={`${DEMO_URL}/${t.id}/`} class={buttonClass({ size: "lg", variant: "ghost" })}>Live demo</a>
+      <a href={`${DOCS_URL}/${t.id}/docs/`} class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">Guide</a>
+    </div>
+  </div>
+
+  <!-- The tabs sit on the outline's bottom line, the one they're on underlined. -->
+  <nav class="mt-12 flex gap-7" aria-label={`${t.name} pages`}>
+    {TABS.map((item) => (
+      <a href={item.href} aria-current={item.id === active ? "page" : undefined} class:list={[tab, item.id === active ? "border-frame-foreground text-frame-foreground" : "border-transparent text-frame-foreground/65 hover:text-frame-foreground"]}>
+        {item.label}
+        {item.id === "discussion" && <span data-discussion-count hidden class="rounded-full bg-frame-foreground/15 px-2 py-0.5 text-xs tabular-nums"></span>}
+      </a>
+    ))}
+  </nav>
+</FrameOutline>
+
+<script define:vars={{ template: t.id }}>
+  // How many comments the discussion has, 0 too, for its tab. Nothing shows when the backend can't be reached.
+  fetch(`/api/templates/${template}/comments`, { headers: { Accept: "application/json" } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data) return;
+      document.querySelectorAll("[data-discussion-count]").forEach((badge) => {
+        badge.textContent = String(data.count);
+        badge.hidden = false;
+      });
+    })
+    .catch(() => {});
+</script>

@@ -1,0 +1,216 @@
+---
+// A template's discussion, ThemeForest-style: comments newest first, each with its replies.
+// People sign in with GitHub to write; a first comment waits for review. Everything comes
+// from the backend (backend/, under /api) in the browser, so the page itself stays static.
+import { buttonClass } from "../../../registry/vanilla/button.js";
+
+const { template, name } = Astro.props as { template: string; name: string };
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const primary = buttonClass({ size: "md" });
+const ghost = buttonClass({ size: "sm", look: "text", variant: "ghost" });
+---
+<section data-discussion data-template={template} data-name={name} data-site-key={siteKey} data-primary={primary} data-ghost={ghost} class="min-w-0">
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h2 class="text-xl font-semibold tracking-tight text-foreground">Discussion <span data-total class="ms-1 text-base font-normal text-muted-foreground"></span></h2>
+    <p data-me class="text-sm text-muted-foreground"></p>
+  </div>
+  <div data-compose class="mt-5"></div>
+  <p data-state class="mt-8 text-sm text-muted-foreground">Loading the discussion…</p>
+  <ol data-list class="mt-8 flex flex-col gap-4"></ol>
+</section>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+
+<script>
+  type Person = { id: number; name: string; nickname: string; avatar: string | null; author: boolean; buyer?: boolean; banned?: boolean };
+  type Item = { id: number; parent_id: number | null; body: string; status: string; created_at: string; mine: boolean; user: Person | null; replies?: Item[] };
+
+  const root = document.querySelector<HTMLElement>("[data-discussion]");
+  if (root) start(root);
+
+  function start(root: HTMLElement) {
+    const template = root.dataset.template!;
+    const siteKey = root.dataset.siteKey ?? "";
+    const primary = root.dataset.primary ?? "";
+    const ghost = root.dataset.ghost ?? "";
+    const list = root.querySelector<HTMLElement>("[data-list]")!;
+    const state = root.querySelector<HTMLElement>("[data-state]")!;
+    const compose = root.querySelector<HTMLElement>("[data-compose]")!;
+    const me = root.querySelector<HTMLElement>("[data-me]")!;
+    const total = root.querySelector<HTMLElement>("[data-total]")!;
+    let viewer: Person | null = null;
+
+    /** What the backend's CSRF check wants back, from the cookie it set. */
+    const xsrf = () => decodeURIComponent(document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)?.[1] ?? "");
+    const api = (path: string, init: RequestInit = {}) =>
+      fetch(`/api/${path}`, {
+        ...init,
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": xsrf(), ...(init.headers ?? {}) },
+      });
+
+    const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    /** Plain text: line breaks kept, web addresses made links, nothing else. */
+    const render = (text: string) =>
+      escape(text)
+        .replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (url) => `<a href="${url}" rel="nofollow ugc noopener" target="_blank" class="text-primary underline underline-offset-4">${url}</a>`)
+        .replace(/\n/g, "<br>");
+    const ago = (iso: string) => {
+      const seconds = (Date.now() - new Date(iso).getTime()) / 1000;
+      const units: [number, string][] = [[31536000, "year"], [2592000, "month"], [604800, "week"], [86400, "day"], [3600, "hour"], [60, "minute"]];
+      for (const [size, unit] of units) if (seconds >= size) { const n = Math.floor(seconds / size); return `${n} ${unit}${n > 1 ? "s" : ""} ago`; }
+      return "just now";
+    };
+    const avatar = (person: Person | null, size: string) =>
+      person?.avatar
+        ? `<img src="${escape(person.avatar)}" alt="" class="${size} shrink-0 rounded-full border border-border bg-muted object-cover">`
+        : `<span class="${size} flex shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground">${escape((person?.name ?? "?").slice(0, 1).toUpperCase())}</span>`;
+    const badge = (text: string, tone: string) => `<span class="rounded-full px-2 py-0.5 text-xs font-medium ${tone}">${text}</span>`;
+
+    function comment(item: Item, reply = false): string {
+      const person = item.user;
+      const badges = [
+        person?.author ? badge("Author", "bg-primary text-primary-foreground") : "",
+        person?.buyer ? badge("Purchased", "bg-success/12 text-success") : "",
+        item.status === "pending" ? badge("Waiting for review", "bg-warning/15 text-warning") : "",
+      ].join("");
+      const canReply = !reply && viewer && !viewer.banned && item.status === "visible";
+      const canDelete = viewer && (item.mine || viewer.author);
+      const replies = (item.replies ?? []).map((r) => comment(r, true)).join("");
+      return `<li data-id="${item.id}" class="${reply ? "" : "rounded-box border border-border bg-card p-5 shadow-box"}">
+        <div class="flex gap-3.5">
+          ${avatar(person, reply ? "size-8" : "size-10")}
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="font-medium text-foreground">${escape(person?.name ?? "Someone")}</span>
+              ${person ? `<a href="https://github.com/${escape(person.nickname)}" rel="nofollow noopener" target="_blank" class="text-sm text-muted-foreground hover:text-foreground">@${escape(person.nickname)}</a>` : ""}
+              ${badges}
+              <span class="text-sm text-muted-foreground">· ${ago(item.created_at)}</span>
+            </div>
+            <div class="mt-1.5 text-[0.9375rem] leading-relaxed text-foreground [overflow-wrap:anywhere]">${render(item.body)}</div>
+            ${canReply || canDelete ? `<div class="mt-2 -ms-2 flex gap-1">
+              ${canReply ? `<button type="button" data-reply class="${ghost}">Reply</button>` : ""}
+              ${canDelete ? `<button type="button" data-delete class="${ghost} text-muted-foreground">Delete</button>` : ""}
+            </div>` : ""}
+            ${!reply ? `<div data-reply-slot></div>` : ""}
+            ${replies ? `<ol class="mt-4 flex flex-col gap-4 border-s-2 border-border ps-4">${replies}</ol>` : ""}
+          </div>
+        </div>
+      </li>`;
+    }
+
+    /** A form to write in: the discussion's own, or a reply under a comment. */
+    function form(parentId: number | null): HTMLFormElement {
+      const element = document.createElement("form");
+      element.className = parentId ? "mt-3 flex flex-col gap-3" : "flex gap-3.5 rounded-box border border-border bg-card p-5 shadow-box";
+      element.innerHTML = `
+        ${parentId ? "" : avatar(viewer, "size-10")}
+        <div class="flex min-w-0 flex-1 flex-col gap-3">
+          <textarea name="body" required maxlength="3000" rows="${parentId ? 2 : 3}" placeholder="${parentId ? "Write a reply" : "Ask a question or share what you built"}" class="w-full resize-y rounded-control border border-input bg-background px-3.5 py-2.5 text-[0.9375rem] text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring"></textarea>
+          <div data-turnstile></div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p data-note class="text-sm text-muted-foreground">${viewer?.author ? "Posting as the author." : "Be kind. Your first comment appears once it's reviewed."}</p>
+            <div class="flex gap-2">
+              ${parentId ? `<button type="button" data-cancel class="${ghost}">Cancel</button>` : ""}
+              <button type="submit" class="${primary}">${parentId ? "Reply" : "Post"}</button>
+            </div>
+          </div>
+        </div>`;
+      const slot = element.querySelector<HTMLElement>("[data-turnstile]")!;
+      let token = "";
+      const turnstile = (window as unknown as { turnstile?: { render: (el: HTMLElement, o: object) => void } }).turnstile;
+      if (siteKey && turnstile) turnstile.render(slot, { sitekey: siteKey, callback: (t: string) => (token = t) });
+      element.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const textarea = element.querySelector("textarea")!;
+        const note = element.querySelector<HTMLElement>("[data-note]")!;
+        const button = element.querySelector<HTMLButtonElement>("button[type=submit]")!;
+        button.disabled = true;
+        const response = await api(`templates/${template}/comments`, {
+          method: "POST",
+          body: JSON.stringify({ body: textarea.value, parent_id: parentId, turnstile: token }),
+        }).catch(() => null);
+        button.disabled = false;
+        if (!response || !response.ok) {
+          const data = response ? await response.json().catch(() => ({})) : {};
+          const first = data.errors ? (Object.values(data.errors)[0] as string[])[0] : null;
+          note.textContent = first ?? (response?.status === 429 ? "That's a lot of comments. Please wait a moment." : "Couldn't post that. Please try again.");
+          note.className = "text-sm text-danger";
+          return;
+        }
+        const posted: Item = await response.json();
+        textarea.value = "";
+        note.textContent = posted.status === "pending" ? "Thanks! Your comment appears once it's reviewed." : "Posted.";
+        note.className = "text-sm text-success";
+        await load();
+      });
+      element.querySelector("[data-cancel]")?.addEventListener("click", () => element.remove());
+      return element;
+    }
+
+    function showCompose() {
+      compose.innerHTML = "";
+      if (!viewer) {
+        const back = encodeURIComponent(location.pathname);
+        compose.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-4 rounded-box border border-dashed border-input p-5">
+          <p class="text-[0.9375rem] text-muted-foreground">Questions about ${escape(root.dataset.name ?? "this template")}? Sign in to join the discussion.</p>
+          <a href="/auth/github/redirect?back=${back}" class="${primary}">
+            <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            Sign in with GitHub</a></div>`;
+        me.textContent = "";
+        return;
+      }
+      me.innerHTML = `Signed in as @${escape(viewer.nickname)} · <button type="button" data-sign-out class="cursor-pointer underline underline-offset-4 hover:text-foreground">Sign out</button>`;
+      me.querySelector("[data-sign-out]")!.addEventListener("click", async () => {
+        await api("session", { method: "DELETE" }).catch(() => null);
+        viewer = null;
+        showCompose();
+        await load();
+      });
+      if (viewer.banned) {
+        compose.innerHTML = `<p class="rounded-box border border-dashed border-input p-5 text-[0.9375rem] text-muted-foreground">Your account can't post here.</p>`;
+        return;
+      }
+      compose.append(form(null));
+    }
+
+    async function load() {
+      const response = await api(`templates/${template}/comments`).catch(() => null);
+      if (!response || !response.ok) {
+        state.textContent = "The discussion can't be loaded right now. Please try again later.";
+        state.hidden = false;
+        return;
+      }
+      const data: { count: number; items: Item[] } = await response.json();
+      total.textContent = String(data.count);
+      document.querySelectorAll<HTMLElement>("[data-discussion-count]").forEach((badge) => {
+        badge.textContent = String(data.count);
+        badge.hidden = false;
+      });
+      list.innerHTML = data.items.map((item) => comment(item)).join("");
+      state.textContent = data.items.length ? "" : "No comments yet. Be the first to ask something.";
+      state.hidden = data.items.length > 0;
+    }
+
+    list.addEventListener("click", async (event) => {
+      const target = event.target as HTMLElement;
+      const item = target.closest<HTMLElement>("li[data-id]");
+      if (!item) return;
+      if (target.closest("[data-reply]")) {
+        const slot = item.querySelector<HTMLElement>("[data-reply-slot]")!;
+        if (!slot.firstChild) slot.append(form(Number(item.dataset.id)));
+        slot.querySelector("textarea")?.focus();
+      }
+      if (target.closest("[data-delete]") && confirm("Delete this comment? Replies under it go too.")) {
+        const response = await api(`comments/${item.dataset.id}`, { method: "DELETE" }).catch(() => null);
+        if (response?.ok) await load();
+      }
+    });
+
+    (async () => {
+      const session = await api("session").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      viewer = session?.user ?? null;
+      showCompose();
+      await load();
+    })();
+  }
+</script>

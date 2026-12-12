@@ -1,0 +1,46 @@
+---
+// Where Polar sends a buyer after paying. The code comes through Polar, as an invitation to
+// the private GitHub repository, so this page says how to get it and where to ask.
+import Base from "../../../layouts/Base.astro";
+import FrameOutline from "../../../components/FrameOutline.astro";
+import { buttonClass } from "../../../../registry/vanilla/button.js";
+import { RAIL_INSET } from "../../../lib/rail";
+import { DEMO_URL, PORTAL_URL, SUPPORT_EMAIL } from "../../../lib/store";
+
+const plain = buttonClass({ size: "lg", look: "outline", variant: "ghost" });
+---
+<Base title="Thank you - Midone Templates" description="Your Midone Templates purchase: how to get the code." current="templates">
+  <meta slot="head" name="robots" content="noindex" />
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-16 lg:py-24`}>
+    <section class="max-w-2xl">
+      <p class="text-sm font-medium text-primary">Payment received</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-foreground">Thank you</h1>
+      <p class="mt-5 text-lg leading-relaxed text-foreground/80">
+        Midone Templates are yours: Vue, React, HTML and Laravel. They live in a private GitHub repository. Open your
+        purchases, connect your GitHub account, and accept the invitation GitHub sends you. Updates and new templates
+        arrive there.
+      </p>
+      <p class="mt-4 leading-relaxed text-muted-foreground">
+        Polar has emailed you the receipt and a link to your purchases, for later. Nothing after a few minutes? Check the
+        spam folder, or write to <a href={`mailto:${SUPPORT_EMAIL}`} class="text-primary hover:underline">{SUPPORT_EMAIL}</a>.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-2">
+        <a href={PORTAL_URL} data-portal class={buttonClass({ size: "lg" })}>Get the code</a>
+        <a href={DEMO_URL} class={plain}>Live demo</a>
+        <a href="/templates/license/" class={plain}>Read the license</a>
+      </div>
+    </section>
+  </FrameOutline>
+</Base>
+
+<script>
+  // Polar sends the buyer here with a session of their own; passed on, it opens their
+  // purchases without asking for a code by email first.
+  const token = new URLSearchParams(location.search).get("customer_session_token");
+  const link = document.querySelector<HTMLAnchorElement>("a[data-portal]");
+  if (token && link) {
+    const url = new URL(link.href);
+    url.searchParams.set("customer_session_token", token);
+    link.href = url.href;
+  }
+</script>

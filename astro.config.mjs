@@ -6,6 +6,29 @@ import vue from "@astrojs/vue";
 import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
 
+/**
+ * In dev, Astro turns away any path without a trailing slash (trailingSlash: "always") before
+ * Vite's proxy sees it, so /api/session would never reach the backend. This adds the slash to
+ * the backend's paths first; the backend answers either way. Production has nginx, not this.
+ */
+const backendPaths = {
+  name: "midone-backend-paths",
+  configureServer(server) {
+    // Astro puts its checks at the front of the stack after the server is set up; this goes in
+    // front of them the same way, a moment later.
+    return () => {
+      server.middlewares.stack.unshift({
+        route: "",
+        handle(req, _res, next) {
+          const [path, query] = (req.url ?? "").split("?");
+          if (/^\/(api|auth)\//.test(path) && !path.endsWith("/")) req.url = `${path}/${query ? `?${query}` : ""}`;
+          next();
+        },
+      });
+    };
+  },
+};
+
 export default defineConfig({
   site: "https://midone-ui.com",
   srcDir: "./site",
@@ -15,5 +38,6 @@ export default defineConfig({
   integrations: [react({ include: ["**/*.tsx"] }), vue(), svelte()],
   devToolbar: { enabled: false },
   server: { port: 4330 },
-  vite: { plugins: [tailwindcss()] },
+  // The discussion's backend (backend/, cargo run): its API and the GitHub sign-in.
+  vite: { plugins: [backendPaths, tailwindcss()], server: { proxy: { "/api": "http://127.0.0.1:8030", "/auth": "http://127.0.0.1:8030" } } },
 });

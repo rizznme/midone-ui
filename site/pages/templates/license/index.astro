@@ -1,0 +1,42 @@
+---
+// The license a purchase on this site comes with (lib/license.ts, also LICENSE.md in the
+// buyers' repository).
+import Base from "../../../layouts/Base.astro";
+import FrameOutline from "../../../components/FrameOutline.astro";
+import { RAIL_INSET } from "../../../lib/rail";
+import { LICENSE_SECTIONS, LICENSE_SUMMARY, LICENSE_UPDATED } from "../../../lib/license";
+import { SUPPORT_EMAIL } from "../../../lib/store";
+---
+<Base title="License - Midone Templates" description="What a Midone Templates license lets you do: unlimited projects, client and commercial work, one person per license." current="templates">
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-16 lg:py-24`}>
+    <article class="max-w-3xl">
+      <p class="text-sm text-muted-foreground">Updated {LICENSE_UPDATED}</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-foreground">Midone Templates license</h1>
+      <p class="mt-5 text-lg leading-relaxed text-foreground/80">One license, for one person, covers every Midone template and its updates.</p>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        {[["You can", LICENSE_SUMMARY.can], ["You cannot", LICENSE_SUMMARY.cannot]].map(([title, items]) => (
+          <div class="rounded-box border border-border bg-card p-6 shadow-box">
+            <h2 class="font-semibold text-foreground">{title}</h2>
+            <ul class="mt-4 flex flex-col gap-3 text-sm leading-relaxed text-foreground/80">
+              {(items as string[]).map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 flex flex-col gap-8">
+        {LICENSE_SECTIONS.map((section) => (
+          <section>
+            <h2 class="text-lg font-semibold text-foreground">{section.title}</h2>
+            {section.text.map((p) => <p class="mt-3 leading-relaxed text-foreground/80">{p}</p>)}
+          </section>
+        ))}
+      </div>
+
+      <p class="mt-12 text-muted-foreground">
+        Not sure if your project fits? Ask before you buy: <a href={`mailto:${SUPPORT_EMAIL}`} class="text-primary hover:underline">{SUPPORT_EMAIL}</a>.
+      </p>
+    </article>
+  </FrameOutline>
+</Base>
