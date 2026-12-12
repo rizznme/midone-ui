@@ -4,10 +4,12 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FrameBackground from "../components/FrameBackground.astro";
 // Every page sits on Midone's frame, as a sheet under a top bar drawn on it, as in the template.
-// image: the picture a link to the page shows when shared (an absolute URL). Anything a page
-// adds to <head> (structured data) goes in its slot "head".
-const { title, description, current, image } = Astro.props as { title: string; description: string; current?: string; image?: string };
+// image: the picture a link to the page shows when shared (an absolute URL); without one, the
+// site's own card (public/og/). noindex: kept out of search, its links still followed. Anything
+// a page adds to <head> (structured data) goes in its slot "head".
+const { title, description, current, image, noindex = false } = Astro.props as { title: string; description: string; current?: string; image?: string; noindex?: boolean };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,8 +24,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={image} />}
-    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <meta property="og:image" content={card} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -1,0 +1,24 @@
+// The sitemap search engines read (robots.txt points here): every page meant to be found,
+// built from the same lists as the pages, so a new component or template is in it by itself.
+// Left out: the discussions (their comments load by script), admin, thanks and the API.
+import type { APIRoute } from "astro";
+import { entries } from "../lib/catalog";
+import { SITE } from "../lib/seo";
+import { TEMPLATES } from "../lib/store";
+
+export const GET: APIRoute = () => {
+  const paths = [
+    "/",
+    "/docs/",
+    ...entries().map((e) => `/docs/${e.name}/`),
+    "/templates/",
+    ...TEMPLATES.flatMap((t) => [`/templates/${t.id}/`, `/templates/${t.id}/docs/`]),
+    "/templates/license/",
+  ];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
+</urlset>
+`;
+  return new Response(xml, { headers: { "Content-Type": "application/xml" } });
+};

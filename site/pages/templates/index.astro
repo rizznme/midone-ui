@@ -8,14 +8,26 @@ import StoreHero from "../../components/store/StoreHero.astro";
 import TemplateCard from "../../components/store/TemplateCard.astro";
 import { RAIL_INSET } from "../../lib/rail";
 import { PRICE, TEMPLATES } from "../../lib/store";
+import { ORGANIZATION, SITE } from "../../lib/seo";
 
 const FILTERS = [["all", "All templates"], ...TEMPLATES.map((t) => [t.id, t.name.replace("Midone ", "")])];
+// For search: the store as a list of its templates, each one a product page.
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Midone admin dashboard templates",
+  url: `${SITE}/templates/`,
+  publisher: ORGANIZATION,
+  mainEntity: { "@type": "ItemList", itemListElement: TEMPLATES.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/templates/${t.id}/`, name: t.title })) },
+};
 ---
 <Base
-  title="Midone Templates - The Midone admin dashboard in Vue, React, Svelte, HTML and Laravel"
+  title="Midone Admin Dashboard Templates: Vue, React, Svelte, HTML, Laravel"
   description={`45 pages, four themes, light and dark, in Vue, React, Svelte, HTML and Laravel. One payment of ${PRICE} gets every version and every Midone template that comes after.`}
   current="templates"
+  image={`${SITE}/og/midone-templates.jpg`}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <StoreHero slot="hero" />
 
   <FrameOutline tone="sheet" id="templates" class={`${RAIL_INSET} py-14 lg:py-16`}>

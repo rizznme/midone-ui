@@ -9,9 +9,25 @@ import { STACK_LOGOS } from "../lib/stack-logos";
 import CardPreview from "../islands/cards";
 import { GROUPS, STACKS, entries } from "../lib/catalog";
 import { buttonClass } from "../../registry/vanilla/button.js";
+import { ORGANIZATION, REPO, SITE } from "../lib/seo";
 import { classes as box } from "../../registry/vanilla/box.js";
 
 const all = entries();
+// For search: the site, who makes it, and the library itself.
+const ld = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Midone UI", url: `${SITE}/`, publisher: { "@id": ORGANIZATION["@id"] } },
+  { "@context": "https://schema.org", ...ORGANIZATION },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "Midone UI",
+    description: `${all.length} free Tailwind CSS components for React, Vue, Svelte and plain HTML.`,
+    codeRepository: REPO,
+    programmingLanguage: ["TypeScript", "JavaScript", "React", "Vue", "Svelte", "HTML"],
+    license: "https://opensource.org/licenses/MIT",
+    author: { "@id": ORGANIZATION["@id"] },
+  },
+];
 const byName = Object.fromEntries(all.map((e) => [e.name, e]));
 const STEPS = [
   { title: "Add them", text: "One command finds your stack, Laravel and Django included, and writes the components into your project.", code: "npx midone-ui add dialog select" },
@@ -19,7 +35,8 @@ const STEPS = [
   { title: "Change anything", text: "Every class is written out in the component's file. Change it there, or pass a class where you use it.", code: '<Button className="w-full">Pay now</Button>' },
 ];
 ---
-<Base title="Midone UI - Components for React, Vue, Svelte and HTML" description="The Midone look as 31 free components for React, Vue, Svelte and plain HTML, in Tailwind CSS. Add them with one command; your AI reads how to use them.">
+<Base title="Midone UI: Free Tailwind Components for React, Vue, Svelte, HTML" description={`The Midone look as ${all.length} free, open source Tailwind CSS components for React, Vue, Svelte and plain HTML. Add them with one command; your AI reads how to use them.`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <FrameOutline slot="hero" reachTop class={`${RAIL_INSET} grid items-center gap-16 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-28`}>
     <div class="min-w-0">
       <p class="text-sm font-medium text-frame-foreground/80">Free and open source, MIT</p>

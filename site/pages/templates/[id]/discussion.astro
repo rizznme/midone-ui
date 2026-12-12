@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 const { t } = Astro.props as { t: (typeof TEMPLATES)[number] };
 ---
-<Base title={`${t.name} discussion - questions and answers`} description={`Questions and answers about ${t.name}, the ${t.keyword}, from people using it and from Left4code.`} current="templates">
+<Base title={`${t.name} discussion - questions and answers`} description={`Questions and answers about ${t.name}, the ${t.keyword}, from people using it and from Left4code.`} current="templates" noindex>
   <ProductHero slot="hero" t={t} active="discussion" />
   <FrameOutline tone="sheet" class={`${RAIL_INSET} grid gap-x-10 gap-y-12 py-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:py-14 xl:gap-x-14`}>
     <Discussion template={t.id} name={t.name} />

@@ -6,19 +6,37 @@ import LiveDemo from "../../components/LiveDemo.astro";
 import StackSwitch from "../../components/StackSwitch.astro";
 import { STACKS, entries, type Entry } from "../../lib/catalog";
 import { classes as box } from "../../../registry/vanilla/box.js";
+import { ORGANIZATION, SITE, breadcrumbs } from "../../lib/seo";
 
 export const getStaticPaths = () => entries().map((entry) => ({ params: { name: entry.name }, props: { entry } }));
 const { entry } = Astro.props as { entry: Entry };
 const all = entries();
 const at = all.findIndex((e) => e.name === entry.name);
 const [prev, next] = [all[at - 1], all[at + 1]];
+// What people search for: "tailwind date picker react", "svelte dialog component".
+const title = `Tailwind ${entry.label} for React, Vue, Svelte and HTML | Midone UI`;
+const description = `${entry.description} A free Tailwind CSS ${entry.label.toLowerCase()} component for React, Vue, Svelte and plain HTML.`;
+const ld = [
+  breadcrumbs([["Docs", "/docs/"], [entry.label, `/docs/${entry.name}/`]]),
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: `${entry.label}: a Tailwind CSS component for React, Vue, Svelte and HTML`,
+    description: entry.description,
+    url: `${SITE}/docs/${entry.name}/`,
+    image: `${SITE}/og/midone-ui.jpg`,
+    author: { "@id": ORGANIZATION["@id"] },
+    publisher: ORGANIZATION,
+  },
+];
 const USAGE_LANG = { react: "tsx", vue: "vue", svelte: "svelte", vanilla: "text" } as const;
 const h2 = "mt-14 mb-3 text-lg font-semibold text-foreground";
 // Demos made of a few small things (a trigger, a row of buttons or icons) take only their own
 // width, so the box can centre them; the rest (fields, tables, charts) keep the box's width.
 const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "sheet", "popover", "toast", "command", "avatar", "badge", "file-icon"]);
 ---
-<Docs title={`${entry.label} - Midone UI`} description={entry.description} current={entry.name}>
+<Docs title={title} description={description} current={entry.name}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <p class="text-xs font-medium tracking-wider text-muted-foreground uppercase">{entry.group}</p>
   <h1 class="mt-2 text-3xl font-semibold tracking-tight text-foreground">{entry.label}</h1>
   <p class="mt-3 max-w-2xl text-base text-muted-foreground">{entry.description}</p>
