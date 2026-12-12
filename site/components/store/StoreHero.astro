@@ -7,7 +7,7 @@ import FrameOutline from "../FrameOutline.astro";
 import { buttonClass } from "../../../registry/vanilla/button.js";
 import { RAIL_INSET } from "../../lib/rail";
 import { shot } from "../../lib/shots";
-import { CHECKOUT_URL, DEMO_URL, PRICE, TAX_NOTE } from "../../lib/store";
+import { CHECKOUT_URL, DEMO_URL, PRICE, TAX_NOTE, TEAM_PRICE } from "../../lib/store";
 
 // Five columns of screens; every other column runs the other way. Each is drawn three times,
 // one copy under the next, and moves by one copy's height, which brings it back to where it
@@ -32,7 +32,7 @@ const square = "absolute size-[7px] -translate-1/2 border border-frame-foregroun
       <a href={CHECKOUT_URL || "#templates"} class={buttonClass({ size: "lg", variant: "ghost" })}>Get all templates · {PRICE}</a>
       <a href={`${DEMO_URL}/vue/`} class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">See the live demo</a>
     </div>
-    <p class="mt-10 text-xs text-frame-foreground/65">One-time payment, {TAX_NOTE}. Free updates.</p>
+    <p class="mt-10 text-xs text-frame-foreground/65">One-time payment, {TAX_NOTE}. Free updates. For a team: {TEAM_PRICE}.</p>
   </div>
 
   <!-- The box of screens, set off by a dashed line: across its top on a phone, down its side

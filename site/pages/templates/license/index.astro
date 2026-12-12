@@ -7,12 +7,12 @@ import { RAIL_INSET } from "../../../lib/rail";
 import { LICENSE_SECTIONS, LICENSE_SUMMARY, LICENSE_UPDATED } from "../../../lib/license";
 import { SUPPORT_EMAIL } from "../../../lib/store";
 ---
-<Base title="License - Midone Templates" description="What a Midone Templates license lets you do: unlimited projects, client and commercial work, one person per license." current="templates">
+<Base title="License - Midone Templates" description="What a Midone Templates license lets you do: unlimited projects, client and commercial work, for one developer (Personal) or a whole company (Team)." current="templates">
   <FrameOutline tone="sheet" class={`${RAIL_INSET} py-16 lg:py-24`}>
     <article class="max-w-3xl">
       <p class="text-sm text-muted-foreground">Updated {LICENSE_UPDATED}</p>
       <h1 class="mt-3 text-4xl font-semibold tracking-tight text-foreground">Midone Templates license</h1>
-      <p class="mt-5 text-lg leading-relaxed text-foreground/80">One license, for one person, covers every Midone template and its updates.</p>
+      <p class="mt-5 text-lg leading-relaxed text-foreground/80">One license covers every Midone template and its updates: Personal for one developer, Team for everyone at one company.</p>
 
       <div class="mt-10 grid gap-4 sm:grid-cols-2">
         {[["You can", LICENSE_SUMMARY.can], ["You cannot", LICENSE_SUMMARY.cannot]].map(([title, items]) => (

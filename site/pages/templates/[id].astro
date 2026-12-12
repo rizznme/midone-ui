@@ -13,7 +13,7 @@ import ProductSidebar from "../../components/store/ProductSidebar.astro";
 import { RAIL_INSET } from "../../lib/rail";
 import { shot } from "../../lib/shots";
 import {
-  CHECKOUT_URL, CREDITS, DOCS_URL, FAQ, FEATURES, PAGE_GROUPS, PRICE, TEMPLATES,
+  CHECKOUT_URL, CREDITS, DOCS_URL, FAQ, FEATURES, PAGE_GROUPS, PRICE, TEAM_PRICE, TEMPLATES,
 } from "../../lib/store";
 
 export function getStaticPaths() {
@@ -66,8 +66,10 @@ const ld = [
     brand: { "@type": "Brand", name: "Midone" },
     category: "Admin dashboard templates",
     offers: {
-      "@type": "Offer",
-      price: PRICE.replace("$", ""),
+      "@type": "AggregateOffer",
+      lowPrice: PRICE.replace("$", ""),
+      highPrice: TEAM_PRICE.replace("$", ""),
+      offerCount: 2,
       priceCurrency: "USD",
       availability: CHECKOUT_URL ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
       url: page,
@@ -181,7 +183,7 @@ const h2 = "text-xl font-semibold tracking-tight text-foreground";
         <p set:html={inline(t.deploy)} />
 
         <h3>License, updates and support</h3>
-        <p>One payment of {PRICE} covers {t.name} and the Vue, React, Svelte, HTML and Laravel versions, in as many projects as you like: your own, your clients' and products you sell. You may not sell or share the template itself. Updates and every Midone template that comes later arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
+        <p>One payment covers {t.name} and the Vue, React, Svelte, HTML and Laravel versions, in as many projects as you like: your own, your clients' and products you sell. The Personal license ({PRICE}) is for one developer, the Team license ({TEAM_PRICE}) for everyone at one company or agency. You may not sell or share the template itself. Updates and every Midone template that comes later arrive in a private GitHub repository for life, and questions are answered by email by the people who made it: for 6 months with Personal, 12 with Team.</p>
 
         <h3>Credits</h3>
         <ul>{[...CREDITS, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>

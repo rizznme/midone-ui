@@ -3,7 +3,7 @@
 // item's details as a spec sheet. On the item page and on its discussion.
 import { buttonClass } from "../../../registry/vanilla/button.js";
 import symbol from "../../assets/brand/midone-template-symbol.svg?raw";
-import { CHECKOUT_URL, COMMON_SPECS, DEMO_URL, DOCS_URL, INCLUDED_SHORT, LAST_UPDATE, MAKER, PRICE, TAX_NOTE, TEMPLATES } from "../../lib/store";
+import { CHECKOUT_URL, COMMON_SPECS, DEMO_URL, DOCS_URL, INCLUDED_SHORT, LAST_UPDATE, LICENSES, MAKER, TAX_NOTE, TEMPLATES } from "../../lib/store";
 
 const { t, class: cls = "" } = Astro.props as { t: (typeof TEMPLATES)[number]; class?: string };
 const demo = `${DEMO_URL}/${t.id}/`;
@@ -11,15 +11,32 @@ const guide = `${DOCS_URL}/${t.id}/docs/`;
 const DETAILS: [string, string][] = [["Last update", LAST_UPDATE], ["Created", t.created], ...t.specs, ...COMMON_SPECS];
 const card = "rounded-box border border-border bg-card shadow-box";
 const check = "M20 6 9 17l-5-5";
+// The license switch is two radio buttons; what follows the pick (price, who it is for, help by
+// email, checkout) shows by CSS alone (:has(:checked)), so it works before any script loads.
+const only = (id: string) => (id === "team" ? "hidden group-has-[#license-team:checked]/license:flex" : "flex group-has-[#license-team:checked]/license:hidden");
 ---
 <aside class:list={["flex flex-col gap-4 self-start", cls]}>
-  <div class={`${card} p-6`}>
-    <p class="text-sm font-medium text-muted-foreground">All-templates license</p>
-    <p class="mt-2 flex items-baseline gap-2">
-      <span class="text-4xl font-semibold tracking-tight text-foreground">{PRICE}</span>
-      <span class="text-sm text-muted-foreground">one-time</span>
-    </p>
-    <p class="mt-1 text-sm text-muted-foreground">Vue, React, Svelte, HTML and Laravel</p>
+  <div class={`${card} group/license p-6`}>
+    <fieldset>
+      <legend class="text-sm font-medium text-muted-foreground">All-templates license</legend>
+      <div class="mt-3 flex rounded-control bg-muted p-1">
+        {LICENSES.map((l, i) => (
+          <label class="flex-1 cursor-pointer rounded-[calc(var(--radius-control)-2px)] px-3 py-1.5 text-center text-sm text-muted-foreground transition-colors has-checked:bg-card has-checked:font-medium has-checked:text-foreground has-checked:shadow-control has-focus-visible:ring-3 has-focus-visible:ring-ring">
+            <input type="radio" name="license" id={`license-${l.id}`} value={l.id} checked={i === 0} class="sr-only" />
+            {l.name}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    {LICENSES.map((l) => (
+      <div class={`${only(l.id)} mt-5 flex-col`}>
+        <p class="flex items-baseline gap-2">
+          <span class="text-4xl font-semibold tracking-tight text-foreground">{l.price}</span>
+          <span class="text-sm text-muted-foreground">one-time</span>
+        </p>
+        <p class="mt-1 text-sm text-muted-foreground">{l.who}</p>
+      </div>
+    ))}
     <ul class="mt-5 flex flex-col gap-2.5 border-t border-dashed border-border pt-5 text-sm text-foreground">
       {INCLUDED_SHORT.map((item) => (
         <li class="flex items-center gap-2.5">
@@ -27,16 +44,26 @@ const check = "M20 6 9 17l-5-5";
           {item}
         </li>
       ))}
+      {LICENSES.map((l) => (
+        <li class={`${only(l.id)} items-center gap-2.5`}>
+          <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+          {l.support}
+        </li>
+      ))}
     </ul>
     <div class="mt-6 flex flex-col gap-2.5">
       {CHECKOUT_URL ? (
-        <a href={CHECKOUT_URL} class={`${buttonClass({ size: "lg" })} w-full`}>Get all templates</a>
+        LICENSES.map((l) => (
+          <div class={only(l.id)}>
+            <a href={l.checkout} class={`${buttonClass({ size: "lg" })} w-full`}>Get the {l.name} license</a>
+          </div>
+        ))
       ) : (
         <p class="flex h-10 w-full items-center justify-center rounded-control border border-dashed border-input text-base text-muted-foreground">Checkout opens soon</p>
       )}
       <a href={demo} class={`${buttonClass({ size: "lg", look: "outline", variant: "ghost" })} w-full`}>Live demo</a>
     </div>
-    <p class="mt-4 text-center text-xs text-muted-foreground">US dollars, {TAX_NOTE}.</p>
+    <p class="mt-4 text-center text-xs text-muted-foreground">US dollars, {TAX_NOTE}. <a href="/templates/license/" class="underline underline-offset-2 hover:text-foreground">Which license?</a></p>
   </div>
 
   <div class={`${card} divide-y divide-dashed divide-border`}>

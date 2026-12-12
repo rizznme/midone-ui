@@ -1,8 +1,8 @@
 // The Midone Templates license, in plain words: what a purchase on this site allows. One
-// license for all five templates, held by one person. /templates/license/ shows it, and
+// license for all five templates, held by one person (Personal) or one company (Team). /templates/license/ shows it, and
 // the same text goes into LICENSE.md in the buyers' repository (midone-docs/publish-repo.sh).
 // Copies bought on ThemeForest come under Envato's own license instead.
-export const LICENSE_UPDATED = "December 12, 2026";
+export const LICENSE_UPDATED = "December 13, 2026";
 
 export const LICENSE_SUMMARY = {
   can: [
@@ -15,7 +15,7 @@ export const LICENSE_SUMMARY = {
     "Sell, share or give away the templates themselves, changed or not",
     "Make them part of a UI kit, theme, template or code generator that others can use",
     "Publish the source where others can copy it, such as a public repository",
-    "Share one license between several people",
+    "Share a Personal license between several people (a team needs the Team license)",
   ],
 };
 
@@ -23,7 +23,9 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
   {
     title: "Who holds the license",
     text: [
-      "A license belongs to one person: the one who bought it, or the one a company bought it for. Everyone who works with the template code needs their own license. People who only use what you build, such as your clients, your users or the staff of a store, do not.",
+      "A Personal license belongs to one person: the one who bought it, or the one a company bought it for. Everyone else who works with the template code needs a license of their own.",
+      "A Team license belongs to one company or organisation, including an agency, and covers everyone there who works with the template code: its employees, and the contractors working on its own projects. It does not cover other companies, such as a client's own developers, or a company it is part of.",
+      "People who only use what you build, such as your clients, your users or the staff of a store, need no license.",
     ],
   },
   {
@@ -44,6 +46,12 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
     text: [
       "Resell, share, give away or sublicense the templates or any substantial part of them, as they are or changed. Put them in anything whose purpose is to let others build their own screens, such as a UI kit, theme, template, starter, design library, website builder or code generator. Publish the source in a public place, such as a public repository or a public package.",
       "Use the templates to train or tune a machine learning model, or to build a tool that produces them or something close to them.",
+    ],
+  },
+  {
+    title: "Updates and support",
+    text: [
+      "Updates to the templates, and every Midone template added later, arrive in the private GitHub repository for as long as you hold the license. Help by email, from the people who made the templates, lasts 6 months from the purchase with a Personal license and 12 months with a Team license.",
     ],
   },
   {

@@ -7,6 +7,18 @@ export const CHECKOUT_URL = "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJE
 /** Where buyers find their purchases and connect GitHub (the thanks page passes their session on). */
 export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
 export const PRICE = "$34";
+/** The Team license's own checkout (Polar product "Midone Templates, Team license"). */
+export const TEAM_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD";
+export const TEAM_PRICE = "$149";
+/**
+ * The two licenses. Both cover every template, unlimited projects (client work and products
+ * you sell included) and updates for life; they differ in who may work with the code and how
+ * long help by email lasts.
+ */
+export const LICENSES = [
+  { id: "personal", name: "Personal", price: PRICE, who: "For one developer", support: "6 months of help by email", checkout: CHECKOUT_URL },
+  { id: "team", name: "Team", price: TEAM_PRICE, who: "For a whole team at one company", support: "12 months of help by email", checkout: TEAM_CHECKOUT_URL },
+] as const;
 /** Said wherever PRICE is: Polar adds tax on top, so a buyer in the EU sees about $41. */
 export const TAX_NOTE = "plus local tax where it applies";
 export const SUPPORT_EMAIL = "leftforcode@gmail.com";
@@ -20,7 +32,6 @@ export const INCLUDED_SHORT = [
   "Unlimited projects, client work too",
   "Updates in a private GitHub repo",
   "Guides for you and your AI",
-  "Help by email from the makers",
 ];
 
 export const INCLUDED = [
@@ -29,7 +40,7 @@ export const INCLUDED = [
   "Unlimited projects, client and commercial work",
   "Updates in a private GitHub repository",
   "Guides for you and for your AI coding tools",
-  "Help by email from the people who made it",
+  "Help by email from the people who made it: 6 months, or 12 with the Team license",
 ];
 
 /** The maker's record, as it stands on ThemeForest (December 2026). */
@@ -302,8 +313,12 @@ export const FAQ: Question[] = [
     a: "The full source of the Midone admin template in five versions: Vue, React, Svelte, plain HTML and Laravel. Each has all 45 pages, the four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js.",
   },
   {
+    q: "Which license do I need?",
+    a: "Personal if you work on the code alone, Team if several people at your company or agency do. Both cover every template, as many projects as you like (client work and products you sell, SaaS included) and updates for life. Personal comes with 6 months of help by email, Team with 12.",
+  },
+  {
     q: "Is it the same as Midone on ThemeForest?",
-    a: "It is the new Midone, rebuilt from scratch in 2026 on Tailwind CSS 4 and Midone UI. Here you get all five versions for one price, and every Midone template made after it.",
+    a: "It is the new Midone, rebuilt from scratch in 2026 on Tailwind CSS 4 and Midone UI. Here you get all five versions for one price, products you sell included, and every Midone template made after it.",
   },
   {
     q: "Which AI tools does it work with?",
