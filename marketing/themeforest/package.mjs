@@ -7,6 +7,7 @@
 //   tags.txt
 //
 //   node marketing/themeforest/package.mjs [out folder]     (default: ~/Desktop/Midone ThemeForest)
+//   ONLY=svelte node marketing/themeforest/package.mjs      one item, the others left as they are
 //
 // Needs, first: marketing/banners/render.mjs and features.mjs (the pictures), the site deployed
 // (the description's images load from midone-ui.com/marketing/<id>/), and the release zips.
@@ -55,6 +56,15 @@ const ITEM = {
     files: ["TSX", "TypeScript", "CSS", "SVG and PNG images", "JSON", "Documentation in HTML"],
     credits: [],
     tags: ["react", "react 19", "reactjs", "typescript", "admin", "admin dashboard", "admin template", "dashboard", "tailwind", "tailwindcss", "tailwind css 4", "vite", "dark mode", "responsive", "crm"],
+  },
+  svelte: {
+    heading: "Tailwind 4+ SvelteKit Admin Dashboard Template",
+    intro: `Midone Svelte is a responsive admin dashboard template built with SvelteKit 3, Svelte 5, TypeScript and Vite 8, styled with <a href="https://tailwindcss.com/">Tailwind CSS 4</a>. Every page is a route folder written with Svelte 5's runes, each one loaded only when it is opened, and the app builds to static files that any host can serve. The HTML version comes with it too.`,
+    stack: ["SvelteKit 3, each page loaded on demand", "Svelte 5 with runes ($state, $derived, $props)", "TypeScript 6", "The HTML version included"],
+    needs: "Working on the template needs Node.js 22.17 or newer. The build is a static site that any host can serve.",
+    files: ["Svelte", "TypeScript", "CSS", "HTML (the HTML version)", "SVG and PNG images", "JSON", "Documentation in HTML"],
+    credits: [["Nunjucks (the HTML version)", "https://mozilla.github.io/nunjucks/"]],
+    tags: ["svelte", "svelte 5", "sveltekit", "typescript", "admin", "admin dashboard", "admin template", "dashboard", "tailwind", "tailwindcss", "tailwind css 4", "vite", "dark mode", "responsive", "crm"],
   },
   html: {
     heading: "Tailwind 4+ HTML Admin Dashboard Template",
@@ -147,7 +157,7 @@ const thumbHtml = (logo) => `<!doctype html><html><body style="margin:0;width:80
 
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
-for (const t of TEMPLATES) {
+for (const t of TEMPLATES.filter((x) => !process.env.ONLY || x.id === process.env.ONLY)) {
   const dir = join(OUT, t.name);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
