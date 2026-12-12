@@ -1,6 +1,6 @@
 // A small live preview of each component for its card on the home page: the real
 // component, cut down to what a card has room for.
-import type { JSX } from "react";
+import { lazy, Suspense, type JSX } from "react";
 import { Button } from "../../registry/react/button";
 import { Input, Textarea } from "../../registry/react/input";
 import { Switch } from "../../registry/react/switch";
@@ -32,8 +32,6 @@ import { Toaster, toaster } from "../../registry/react/toast";
 import { Combobox } from "../../registry/react/combobox";
 import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
-import { Chart } from "../../registry/react/chart";
-import { MapView } from "../../registry/react/map";
 import { FileIcon } from "../../registry/react/file-icon";
 import { Illustration } from "../../registry/react/illustration";
 import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES } from "../../playground/components";
@@ -43,6 +41,11 @@ const ORDERS = [
   { id: "#1303", buyer: "Rina Putri", total: "$48.90" },
 ];
 const narrow = "w-full max-w-64";
+
+// Chart.js and MapLibre load only for their two cards, when those are scrolled to; until then
+// the cards keep the HTML they were built with.
+const Chart = lazy(() => import("../../registry/react/chart").then((m) => ({ default: m.Chart })));
+const MapView = lazy(() => import("../../registry/react/map").then((m) => ({ default: m.MapView })));
 
 export const CARDS: Record<string, () => JSX.Element> = {
   button: () => (
@@ -193,9 +196,9 @@ export const CARDS: Record<string, () => JSX.Element> = {
 export default function CardPreview({ name }: { name: string }) {
   const Preview = CARDS[name];
   return (
-    <>
+    <Suspense fallback={null}>
       <Preview />
       {name === "toast" && <Toaster />}
-    </>
+    </Suspense>
   );
 }

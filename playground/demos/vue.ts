@@ -1,4 +1,4 @@
-import { createApp, type Component } from "vue";
+import { createApp, defineAsyncComponent, type Component } from "vue";
 import ButtonDemo from "./ButtonDemo.vue";
 import InputDemo from "./InputDemo.vue";
 import SwitchDemo from "./SwitchDemo.vue";
@@ -25,11 +25,14 @@ import ToastDemo from "./ToastDemo.vue";
 import ComboboxDemo from "./ComboboxDemo.vue";
 import CarouselDemo from "./CarouselDemo.vue";
 import DatePickerDemo from "./DatePickerDemo.vue";
-import ChartDemo from "./ChartDemo.vue";
-import MapDemo from "./MapDemo.vue";
 import FileIconDemo from "./FileIconDemo.vue";
 import IllustrationDemo from "./IllustrationDemo.vue";
 import CommandDemo from "./CommandDemo.vue";
+
+// Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
+// show them, so those two load when their demo is first shown.
+const ChartDemo = defineAsyncComponent(() => import("./ChartDemo.vue"));
+const MapDemo = defineAsyncComponent(() => import("./MapDemo.vue"));
 
 const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo };
 let mounted = 0;

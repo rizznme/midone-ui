@@ -27,15 +27,18 @@ import { initToaster, toaster } from "../../registry/vanilla/toast.js";
 import { classes as cbx, initCombobox } from "../../registry/vanilla/combobox.js";
 import { classes as car, initCarousel } from "../../registry/vanilla/carousel.js";
 import { classes as dp, initDatePicker } from "../../registry/vanilla/date-picker.js";
-import { classes as ch, initChart } from "../../registry/vanilla/chart.js";
-import { classes as mp, initMap } from "../../registry/vanilla/map.js";
 import { classes as fi, initFileIcon } from "../../registry/vanilla/file-icon.js";
 import { classes as il, initIllustration } from "../../registry/vanilla/illustration.js";
 import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
 import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
-const demos: Record<string, () => string> = {
+// Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
+// show them, so those two load when their demo is first shown.
+const chartModule = () => import("../../registry/vanilla/chart.js");
+const mapModule = () => import("../../registry/vanilla/map.js");
+
+const demos: Record<string, () => string | Promise<string>> = {
   button: () => `<div class="flex flex-col gap-3">${BUTTON_LOOKS.map(
     (look) => `<div class="flex flex-wrap gap-2">${BUTTON_VARIANTS.map((v) => button(buttonClass({ look, variant: v }), label(v))).join("")}</div>`,
   ).join("")}<div class="flex flex-wrap items-center gap-2">${BUTTON_SIZES.map((s) => button(buttonClass({ size: s }), `Size ${s}`)).join("")}</div></div>`,
@@ -209,13 +212,15 @@ const demos: Record<string, () => string> = {
         <input type="hidden" data-midone-part="value" name="period"></div>`;
     return `<div class="flex flex-col gap-4 max-w-md">${one("Delivery date", "md", "", "delivery_date")}${one("Sale ends", "lg", 'data-default-value="2026-12-24" data-min="2026-12-10" data-locale="id-ID"')}${period}</div>`;
   },
-  chart: () => {
+  chart: async () => {
+    const { classes: ch } = await chartModule();
     const attr = (v: unknown) => JSON.stringify(v).replace(/'/g, "&#39;");
     const one = (type: string, labels: string[], series: unknown, height: number, extra = "", inner = "", cls = "") =>
       `<div data-midone="chart" data-type="${type}" data-labels='${attr(labels)}' data-series='${attr(series)}' ${extra} class="${ch.root}${cls ? " " + cls : ""}"><div data-midone-part="canvas" class="${ch.canvas}" style="height: ${height}px"><canvas></canvas>${inner}</div><ul data-midone-part="legend" class="${type === "doughnut" ? ch.legend.list : ch.legend.row}"></ul></div>`;
     return `<div class="grid gap-10">${one("area", MONTHS, SALES, 260, 'data-prefix="$"')}${one("bar", MONTHS, BY_CHANNEL, 220, "data-stacked")}${one("doughnut", SHARE.labels, SHARE.series, 200, `data-colors='${attr(SHARE.colors)}'`, `<div class="${ch.center}"><span class="${ch.centerLabel}">orders</span><span class="${ch.centerValue}">1,304</span></div>`, "max-w-xs")}</div>`;
   },
-  map: () => {
+  map: async () => {
+    const { classes: mp } = await mapModule();
     const icon = (d: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     return `<div data-midone="map" data-markers='${JSON.stringify(STORES)}' class="${mp.root}"><div data-midone-part="canvas" class="${mp.canvas}"></div><div data-midone-part="controls" class="${mp.controls}"><button type="button" data-midone-part="zoom-in" aria-label="Zoom in" class="${mp.control}">${icon('<path d="M5 12h14"/><path d="M12 5v14"/>')}</button><button type="button" data-midone-part="zoom-out" aria-label="Zoom out" class="${mp.control}">${icon('<path d="M5 12h14"/>')}</button><button type="button" data-midone-part="fit" aria-label="Show all" class="${mp.control}">${icon('<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>')}</button></div></div>`;
   },
@@ -243,9 +248,15 @@ const demos: Record<string, () => string> = {
     return `<div class="flex flex-col gap-6"><div class="flex flex-wrap items-end gap-5">${FILES.map((f) => file(f)).join("")}${picture}${folder()}</div><div class="flex items-end gap-5">${file("a.pdf", "sm")}${file("a.pdf")}${file("a.pdf", "lg")}${folder("lg")}</div></div>`;
   },
 };
-const init: Record<string, (root: HTMLElement) => void> = {
-  chart: (root) => root.querySelectorAll<HTMLElement>('[data-midone="chart"]').forEach((el) => initChart(el)),
-  map: (root) => root.querySelectorAll<HTMLElement>('[data-midone="map"]').forEach((el) => initMap(el)),
+const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
+  chart: async (root) => {
+    const { initChart } = await chartModule();
+    root.querySelectorAll<HTMLElement>('[data-midone="chart"]').forEach((el) => initChart(el));
+  },
+  map: async (root) => {
+    const { initMap } = await mapModule();
+    root.querySelectorAll<HTMLElement>('[data-midone="map"]').forEach((el) => initMap(el));
+  },
   command: (root) => root.querySelectorAll<HTMLElement>('[data-midone="command"]').forEach((el) => initCommand(el, { portal: false, limit: 2 })),
   illustration: (root) => root.querySelectorAll<HTMLElement>('[data-midone="illustration"]').forEach((el) => initIllustration(el)),
   "file-icon": (root) => root.querySelectorAll<HTMLElement>('[data-midone="file-icon"][data-name]').forEach((el) => initFileIcon(el)),
@@ -278,16 +289,23 @@ const init: Record<string, (root: HTMLElement) => void> = {
   switch: (root) => root.querySelectorAll<HTMLElement>('[data-midone="switch"]').forEach((el) => initSwitch(el)),
 };
 /** One demo into `el`; returns what takes it out again. */
+/** One demo into `el`; returns what takes it out again. The chart and map arrive a moment later. */
 export function mountVanillaDemo(name: string, el: HTMLElement) {
-  el.innerHTML = demos[name]();
-  init[name]?.(el);
-  return () => (el.innerHTML = "");
+  let stopped = false;
+  const show = (html: string) => {
+    if (stopped) return;
+    el.innerHTML = html;
+    init[name]?.(el);
+  };
+  const html = demos[name]();
+  if (typeof html === "string") show(html);
+  else html.then(show);
+  return () => {
+    stopped = true;
+    el.innerHTML = "";
+  };
 }
 
 export function mountVanilla() {
-  for (const [name, demo] of Object.entries(demos)) {
-    const root = document.getElementById(`${name}-vanilla`)!;
-    root.innerHTML = demo();
-    init[name]?.(root);
-  }
+  for (const name of Object.keys(demos)) mountVanillaDemo(name, document.getElementById(`${name}-vanilla`)!);
 }

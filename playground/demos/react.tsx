@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "../../registry/react/button";
 import { Input, Textarea } from "../../registry/react/input";
@@ -29,12 +30,15 @@ import { Toaster, toaster } from "../../registry/react/toast";
 import { Combobox } from "../../registry/react/combobox";
 import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
-import { Chart } from "../../registry/react/chart";
-import { MapView } from "../../registry/react/map";
 import { FileIcon } from "../../registry/react/file-icon";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
 import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label } from "../components";
+
+// Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
+// show them, so those two load when their demo is first shown.
+const Chart = lazy(() => import("../../registry/react/chart").then((m) => ({ default: m.Chart })));
+const MapView = lazy(() => import("../../registry/react/map").then((m) => ({ default: m.MapView })));
 
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
@@ -259,10 +263,10 @@ const demos: Record<string, () => JSX.Element> = {
 export function mountReactDemo(name: string, el: HTMLElement) {
   const root = createRoot(el);
   const Demo = demos[name];
-  root.render(<Demo />);
+  root.render(<Suspense fallback={null}><Demo /></Suspense>);
   return () => root.unmount();
 }
 
 export function mountReact() {
-  for (const [name, Demo] of Object.entries(demos)) createRoot(document.getElementById(`${name}-react`)!).render(<Demo />);
+  for (const [name, Demo] of Object.entries(demos)) createRoot(document.getElementById(`${name}-react`)!).render(<Suspense fallback={null}><Demo /></Suspense>);
 }

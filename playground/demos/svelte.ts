@@ -25,19 +25,30 @@ import ToastDemo from "./ToastDemo.svelte";
 import ComboboxDemo from "./ComboboxDemo.svelte";
 import CarouselDemo from "./CarouselDemo.svelte";
 import DatePickerDemo from "./DatePickerDemo.svelte";
-import ChartDemo from "./ChartDemo.svelte";
-import MapDemo from "./MapDemo.svelte";
 import FileIconDemo from "./FileIconDemo.svelte";
 import IllustrationDemo from "./IllustrationDemo.svelte";
 import CommandDemo from "./CommandDemo.svelte";
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo };
+// Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
+// show them, so those two load when their demo is first shown.
+const LAZY: Record<string, () => Promise<{ default: Component }>> = { chart: () => import("./ChartDemo.svelte"), map: () => import("./MapDemo.svelte") };
+
 /** One demo into `el`; returns what takes it out again. */
 export function mountSvelteDemo(name: string, el: HTMLElement) {
-  const demo = mount(demos[name], { target: el });
-  return () => unmount(demo);
+  let demo: ReturnType<typeof mount> | undefined;
+  let stopped = false;
+  const start = (component: Component) => {
+    if (!stopped) demo = mount(component, { target: el });
+  };
+  if (LAZY[name]) LAZY[name]().then((m) => start(m.default));
+  else start(demos[name]);
+  return () => {
+    stopped = true;
+    if (demo) unmount(demo);
+  };
 }
 
 export function mountSvelte() {
-  for (const [name, demo] of Object.entries(demos)) mount(demo, { target: document.getElementById(`${name}-svelte`)! });
+  for (const name of [...Object.keys(demos), ...Object.keys(LAZY)]) mountSvelteDemo(name, document.getElementById(`${name}-svelte`)!);
 }
