@@ -24,9 +24,11 @@
     disabled?: boolean;
     name?: string;
     onCheckedChange?: (checked: boolean) => void;
+    /** Its name for screen readers, when it has no label. */
+    "aria-label"?: string;
     class?: string;
   };
-  let { label, size = "md", checked = $bindable(), defaultChecked, disabled, name, onCheckedChange, class: className = "" }: Props = $props();
+  let { label, size = "md", checked = $bindable(), defaultChecked, disabled, name, onCheckedChange, "aria-label": ariaLabel, class: className = "" }: Props = $props();
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
@@ -44,7 +46,7 @@
 </script>
 
 <!-- <Switch bind:checked={autopilot} label="Autopilot" /> -->
-<label {...api.getRootProps()} data-midone="switch" class={cn(classes.root, className)}>
+<label {...api.getRootProps()} data-midone="switch" aria-label={ariaLabel} class={cn(classes.root, className)}>
   <input {...api.getHiddenInputProps()} />
   <span {...api.getControlProps()} class={cn(classes.control, classes.size[size])}>
     <span {...api.getThumbProps()} class={classes.thumb}></span>

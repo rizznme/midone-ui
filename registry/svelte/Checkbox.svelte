@@ -31,9 +31,11 @@
     name?: string;
     value?: string;
     onCheckedChange?: (checked: Checked) => void;
+    /** Its name for screen readers, when it has no label. */
+    "aria-label"?: string;
     class?: string;
   };
-  let { label, checked = $bindable(), defaultChecked, disabled, name, value, onCheckedChange, class: className = "" }: Props = $props();
+  let { label, checked = $bindable(), defaultChecked, disabled, name, value, onCheckedChange, "aria-label": ariaLabel, class: className = "" }: Props = $props();
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
@@ -52,7 +54,7 @@
 </script>
 
 <!-- <Checkbox bind:checked={accepted} label="Accept the terms" /> -->
-<label {...api.getRootProps()} data-midone="checkbox" class={cn(classes.checkbox.root, className)}>
+<label {...api.getRootProps()} data-midone="checkbox" aria-label={ariaLabel} class={cn(classes.checkbox.root, className)}>
   <input {...api.getHiddenInputProps()} />
   <span {...api.getControlProps()} class={classes.checkbox.control}>
     <span {...api.getIndicatorProps()} class={classes.checkbox.indicator}>

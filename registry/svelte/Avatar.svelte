@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { HTMLAttributes } from "svelte/elements";
   import * as zag from "@zag-js/avatar";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
@@ -17,8 +18,9 @@
   } as const;
   // @end
 
-  type Props = { src?: string; alt?: string; fallback: string; size?: keyof typeof classes.size; bordered?: boolean; class?: string };
-  let { src, alt = "", fallback, size = "md", bordered = true, class: className = "" }: Props = $props();
+  // Other HTML attributes (a style, a title, data-*) go on the root, as in the other stacks.
+  type Props = Omit<HTMLAttributes<HTMLDivElement>, "class"> & { src?: string; alt?: string; fallback: string; size?: keyof typeof classes.size; bordered?: boolean; class?: string };
+  let { src, alt = "", fallback, size = "md", bordered = true, class: className = "", ...rest }: Props = $props();
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({ id }));
@@ -26,7 +28,7 @@
 </script>
 
 <!-- <Avatar src={user.photo} alt={user.name} fallback="RP" /> -->
-<div {...api.getRootProps()} data-midone="avatar" class={cn(classes.root, classes.size[size], bordered && classes.bordered, className)}>
+<div {...api.getRootProps()} {...rest} data-midone="avatar" class={cn(classes.root, classes.size[size], bordered && classes.bordered, className)}>
   {#if src}<img {...api.getImageProps()} {src} {alt} class={classes.image} />{/if}
   <span {...api.getFallbackProps()} class={classes.fallback}>{fallback}</span>
 </div>
