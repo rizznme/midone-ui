@@ -5,7 +5,7 @@
 // Run after npm run sync. With --check it only fails when cli/registry is out of date (npm test).
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { components, shared } from "../registry/manifest.js";
+import { blocks, components, shared } from "../registry/manifest.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT = join(ROOT, "cli/registry");
@@ -39,6 +39,20 @@ for (const [name, c] of Object.entries(components)) {
     out.set(`${stack}/${name}.json`, JSON.stringify({ name, stack, files, dependencies: npm }, null, 2) + "\n");
   }
 }
+// Blocks: only their own files (the components they use are added by name, so they stay shared),
+// and the components they use.
+index.blocks = [];
+for (const [name, b] of Object.entries(blocks)) {
+  for (const used of b.uses) if (!components[used]) throw new Error(`block ${name} uses ${used}, which is no component`);
+  index.blocks.push({ name, title: b.title, group: b.group, description: b.description, uses: b.uses, usage: b.usage });
+  for (const stack of STACKS) {
+    const files = b.files[stack].map((path) => ({ path, content: readFileSync(join(ROOT, "registry", stack, path), "utf8") }));
+    const deps = new Set(files.flatMap((f) => packages(f.content)));
+    const npm = Object.fromEntries([...deps].sort().map((d) => [d, version(d)]));
+    for (const [d, v] of Object.entries(npm)) if (!v) throw new Error(`${stack}/${name}: ${d} is imported but not in package.json`);
+    out.set(`${stack}/${name}.json`, JSON.stringify({ name, stack, block: true, uses: b.uses, files, dependencies: npm }, null, 2) + "\n");
+  }
+}
 // What every project gets with init.
 index.base = { "tw-animate-css": version("tw-animate-css"), "tailwind-merge": version("tailwind-merge") };
 out.set("index.json", JSON.stringify(index, null, 2) + "\n");
@@ -57,5 +71,5 @@ if (check) {
 } else {
   rmSync(OUT, { recursive: true, force: true });
   for (const [p, text] of out) { mkdirSync(join(OUT, p, ".."), { recursive: true }); writeFileSync(join(OUT, p), text); }
-  console.log(`registry: ${index.components.length} components x ${STACKS.length} stacks`);
+  console.log(`registry: ${index.components.length} components and ${index.blocks.length} block${index.blocks.length === 1 ? "" : "s"} x ${STACKS.length} stacks`);
 }

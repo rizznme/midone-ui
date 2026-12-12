@@ -24,8 +24,9 @@ const literal = (v, pad) => {
   return `{\n${inner.join("\n")}\n${pad}}`;
 };
 
+// The components' files (blocks/, which only use components, is left alone).
 const files = ["react", "vue", "svelte", "vanilla"].flatMap((dir) =>
-  readdirSync(join(ROOT, "registry", dir)).map((f) => join(ROOT, "registry", dir, f)),
+  readdirSync(join(ROOT, "registry", dir), { withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(ROOT, "registry", dir, e.name)),
 );
 let stale = [];
 for (const specFile of readdirSync(join(ROOT, "spec")).filter((f) => f.endsWith(".js") && !f.startsWith("_"))) {

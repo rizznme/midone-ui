@@ -352,3 +352,24 @@ export const components = {
     },
   },
 };
+
+/**
+ * Blocks: pieces of a screen made from the components above, in each stack's blocks/ folder.
+ * `uses` are the components a block needs; adding a block adds them too. A block's files sit in
+ * blocks/ inside the components' folder and import the components as their neighbours (../).
+ */
+export const blocks = {
+  "agent-runs": {
+    title: "Agents at work",
+    group: "AI agents",
+    description: "the assistants' runs, live: timers roll, new runs slide in, finished ones settle with a check, and a payment waits for your approval",
+    uses: ["box", "button", "badge"],
+    files: { react: ["blocks/agent-runs.tsx"], vue: ["blocks/AgentRuns.vue"], svelte: ["blocks/AgentRuns.svelte"], vanilla: ["blocks/agent-runs.js", "blocks/agent-runs.html"] },
+    usage: {
+      react: `<AgentRuns />`,
+      vue: `<AgentRuns />`,
+      svelte: `<AgentRuns />`,
+      vanilla: `Copy the markup from blocks/agent-runs.html, then initAgentRuns(el).`,
+    },
+  },
+};

@@ -289,9 +289,31 @@ const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
   switch: (root) => root.querySelectorAll<HTMLElement>('[data-midone="switch"]').forEach((el) => initSwitch(el)),
 };
 /** One demo into `el`; returns what takes it out again. */
+// Blocks show only on their own pages (never in the playground, whose demos are compared
+// across stacks at rest: a block's timers never rest), so they load when one is shown.
+const BLOCKS: Record<string, () => Promise<{ html: string; start: (root: HTMLElement) => () => void }>> = {
+  "agent-runs": async () => {
+    const [{ default: html }, { initAgentRuns }] = await Promise.all([import("../../registry/vanilla/blocks/agent-runs.html?raw"), import("../../registry/vanilla/blocks/agent-runs.js")]);
+    return { html, start: (root) => { const runs = initAgentRuns(root.querySelector('[data-midone="agent-runs"]')!); return runs.destroy; } };
+  },
+};
+
 /** One demo into `el`; returns what takes it out again. The chart and map arrive a moment later. */
 export function mountVanillaDemo(name: string, el: HTMLElement) {
   let stopped = false;
+  if (BLOCKS[name]) {
+    let stop = () => {};
+    BLOCKS[name]().then(({ html, start }) => {
+      if (stopped) return;
+      el.innerHTML = html;
+      stop = start(el);
+    });
+    return () => {
+      stopped = true;
+      stop();
+      el.innerHTML = "";
+    };
+  }
   const show = (html: string) => {
     if (stopped) return;
     el.innerHTML = html;

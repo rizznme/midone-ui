@@ -64,3 +64,28 @@ export function entries(): Entry[] {
 }
 
 export const entry = (name: string) => entries().find((e) => e.name === name)!;
+
+// Blocks: pieces of a screen made from the components. Their pages read the same packed files.
+import { blocks as blockManifest } from "../../registry/manifest.js";
+export type Block = {
+  name: string;
+  title: string;
+  group: string;
+  description: string;
+  uses: string[];
+  usage: Record<Stack, string>;
+  files: Record<Stack, SourceFile[]>;
+};
+let blockCache: Block[] | null = null;
+export function blockEntries(): Block[] {
+  if (blockCache) return blockCache;
+  blockCache = Object.entries(blockManifest as Record<string, { title: string; group: string; description: string; uses: string[]; usage: Record<Stack, string> }>).map(([name, b]) => {
+    const files = {} as Record<Stack, SourceFile[]>;
+    for (const { id } of STACKS) {
+      const packed = JSON.parse(readFileSync(join(ROOT, "cli/registry", id, `${name}.json`), "utf8"));
+      files[id] = packed.files.map((f: { path: string; content: string }) => ({ path: f.path, lang: LANG[f.path.split(".").pop()!] ?? "text", code: f.content.trimEnd() }));
+    }
+    return { name, title: b.title, group: b.group, description: sentence(b.description), uses: b.uses, usage: b.usage, files };
+  });
+  return blockCache;
+}

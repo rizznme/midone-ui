@@ -95,6 +95,51 @@ test("plain HTML with Vite: adds everything; the scripts and snippets build", ()
   rmSync(dir, { recursive: true, force: true });
 });
 
+test("a block brings only the components it uses, and builds in every stack", () => {
+  const svelteCfg = `import { defineConfig } from 'vite'\nimport { svelte } from '@sveltejs/vite-plugin-svelte'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss(), svelte()] })\n`;
+  const projects = {
+    react: {
+      "package.json": pkg({ react: "*", "react-dom": "*", vite: "*", "@vitejs/plugin-react": "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
+      "vite.config.ts": `import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss(), react()] })\n`,
+      "index.html": html.replace("main.ts", "main.tsx"),
+      "src/index.css": tw,
+      "src/main.tsx": `import './index.css'\nimport { createRoot } from 'react-dom/client'\nimport { AgentRuns } from './components/ui/blocks/agent-runs'\ncreateRoot(document.getElementById('app')!).render(<AgentRuns />)\n`,
+    },
+    vue: {
+      "package.json": pkg({ vue: "*", vite: "*", "@vitejs/plugin-vue": "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
+      "vite.config.ts": `import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss(), vue()] })\n`,
+      "index.html": html,
+      "src/style.css": tw,
+      "src/main.ts": `import './style.css'\nimport { createApp } from 'vue'\nimport AgentRuns from './components/ui/blocks/AgentRuns.vue'\ncreateApp(AgentRuns).mount('#app')\n`,
+    },
+    svelte: {
+      "package.json": pkg({ svelte: "*", vite: "*", "@sveltejs/vite-plugin-svelte": "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
+      "vite.config.ts": svelteCfg,
+      "index.html": html,
+      "src/app.css": tw,
+      "src/main.ts": `import './app.css'\nimport { mount } from 'svelte'\nimport AgentRuns from './components/ui/blocks/AgentRuns.svelte'\nmount(AgentRuns, { target: document.getElementById('app')! })\n`,
+    },
+    vanilla: {
+      "package.json": pkg({ vite: "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
+      "vite.config.js": `import { defineConfig } from 'vite'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss()] })\n`,
+      "index.html": html.replace("main.ts", "main.js"),
+      "src/style.css": tw,
+      "src/main.js": `import './style.css'\nimport { initAgentRuns } from './midone/blocks/agent-runs.js'\nconsole.log(initAgentRuns)\n`,
+    },
+  };
+  const own = { react: ["blocks/agent-runs.tsx", "box.tsx", "button.tsx", "badge.tsx"], vue: ["blocks/AgentRuns.vue", "Box.vue", "Button.vue", "Badge.vue"], svelte: ["blocks/AgentRuns.svelte", "Box.svelte", "Button.svelte", "Badge.svelte"], vanilla: ["blocks/agent-runs.js", "blocks/agent-runs.html", "box.js", "button.js", "badge.js"] };
+  for (const [stack, files] of Object.entries(projects)) {
+    const dir = project(files);
+    const out = run(dir, "add", "agent-runs", "--no-install");
+    assert.match(out, /1 block in /, stack);
+    const ui = join(dir, "src", stack === "vanilla" ? "midone" : "components/ui");
+    for (const f of own[stack]) assert.ok(existsSync(join(ui, f)), `${stack}: ${f}`);
+    assert.ok(!existsSync(join(ui, stack === "vanilla" ? "dialog.js" : stack === "react" ? "dialog.tsx" : `Dialog.${stack}`)), `${stack}: only what the block uses`);
+    build(dir);
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("Laravel: files go in resources/js/midone, theme next to resources/css/app.css", () => {
   const dir = project({
     artisan: "",

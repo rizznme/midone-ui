@@ -33,6 +33,9 @@ const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo,
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
 const LAZY: Record<string, () => Promise<{ default: Component }>> = { chart: () => import("./ChartDemo.svelte"), map: () => import("./MapDemo.svelte") };
+// Blocks show only on their own pages (never in the playground, whose demos are compared
+// across stacks at rest: a block's timers never rest), so they load when one is shown.
+const BLOCKS: Record<string, () => Promise<{ default: Component }>> = { "agent-runs": () => import("../../registry/svelte/blocks/AgentRuns.svelte") };
 
 /** One demo into `el`; returns what takes it out again. */
 export function mountSvelteDemo(name: string, el: HTMLElement) {
@@ -41,7 +44,8 @@ export function mountSvelteDemo(name: string, el: HTMLElement) {
   const start = (component: Component) => {
     if (!stopped) demo = mount(component, { target: el });
   };
-  if (LAZY[name]) LAZY[name]().then((m) => start(m.default));
+  const later = LAZY[name] ?? BLOCKS[name];
+  if (later) later().then((m) => start(m.default));
   else start(demos[name]);
   return () => {
     stopped = true;

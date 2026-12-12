@@ -135,10 +135,14 @@ async function writeGuide(cwd, config, idx) {
 async function cmdAdd(cwd, flags, { onlySetup = false } = {}) {
   const idx = await index();
   const known = idx.components.map((x) => x.name);
-  const names = onlySetup ? [] : flags.all ? known : flags.names;
-  if (!onlySetup && !names.length) fail("name the components to add", `For example: npx midone-ui add button dialog   (or --all)\nThere are: ${known.join(", ")}`);
-  const unknown = names.filter((n) => !known.includes(n));
-  if (unknown.length) fail(`there is no ${unknown.join(", ")}`, `There are: ${known.join(", ")}`);
+  const blocks = idx.blocks ?? [];
+  const asked = onlySetup ? [] : flags.all ? known : flags.names;
+  if (!onlySetup && !asked.length) fail("name the components to add", `For example: npx midone-ui add button dialog   (or --all)\nThere are: ${known.join(", ")}`);
+  const unknown = asked.filter((n) => !known.includes(n) && !blocks.some((b) => b.name === n));
+  if (unknown.length) fail(`there is no ${unknown.join(", ")}`, `There are: ${known.join(", ")}${blocks.length ? `\nBlocks: ${blocks.map((b) => b.name).join(", ")}` : ""}`);
+  // A block brings the components it uses; they are added (or kept) like any other.
+  const blockNames = asked.filter((n) => blocks.some((b) => b.name === n));
+  const names = [...new Set([...asked.filter((n) => known.includes(n)), ...blockNames.flatMap((n) => blocks.find((b) => b.name === n).uses)])];
 
   const s = await setup(cwd, flags);
   const { config } = s;
@@ -164,6 +168,23 @@ async function cmdAdd(cwd, flags, { onlySetup = false } = {}) {
   }
   if (names.length) ok(`${names.length} component${names.length > 1 ? "s" : ""} in ${config.dir} ${c.dim(`(${written} files written${kept ? `, ${kept} kept: --overwrite replaces them` : ""})`)}`);
 
+  // Blocks go in blocks/ beside the components, which they import as ../<name>.
+  written = 0;
+  kept = 0;
+  for (const name of blockNames) {
+    const item = await readJson(join(REGISTRY, config.stack, `${name}.json`));
+    for (const file of item.files) {
+      const target = join(cwd, config.dir, file.path);
+      if (existsSync(target) && !flags.overwrite) { kept++; continue; }
+      await mkdir(dirname(target), { recursive: true });
+      const content = config.client && /\.(tsx|ts)$/.test(file.path) ? `"use client";\n\n${file.content}` : file.content;
+      await writeFile(target, content);
+      written++;
+    }
+    for (const [pkg, version] of Object.entries(item.dependencies)) packages.add(`${pkg}@${version}`);
+  }
+  if (blockNames.length) ok(`${blockNames.length} block${blockNames.length > 1 ? "s" : ""} in ${join(config.dir, "blocks")} ${c.dim(`(${written} files written${kept ? `, ${kept} kept: --overwrite replaces them` : ""})`)}`);
+
   // One entry per package, its version from the registry; only those the project lacks.
   const deps = await readDependencies(cwd);
   const wanted = new Map();
@@ -180,8 +201,11 @@ async function cmdAdd(cwd, flags, { onlySetup = false } = {}) {
 
 async function cmdList(flags) {
   const idx = await index();
-  if (flags.json) return console.log(JSON.stringify(idx.components.map(({ name, description }) => ({ name, description })), null, 2));
+  const blocks = idx.blocks ?? [];
+  if (flags.json) return console.log(JSON.stringify({ components: idx.components.map(({ name, description }) => ({ name, description })), blocks: blocks.map(({ name, description, uses }) => ({ name, description, uses })) }, null, 2));
   for (const x of idx.components) console.log(`${c.bold(x.name.padEnd(12))} ${x.description}`);
+  if (blocks.length) console.log(`\n${c.bold("Blocks")} ${c.dim("(they add the components they use)")}`);
+  for (const x of blocks) console.log(`${c.bold(x.name.padEnd(12))} ${x.description}`);
 }
 
 async function cmdGuide(cwd) {

@@ -34,11 +34,15 @@ import CommandDemo from "./CommandDemo.vue";
 const ChartDemo = defineAsyncComponent(() => import("./ChartDemo.vue"));
 const MapDemo = defineAsyncComponent(() => import("./MapDemo.vue"));
 
+// Blocks show only on their own pages (never in the playground, whose demos are compared
+// across stacks at rest: a block's timers never rest), so they load when one is shown.
+const BLOCKS: Record<string, Component> = { "agent-runs": defineAsyncComponent(() => import("../../registry/vue/blocks/AgentRuns.vue")) };
+
 const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo };
 let mounted = 0;
 /** One demo into `el`; returns what takes it out again. */
 export function mountVueDemo(name: string, el: HTMLElement) {
-  const app = createApp(demos[name]);
+  const app = createApp(demos[name] ?? BLOCKS[name]);
   app.config.idPrefix = `${name}-${++mounted}`;
   app.mount(el);
   return () => app.unmount();

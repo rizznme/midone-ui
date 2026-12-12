@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.2.0",
   "components": [
     {
       "name": "chart",
@@ -359,6 +359,25 @@
         "vue": "<Select v-model=\"plan\" label=\"Plan\" placeholder=\"Pick a plan\" :items=\"items\" name=\"plan\" />",
         "svelte": "<Select bind:value={plan} label=\"Plan\" placeholder=\"Pick a plan\" {items} name=\"plan\" />",
         "vanilla": "Copy from select.html (one item per option, with data-value; name on the hidden <select>), then initSelect(el)."
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "name": "agent-runs",
+      "title": "Agents at work",
+      "group": "AI agents",
+      "description": "the assistants' runs, live: timers roll, new runs slide in, finished ones settle with a check, and a payment waits for your approval",
+      "uses": [
+        "box",
+        "button",
+        "badge"
+      ],
+      "usage": {
+        "react": "<AgentRuns />",
+        "vue": "<AgentRuns />",
+        "svelte": "<AgentRuns />",
+        "vanilla": "Copy the markup from blocks/agent-runs.html, then initAgentRuns(el)."
       }
     }
   ],

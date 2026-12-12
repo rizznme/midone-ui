@@ -10,7 +10,8 @@ import { RAIL, RAIL_INSET } from "../lib/rail";
 const { current = "" } = Astro.props as { current?: string };
 const LINKS = [
   { id: "components", href: "/#components", label: "Components" },
-  { id: "templates", href: "/templates/", label: "Templates", badge: "New" },
+  { id: "blocks", href: "/blocks/", label: "Blocks", badge: "New" },
+  { id: "templates", href: "/templates/", label: "Templates" },
   { id: "docs", href: "/docs/", label: "Docs" },
 ];
 const icon = "flex size-9 cursor-pointer items-center justify-center rounded-control text-frame-foreground/80 transition-colors outline-none hover:bg-frame-foreground/10 hover:text-frame-foreground focus-visible:ring-3 focus-visible:ring-frame-foreground/30";

@@ -40,6 +40,12 @@ import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_
 const Chart = lazy(() => import("../../registry/react/chart").then((m) => ({ default: m.Chart })));
 const MapView = lazy(() => import("../../registry/react/map").then((m) => ({ default: m.MapView })));
 
+// Blocks show only on their own pages (never in the playground, whose demos are compared
+// across stacks at rest: a block's timers never rest), so they load when one is shown.
+const BLOCKS: Record<string, () => JSX.Element> = {
+  "agent-runs": lazy(() => import("../../registry/react/blocks/agent-runs").then((m) => ({ default: m.AgentRuns }))),
+};
+
 const demos: Record<string, () => JSX.Element> = {
   button: () => (
     <div className="flex flex-col gap-3">
@@ -262,7 +268,7 @@ const demos: Record<string, () => JSX.Element> = {
 /** One demo into `el`; returns what takes it out again. */
 export function mountReactDemo(name: string, el: HTMLElement) {
   const root = createRoot(el);
-  const Demo = demos[name];
+  const Demo = demos[name] ?? BLOCKS[name];
   root.render(<Suspense fallback={null}><Demo /></Suspense>);
   return () => root.unmount();
 }
