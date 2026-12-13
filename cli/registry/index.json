@@ -537,6 +537,79 @@
         "svelte": "<StreamingTable />",
         "vanilla": "Copy the markup from blocks/streaming-table.html, then initStreamingTable(el)."
       }
+    },
+    {
+      "name": "cited-answer",
+      "title": "Cited answer",
+      "group": "AI chat",
+      "description": "an answer with its sources: a row of source badges and a count that opens the list, each with where it lives",
+      "uses": [
+        "box"
+      ],
+      "usage": {
+        "react": "<CitedAnswer />",
+        "vue": "<CitedAnswer />",
+        "svelte": "<CitedAnswer />",
+        "vanilla": "Copy the markup from blocks/cited-answer.html, then initCitedAnswer(el)."
+      }
+    },
+    {
+      "name": "assistant-picker",
+      "title": "Assistant picker",
+      "group": "AI chat",
+      "description": "a chip for which assistant you are talking to, opening the list of assistants with what each one does",
+      "uses": [],
+      "usage": {
+        "react": "<AssistantPicker />",
+        "vue": "<AssistantPicker />",
+        "svelte": "<AssistantPicker />",
+        "vanilla": "Copy the markup from blocks/assistant-picker.html, then initAssistantPicker(el)."
+      }
+    },
+    {
+      "name": "prompt-improver",
+      "title": "Prompt improver",
+      "group": "AI chat",
+      "description": "a prompt box whose Improve button rewrites a few words into a fuller prompt as you watch, with Undo",
+      "uses": [
+        "button"
+      ],
+      "usage": {
+        "react": "<PromptImprover />",
+        "vue": "<PromptImprover />",
+        "svelte": "<PromptImprover />",
+        "vanilla": "Copy the markup from blocks/prompt-improver.html, then initPromptImprover(el)."
+      }
+    },
+    {
+      "name": "assistant-message",
+      "title": "Assistant message",
+      "group": "AI chat",
+      "description": "one reply from the assistant: the words fade in, then copy, thumbs and write-again actions appear",
+      "uses": [
+        "box"
+      ],
+      "usage": {
+        "react": "<AssistantMessage />",
+        "vue": "<AssistantMessage />",
+        "svelte": "<AssistantMessage />",
+        "vanilla": "Copy the markup from blocks/assistant-message.html, then initAssistantMessage(el)."
+      }
+    },
+    {
+      "name": "thinking-steps",
+      "title": "Thinking steps",
+      "group": "AI chat",
+      "description": "the assistant's thoughts written out while a timer counts, folding into the steps it took once done",
+      "uses": [
+        "box"
+      ],
+      "usage": {
+        "react": "<ThinkingSteps />",
+        "vue": "<ThinkingSteps />",
+        "svelte": "<ThinkingSteps />",
+        "vanilla": "Copy the markup from blocks/thinking-steps.html, then initThinkingSteps(el)."
+      }
     }
   ],
   "base": {

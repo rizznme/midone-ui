@@ -308,6 +308,11 @@ const BLOCKS: Record<string, () => Promise<{ html: string; start: (root: HTMLEle
   "chart-answer": block("chart-answer", () => Promise.all([import("../../registry/vanilla/blocks/chart-answer.html?raw"), import("../../registry/vanilla/blocks/chart-answer.js")]), "initChartAnswer"),
   "usage-limit": block("usage-limit", () => Promise.all([import("../../registry/vanilla/blocks/usage-limit.html?raw"), import("../../registry/vanilla/blocks/usage-limit.js")]), "initUsageLimit"),
   "streaming-table": block("streaming-table", () => Promise.all([import("../../registry/vanilla/blocks/streaming-table.html?raw"), import("../../registry/vanilla/blocks/streaming-table.js")]), "initStreamingTable"),
+  "cited-answer": block("cited-answer", () => Promise.all([import("../../registry/vanilla/blocks/cited-answer.html?raw"), import("../../registry/vanilla/blocks/cited-answer.js")]), "initCitedAnswer"),
+  "assistant-picker": block("assistant-picker", () => Promise.all([import("../../registry/vanilla/blocks/assistant-picker.html?raw"), import("../../registry/vanilla/blocks/assistant-picker.js")]), "initAssistantPicker"),
+  "prompt-improver": block("prompt-improver", () => Promise.all([import("../../registry/vanilla/blocks/prompt-improver.html?raw"), import("../../registry/vanilla/blocks/prompt-improver.js")]), "initPromptImprover"),
+  "assistant-message": block("assistant-message", () => Promise.all([import("../../registry/vanilla/blocks/assistant-message.html?raw"), import("../../registry/vanilla/blocks/assistant-message.js")]), "initAssistantMessage"),
+  "thinking-steps": block("thinking-steps", () => Promise.all([import("../../registry/vanilla/blocks/thinking-steps.html?raw"), import("../../registry/vanilla/blocks/thinking-steps.js")]), "initThinkingSteps"),
 };
 
 /** One demo into `el`; returns what takes it out again. The chart and map arrive a moment later. */

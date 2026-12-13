@@ -47,6 +47,11 @@ const BLOCKS: Record<string, () => Promise<{ default: Component }>> = {
   "chart-answer": () => import("../../registry/svelte/blocks/ChartAnswer.svelte"),
   "usage-limit": () => import("../../registry/svelte/blocks/UsageLimit.svelte"),
   "streaming-table": () => import("../../registry/svelte/blocks/StreamingTable.svelte"),
+  "cited-answer": () => import("../../registry/svelte/blocks/CitedAnswer.svelte"),
+  "assistant-picker": () => import("../../registry/svelte/blocks/AssistantPicker.svelte"),
+  "prompt-improver": () => import("../../registry/svelte/blocks/PromptImprover.svelte"),
+  "assistant-message": () => import("../../registry/svelte/blocks/AssistantMessage.svelte"),
+  "thinking-steps": () => import("../../registry/svelte/blocks/ThinkingSteps.svelte"),
 };
 
 /** One demo into `el`; returns what takes it out again. */

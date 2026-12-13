@@ -54,6 +54,11 @@ const BLOCKS: Record<string, () => JSX.Element> = {
   "chart-answer": lazy(() => import("../../registry/react/blocks/chart-answer").then((m) => ({ default: m.ChartAnswer }))),
   "usage-limit": lazy(() => import("../../registry/react/blocks/usage-limit").then((m) => ({ default: m.UsageLimit }))),
   "streaming-table": lazy(() => import("../../registry/react/blocks/streaming-table").then((m) => ({ default: m.StreamingTable }))),
+  "cited-answer": lazy(() => import("../../registry/react/blocks/cited-answer").then((m) => ({ default: m.CitedAnswer }))),
+  "assistant-picker": lazy(() => import("../../registry/react/blocks/assistant-picker").then((m) => ({ default: m.AssistantPicker }))),
+  "prompt-improver": lazy(() => import("../../registry/react/blocks/prompt-improver").then((m) => ({ default: m.PromptImprover }))),
+  "assistant-message": lazy(() => import("../../registry/react/blocks/assistant-message").then((m) => ({ default: m.AssistantMessage }))),
+  "thinking-steps": lazy(() => import("../../registry/react/blocks/thinking-steps").then((m) => ({ default: m.ThinkingSteps }))),
 };
 
 const demos: Record<string, () => JSX.Element> = {
