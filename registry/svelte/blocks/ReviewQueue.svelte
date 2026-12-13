@@ -1,0 +1,116 @@
+<script lang="ts">
+  // Review queue: the assistant sorted this week's bills and wants a yes or no on each. One bill
+  // at a time on a small stack: who, when, how much, the category it suggests and why. Accept or
+  // Skip moves on and fills the progress; List shows them all. A switch lets it file that supplier
+  // on its own next time.
+  //
+  // A block: Midone UI components and tokens put together as a piece of a screen. It lives next
+  // to the components it uses (blocks/ in the components' folder). The bills are demo data.
+  import Button from "../Button.svelte";
+
+  // Lucide icons (ISC), as their path data, so the block needs no icon package.
+  const ICONS = {
+    tag: ["M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z", "M7.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"],
+    history: ["M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", "M3 3v5h5", "M12 7v5l4 2"],
+    check: ["M20 6 9 17l-5-5"],
+  };
+
+  const BILLS = [
+    { who: "Kopi Pagi Roasters", letter: "K", tone: "bg-pending text-pending-foreground", when: "Dec 8", amount: "$184.00", category: "Supplies · Coffee", why: "Like 11 past Kopi Pagi bills" },
+    { who: "PLN", letter: "P", tone: "bg-primary text-primary-foreground", when: "Dec 9", amount: "$96.40", category: "Bills · Power", why: "Every month on the 9th" },
+    { who: "Toko Plastik Jaya", letter: "T", tone: "bg-danger text-danger-foreground", when: "Dec 10", amount: "$38.75", category: "Supplies · Packaging", why: "Cups and lids, like last time" },
+    { who: "Susu Segar", letter: "S", tone: "bg-success text-success-foreground", when: "Dec 12", amount: "$48.00", category: "Supplies · Milk", why: "Like 9 past Susu Segar bills" },
+    { who: "Gojek", letter: "G", tone: "bg-success text-success-foreground", when: "Dec 12", amount: "$12.30", category: "Delivery · Couriers", why: "A courier, like 6 others this month" },
+    { who: "Indihome", letter: "I", tone: "bg-danger text-danger-foreground", when: "Dec 13", amount: "$29.90", category: "Bills · Internet", why: "Every month on the 13th" },
+    { who: "Tokopedia", letter: "T", tone: "bg-success text-success-foreground", when: "Dec 13", amount: "$64.00", category: "Equipment · Small wares", why: "A milk jug and two tampers" },
+    { who: "Grab", letter: "G", tone: "bg-success text-success-foreground", when: "Dec 14", amount: "$9.80", category: "Travel · Rides", why: "Like 4 past rides to the market" },
+  ];
+  const VIEWS = ["stack", "list"] as const;
+  type Mark = "accepted" | "skipped";
+
+  let { class: className = "" }: { class?: string } = $props();
+  let marks = $state<Mark[]>(["accepted", "accepted", "skipped"]);
+  let view = $state<"stack" | "list">("stack");
+  let auto = $state(false);
+
+  const at = $derived(marks.length);
+  const b = $derived(BILLS[at]);
+  const mark = (m: Mark) => (marks = [...marks, m]);
+</script>
+
+{#snippet icon(name: keyof typeof ICONS, cls: string)}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={cls}>{#each ICONS[name] as d (d)}<path {d} />{/each}</svg>
+{/snippet}
+
+<div class={["flex w-full min-w-0 max-w-sm flex-col gap-3", className]}>
+  <div class="flex items-end justify-between gap-3">
+    <div class="min-w-0 leading-tight">
+      <p class="text-sm font-medium text-foreground">Sort this week's bills</p>
+      <p class="mt-0.5 truncate text-xs text-muted-foreground">Café assistant · Dec 8 – 14</p>
+    </div>
+    <p class="shrink-0 text-xs text-muted-foreground"><span class="text-base font-medium text-foreground tabular-nums">{at}</span> of {BILLS.length} sorted</p>
+  </div>
+  <div class="flex gap-1" aria-hidden="true">
+    {#each BILLS as _, i (i)}<span class={["h-1 flex-1 rounded-full transition-colors", i < at ? "bg-primary" : "bg-border"]}></span>{/each}
+  </div>
+  {#if view === "list"}
+    <ul class="flex flex-col rounded-box border border-border bg-card shadow-box">
+      {#each BILLS as x, i (i)}
+        <li class="flex items-center gap-3 border-b border-border px-3.5 py-2.5 last:border-0">
+          <span class={["flex size-7 shrink-0 items-center justify-center rounded-item text-xs font-semibold", x.tone]}>{x.letter}</span>
+          <span class="min-w-0 flex-1 leading-tight">
+            <span class="block truncate text-sm text-foreground">{x.who}</span>
+            <span class="mt-0.5 block truncate text-xs text-muted-foreground">{x.category}</span>
+          </span>
+          <span class={["shrink-0 text-xs", marks[i] === "accepted" ? "text-success" : "text-muted-foreground"]}>{marks[i] === "accepted" ? "Accepted" : marks[i] === "skipped" ? "Skipped" : "To sort"}</span>
+        </li>
+      {/each}
+    </ul>
+  {:else if b}
+    <div class="relative pb-3">
+      <span aria-hidden="true" class="absolute inset-x-5 bottom-0 h-6 rounded-b-box border border-t-0 border-border bg-card/60"></span>
+      <span aria-hidden="true" class="absolute inset-x-2.5 bottom-1.5 h-6 rounded-b-box border border-t-0 border-border bg-card"></span>
+      <div class="relative flex flex-col gap-3 rounded-box border border-border bg-card p-3.5 shadow-box">
+        <div class="flex items-center gap-3">
+          <span class={["flex size-9 shrink-0 items-center justify-center rounded-control text-sm font-semibold", b.tone]}>{b.letter}</span>
+          <span class="min-w-0 flex-1 leading-tight">
+            <span class="block truncate text-sm font-medium text-foreground">{b.who}</span>
+            <span class="mt-0.5 block text-xs text-muted-foreground">{b.when} · BCA •• 4242</span>
+          </span>
+          <span class="shrink-0 text-lg font-medium text-foreground tabular-nums">{`−${b.amount}`}</span>
+        </div>
+        <div class="flex flex-col gap-1.5 rounded-control bg-muted/60 px-3 py-2.5">
+          <p class="text-xs text-muted-foreground">Suggested category</p>
+          <p class="flex items-center gap-2 text-sm font-medium text-foreground">{@render icon("tag", "size-3.5 text-muted-foreground")}{b.category}</p>
+          <p class="flex items-center gap-2 text-xs text-muted-foreground">{@render icon("history", "size-3.5")}{b.why}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <Button size="sm" look="outline" variant="ghost" onclick={() => mark("skipped")}>Skip</Button>
+          <Button size="sm" onclick={() => mark("accepted")}>Accept</Button>
+        </div>
+      </div>
+    </div>
+  {:else}
+    <div class="flex flex-col items-center gap-2 rounded-box border border-dashed border-border px-4 py-8 text-center">
+      <span class="flex size-9 items-center justify-center rounded-full bg-success/12 text-success">{@render icon("check", "size-4")}</span>
+      <p class="text-sm font-medium text-foreground">All {BILLS.length} bills sorted</p>
+      <Button size="sm" look="text" variant="ghost" onclick={() => (marks = [])}>Start over</Button>
+    </div>
+  {/if}
+  {#if view === "stack" && b}
+    <label class="flex cursor-pointer items-center gap-3 rounded-box border border-border bg-card px-3.5 py-2.5">
+      <span class="min-w-0 flex-1 leading-tight">
+        <span class="block text-sm text-foreground">File {b.who} as {b.category.split(" · ")[0]}</span>
+        <span class="mt-0.5 block text-xs text-muted-foreground">The assistant asks only when it is unsure.</span>
+      </span>
+      <button type="button" role="switch" aria-label="File it on its own" aria-checked={auto} onclick={() => (auto = !auto)} class={["relative h-5 w-9 shrink-0 cursor-pointer rounded-full border outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring", auto ? "border-primary bg-primary" : "border-input bg-muted"]}>
+        <span class={["absolute top-0.5 size-3.5 rounded-full shadow-control transition-[left]", auto ? "left-4.5 bg-primary-foreground" : "left-0.5 bg-card dark:bg-foreground"]}></span>
+      </button>
+    </label>
+  {/if}
+  <div role="tablist" aria-label="View" class="mx-auto flex rounded-full bg-muted p-0.5">
+    {#each VIEWS as v (v)}
+      <button type="button" role="tab" aria-selected={view === v} onclick={() => (view = v)} class={["h-7 cursor-pointer rounded-full px-3.5 text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring", view === v ? "bg-card font-medium text-foreground shadow-control" : "text-muted-foreground hover:text-foreground"]}>{v === "stack" ? "One at a time" : "List"}</button>
+    {/each}
+  </div>
+</div>

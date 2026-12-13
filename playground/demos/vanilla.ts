@@ -313,6 +313,11 @@ const BLOCKS: Record<string, () => Promise<{ html: string; start: (root: HTMLEle
   "prompt-improver": block("prompt-improver", () => Promise.all([import("../../registry/vanilla/blocks/prompt-improver.html?raw"), import("../../registry/vanilla/blocks/prompt-improver.js")]), "initPromptImprover"),
   "assistant-message": block("assistant-message", () => Promise.all([import("../../registry/vanilla/blocks/assistant-message.html?raw"), import("../../registry/vanilla/blocks/assistant-message.js")]), "initAssistantMessage"),
   "thinking-steps": block("thinking-steps", () => Promise.all([import("../../registry/vanilla/blocks/thinking-steps.html?raw"), import("../../registry/vanilla/blocks/thinking-steps.js")]), "initThinkingSteps"),
+  "source-quote": block("source-quote", () => Promise.all([import("../../registry/vanilla/blocks/source-quote.html?raw"), import("../../registry/vanilla/blocks/source-quote.js")]), "initSourceQuote"),
+  "effort-dial": block("effort-dial", () => Promise.all([import("../../registry/vanilla/blocks/effort-dial.html?raw"), import("../../registry/vanilla/blocks/effort-dial.js")]), "initEffortDial"),
+  "starter-prompts": block("starter-prompts", () => Promise.all([import("../../registry/vanilla/blocks/starter-prompts.html?raw"), import("../../registry/vanilla/blocks/starter-prompts.js")]), "initStarterPrompts"),
+  "answer-feedback": block("answer-feedback", () => Promise.all([import("../../registry/vanilla/blocks/answer-feedback.html?raw"), import("../../registry/vanilla/blocks/answer-feedback.js")]), "initAnswerFeedback"),
+  "review-queue": block("review-queue", () => Promise.all([import("../../registry/vanilla/blocks/review-queue.html?raw"), import("../../registry/vanilla/blocks/review-queue.js")]), "initReviewQueue"),
 };
 
 /** One demo into `el`; returns what takes it out again. The chart and map arrive a moment later. */

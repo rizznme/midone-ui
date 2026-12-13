@@ -610,6 +610,82 @@
         "svelte": "<ThinkingSteps />",
         "vanilla": "Copy the markup from blocks/thinking-steps.html, then initThinkingSteps(el)."
       }
+    },
+    {
+      "name": "source-quote",
+      "title": "Source quote",
+      "group": "AI chat",
+      "description": "a sentence with a numbered source chip that opens the source as a card, with the line it came from marked",
+      "uses": [
+        "box"
+      ],
+      "usage": {
+        "react": "<SourceQuote />",
+        "vue": "<SourceQuote />",
+        "svelte": "<SourceQuote />",
+        "vanilla": "Copy the markup from blocks/source-quote.html, then initSourceQuote(el)."
+      }
+    },
+    {
+      "name": "effort-dial",
+      "title": "Effort dial",
+      "group": "AI chat",
+      "description": "how hard the assistant thinks: four stops on a ticked track, with the time and credits each one costs",
+      "uses": [
+        "box"
+      ],
+      "usage": {
+        "react": "<EffortDial />",
+        "vue": "<EffortDial />",
+        "svelte": "<EffortDial />",
+        "vanilla": "Copy the markup from blocks/effort-dial.html, then initEffortDial(el)."
+      }
+    },
+    {
+      "name": "starter-prompts",
+      "title": "Starter prompts",
+      "group": "AI chat",
+      "description": "what to ask when the chat is empty: quick chips and cards that come in one by one, and send when picked",
+      "uses": [
+        "button"
+      ],
+      "usage": {
+        "react": "<StarterPrompts />",
+        "vue": "<StarterPrompts />",
+        "svelte": "<StarterPrompts />",
+        "vanilla": "Copy the markup from blocks/starter-prompts.html, then initStarterPrompts(el)."
+      }
+    },
+    {
+      "name": "answer-feedback",
+      "title": "Answer feedback",
+      "group": "AI chat",
+      "description": "the actions under a reply, with a thumbs down that opens reasons to pick, a note and Send",
+      "uses": [
+        "box",
+        "button"
+      ],
+      "usage": {
+        "react": "<AnswerFeedback />",
+        "vue": "<AnswerFeedback />",
+        "svelte": "<AnswerFeedback />",
+        "vanilla": "Copy the markup from blocks/answer-feedback.html, then initAnswerFeedback(el)."
+      }
+    },
+    {
+      "name": "review-queue",
+      "title": "Review queue",
+      "group": "AI chat",
+      "description": "bills the assistant sorted, one at a time on a stack to accept or skip, with progress and a list view",
+      "uses": [
+        "button"
+      ],
+      "usage": {
+        "react": "<ReviewQueue />",
+        "vue": "<ReviewQueue />",
+        "svelte": "<ReviewQueue />",
+        "vanilla": "Copy the markup from blocks/review-queue.html, then initReviewQueue(el)."
+      }
     }
   ],
   "base": {

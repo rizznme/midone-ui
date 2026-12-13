@@ -52,6 +52,11 @@ const BLOCKS: Record<string, () => Promise<{ default: Component }>> = {
   "prompt-improver": () => import("../../registry/svelte/blocks/PromptImprover.svelte"),
   "assistant-message": () => import("../../registry/svelte/blocks/AssistantMessage.svelte"),
   "thinking-steps": () => import("../../registry/svelte/blocks/ThinkingSteps.svelte"),
+  "source-quote": () => import("../../registry/svelte/blocks/SourceQuote.svelte"),
+  "effort-dial": () => import("../../registry/svelte/blocks/EffortDial.svelte"),
+  "starter-prompts": () => import("../../registry/svelte/blocks/StarterPrompts.svelte"),
+  "answer-feedback": () => import("../../registry/svelte/blocks/AnswerFeedback.svelte"),
+  "review-queue": () => import("../../registry/svelte/blocks/ReviewQueue.svelte"),
 };
 
 /** One demo into `el`; returns what takes it out again. */

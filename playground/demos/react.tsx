@@ -59,6 +59,11 @@ const BLOCKS: Record<string, () => JSX.Element> = {
   "prompt-improver": lazy(() => import("../../registry/react/blocks/prompt-improver").then((m) => ({ default: m.PromptImprover }))),
   "assistant-message": lazy(() => import("../../registry/react/blocks/assistant-message").then((m) => ({ default: m.AssistantMessage }))),
   "thinking-steps": lazy(() => import("../../registry/react/blocks/thinking-steps").then((m) => ({ default: m.ThinkingSteps }))),
+  "source-quote": lazy(() => import("../../registry/react/blocks/source-quote").then((m) => ({ default: m.SourceQuote }))),
+  "effort-dial": lazy(() => import("../../registry/react/blocks/effort-dial").then((m) => ({ default: m.EffortDial }))),
+  "starter-prompts": lazy(() => import("../../registry/react/blocks/starter-prompts").then((m) => ({ default: m.StarterPrompts }))),
+  "answer-feedback": lazy(() => import("../../registry/react/blocks/answer-feedback").then((m) => ({ default: m.AnswerFeedback }))),
+  "review-queue": lazy(() => import("../../registry/react/blocks/review-queue").then((m) => ({ default: m.ReviewQueue }))),
 };
 
 const demos: Record<string, () => JSX.Element> = {
