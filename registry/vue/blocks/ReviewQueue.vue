@@ -49,7 +49,7 @@ const mark = (m: Mark) => (marks.value = [...marks.value, m]);
       <p class="shrink-0 text-xs text-muted-foreground"><span class="text-base font-medium text-foreground tabular-nums">{{ at }}</span> of {{ BILLS.length }} sorted</p>
     </div>
     <div class="flex gap-1" aria-hidden="true">
-      <span v-for="(x, i) in BILLS" :key="i" :class="['h-1 flex-1 rounded-full transition-colors', i < at ? 'bg-primary' : 'bg-border']" />
+      <span v-for="(_, i) in BILLS" :key="i" :class="['h-1 flex-1 rounded-full transition-colors', i < at ? 'bg-primary' : 'bg-border']" />
     </div>
     <ul v-if="view === 'list'" class="flex flex-col rounded-box border border-border bg-card shadow-box">
       <li v-for="(x, i) in BILLS" :key="i" class="flex items-center gap-3 border-b border-border px-3.5 py-2.5 last:border-0">

@@ -51,7 +51,7 @@ export function ReviewQueue({ className }: { className?: string }) {
         <p className="shrink-0 text-xs text-muted-foreground"><span className="text-base font-medium text-foreground tabular-nums">{at}</span> of {BILLS.length} sorted</p>
       </div>
       <div className="flex gap-1" aria-hidden="true">
-        {BILLS.map((x, i) => <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors", i < at ? "bg-primary" : "bg-border")} />)}
+        {BILLS.map((_, i) => <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors", i < at ? "bg-primary" : "bg-border")} />)}
       </div>
       {view === "list" ? (
         <ul className="flex flex-col rounded-box border border-border bg-card shadow-box">

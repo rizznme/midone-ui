@@ -47,7 +47,7 @@
     {@render icon("chevron", open ? "size-3.5 text-muted-foreground transition-transform rotate-180" : "size-3.5 text-muted-foreground transition-transform")}
   </button>
   {#if open}
-    <div role="listbox" aria-label="Assistant" class="absolute top-full z-10 mt-2 w-72 max-w-full rounded-box border border-border bg-popover p-1.5 shadow-popup">
+    <div role="listbox" aria-label="Assistant" class="absolute top-8 z-10 mt-2 w-72 max-w-full rounded-box border border-border bg-popover p-1.5 shadow-popup">
       {#each ASSISTANTS as x (x.id)}
         <button type="button" role="option" aria-selected={x.id === picked} onclick={() => ((picked = x.id), (open = false))} class="flex w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-start outline-none hover:bg-accent focus-visible:bg-accent">
           <span class={["flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold", x.tone]}>{x.letter}</span>

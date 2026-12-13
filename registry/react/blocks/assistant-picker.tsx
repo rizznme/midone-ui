@@ -48,7 +48,7 @@ export function AssistantPicker({ className }: { className?: string }) {
         <Icon name="chevron" className={cn("size-3.5 text-muted-foreground transition-transform", open && "rotate-180")} />
       </button>
       {open && (
-        <div role="listbox" aria-label="Assistant" className="absolute top-full z-10 mt-2 w-72 max-w-full rounded-box border border-border bg-popover p-1.5 shadow-popup">
+        <div role="listbox" aria-label="Assistant" className="absolute top-8 z-10 mt-2 w-72 max-w-full rounded-box border border-border bg-popover p-1.5 shadow-popup">
           {ASSISTANTS.map((x) => (
             <button key={x.id} type="button" role="option" aria-selected={x.id === picked} onClick={() => (setPicked(x.id), setOpen(false))} className="flex w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-start outline-none hover:bg-accent focus-visible:bg-accent">
               <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold", x.tone)}>{x.letter}</span>
