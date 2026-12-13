@@ -46,7 +46,8 @@ for (const [name, b] of Object.entries(blocks)) {
   for (const used of b.uses) if (!components[used]) throw new Error(`block ${name} uses ${used}, which is no component`);
   index.blocks.push({ name, title: b.title, group: b.group, description: b.description, uses: b.uses, usage: b.usage });
   for (const stack of STACKS) {
-    const files = b.files[stack].map((path) => ({ path, content: readFileSync(join(ROOT, "registry", stack, path), "utf8") }));
+    // The shared helpers (cn.ts) too: a block may use them without any component that brings them.
+    const files = [...shared[stack], ...b.files[stack]].map((path) => ({ path, content: readFileSync(join(ROOT, "registry", stack, path), "utf8") }));
     const deps = new Set(files.flatMap((f) => packages(f.content)));
     const npm = Object.fromEntries([...deps].sort().map((d) => [d, version(d)]));
     for (const [d, v] of Object.entries(npm)) if (!v) throw new Error(`${stack}/${name}: ${d} is imported but not in package.json`);

@@ -83,7 +83,9 @@ export function blockEntries(): Block[] {
     const files = {} as Record<Stack, SourceFile[]>;
     for (const { id } of STACKS) {
       const packed = JSON.parse(readFileSync(join(ROOT, "cli/registry", id, `${name}.json`), "utf8"));
-      files[id] = packed.files.map((f: { path: string; content: string }) => ({ path: f.path, lang: LANG[f.path.split(".").pop()!] ?? "text", code: f.content.trimEnd() }));
+      files[id] = packed.files
+        .filter((f: { path: string }) => f.path !== "cn.ts")
+        .map((f: { path: string; content: string }) => ({ path: f.path, lang: LANG[f.path.split(".").pop()!] ?? "text", code: f.content.trimEnd() }));
     }
     return { name, title: b.title, group: b.group, description: sentence(b.description), uses: b.uses, usage: b.usage, files };
   });

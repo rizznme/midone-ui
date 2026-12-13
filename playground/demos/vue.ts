@@ -36,7 +36,14 @@ const MapDemo = defineAsyncComponent(() => import("./MapDemo.vue"));
 
 // Blocks show only on their own pages (never in the playground, whose demos are compared
 // across stacks at rest: a block's timers never rest), so they load when one is shown.
-const BLOCKS: Record<string, Component> = { "agent-runs": defineAsyncComponent(() => import("../../registry/vue/blocks/AgentRuns.vue")) };
+const BLOCKS: Record<string, Component> = {
+  "agent-runs": defineAsyncComponent(() => import("../../registry/vue/blocks/AgentRuns.vue")),
+  "connect-apps": defineAsyncComponent(() => import("../../registry/vue/blocks/ConnectApps.vue")),
+  "voice-assistant": defineAsyncComponent(() => import("../../registry/vue/blocks/VoiceAssistant.vue")),
+  "prompt-box": defineAsyncComponent(() => import("../../registry/vue/blocks/PromptBox.vue")),
+  "call-recap": defineAsyncComponent(() => import("../../registry/vue/blocks/CallRecap.vue")),
+  "compare-answers": defineAsyncComponent(() => import("../../registry/vue/blocks/CompareAnswers.vue")),
+};
 
 const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo };
 let mounted = 0;

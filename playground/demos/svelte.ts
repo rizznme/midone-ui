@@ -35,7 +35,14 @@ const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo,
 const LAZY: Record<string, () => Promise<{ default: Component }>> = { chart: () => import("./ChartDemo.svelte"), map: () => import("./MapDemo.svelte") };
 // Blocks show only on their own pages (never in the playground, whose demos are compared
 // across stacks at rest: a block's timers never rest), so they load when one is shown.
-const BLOCKS: Record<string, () => Promise<{ default: Component }>> = { "agent-runs": () => import("../../registry/svelte/blocks/AgentRuns.svelte") };
+const BLOCKS: Record<string, () => Promise<{ default: Component }>> = {
+  "agent-runs": () => import("../../registry/svelte/blocks/AgentRuns.svelte"),
+  "connect-apps": () => import("../../registry/svelte/blocks/ConnectApps.svelte"),
+  "voice-assistant": () => import("../../registry/svelte/blocks/VoiceAssistant.svelte"),
+  "prompt-box": () => import("../../registry/svelte/blocks/PromptBox.svelte"),
+  "call-recap": () => import("../../registry/svelte/blocks/CallRecap.svelte"),
+  "compare-answers": () => import("../../registry/svelte/blocks/CompareAnswers.svelte"),
+};
 
 /** One demo into `el`; returns what takes it out again. */
 export function mountSvelteDemo(name: string, el: HTMLElement) {

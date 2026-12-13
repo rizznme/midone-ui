@@ -95,7 +95,9 @@ test("plain HTML with Vite: adds everything; the scripts and snippets build", ()
   rmSync(dir, { recursive: true, force: true });
 });
 
-test("a block brings only the components it uses, and builds in every stack", () => {
+test("blocks bring only the components they use, and build in every stack", () => {
+  const blocks = JSON.parse(readFileSync(join(ROOT, "cli/registry/index.json"), "utf8")).blocks;
+  const pascal = (n) => n.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
   const svelteCfg = `import { defineConfig } from 'vite'\nimport { svelte } from '@sveltejs/vite-plugin-svelte'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss(), svelte()] })\n`;
   const projects = {
     react: {
@@ -103,38 +105,43 @@ test("a block brings only the components it uses, and builds in every stack", ()
       "vite.config.ts": `import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss(), react()] })\n`,
       "index.html": html.replace("main.ts", "main.tsx"),
       "src/index.css": tw,
-      "src/main.tsx": `import './index.css'\nimport { createRoot } from 'react-dom/client'\nimport { AgentRuns } from './components/ui/blocks/agent-runs'\ncreateRoot(document.getElementById('app')!).render(<AgentRuns />)\n`,
+      "src/main.tsx": `import './index.css'\nimport { createRoot } from 'react-dom/client'\n${blocks.map((b) => `import { ${pascal(b.name)} } from './components/ui/blocks/${b.name}'`).join("\n")}\ncreateRoot(document.getElementById('app')!).render(<>${blocks.map((b) => `<${pascal(b.name)} />`).join("")}</>)\n`,
     },
     vue: {
       "package.json": pkg({ vue: "*", vite: "*", "@vitejs/plugin-vue": "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
       "vite.config.ts": `import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss(), vue()] })\n`,
       "index.html": html,
       "src/style.css": tw,
-      "src/main.ts": `import './style.css'\nimport { createApp } from 'vue'\nimport AgentRuns from './components/ui/blocks/AgentRuns.vue'\ncreateApp(AgentRuns).mount('#app')\n`,
+      "src/main.ts": `import './style.css'\nimport { createApp } from 'vue'\nimport App from './App.vue'\ncreateApp(App).mount('#app')\n`,
+      "src/App.vue": `<script setup lang="ts">\n${blocks.map((b) => `import ${pascal(b.name)} from './components/ui/blocks/${pascal(b.name)}.vue'`).join("\n")}\n</script>\n<template>${blocks.map((b) => `<${pascal(b.name)} />`).join("")}</template>\n`,
     },
     svelte: {
       "package.json": pkg({ svelte: "*", vite: "*", "@sveltejs/vite-plugin-svelte": "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
       "vite.config.ts": svelteCfg,
       "index.html": html,
       "src/app.css": tw,
-      "src/main.ts": `import './app.css'\nimport { mount } from 'svelte'\nimport AgentRuns from './components/ui/blocks/AgentRuns.svelte'\nmount(AgentRuns, { target: document.getElementById('app')! })\n`,
+      "src/main.ts": `import './app.css'\nimport { mount } from 'svelte'\nimport App from './App.svelte'\nmount(App, { target: document.getElementById('app')! })\n`,
+      "src/App.svelte": `<script lang="ts">\n${blocks.map((b) => `import ${pascal(b.name)} from './components/ui/blocks/${pascal(b.name)}.svelte'`).join("\n")}\n</script>\n${blocks.map((b) => `<${pascal(b.name)} />`).join("")}\n`,
     },
     vanilla: {
       "package.json": pkg({ vite: "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
       "vite.config.js": `import { defineConfig } from 'vite'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss()] })\n`,
       "index.html": html.replace("main.ts", "main.js"),
       "src/style.css": tw,
-      "src/main.js": `import './style.css'\nimport { initAgentRuns } from './midone/blocks/agent-runs.js'\nconsole.log(initAgentRuns)\n`,
+      "src/main.js": `import './style.css'\n${blocks.map((b) => `import { init${pascal(b.name)} } from './midone/blocks/${b.name}.js'`).join("\n")}\nconsole.log(${blocks.map((b) => `init${pascal(b.name)}`).join(", ")})\n`,
     },
   };
-  const own = { react: ["blocks/agent-runs.tsx", "box.tsx", "button.tsx", "badge.tsx"], vue: ["blocks/AgentRuns.vue", "Box.vue", "Button.vue", "Badge.vue"], svelte: ["blocks/AgentRuns.svelte", "Box.svelte", "Button.svelte", "Badge.svelte"], vanilla: ["blocks/agent-runs.js", "blocks/agent-runs.html", "box.js", "button.js", "badge.js"] };
+  const file = { react: (n) => `blocks/${n}.tsx`, vue: (n) => `blocks/${pascal(n)}.vue`, svelte: (n) => `blocks/${pascal(n)}.svelte`, vanilla: (n) => `blocks/${n}.js` };
+  const comp = { react: (n) => `${n}.tsx`, vue: (n) => `${pascal(n)}.vue`, svelte: (n) => `${pascal(n)}.svelte`, vanilla: (n) => `${n}.js` };
+  const used = [...new Set(blocks.flatMap((b) => b.uses))];
   for (const [stack, files] of Object.entries(projects)) {
     const dir = project(files);
-    const out = run(dir, "add", "agent-runs", "--no-install");
-    assert.match(out, /1 block in /, stack);
+    const out = run(dir, "add", ...blocks.map((b) => b.name), "--no-install");
+    assert.match(out, new RegExp(`${blocks.length} blocks? in `), stack);
     const ui = join(dir, "src", stack === "vanilla" ? "midone" : "components/ui");
-    for (const f of own[stack]) assert.ok(existsSync(join(ui, f)), `${stack}: ${f}`);
-    assert.ok(!existsSync(join(ui, stack === "vanilla" ? "dialog.js" : stack === "react" ? "dialog.tsx" : `Dialog.${stack}`)), `${stack}: only what the block uses`);
+    for (const b of blocks) assert.ok(existsSync(join(ui, file[stack](b.name))), `${stack}: ${b.name}`);
+    for (const u of used) assert.ok(existsSync(join(ui, comp[stack](u))), `${stack}: ${u}`);
+    assert.ok(!existsSync(join(ui, comp[stack]("dialog"))), `${stack}: only what the blocks use`);
     build(dir);
     rmSync(dir, { recursive: true, force: true });
   }

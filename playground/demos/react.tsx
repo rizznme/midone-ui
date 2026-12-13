@@ -44,6 +44,11 @@ const MapView = lazy(() => import("../../registry/react/map").then((m) => ({ def
 // across stacks at rest: a block's timers never rest), so they load when one is shown.
 const BLOCKS: Record<string, () => JSX.Element> = {
   "agent-runs": lazy(() => import("../../registry/react/blocks/agent-runs").then((m) => ({ default: m.AgentRuns }))),
+  "connect-apps": lazy(() => import("../../registry/react/blocks/connect-apps").then((m) => ({ default: m.ConnectApps }))),
+  "voice-assistant": lazy(() => import("../../registry/react/blocks/voice-assistant").then((m) => ({ default: m.VoiceAssistant }))),
+  "prompt-box": lazy(() => import("../../registry/react/blocks/prompt-box").then((m) => ({ default: m.PromptBox }))),
+  "call-recap": lazy(() => import("../../registry/react/blocks/call-recap").then((m) => ({ default: m.CallRecap }))),
+  "compare-answers": lazy(() => import("../../registry/react/blocks/compare-answers").then((m) => ({ default: m.CompareAnswers }))),
 };
 
 const demos: Record<string, () => JSX.Element> = {

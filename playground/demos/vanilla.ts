@@ -291,11 +291,18 @@ const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
 /** One demo into `el`; returns what takes it out again. */
 // Blocks show only on their own pages (never in the playground, whose demos are compared
 // across stacks at rest: a block's timers never rest), so they load when one is shown.
+// Each loads its markup and script, then starts on the markup's root ([data-midone="<name>"]).
+const block = (name: string, load: () => Promise<[{ default: string }, Record<string, (el: HTMLElement) => { destroy: () => void }>]>, init: string) => async () => {
+  const [{ default: html }, mod] = await load();
+  return { html, start: (root: HTMLElement) => mod[init](root.querySelector(`[data-midone="${name}"]`)!).destroy };
+};
 const BLOCKS: Record<string, () => Promise<{ html: string; start: (root: HTMLElement) => () => void }>> = {
-  "agent-runs": async () => {
-    const [{ default: html }, { initAgentRuns }] = await Promise.all([import("../../registry/vanilla/blocks/agent-runs.html?raw"), import("../../registry/vanilla/blocks/agent-runs.js")]);
-    return { html, start: (root) => { const runs = initAgentRuns(root.querySelector('[data-midone="agent-runs"]')!); return runs.destroy; } };
-  },
+  "agent-runs": block("agent-runs", () => Promise.all([import("../../registry/vanilla/blocks/agent-runs.html?raw"), import("../../registry/vanilla/blocks/agent-runs.js")]), "initAgentRuns"),
+  "connect-apps": block("connect-apps", () => Promise.all([import("../../registry/vanilla/blocks/connect-apps.html?raw"), import("../../registry/vanilla/blocks/connect-apps.js")]), "initConnectApps"),
+  "voice-assistant": block("voice-assistant", () => Promise.all([import("../../registry/vanilla/blocks/voice-assistant.html?raw"), import("../../registry/vanilla/blocks/voice-assistant.js")]), "initVoiceAssistant"),
+  "prompt-box": block("prompt-box", () => Promise.all([import("../../registry/vanilla/blocks/prompt-box.html?raw"), import("../../registry/vanilla/blocks/prompt-box.js")]), "initPromptBox"),
+  "call-recap": block("call-recap", () => Promise.all([import("../../registry/vanilla/blocks/call-recap.html?raw"), import("../../registry/vanilla/blocks/call-recap.js")]), "initCallRecap"),
+  "compare-answers": block("compare-answers", () => Promise.all([import("../../registry/vanilla/blocks/compare-answers.html?raw"), import("../../registry/vanilla/blocks/compare-answers.js")]), "initCompareAnswers"),
 };
 
 /** One demo into `el`; returns what takes it out again. The chart and map arrive a moment later. */
