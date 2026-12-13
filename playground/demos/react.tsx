@@ -49,6 +49,11 @@ const BLOCKS: Record<string, () => JSX.Element> = {
   "prompt-box": lazy(() => import("../../registry/react/blocks/prompt-box").then((m) => ({ default: m.PromptBox }))),
   "call-recap": lazy(() => import("../../registry/react/blocks/call-recap").then((m) => ({ default: m.CallRecap }))),
   "compare-answers": lazy(() => import("../../registry/react/blocks/compare-answers").then((m) => ({ default: m.CompareAnswers }))),
+  "menu-photos": lazy(() => import("../../registry/react/blocks/menu-photos").then((m) => ({ default: m.MenuPhotos }))),
+  "plain-reply": lazy(() => import("../../registry/react/blocks/plain-reply").then((m) => ({ default: m.PlainReply }))),
+  "chart-answer": lazy(() => import("../../registry/react/blocks/chart-answer").then((m) => ({ default: m.ChartAnswer }))),
+  "usage-limit": lazy(() => import("../../registry/react/blocks/usage-limit").then((m) => ({ default: m.UsageLimit }))),
+  "streaming-table": lazy(() => import("../../registry/react/blocks/streaming-table").then((m) => ({ default: m.StreamingTable }))),
 };
 
 const demos: Record<string, () => JSX.Element> = {

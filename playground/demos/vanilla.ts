@@ -303,6 +303,11 @@ const BLOCKS: Record<string, () => Promise<{ html: string; start: (root: HTMLEle
   "prompt-box": block("prompt-box", () => Promise.all([import("../../registry/vanilla/blocks/prompt-box.html?raw"), import("../../registry/vanilla/blocks/prompt-box.js")]), "initPromptBox"),
   "call-recap": block("call-recap", () => Promise.all([import("../../registry/vanilla/blocks/call-recap.html?raw"), import("../../registry/vanilla/blocks/call-recap.js")]), "initCallRecap"),
   "compare-answers": block("compare-answers", () => Promise.all([import("../../registry/vanilla/blocks/compare-answers.html?raw"), import("../../registry/vanilla/blocks/compare-answers.js")]), "initCompareAnswers"),
+  "menu-photos": block("menu-photos", () => Promise.all([import("../../registry/vanilla/blocks/menu-photos.html?raw"), import("../../registry/vanilla/blocks/menu-photos.js")]), "initMenuPhotos"),
+  "plain-reply": block("plain-reply", () => Promise.all([import("../../registry/vanilla/blocks/plain-reply.html?raw"), import("../../registry/vanilla/blocks/plain-reply.js")]), "initPlainReply"),
+  "chart-answer": block("chart-answer", () => Promise.all([import("../../registry/vanilla/blocks/chart-answer.html?raw"), import("../../registry/vanilla/blocks/chart-answer.js")]), "initChartAnswer"),
+  "usage-limit": block("usage-limit", () => Promise.all([import("../../registry/vanilla/blocks/usage-limit.html?raw"), import("../../registry/vanilla/blocks/usage-limit.js")]), "initUsageLimit"),
+  "streaming-table": block("streaming-table", () => Promise.all([import("../../registry/vanilla/blocks/streaming-table.html?raw"), import("../../registry/vanilla/blocks/streaming-table.js")]), "initStreamingTable"),
 };
 
 /** One demo into `el`; returns what takes it out again. The chart and map arrive a moment later. */

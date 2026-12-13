@@ -456,6 +456,87 @@
         "svelte": "<CompareAnswers />",
         "vanilla": "Copy the markup from blocks/compare-answers.html, then initCompareAnswers(el)."
       }
+    },
+    {
+      "name": "menu-photos",
+      "title": "Menu photos",
+      "group": "AI chat",
+      "description": "the assistant draws four pictures for the new winter drinks, each tile counting up until its drink appears, and you pick one for the menu",
+      "uses": [
+        "box",
+        "button",
+        "illustration"
+      ],
+      "usage": {
+        "react": "<MenuPhotos />",
+        "vue": "<MenuPhotos />",
+        "svelte": "<MenuPhotos />",
+        "vanilla": "Copy the markup from blocks/menu-photos.html, then initMenuPhotos(el)."
+      }
+    },
+    {
+      "name": "plain-reply",
+      "title": "Plain reply",
+      "group": "AI chat",
+      "description": "a stiff reply to a customer, rewritten in plain words a phrase at a time, with the first draft a click away",
+      "uses": [
+        "box",
+        "button"
+      ],
+      "usage": {
+        "react": "<PlainReply />",
+        "vue": "<PlainReply />",
+        "svelte": "<PlainReply />",
+        "vanilla": "Copy the markup from blocks/plain-reply.html, then initPlainReply(el)."
+      }
+    },
+    {
+      "name": "chart-answer",
+      "title": "Chart answer",
+      "group": "AI chat",
+      "description": "a question about the café's numbers, answered with a short text and the weeks drawn as bars, follow-ups underneath",
+      "uses": [
+        "box",
+        "button"
+      ],
+      "usage": {
+        "react": "<ChartAnswer />",
+        "vue": "<ChartAnswer />",
+        "svelte": "<ChartAnswer />",
+        "vanilla": "Copy the markup from blocks/chart-answer.html, then initChartAnswer(el)."
+      }
+    },
+    {
+      "name": "usage-limit",
+      "title": "Usage limit",
+      "group": "AI chat",
+      "description": "messages left in the current window, a reset countdown, and a lighter model to switch to",
+      "uses": [
+        "box",
+        "button"
+      ],
+      "usage": {
+        "react": "<UsageLimit />",
+        "vue": "<UsageLimit />",
+        "svelte": "<UsageLimit />",
+        "vanilla": "Copy the markup from blocks/usage-limit.html, then initUsageLimit(el)."
+      }
+    },
+    {
+      "name": "streaming-table",
+      "title": "Streaming table",
+      "group": "AI chat",
+      "description": "the assistant builds a table as it reads: rows arrive one by one, a count shows how far, and it copies as CSV",
+      "uses": [
+        "box",
+        "button"
+      ],
+      "usage": {
+        "react": "<StreamingTable />",
+        "vue": "<StreamingTable />",
+        "svelte": "<StreamingTable />",
+        "vanilla": "Copy the markup from blocks/streaming-table.html, then initStreamingTable(el)."
+      }
     }
   ],
   "base": {

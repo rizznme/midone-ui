@@ -43,6 +43,11 @@ const BLOCKS: Record<string, Component> = {
   "prompt-box": defineAsyncComponent(() => import("../../registry/vue/blocks/PromptBox.vue")),
   "call-recap": defineAsyncComponent(() => import("../../registry/vue/blocks/CallRecap.vue")),
   "compare-answers": defineAsyncComponent(() => import("../../registry/vue/blocks/CompareAnswers.vue")),
+  "menu-photos": defineAsyncComponent(() => import("../../registry/vue/blocks/MenuPhotos.vue")),
+  "plain-reply": defineAsyncComponent(() => import("../../registry/vue/blocks/PlainReply.vue")),
+  "chart-answer": defineAsyncComponent(() => import("../../registry/vue/blocks/ChartAnswer.vue")),
+  "usage-limit": defineAsyncComponent(() => import("../../registry/vue/blocks/UsageLimit.vue")),
+  "streaming-table": defineAsyncComponent(() => import("../../registry/vue/blocks/StreamingTable.vue")),
 };
 
 const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo };
