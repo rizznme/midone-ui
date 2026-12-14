@@ -24,7 +24,7 @@
     { id: "auto", name: "Auto", text: "Everyday questions", left: 94, of: 150 },
     { id: "swift", name: "Swift", text: "Quick replies", left: 259, of: 400 },
   ] as const;
-  const RING = 2 * Math.PI * 26;
+  const LOW = 0.3; // under this share left, the model is running low
   const clock = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
   let { class: className = "" }: { class?: string } = $props();
@@ -37,6 +37,7 @@
   });
 
   const m = $derived(MODELS.find((x) => x.id === model)!);
+  const low = $derived(m.left / m.of < LOW);
 </script>
 
 {#snippet icon(name: keyof typeof ICONS, cls: string)}
@@ -44,24 +45,23 @@
 {/snippet}
 
 <Box class={className ? `${CARD} ${className}` : CARD}>
-  <div class="flex items-center gap-4 px-2 pt-2">
-    <div class="relative size-16 shrink-0">
-      <svg viewBox="0 0 60 60" class="size-full -rotate-90" aria-hidden="true">
-        <circle cx="30" cy="30" r="26" fill="none" stroke-width="5" class="stroke-muted" />
-        <circle cx="30" cy="30" r="26" fill="none" stroke-width="5" stroke-linecap="round" class="stroke-primary transition-[stroke-dasharray] duration-500" stroke-dasharray={`${(m.left / m.of) * RING} ${RING}`} />
-      </svg>
-      <span class="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span class="text-lg font-semibold text-foreground tabular-nums">{m.left}</span>
-        <span class="mt-0.5 text-[0.625rem] text-muted-foreground">left</span>
-      </span>
-    </div>
-    <div class="min-w-0 leading-tight">
-      <p class="text-xs text-muted-foreground">Usage</p>
-      <p class="mt-0.5 text-sm font-medium text-foreground">{m.of - m.left} of {m.of} messages</p>
-      <p class="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[0.6875rem] text-muted-foreground tabular-nums">
-        {@render icon("timer", "size-3")}
-        Resets in {clock(reset)}
+  <div class="flex flex-col gap-2.5 px-4 pt-2 pb-1">
+    <div class="flex items-center justify-between gap-3 text-xs">
+      <p class={["flex items-center gap-1.5 font-medium", low ? "text-pending" : "text-muted-foreground"]}>
+        {#if low}<span class="size-1.5 rounded-full bg-pending"></span>{/if}
+        {low ? "Running low" : "Usage"}
       </p>
+      <p class="flex items-center gap-1 text-muted-foreground tabular-nums">
+        {@render icon("timer", "size-3.5")}
+        {`Resets in ${clock(reset)}`}
+      </p>
+    </div>
+    <p class="flex items-baseline gap-1.5">
+      <span class="text-3xl font-semibold tracking-tight text-foreground tabular-nums">{m.left}</span>
+      <span class="text-sm text-muted-foreground">{`of ${m.of} ${m.name} messages left`}</span>
+    </p>
+    <div class="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+      <div class={["h-full rounded-full border transition-[width] duration-500", low ? "border-pending/90 bg-pending/40" : "border-primary/90 bg-primary/40"]} style:width={`${(m.left / m.of) * 100}%`}></div>
     </div>
   </div>
   <div class={[PANEL, "flex flex-col p-1.5"]}>

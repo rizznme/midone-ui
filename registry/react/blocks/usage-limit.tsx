@@ -30,7 +30,7 @@ const MODELS = [
   { id: "auto", name: "Auto", text: "Everyday questions", left: 94, of: 150 },
   { id: "swift", name: "Swift", text: "Quick replies", left: 259, of: 400 },
 ] as const;
-const RING = 2 * Math.PI * 26;
+const LOW = 0.3; // under this share left, the model is running low
 const clock = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export function UsageLimit({ className }: { className?: string }) {
@@ -43,26 +43,26 @@ export function UsageLimit({ className }: { className?: string }) {
   }, []);
 
   const m = MODELS.find((x) => x.id === model)!;
+  const low = m.left / m.of < LOW;
   return (
     <Box className={cn(CARD, className)}>
-      <div className="flex items-center gap-4 px-2 pt-2">
-        <div className="relative size-16 shrink-0">
-          <svg viewBox="0 0 60 60" className="size-full -rotate-90" aria-hidden="true">
-            <circle cx="30" cy="30" r="26" fill="none" strokeWidth="5" className="stroke-muted" />
-            <circle cx="30" cy="30" r="26" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-primary transition-[stroke-dasharray] duration-500" strokeDasharray={`${(m.left / m.of) * RING} ${RING}`} />
-          </svg>
-          <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-            <span className="text-lg font-semibold text-foreground tabular-nums">{m.left}</span>
-            <span className="mt-0.5 text-[0.625rem] text-muted-foreground">left</span>
-          </span>
-        </div>
-        <div className="min-w-0 leading-tight">
-          <p className="text-xs text-muted-foreground">Usage</p>
-          <p className="mt-0.5 text-sm font-medium text-foreground">{m.of - m.left} of {m.of} messages</p>
-          <p className="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[0.6875rem] text-muted-foreground tabular-nums">
-            <Icon name="timer" className="size-3" />
-            Resets in {clock(reset)}
+      <div className="flex flex-col gap-2.5 px-4 pt-2 pb-1">
+        <div className="flex items-center justify-between gap-3 text-xs">
+          <p className={cn("flex items-center gap-1.5 font-medium", low ? "text-pending" : "text-muted-foreground")}>
+            {low && <span className="size-1.5 rounded-full bg-pending" />}
+            {low ? "Running low" : "Usage"}
           </p>
+          <p className="flex items-center gap-1 text-muted-foreground tabular-nums">
+            <Icon name="timer" className="size-3.5" />
+            {`Resets in ${clock(reset)}`}
+          </p>
+        </div>
+        <p className="flex items-baseline gap-1.5">
+          <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">{m.left}</span>
+          <span className="text-sm text-muted-foreground">{`of ${m.of} ${m.name} messages left`}</span>
+        </p>
+        <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+          <div className={cn("h-full rounded-full border transition-[width] duration-500", low ? "border-pending/90 bg-pending/40" : "border-primary/90 bg-primary/40")} style={{ width: `${(m.left / m.of) * 100}%` }} />
         </div>
       </div>
       <div className={cn(PANEL, "flex flex-col p-1.5")}>

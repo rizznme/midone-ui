@@ -27,20 +27,26 @@ const MODELS = [
   { id: "auto", name: "Auto", text: "Everyday questions", left: 94, of: 150 },
   { id: "swift", name: "Swift", text: "Quick replies", left: 259, of: 400 },
 ];
-const RING = 2 * Math.PI * 26;
+const LOW = 0.3; // under this share left, the model is running low
 const clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 const OPTION = "flex w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 export function initUsageLimit(root) {
   let model = "deep", reset = 6129;
-  root.innerHTML = `<div class="flex items-center gap-4 px-2 pt-2"><div class="relative size-16 shrink-0"><svg viewBox="0 0 60 60" class="size-full -rotate-90" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke-width="5" class="stroke-muted"></circle><circle data-part="ring" cx="30" cy="30" r="26" fill="none" stroke-width="5" stroke-linecap="round" class="stroke-primary transition-[stroke-dasharray] duration-500"></circle></svg><span class="absolute inset-0 flex flex-col items-center justify-center leading-none"><span data-part="left" class="text-lg font-semibold text-foreground tabular-nums"></span><span class="mt-0.5 text-[0.625rem] text-muted-foreground">left</span></span></div><div class="min-w-0 leading-tight"><p class="text-xs text-muted-foreground">Usage</p><p data-part="used" class="mt-0.5 text-sm font-medium text-foreground"></p><p class="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[0.6875rem] text-muted-foreground tabular-nums">${icon("timer", "size-3")}<span data-part="reset"></span></p></div></div><div class="${PANEL} flex flex-col p-1.5"><p class="px-2.5 pt-1.5 pb-1 text-xs text-muted-foreground">Switch to a lighter model</p><div role="radiogroup" aria-label="Model" class="flex flex-col">${MODELS.map((x) => `<button type="button" role="radio" data-model="${x.id}" class="${OPTION}"><span class="flex size-7 shrink-0 items-center justify-center rounded-item border border-border bg-muted/40 text-foreground">${icon(x.id, "size-3.5")}</span><span class="min-w-0 flex-1 leading-tight"><span class="block text-sm font-medium text-foreground">${x.name}</span><span class="mt-0.5 block text-xs text-muted-foreground">${x.text}</span></span><span class="text-xs text-muted-foreground tabular-nums">${x.left} left</span><span data-dot class="flex size-4 shrink-0 items-center justify-center rounded-full border"></span></button>`).join("")}</div><div class="mt-1 flex items-center justify-between gap-3 border-t border-dashed border-border px-2.5 pt-2.5 pb-1"><span class="text-xs text-muted-foreground">Free plan</span><button type="button" data-midone="button" class="${buttonClass({ size: "sm" })}">${icon("zap", "size-3.5")}Upgrade</button></div></div>`;
+  root.innerHTML = `<div class="flex flex-col gap-2.5 px-4 pt-2 pb-1"><div class="flex items-center justify-between gap-3 text-xs"><p data-part="status"></p><p class="flex items-center gap-1 text-muted-foreground tabular-nums">${icon("timer", "size-3.5")}<span data-part="reset" class="contents"></span></p></div><p class="flex items-baseline gap-1.5"><span data-part="left" class="text-3xl font-semibold tracking-tight text-foreground tabular-nums"></span><span data-part="of" class="text-sm text-muted-foreground"></span></p><div class="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true"><div data-part="bar"></div></div></div><div class="${PANEL} flex flex-col p-1.5"><p class="px-2.5 pt-1.5 pb-1 text-xs text-muted-foreground">Switch to a lighter model</p><div role="radiogroup" aria-label="Model" class="flex flex-col">${MODELS.map((x) => `<button type="button" role="radio" data-model="${x.id}" class="${OPTION}"><span class="flex size-7 shrink-0 items-center justify-center rounded-item border border-border bg-muted/40 text-foreground">${icon(x.id, "size-3.5")}</span><span class="min-w-0 flex-1 leading-tight"><span class="block text-sm font-medium text-foreground">${x.name}</span><span class="mt-0.5 block text-xs text-muted-foreground">${x.text}</span></span><span class="text-xs text-muted-foreground tabular-nums">${x.left} left</span><span data-dot class="flex size-4 shrink-0 items-center justify-center rounded-full border"></span></button>`).join("")}</div><div class="mt-1 flex items-center justify-between gap-3 border-t border-dashed border-border px-2.5 pt-2.5 pb-1"><span class="text-xs text-muted-foreground">Free plan</span><button type="button" data-midone="button" class="${buttonClass({ size: "sm" })}">${icon("zap", "size-3.5")}Upgrade</button></div></div>`;
 
   const draw = () => {
     const m = MODELS.find((x) => x.id === model);
-    root.querySelector('[data-part="ring"]').setAttribute("stroke-dasharray", `${(m.left / m.of) * RING} ${RING}`);
-    root.querySelector('[data-part="left"]').textContent = String(m.left);
-    root.querySelector('[data-part="used"]').textContent = `${m.of - m.left} of ${m.of} messages`;
+    const low = m.left / m.of < LOW;
+    const status = root.querySelector('[data-part="status"]');
+    status.className = `flex items-center gap-1.5 font-medium ${low ? "text-pending" : "text-muted-foreground"}`;
+    status.innerHTML = low ? '<span class="size-1.5 rounded-full bg-pending"></span>Running low' : "Usage";
     root.querySelector('[data-part="reset"]').textContent = `Resets in ${clock(reset)}`;
+    root.querySelector('[data-part="left"]').textContent = String(m.left);
+    root.querySelector('[data-part="of"]').textContent = `of ${m.of} ${m.name} messages left`;
+    const bar = root.querySelector('[data-part="bar"]');
+    bar.className = `h-full rounded-full border transition-[width] duration-500 ${low ? "border-pending/90 bg-pending/40" : "border-primary/90 bg-primary/40"}`;
+    bar.style.width = `${(m.left / m.of) * 100}%`;
     root.querySelectorAll("[data-model]").forEach((b) => {
       const on = b.dataset.model === model;
       b.setAttribute("aria-checked", String(on));
