@@ -20,7 +20,7 @@
 
   let { class: className = "" }: { class?: string } = $props();
   let picked = $state("ordering");
-  let open = $state(false);
+  let open = $state(true); // open at first, to show the list
   let root: HTMLDivElement | undefined = $state();
 
   // The list closes on a click outside it or on Escape.

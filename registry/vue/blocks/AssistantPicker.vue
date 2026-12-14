@@ -22,17 +22,21 @@ const ASSISTANTS = [
 
 const props = defineProps<{ class?: string }>();
 const picked = ref("ordering");
-const open = ref(false);
+const open = ref(true); // open at first, to show the list
 const root = ref<HTMLDivElement>();
 
 // The list closes on a click outside it or on Escape.
 const away = (e: Event) => !root.value?.contains(e.target as Node) && (open.value = false);
 const esc = (e: KeyboardEvent) => e.key === "Escape" && (open.value = false);
-watch(open, (now) => {
-  document.removeEventListener("pointerdown", away);
-  document.removeEventListener("keydown", esc);
-  if (now) (document.addEventListener("pointerdown", away), document.addEventListener("keydown", esc));
-});
+watch(
+  open,
+  (now) => {
+    document.removeEventListener("pointerdown", away);
+    document.removeEventListener("keydown", esc);
+    if (now) (document.addEventListener("pointerdown", away), document.addEventListener("keydown", esc));
+  },
+  { immediate: true },
+);
 onBeforeUnmount(() => (document.removeEventListener("pointerdown", away), document.removeEventListener("keydown", esc)));
 
 const a = computed(() => ASSISTANTS.find((x) => x.id === picked.value)!);

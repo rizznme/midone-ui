@@ -24,7 +24,7 @@ const ASSISTANTS = [
 ];
 
 export function initAssistantPicker(root) {
-  let picked = "ordering", open = false;
+  let picked = "ordering", open = true; // open at first, to show the list
   root.innerHTML = `<button type="button" aria-haspopup="listbox" data-act="toggle" class="flex h-8 cursor-pointer items-center gap-2 rounded-full border border-border bg-card ps-1 pe-2.5 text-xs font-medium text-foreground shadow-control outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring"></button><div role="listbox" aria-label="Assistant" data-part="list" class="absolute top-8 z-10 mt-2 w-72 max-w-full rounded-box border border-border bg-popover p-1.5 shadow-popup">${ASSISTANTS.map((x) => `<button type="button" role="option" data-pick="${x.id}" class="flex w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-start outline-none hover:bg-accent focus-visible:bg-accent"><span class="flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${x.tone}">${x.letter}</span><span class="min-w-0 flex-1 leading-tight"><span class="block text-sm font-medium text-foreground">${x.name}</span><span class="mt-0.5 block truncate text-xs text-muted-foreground">${x.text}</span></span><span data-check class="contents"></span></button>`).join("")}</div>`;
 
   const toggle = root.querySelector('[data-act="toggle"]');

@@ -26,7 +26,7 @@ const ASSISTANTS = [
 
 export function AssistantPicker({ className }: { className?: string }) {
   const [picked, setPicked] = useState("ordering");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true); // open at first, to show the list
   const root = useRef<HTMLDivElement>(null);
 
   // The list closes on a click outside it or on Escape.
