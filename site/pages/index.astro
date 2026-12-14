@@ -70,7 +70,7 @@ const STEPS = [
           {g.names.map((name) => (
             <div class="group flex flex-col rounded-box border border-border bg-card shadow-box">
               <!-- The live component, zoomed out a step so the card stays small. -->
-              <div class="flex h-40 items-center justify-center overflow-hidden rounded-t-box bg-background p-4">
+              <div class="flex h-40 items-center justify-center overflow-hidden rounded-t-box bg-muted bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_12%,transparent)_1px,transparent_1px)] bg-size-[14px_14px] p-4">
                 <div class="flex w-full justify-center [zoom:0.8]"><CardPreview client:visible name={name} /></div>
               </div>
               <a href={`/docs/${name}/`} class="flex flex-1 flex-col gap-1 rounded-b-box border-t border-border px-3.5 py-3 hover:bg-accent">
