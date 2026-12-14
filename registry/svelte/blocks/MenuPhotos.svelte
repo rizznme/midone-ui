@@ -54,7 +54,7 @@
   </div>
   <div class={[PANEL, "flex flex-col gap-3 p-3"]}>
     <p class="text-sm text-foreground">{PROMPT}</p>
-    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {#each PICTURES as p, i (p.dish)}
         {#if progress[i] < 100}
           <div class="relative aspect-square animate-pulse rounded-control bg-muted motion-reduce:animate-none">

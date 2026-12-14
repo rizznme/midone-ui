@@ -55,7 +55,7 @@ export function MenuPhotos({ className }: { className?: string }) {
       </div>
       <div className={cn(PANEL, "flex flex-col gap-3 p-3")}>
         <p className="text-sm text-foreground">{PROMPT}</p>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {PICTURES.map((p, i) =>
             progress[i] < 100 ? (
               <div key={p.dish} className="relative aspect-square animate-pulse rounded-control bg-muted motion-reduce:animate-none">

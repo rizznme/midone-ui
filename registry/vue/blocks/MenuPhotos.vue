@@ -57,7 +57,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     </div>
     <div :class="[PANEL, 'flex flex-col gap-3 p-3']">
       <p class="text-sm text-foreground">{{ PROMPT }}</p>
-      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <template v-for="(p, i) in PICTURES" :key="p.dish">
           <div v-if="progress[i] < 100" class="relative aspect-square animate-pulse rounded-control bg-muted motion-reduce:animate-none">
             <span class="absolute start-1.5 top-1.5 rounded-full bg-card px-1.5 py-0.5 text-[0.6875rem] font-medium text-foreground tabular-nums shadow-control">{{ progress[i] }}%</span>
