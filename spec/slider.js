@@ -7,9 +7,9 @@ export const classes = {
   label: "font-medium",
   valueText: "text-muted-foreground tabular-nums",
   control: "relative flex h-4 items-center",
-  track: "relative h-1.5 w-full overflow-hidden rounded-full bg-muted",
+  track: "relative h-1 w-full overflow-hidden rounded-full bg-muted",
   range: "absolute h-full rounded-full bg-primary",
-  thumb: "size-4 cursor-grab rounded-full border-2 border-primary bg-card shadow-control outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-ring",
+  thumb: "size-3.5 cursor-grab rounded-full border-2 border-primary bg-card shadow-control outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-ring",
 };
 
 export const combinations = () => [];
