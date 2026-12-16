@@ -10,10 +10,11 @@ const surfaces = still(surface());
 for (const [v, cls] of Object.entries(surfaces.variant.outline)) {
   if (v !== "ghost") surfaces.variant.outline[v] = `${cls} dark:before:bg-${v}/6 dark:before:border-${v}/20`;
 }
-// On a tint or on the page (outline, text), only the title takes the alert's color; the
-// description is ordinary muted text, so the two read as heading and body. On a solid
-// color (filled, flat) both stay the color's own text.
-const BODY = "[&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100";
+// On a tint or on the page (outline, text), title and description stay in the alert's one
+// hue and differ by contrast: the title a deeper shade (mixed toward the text color), the
+// description fainter (its own 80%) and smaller. Never grey on a colored surface. On a solid color (filled, flat)
+// both are the color's own text, the description faded.
+const BODY = "[&>[data-part=title]]:text-[color-mix(in_oklab,currentColor_70%,var(--color-foreground))]";
 surfaces.look.outline = `${surfaces.look.outline} ${BODY}`;
 surfaces.look.text = `${surfaces.look.text} ${BODY}`;
 
@@ -26,7 +27,7 @@ export const classes = {
   // Full width, except right after the icon: then it shares the icon's line.
   title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",
   // On a colored surface, so quieter by fading its own color.
-  description: "col-span-full opacity-80 [[data-part=icon]+&]:col-span-1",
+  description: "col-span-full text-[0.8125rem] opacity-80 [[data-part=icon]+&]:col-span-1",
   // The fix for what the alert says, under it at full strength (not faded like the text).
   actions: "col-span-full mt-2 flex flex-wrap gap-2",
   close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",

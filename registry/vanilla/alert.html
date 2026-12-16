@@ -2,15 +2,15 @@
 <!-- alert; the close button removes it, take it out if it should stay -->
 <div data-midone="alert" role="alert" class="relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit] shadow-raised before:inset-0 before:bg-linear-to-b bg-primary text-primary-foreground before:from-white/8 before:to-white/8 dark:before:from-white/12 dark:before:to-transparent">
   <div data-part="title" class="col-span-full font-medium [[data-part=icon]+&]:col-span-1">Store is live</div>
-  <div data-part="description" class="col-span-full opacity-80 [[data-part=icon]+&]:col-span-1">Buyers can order from now on.</div>
+  <div data-part="description" class="col-span-full text-[0.8125rem] opacity-80 [[data-part=icon]+&]:col-span-1">Buyers can order from now on.</div>
   <button data-part="close" type="button" aria-label="Close" onclick="this.closest('[data-midone=alert]').remove()" class="absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
 </div>
 
 <!-- alert with an icon on the title's line and the buttons that fix it (classes from button.js) -->
-<div data-midone="alert" role="alert" class="relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit] shadow-control bg-card before:inset-0 before:border [&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100 text-danger before:border-danger/30 before:bg-danger/10 dark:before:bg-danger/6 dark:before:border-danger/20">
+<div data-midone="alert" role="alert" class="relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit] shadow-control bg-card before:inset-0 before:border [&>[data-part=title]]:text-[color-mix(in_oklab,currentColor_70%,var(--color-foreground))] text-danger before:border-danger/30 before:bg-danger/10 dark:before:bg-danger/6 dark:before:border-danger/20">
   <span data-part="icon" class="flex h-[1lh] items-center [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
   <div data-part="title" class="col-span-full font-medium [[data-part=icon]+&]:col-span-1">1 invoice is overdue: $214.92</div>
-  <div data-part="description" class="col-span-full opacity-80 [[data-part=icon]+&]:col-span-1">Their card was declined. Retry once they've topped up, or send a link to change card.</div>
+  <div data-part="description" class="col-span-full text-[0.8125rem] opacity-80 [[data-part=icon]+&]:col-span-1">Their card was declined. Retry once they've topped up, or send a link to change card.</div>
   <div data-part="actions" class="col-span-full mt-2 flex flex-wrap gap-2">
     <button type="button" data-midone="button" class="...">Retry payment</button>
     <button type="button" data-midone="button" class="...">Send card link</button>

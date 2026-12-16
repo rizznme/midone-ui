@@ -7,9 +7,9 @@ const classes = {
   base: "relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
   look: {
     filled: "shadow-raised before:inset-0 before:bg-linear-to-b",
-    outline: "shadow-control bg-card before:inset-0 before:border [&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100",
+    outline: "shadow-control bg-card before:inset-0 before:border [&>[data-part=title]]:text-[color-mix(in_oklab,currentColor_70%,var(--color-foreground))]",
     flat: "shadow-none before:inset-0",
-    text: "shadow-none bg-transparent before:hidden [&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100",
+    text: "shadow-none bg-transparent before:hidden [&>[data-part=title]]:text-[color-mix(in_oklab,currentColor_70%,var(--color-foreground))]",
   },
   variant: {
     filled: {
@@ -51,7 +51,7 @@ const classes = {
   },
   icon: "flex h-[1lh] items-center [&>svg]:size-4",
   title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",
-  description: "col-span-full opacity-80 [[data-part=icon]+&]:col-span-1",
+  description: "col-span-full text-[0.8125rem] opacity-80 [[data-part=icon]+&]:col-span-1",
   actions: "col-span-full mt-2 flex flex-wrap gap-2",
   close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",
 };
