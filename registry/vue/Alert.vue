@@ -4,7 +4,7 @@ import { cn } from "./cn";
 
 // @midone-classes alert (written by npm run sync from spec/alert.js: change them there)
 const classes = {
-  base: "relative isolate flex flex-col gap-1 rounded-box px-5 py-4 has-[>[data-part=icon]]:ps-14 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
+  base: "relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
   look: {
     filled: "shadow-raised before:inset-0 before:bg-linear-to-b",
     outline: "shadow-control bg-card before:inset-0 before:border",
@@ -49,9 +49,10 @@ const classes = {
       ghost: "text-foreground",
     },
   },
-  icon: "absolute start-5 top-4 flex [&>svg]:size-5",
-  title: "font-medium",
-  description: "opacity-80",
+  icon: "flex h-[1lh] items-center [&>svg]:size-4",
+  title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",
+  description: "col-span-full opacity-80 [[data-part=icon]+&]:col-span-1",
+  actions: "col-span-full mt-2 flex flex-wrap gap-2",
   close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",
 } as const;
 // @end
@@ -65,12 +66,13 @@ const open = ref(true);
 const close = () => { open.value = false; emit("close"); };
 </script>
 
-<!-- <Alert variant="success" title="Store is live" closable>Buyers can order from now on.</Alert>  (icon: <template #icon>...</template>) -->
+<!-- <Alert variant="success" title="Store is live" closable>Buyers can order from now on.</Alert>  (icon: <template #icon>...</template>, buttons: <template #actions>...</template>) -->
 <template>
   <div v-if="open" role="alert" data-midone="alert" :class="cn(classes.base, classes.look[props.look], classes.variant[props.look][props.variant], props.class)">
     <span v-if="$slots.icon" data-part="icon" :class="classes.icon"><slot name="icon" /></span>
     <div v-if="title" data-part="title" :class="classes.title">{{ title }}</div>
     <div v-if="$slots.default" data-part="description" :class="classes.description"><slot /></div>
+    <div v-if="$slots.actions" data-part="actions" :class="classes.actions"><slot name="actions" /></div>
     <button v-if="closable" type="button" data-part="close" aria-label="Close" :class="classes.close" @click="close">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
     </button>

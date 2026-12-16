@@ -4,7 +4,7 @@
 
   // @midone-classes alert (written by npm run sync from spec/alert.js: change them there)
   const classes = {
-    base: "relative isolate flex flex-col gap-1 rounded-box px-5 py-4 has-[>[data-part=icon]]:ps-14 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
+    base: "relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
     look: {
       filled: "shadow-raised before:inset-0 before:bg-linear-to-b",
       outline: "shadow-control bg-card before:inset-0 before:border",
@@ -49,9 +49,10 @@
         ghost: "text-foreground",
       },
     },
-    icon: "absolute start-5 top-4 flex [&>svg]:size-5",
-    title: "font-medium",
-    description: "opacity-80",
+    icon: "flex h-[1lh] items-center [&>svg]:size-4",
+    title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",
+    description: "col-span-full opacity-80 [[data-part=icon]+&]:col-span-1",
+    actions: "col-span-full mt-2 flex flex-wrap gap-2",
     close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",
   } as const;
   // @end
@@ -63,10 +64,12 @@
     closable?: boolean;
     onClose?: () => void;
     icon?: Snippet;
+    /** Buttons that fix what the alert says, shown under it. */
+    actions?: Snippet;
     children?: Snippet;
     class?: string;
   };
-  let { title, variant = "primary", look = "filled", closable, onClose, icon, children, class: className = "" }: Props = $props();
+  let { title, variant = "primary", look = "filled", closable, onClose, icon, actions, children, class: className = "" }: Props = $props();
   let open = $state(true);
 </script>
 
@@ -76,6 +79,7 @@
     {#if icon}<span data-part="icon" class={classes.icon}>{@render icon()}</span>{/if}
     {#if title}<div data-part="title" class={classes.title}>{title}</div>{/if}
     {#if children}<div data-part="description" class={classes.description}>{@render children()}</div>{/if}
+    {#if actions}<div data-part="actions" class={classes.actions}>{@render actions()}</div>{/if}
     {#if closable}
       <button type="button" data-part="close" aria-label="Close" class={classes.close} onclick={() => { open = false; onClose?.(); }}>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>

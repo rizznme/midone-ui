@@ -3,7 +3,7 @@ import { cn } from "./cn";
 
 // @midone-classes alert (written by npm run sync from spec/alert.js: change them there)
 const classes = {
-  base: "relative isolate flex flex-col gap-1 rounded-box px-5 py-4 has-[>[data-part=icon]]:ps-14 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
+  base: "relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
   look: {
     filled: "shadow-raised before:inset-0 before:bg-linear-to-b",
     outline: "shadow-control bg-card before:inset-0 before:border",
@@ -48,9 +48,10 @@ const classes = {
       ghost: "text-foreground",
     },
   },
-  icon: "absolute start-5 top-4 flex [&>svg]:size-5",
-  title: "font-medium",
-  description: "opacity-80",
+  icon: "flex h-[1lh] items-center [&>svg]:size-4",
+  title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",
+  description: "col-span-full opacity-80 [[data-part=icon]+&]:col-span-1",
+  actions: "col-span-full mt-2 flex flex-wrap gap-2",
   close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",
 } as const;
 // @end
@@ -59,6 +60,8 @@ export type AlertProps = {
   title?: ReactNode;
   children?: ReactNode;
   icon?: ReactNode;
+  /** Buttons that fix what the alert says, shown under it. */
+  actions?: ReactNode;
   variant?: keyof typeof classes.variant.filled;
   look?: keyof typeof classes.look;
   /** Shows a close button; the alert hides itself when it is pressed. */
@@ -68,7 +71,7 @@ export type AlertProps = {
 };
 
 /** <Alert variant="success" title="Store is live" closable>Buyers can order from now on.</Alert> */
-export function Alert({ title, children, icon, variant = "primary", look = "filled", closable, onClose, className }: AlertProps) {
+export function Alert({ title, children, icon, actions, variant = "primary", look = "filled", closable, onClose, className }: AlertProps) {
   const [open, setOpen] = useState(true);
   if (!open) return null;
   return (
@@ -76,6 +79,7 @@ export function Alert({ title, children, icon, variant = "primary", look = "fill
       {icon && <span data-part="icon" className={classes.icon}>{icon}</span>}
       {title && <div data-part="title" className={classes.title}>{title}</div>}
       {children && <div data-part="description" className={classes.description}>{children}</div>}
+      {actions && <div data-part="actions" className={classes.actions}>{actions}</div>}
       {closable && (
         <button type="button" data-part="close" aria-label="Close" className={classes.close} onClick={() => { setOpen(false); onClose?.(); }}>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>

@@ -144,6 +144,15 @@ const demos: Record<string, () => JSX.Element> = {
       <Alert variant="primary" title="Store is live" closable>Buyers can order from now on.</Alert>
       <Alert variant="pending" look="outline" title="8 orders waiting">Confirm them to start packing.</Alert>
       <Alert variant="danger" look="flat">Payments are off until the bank account is checked.</Alert>
+      <Alert
+        variant="danger"
+        look="outline"
+        icon={<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>}
+        title="1 invoice is overdue: $214.92"
+        actions={<><Button size="sm" variant="danger">Retry payment</Button><Button size="sm" look="outline" variant="secondary">Send card link</Button></>}
+      >
+        Their card was declined. Retry once they've topped up, or send a link to change card.
+      </Alert>
     </div>
   ),
   box: () => (
