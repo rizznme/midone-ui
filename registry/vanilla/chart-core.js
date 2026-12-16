@@ -112,7 +112,8 @@ function config(o, t) {
             ...base,
             interaction: { mode: "index", intersect: false },
             scales: {
-                x: { stacked: o.stacked, grid: { display: false }, border: { display: false }, ticks },
+                // Labels stay level; when they don't fit, some are left out rather than tilted.
+                x: { stacked: o.stacked, grid: { display: false }, border: { display: false }, ticks: { ...ticks, maxRotation: 0, autoSkip: true, autoSkipPadding: 24 } },
                 y: { stacked: o.stacked, beginAtZero: true, grid: { color: t.grid, drawTicks: false }, border: { display: false, dash: [4, 4] }, ticks: { ...ticks, maxTicksLimit: 5, callback: (v) => format(v) } },
             },
         },
