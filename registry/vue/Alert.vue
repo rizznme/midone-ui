@@ -7,9 +7,9 @@ const classes = {
   base: "relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
   look: {
     filled: "shadow-raised before:inset-0 before:bg-linear-to-b",
-    outline: "shadow-control bg-card before:inset-0 before:border",
+    outline: "shadow-control bg-card before:inset-0 before:border [&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100",
     flat: "shadow-none before:inset-0",
-    text: "shadow-none bg-transparent before:hidden",
+    text: "shadow-none bg-transparent before:hidden [&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100",
   },
   variant: {
     filled: {
@@ -22,12 +22,12 @@ const classes = {
       ghost: "bg-card text-foreground before:from-transparent",
     },
     outline: {
-      primary: "text-primary before:border-primary/30 before:bg-primary/10",
-      secondary: "text-secondary before:border-secondary/30 before:bg-secondary/10",
-      success: "text-success before:border-success/30 before:bg-success/10",
-      danger: "text-danger before:border-danger/30 before:bg-danger/10",
-      pending: "text-pending before:border-pending/30 before:bg-pending/10",
-      warning: "text-warning before:border-warning/30 before:bg-warning/10",
+      primary: "text-primary before:border-primary/30 before:bg-primary/10 dark:before:bg-primary/6 dark:before:border-primary/20",
+      secondary: "text-secondary before:border-secondary/30 before:bg-secondary/10 dark:before:bg-secondary/6 dark:before:border-secondary/20",
+      success: "text-success before:border-success/30 before:bg-success/10 dark:before:bg-success/6 dark:before:border-success/20",
+      danger: "text-danger before:border-danger/30 before:bg-danger/10 dark:before:bg-danger/6 dark:before:border-danger/20",
+      pending: "text-pending before:border-pending/30 before:bg-pending/10 dark:before:bg-pending/6 dark:before:border-pending/20",
+      warning: "text-warning before:border-warning/30 before:bg-warning/10 dark:before:bg-warning/6 dark:before:border-warning/20",
       ghost: "text-foreground before:border-input",
     },
     flat: {

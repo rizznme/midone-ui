@@ -4,11 +4,24 @@ import { still } from "./_still.js";
 
 export const name = "alert";
 
+// An alert is a wide surface, so the outline tint that suits a small button or badge reads
+// loud on it in dark mode: there it is calmed to a 6% fill and a 20% edge.
+const surfaces = still(surface());
+for (const [v, cls] of Object.entries(surfaces.variant.outline)) {
+  if (v !== "ghost") surfaces.variant.outline[v] = `${cls} dark:before:bg-${v}/6 dark:before:border-${v}/20`;
+}
+// On a tint or on the page (outline, text), only the title takes the alert's color; the
+// description is ordinary muted text, so the two read as heading and body. On a solid
+// color (filled, flat) both stay the color's own text.
+const BODY = "[&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100";
+surfaces.look.outline = `${surfaces.look.outline} ${BODY}`;
+surfaces.look.text = `${surfaces.look.text} ${BODY}`;
+
 export const classes = {
   // A two-column grid so the icon sits on the title's line, sized like the text, and
   // everything below starts at the alert's own edge instead of hanging off the icon.
   base: "relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit]",
-  ...still(surface()),
+  ...surfaces,
   icon: "flex h-[1lh] items-center [&>svg]:size-4",
   // Full width, except right after the icon: then it shares the icon's line.
   title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",

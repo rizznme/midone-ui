@@ -7,7 +7,7 @@
 </div>
 
 <!-- alert with an icon on the title's line and the buttons that fix it (classes from button.js) -->
-<div data-midone="alert" role="alert" class="relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit] shadow-control bg-card before:inset-0 before:border text-danger before:border-danger/30 before:bg-danger/10">
+<div data-midone="alert" role="alert" class="relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-1 rounded-box px-5 py-4 has-[>[data-part=close]]:pe-14 before:absolute before:-z-1 before:rounded-[inherit] shadow-control bg-card before:inset-0 before:border [&>[data-part=description]]:text-muted-foreground [&>[data-part=description]]:opacity-100 text-danger before:border-danger/30 before:bg-danger/10 dark:before:bg-danger/6 dark:before:border-danger/20">
   <span data-part="icon" class="flex h-[1lh] items-center [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
   <div data-part="title" class="col-span-full font-medium [[data-part=icon]+&]:col-span-1">1 invoice is overdue: $214.92</div>
   <div data-part="description" class="col-span-full opacity-80 [[data-part=icon]+&]:col-span-1">Their card was declined. Retry once they've topped up, or send a link to change card.</div>
