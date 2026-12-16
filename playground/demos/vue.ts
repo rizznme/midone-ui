@@ -10,6 +10,7 @@ import SelectDemo from "./SelectDemo.vue";
 import BadgeDemo from "./BadgeDemo.vue";
 import AlertDemo from "./AlertDemo.vue";
 import BoxDemo from "./BoxDemo.vue";
+import TimelineDemo from "./TimelineDemo.vue";
 import BreadcrumbDemo from "./BreadcrumbDemo.vue";
 import AvatarDemo from "./AvatarDemo.vue";
 import FieldDemo from "./FieldDemo.vue";
@@ -60,7 +61,7 @@ const BLOCKS: Record<string, Component> = {
   "review-queue": defineAsyncComponent(() => import("../../registry/vue/blocks/ReviewQueue.vue")),
 };
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo };
 let mounted = 0;
 /** One demo into `el`; returns what takes it out again. */
 export function mountVueDemo(name: string, el: HTMLElement) {

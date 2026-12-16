@@ -1,0 +1,17 @@
+{
+  "name": "timeline",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Timeline.vue",
+      "content": "<script setup lang=\"ts\">\nimport { cn } from \"./cn\";\n\n// @midone-classes timeline (written by npm run sync from spec/timeline.js: change them there)\nconst classes = {\n  list: \"grid\",\n  item: \"group grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-4\",\n  marker: \"flex flex-col items-center\",\n  dot: \"mt-1.5 size-2.5 shrink-0 rounded-full ring-4\",\n  variant: {\n    primary: \"bg-primary ring-primary/15\",\n    secondary: \"bg-secondary ring-secondary/15\",\n    success: \"bg-success ring-success/15\",\n    danger: \"bg-danger ring-danger/15\",\n    pending: \"bg-pending ring-pending/15\",\n    warning: \"bg-warning ring-warning/15\",\n  },\n  line: \"mt-2 w-px flex-1 bg-border group-last:hidden\",\n  body: \"grid gap-0.5 pb-5 group-last:pb-0\",\n  title: \"font-medium text-foreground\",\n  description: \"text-[13px] text-muted-foreground\",\n  time: \"text-xs text-muted-foreground\",\n} as const;\n// @end\n\nexport type TimelineEvent = { title: string; description?: string; time?: string; variant?: keyof typeof classes.variant };\nconst props = defineProps<{ items: TimelineEvent[]; class?: string }>();\n</script>\n\n<!-- <Timeline :items=\"[{ title: 'Payment failed', description: 'Card declined', time: 'Dec 3', variant: 'danger' }, { title: 'Subscription started', time: 'May 3' }]\" /> -->\n<template>\n  <ol data-midone=\"timeline\" :class=\"cn(classes.list, props.class)\">\n    <li v-for=\"(it, i) in props.items\" :key=\"i\" :class=\"classes.item\">\n      <span :class=\"classes.marker\" aria-hidden=\"true\">\n        <span :class=\"cn(classes.dot, classes.variant[it.variant ?? 'primary'])\" />\n        <span :class=\"classes.line\" />\n      </span>\n      <div :class=\"classes.body\">\n        <div :class=\"classes.title\">{{ it.title }}</div>\n        <div v-if=\"it.description\" :class=\"classes.description\">{{ it.description }}</div>\n        <div v-if=\"it.time\" :class=\"classes.time\">{{ it.time }}</div>\n      </div>\n    </li>\n  </ol>\n</template>\n"
+    }
+  ],
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
+  }
+}

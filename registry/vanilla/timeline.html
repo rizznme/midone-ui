@@ -1,0 +1,28 @@
+<!-- timeline: copy what you need. Written by npm run sync from spec/timeline.js. -->
+<!-- timeline: one <li> per event, newest first; the dot's color says what kind of event -->
+<ol data-midone="timeline" class="grid">
+  <li class="group grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-4">
+    <span class="flex flex-col items-center" aria-hidden="true"><span class="mt-1.5 size-2.5 shrink-0 rounded-full ring-4 bg-danger ring-danger/15"></span><span class="mt-2 w-px flex-1 bg-border group-last:hidden"></span></span>
+    <div class="grid gap-0.5 pb-5 group-last:pb-0">
+      <div class="font-medium text-foreground">Payment failed</div>
+      <div class="text-[13px] text-muted-foreground">Card declined, retrying in 3 days</div>
+      <div class="text-xs text-muted-foreground">Dec 3, 2026</div>
+    </div>
+  </li>
+  <li class="group grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-4">
+    <span class="flex flex-col items-center" aria-hidden="true"><span class="mt-1.5 size-2.5 shrink-0 rounded-full ring-4 bg-success ring-success/15"></span><span class="mt-2 w-px flex-1 bg-border group-last:hidden"></span></span>
+    <div class="grid gap-0.5 pb-5 group-last:pb-0">
+      <div class="font-medium text-foreground">Invoice paid</div>
+      <div class="text-[13px] text-muted-foreground">$214.92</div>
+      <div class="text-xs text-muted-foreground">Nov 3, 2026</div>
+    </div>
+  </li>
+  <li class="group grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-4">
+    <span class="flex flex-col items-center" aria-hidden="true"><span class="mt-1.5 size-2.5 shrink-0 rounded-full ring-4 bg-primary ring-primary/15"></span><span class="mt-2 w-px flex-1 bg-border group-last:hidden"></span></span>
+    <div class="grid gap-0.5 pb-5 group-last:pb-0">
+      <div class="font-medium text-foreground">Subscription started</div>
+      <div class="text-[13px] text-muted-foreground">Growth plan</div>
+      <div class="text-xs text-muted-foreground">May 3, 2025</div>
+    </div>
+  </li>
+</ol>

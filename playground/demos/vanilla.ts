@@ -8,6 +8,7 @@ import { classes as dl, initDialog } from "../../registry/vanilla/dialog.js";
 import { classes as mn, initMenu } from "../../registry/vanilla/menu.js";
 import { classes as sl, initSelect } from "../../registry/vanilla/select.js";
 import { classes as bd } from "../../registry/vanilla/badge.js";
+import { classes as tl } from "../../registry/vanilla/timeline.js";
 import { classes as al } from "../../registry/vanilla/alert.js";
 import { classes as bx } from "../../registry/vanilla/box.js";
 import { classes as sp } from "../../registry/vanilla/separator.js";
@@ -30,7 +31,7 @@ import { classes as dp, initDatePicker } from "../../registry/vanilla/date-picke
 import { classes as fi, initFileIcon } from "../../registry/vanilla/file-icon.js";
 import { classes as il, initIllustration } from "../../registry/vanilla/illustration.js";
 import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE } from "../components";
 
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
@@ -103,6 +104,8 @@ const demos: Record<string, () => string | Promise<string>> = {
       `<div role="alert" data-midone="alert" class="${al.base} ${al.look[look]} ${al.variant[look][variant]}">${title ? `<div data-part="title" class="${al.title}">${title}</div>` : ""}<div data-part="description" class="${al.description}">${text}</div>${closable ? `<button type="button" data-part="close" aria-label="Close" onclick="this.closest('[data-midone=alert]').remove()" class="${al.close}">${x}</button>` : ""}</div>`;
     return `<div class="flex flex-col gap-3 max-w-lg">${one("primary", "filled", "Store is live", "Buyers can order from now on.", true)}${one("pending", "outline", "8 orders waiting", "Confirm them to start packing.")}${one("danger", "flat", "", "Payments are off until the bank account is checked.")}${overdue}</div>`;
   },
+  timeline: () =>
+    `<div class="max-w-sm"><ol data-midone="timeline" class="${tl.list}">${TIMELINE.map((it) => `<li class="${tl.item}"><span class="${tl.marker}" aria-hidden="true"><span class="${tl.dot} ${tl.variant[("variant" in it && it.variant) || "primary"]}"></span><span class="${tl.line}"></span></span><div class="${tl.body}"><div class="${tl.title}">${it.title}</div><div class="${tl.description}">${it.description}</div><div class="${tl.time}">${it.time}</div></div></li>`).join("")}</ol></div>`,
   box: () => {
     const box = (raised: keyof typeof bx.raised, text: string) => `<div data-midone="box" class="${[bx.base, bx.raised[raised]].filter(Boolean).join(" ")}">${text}</div>`;
     const sep = (o: string) => `<div data-midone="separator" role="separator" aria-orientation="${o}" data-orientation="${o}" class="${sp.base}"></div>`;

@@ -222,6 +222,16 @@
       }
     },
     {
+      "name": "timeline",
+      "description": "what happened, newest first: a dot per event in its color, a title, a line of detail and when, the dots joined by a thin line",
+      "usage": {
+        "react": "<Timeline items={[{ title: \"Payment failed\", description: \"Card declined\", time: \"Dec 3\", variant: \"danger\" }, { title: \"Subscription started\", time: \"May 3\" }]} />",
+        "vue": "<Timeline :items=\"events\" />   (each { title, description?, time?, variant? })",
+        "svelte": "<Timeline items={events} />   (each { title, description?, time?, variant? })",
+        "vanilla": "Copy the <ol> from timeline.html, one <li> per event."
+      }
+    },
+    {
       "name": "box",
       "description": "Midone's card: a bordered panel, optionally raised with one or two layers under it",
       "usage": {

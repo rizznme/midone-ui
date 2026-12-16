@@ -12,6 +12,7 @@ import { Select } from "../../registry/react/select";
 import { Badge } from "../../registry/react/badge";
 import { Alert } from "../../registry/react/alert";
 import { Box } from "../../registry/react/box";
+import { Timeline } from "../../registry/react/timeline";
 import { Separator } from "../../registry/react/separator";
 import { Breadcrumb } from "../../registry/react/breadcrumb";
 import { Avatar } from "../../registry/react/avatar";
@@ -33,7 +34,7 @@ import { DatePicker } from "../../registry/react/date-picker";
 import { FileIcon } from "../../registry/react/file-icon";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE } from "../components";
 
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -154,6 +155,9 @@ const demos: Record<string, () => JSX.Element> = {
         Their card was declined. Retry once they've topped up, or send a link to change card.
       </Alert>
     </div>
+  ),
+  timeline: () => (
+    <div className="max-w-sm"><Timeline items={TIMELINE} /></div>
   ),
   box: () => (
     <div className="flex flex-col gap-6 max-w-lg">

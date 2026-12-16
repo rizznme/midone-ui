@@ -221,6 +221,16 @@ export const components = {
       vanilla: `Copy from alert.html; its close button removes it.`,
     },
   },
+  timeline: {
+    description: "what happened, newest first: a dot per event in its color, a title, a line of detail and when, the dots joined by a thin line",
+    files: { react: ["timeline.tsx"], vue: ["Timeline.vue"], svelte: ["Timeline.svelte"], vanilla: ["timeline.js", "timeline.html"] },
+    usage: {
+      react: `<Timeline items={[{ title: "Payment failed", description: "Card declined", time: "Dec 3", variant: "danger" }, { title: "Subscription started", time: "May 3" }]} />`,
+      vue: `<Timeline :items="events" />   (each { title, description?, time?, variant? })`,
+      svelte: `<Timeline items={events} />   (each { title, description?, time?, variant? })`,
+      vanilla: `Copy the <ol> from timeline.html, one <li> per event.`,
+    },
+  },
   box: {
     description: "Midone's card: a bordered panel, optionally raised with one or two layers under it",
     files: { react: ["box.tsx"], vue: ["Box.vue"], svelte: ["Box.svelte"], vanilla: ["box.js", "box.html"] },
