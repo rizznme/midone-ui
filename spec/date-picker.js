@@ -29,8 +29,10 @@ export const classes = {
   tableCell: "p-px text-center",
   // Today in the primary color unless it is the picked day, which is filled with it.
   day: `${cell} mx-auto size-8 data-today:font-semibold data-today:not-data-selected:text-primary data-outside-range:text-muted-foreground data-in-range:not-data-selected:bg-primary/12 data-in-hover-range:not-data-selected:bg-primary/8`,
-  rangeField: `flex w-full min-w-0 items-center gap-1.5 rounded-control border border-input bg-card ps-3 pe-10 shadow-control transition-shadow focus-within:ring-3 focus-within:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50`,
-  rangeInput: "w-full min-w-0 bg-transparent outline-none placeholder:text-muted-foreground",
+  rangeField: `flex w-full min-w-0 items-center gap-2 rounded-control border border-input bg-card ps-3 pe-10 shadow-control transition-shadow focus-within:ring-3 focus-within:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50`,
+  // Each date as wide as its text (10.5ch where field-sizing isn't supported), digits of equal
+  // width: with w-full each input took half the field, leaving a gap after each date.
+  rangeInput: "w-[10.5ch] min-w-0 bg-transparent tabular-nums outline-none field-sizing-content placeholder:text-muted-foreground supports-[field-sizing:content]:w-auto",
   rangeDash: "shrink-0 text-muted-foreground",
   // A range opens a wider card: quick ranges down the left, two months side by side.
   rangeLayout: "flex items-start gap-3",
