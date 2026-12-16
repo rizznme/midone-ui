@@ -10,10 +10,10 @@ const classes = {
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
   positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
   content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-  title: "pe-6 text-base font-medium",
+  title: "pe-10 text-base font-medium",
   description: "mt-1.5 text-muted-foreground",
   body: "mt-5",
-  close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-control outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+  close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 } as const;
 // @end
 

@@ -19,7 +19,7 @@ export const classes = {
     top: "w-full data-[state=open]:slide-in-from-top",
     bottom: "w-full data-[state=open]:slide-in-from-bottom",
   },
-  title: "pe-6 text-lg font-medium",
+  title: "pe-10 text-lg font-medium",
   description: dialog.description,
   body: "mt-5 flex-1 overflow-y-auto",
   close: dialog.close,

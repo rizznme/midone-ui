@@ -22,10 +22,10 @@
       top: "w-full data-[state=open]:slide-in-from-top",
       bottom: "w-full data-[state=open]:slide-in-from-bottom",
     },
-    title: "pe-6 text-lg font-medium",
+    title: "pe-10 text-lg font-medium",
     description: "mt-1.5 text-muted-foreground",
     body: "mt-5 flex-1 overflow-y-auto",
-    close: "absolute -top-2 -end-2 flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-control outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+    close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
   } as const;
   // @end
 
