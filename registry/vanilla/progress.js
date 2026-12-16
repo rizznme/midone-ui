@@ -7,8 +7,8 @@ const classes = {
   head: "flex items-center justify-between text-xs",
   label: "font-medium",
   value: "text-muted-foreground tabular-nums",
-  track: "h-2 w-full overflow-hidden rounded-full bg-muted",
-  range: "h-full rounded-full border border-primary/90 bg-primary/40 transition-all duration-500",
+  track: "h-1.5 w-full overflow-hidden rounded-full bg-foreground/10",
+  range: "h-full rounded-full bg-primary/70 transition-all duration-500",
   circle: {
     root: "relative inline-flex shrink-0 items-center justify-center",
     size: {
@@ -17,9 +17,8 @@ const classes = {
       lg: "size-20",
     },
     svg: "absolute inset-0 size-full -rotate-90",
-    track: "stroke-muted",
-    edge: "stroke-primary/90 transition-all duration-500 [stroke-linecap:round]",
-    range: "stroke-[color-mix(in_oklab,var(--color-primary)_40%,var(--color-card))] transition-all duration-500 [stroke-linecap:round]",
+    track: "stroke-foreground/10",
+    range: "stroke-primary/70 transition-all duration-500 [stroke-linecap:round]",
     value: "text-xs font-medium tabular-nums",
   },
 };
@@ -32,7 +31,7 @@ export function setProgress(el, value) {
   const max = Number(el.getAttribute("aria-valuemax") || 100);
   const p = Math.round(Math.min(100, Math.max(0, (value / max) * 100)));
   el.setAttribute("aria-valuenow", String(value));
-  // A ring moves its edge and its fill together (every circle after the track).
+  // A ring moves its fill (the circle after the track).
   if (el.dataset.midone === "progress-circle") el.querySelectorAll("circle:not(:first-child)").forEach((c) => c.setAttribute("stroke-dashoffset", String(100 - p)));
   else el.querySelector(":scope > div:last-child > div").style.width = `${p}%`;
   const text = el.querySelector(el.dataset.midone === "progress-circle" ? ":scope > span" : ":scope > div:first-child > span:last-child");
