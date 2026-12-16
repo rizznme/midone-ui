@@ -7,9 +7,9 @@
   // @midone-classes tabs (written by npm run sync from spec/tabs.js: change them there)
   const classes = {
     root: "flex flex-col gap-3",
-    list: "relative isolate flex h-9 w-fit items-center gap-0.5 rounded-control bg-muted/60 p-[3px]",
+    list: "relative isolate flex h-9 w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-control bg-muted/60 p-[3px] [scrollbar-width:none]",
     indicator: "-z-1 h-(--height) w-(--width) rounded-item bg-card shadow-control ring-1 ring-input transition-all duration-200 dark:bg-input",
-    trigger: "relative h-full cursor-pointer rounded-item px-3 text-sm font-medium text-muted-foreground outline-none hover:text-foreground data-selected:text-foreground data-focus-visible:ring-3 data-focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    trigger: "relative h-full shrink-0 cursor-pointer rounded-item px-3 text-sm whitespace-nowrap font-medium text-muted-foreground outline-none hover:text-foreground data-selected:text-foreground data-focus-visible:ring-3 data-focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
     content: "outline-none",
   } as const;
   // @end

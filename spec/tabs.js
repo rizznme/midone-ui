@@ -6,9 +6,10 @@ export const classes = {
   // As tall as a button (h-9), so it sits level with the buttons and fields beside it.
   // A filled track; the picked tab is raised like a button on it. A fill, not an
   // outline: an outlined track around the pill's own edge reads as two nested outlines.
-  list: "relative isolate flex h-9 w-fit items-center gap-0.5 rounded-control bg-muted/60 p-[3px]",
+  // Too many tabs for a phone: the row scrolls sideways instead of wrapping its labels.
+  list: "relative isolate flex h-9 w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-control bg-muted/60 p-[3px] [scrollbar-width:none]",
   indicator: "-z-1 h-(--height) w-(--width) rounded-item bg-card shadow-control ring-1 ring-input transition-all duration-200 dark:bg-input",
-  trigger: "relative h-full cursor-pointer rounded-item px-3 text-sm font-medium text-muted-foreground outline-none hover:text-foreground data-selected:text-foreground data-focus-visible:ring-3 data-focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  trigger: "relative h-full shrink-0 cursor-pointer rounded-item px-3 text-sm whitespace-nowrap font-medium text-muted-foreground outline-none hover:text-foreground data-selected:text-foreground data-focus-visible:ring-3 data-focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
   content: "outline-none",
 };
 
