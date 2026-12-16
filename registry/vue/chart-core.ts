@@ -119,7 +119,8 @@ function config(o: ChartOptions, t: Theme): any {
       backgroundColor: o.type === "area" && !s.dashed ? t.tint[c] : t.solid[c],
       fill: o.type === "area" && !s.dashed ? "origin" : false,
       tension: 0.4,
-      borderWidth: 2,
+      // A fine line, like the bars' and slices' edges: the shape reads, it doesn't shout.
+      borderWidth: 1.5,
       borderDash: s.dashed ? [4, 4] : [],
       pointRadius: 0,
       pointHoverRadius: 4,
