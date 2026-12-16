@@ -222,6 +222,16 @@
       }
     },
     {
+      "name": "floating-panel",
+      "description": "a small window over the page, moved by its header and resized from any edge; folds to its header or fills the screen, opens beside its trigger, and with defaultPosition and onRectChange comes back where it was left after a reload",
+      "usage": {
+        "react": "<FloatingPanel title=\"Notes\" trigger={(props) => <Button {...props}>Notes</Button>}>...</FloatingPanel>",
+        "vue": "<FloatingPanel title=\"Notes\"><template #trigger=\"{ props }\"><Button v-bind=\"props\">Notes</Button></template>...</FloatingPanel>",
+        "svelte": "<FloatingPanel title=\"Notes\">{#snippet trigger(props)}<Button {...props}>Notes</Button>{/snippet}...</FloatingPanel>",
+        "vanilla": "Copy from floating-panel.html, then initFloatingPanel(el); data-width and data-height set its first size."
+      }
+    },
+    {
       "name": "timeline",
       "description": "what happened, newest first: a dot per event in its color, a title, a line of detail and when, the dots joined by a thin line",
       "usage": {

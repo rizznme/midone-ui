@@ -221,6 +221,16 @@ export const components = {
       vanilla: `Copy from alert.html; its close button removes it.`,
     },
   },
+  "floating-panel": {
+    description: "a small window over the page, moved by its header and resized from any edge; folds to its header or fills the screen, opens beside its trigger, and with defaultPosition and onRectChange comes back where it was left after a reload",
+    files: { react: ["floating-panel.tsx"], vue: ["FloatingPanel.vue"], svelte: ["FloatingPanel.svelte"], vanilla: ["floating-panel.js", "floating-panel.html"] },
+    usage: {
+      react: `<FloatingPanel title="Notes" trigger={(props) => <Button {...props}>Notes</Button>}>...</FloatingPanel>`,
+      vue: `<FloatingPanel title="Notes"><template #trigger="{ props }"><Button v-bind="props">Notes</Button></template>...</FloatingPanel>`,
+      svelte: `<FloatingPanel title="Notes">{#snippet trigger(props)}<Button {...props}>Notes</Button>{/snippet}...</FloatingPanel>`,
+      vanilla: `Copy from floating-panel.html, then initFloatingPanel(el); data-width and data-height set its first size.`,
+    },
+  },
   timeline: {
     description: "what happened, newest first: a dot per event in its color, a title, a line of detail and when, the dots joined by a thin line",
     files: { react: ["timeline.tsx"], vue: ["Timeline.vue"], svelte: ["Timeline.svelte"], vanilla: ["timeline.js", "timeline.html"] },

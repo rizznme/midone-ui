@@ -11,6 +11,7 @@ import BadgeDemo from "./BadgeDemo.svelte";
 import AlertDemo from "./AlertDemo.svelte";
 import BoxDemo from "./BoxDemo.svelte";
 import TimelineDemo from "./TimelineDemo.svelte";
+import FloatingPanelDemo from "./FloatingPanelDemo.svelte";
 import BreadcrumbDemo from "./BreadcrumbDemo.svelte";
 import AvatarDemo from "./AvatarDemo.svelte";
 import FieldDemo from "./FieldDemo.svelte";
@@ -30,7 +31,7 @@ import FileIconDemo from "./FileIconDemo.svelte";
 import IllustrationDemo from "./IllustrationDemo.svelte";
 import CommandDemo from "./CommandDemo.svelte";
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, "file-icon": FileIconDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo, "floating-panel": FloatingPanelDemo };
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
 const LAZY: Record<string, () => Promise<{ default: Component }>> = { chart: () => import("./ChartDemo.svelte"), map: () => import("./MapDemo.svelte") };

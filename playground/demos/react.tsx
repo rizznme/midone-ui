@@ -13,6 +13,7 @@ import { Badge } from "../../registry/react/badge";
 import { Alert } from "../../registry/react/alert";
 import { Box } from "../../registry/react/box";
 import { Timeline } from "../../registry/react/timeline";
+import { FloatingPanel } from "../../registry/react/floating-panel";
 import { Separator } from "../../registry/react/separator";
 import { Breadcrumb } from "../../registry/react/breadcrumb";
 import { Avatar } from "../../registry/react/avatar";
@@ -154,6 +155,13 @@ const demos: Record<string, () => JSX.Element> = {
       >
         Their card was declined. Retry once they've topped up, or send a link to change card.
       </Alert>
+    </div>
+  ),
+  "floating-panel": () => (
+    <div>
+      <FloatingPanel portal={false} title="Notes" description="Kept beside your work" defaultSize={{ width: 320, height: 240 }} trigger={(props) => <Button {...props} look="outline" variant="secondary">Open notes</Button>}>
+        <p className="p-4 text-sm text-muted-foreground">Drag the header to move it, an edge to resize it.</p>
+      </FloatingPanel>
     </div>
   ),
   timeline: () => (

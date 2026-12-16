@@ -13,6 +13,24 @@ export const interactions = {
     { label: "yearly picked", run: (page, cell) => nth(page, cell, '[data-scope="radio-group"][data-part="item"]', 1).click() },
     { label: "large picked", run: (page, cell) => nth(page, cell, '[data-scope="radio-group"][data-part="item"]', 5).click() },
   ],
+  "floating-panel": [
+    {
+      label: "open",
+      keepFocus: true,
+      run: (page, cell) => nth(page, cell, '[data-scope="floating-panel"][data-part="trigger"]').click(),
+      after: (page, cell) => nth(page, cell, '[data-scope="floating-panel"][data-part="close-trigger"]').click(),
+    },
+    {
+      label: "minimized",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="floating-panel"][data-part="trigger"]').click();
+        await page.waitForTimeout(200);
+        await nth(page, cell, '[data-scope="floating-panel"][data-part="stage-trigger"][data-stage="minimized"]').click();
+      },
+      after: (page, cell) => nth(page, cell, '[data-scope="floating-panel"][data-part="close-trigger"]').click(),
+    },
+  ],
   dialog: [
     {
       label: "open",

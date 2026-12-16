@@ -9,6 +9,7 @@ import { classes as mn, initMenu } from "../../registry/vanilla/menu.js";
 import { classes as sl, initSelect } from "../../registry/vanilla/select.js";
 import { classes as bd } from "../../registry/vanilla/badge.js";
 import { classes as tl } from "../../registry/vanilla/timeline.js";
+import { classes as fp, initFloatingPanel } from "../../registry/vanilla/floating-panel.js";
 import { classes as al } from "../../registry/vanilla/alert.js";
 import { classes as bx } from "../../registry/vanilla/box.js";
 import { classes as sp } from "../../registry/vanilla/separator.js";
@@ -103,6 +104,11 @@ const demos: Record<string, () => string | Promise<string>> = {
     const one = (variant: keyof typeof al.variant.filled, look: keyof typeof al.look, title: string, text: string, closable = false) =>
       `<div role="alert" data-midone="alert" class="${al.base} ${al.look[look]} ${al.variant[look][variant]}">${title ? `<div data-part="title" class="${al.title}">${title}</div>` : ""}<div data-part="description" class="${al.description}">${text}</div>${closable ? `<button type="button" data-part="close" aria-label="Close" onclick="this.closest('[data-midone=alert]').remove()" class="${al.close}">${x}</button>` : ""}</div>`;
     return `<div class="flex flex-col gap-3 max-w-lg">${one("primary", "filled", "Store is live", "Buyers can order from now on.", true)}${one("pending", "outline", "8 orders waiting", "Confirm them to start packing.")}${one("danger", "flat", "", "Payments are off until the bank account is checked.")}${overdue}</div>`;
+  },
+  "floating-panel": () => {
+    const icon = (d: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const stage = (s: string, d: string) => `<button data-midone-part="stage" data-stage="${s}" class="${fp.stage}">${icon(d)}</button>`;
+    return `<div data-midone="floating-panel" data-width="320" data-height="240"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ look: "outline", variant: "secondary" })}">Open notes</button><div data-midone-part="positioner" class="${fp.positioner}"><div data-midone-part="content" class="${fp.content}"><div data-midone-part="drag" class="${fp.drag}"><div data-midone-part="header" class="${fp.header}"><div class="${fp.heading}"><h2 data-midone-part="title" class="${fp.title}">Notes</h2><p class="${fp.description}">Kept beside your work</p></div><div data-midone-part="control" class="${fp.control}">${stage("minimized", '<path d="M5 12h14"/>')}${stage("maximized", '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>')}${stage("default", '<path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/>')}<button data-midone-part="close" class="${fp.close}">${icon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>')}</button></div></div></div><div data-midone-part="body" class="${fp.body}"><p class="p-4 text-sm text-muted-foreground">Drag the header to move it, an edge to resize it.</p></div>${["n", "e", "s", "w", "ne", "se", "sw", "nw"].map((a) => `<div data-midone-part="resize" data-axis="${a}" class="${fp.resize}"></div>`).join("")}</div></div></div>`;
   },
   timeline: () =>
     `<div class="max-w-sm"><ol data-midone="timeline" class="${tl.list}">${TIMELINE.map((it) => `<li class="${tl.item}"><span class="${tl.marker}" aria-hidden="true"><span class="${tl.dot} ${tl.variant[("variant" in it && it.variant) || "primary"]}"></span><span class="${tl.line}"></span></span><div class="${tl.body}"><div class="${tl.title}">${it.title}</div><div class="${tl.description}">${it.description}</div><div class="${tl.time}">${it.time}</div></div></li>`).join("")}</ol></div>`,
@@ -286,6 +292,7 @@ const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
   menu: (root) => root.querySelectorAll<HTMLElement>('[data-midone="menu"]').forEach((el) => initMenu(el)),
   breadcrumb: (root) => root.querySelectorAll<HTMLElement>('[data-midone="breadcrumb"]').forEach((el) => initBreadcrumb(el)),
   dialog: (root) => root.querySelectorAll<HTMLElement>('[data-midone="dialog"]').forEach((el) => initDialog(el, { portal: false })),
+  "floating-panel": (root) => root.querySelectorAll<HTMLElement>('[data-midone="floating-panel"]').forEach((el) => initFloatingPanel(el, { portal: false })),
   tabs: (root) => root.querySelectorAll<HTMLElement>('[data-midone="tabs"]').forEach((el) => initTabs(el)),
   checkbox: (root) => {
     root.querySelectorAll<HTMLElement>('[data-midone="checkbox"]').forEach((el) => initCheckbox(el));
