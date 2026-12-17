@@ -6,7 +6,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // Version 5: its worker is built in, so it runs under any bundler without setup.
 import maplibregl from "maplibre-gl";
 
-export type MapMarker = { lng: number; lat: number; title: string; description?: string };
+/** `muted`: a reference point (a store, a depot), drawn in grey so the points being looked at stand out. */
+export type MapMarker = { lng: number; lat: number; title: string; description?: string; muted?: boolean };
 export type MapOptions = {
   /** [longitude, latitude]. Without it, the map fits its markers. */
   center?: [number, number];
@@ -21,7 +22,7 @@ export type MapOptions = {
    *  under a marker. */
   labels?: boolean;
 };
-export type MapClasses = { marker: string; dot: string; card: string; cardTitle: string; cardText: string };
+export type MapClasses = { marker: string; dot: string; dotMuted: string; card: string; cardTitle: string; cardText: string };
 
 // What a plain map leaves out of the OpenFreeMap styles (by layer id).
 const DETAIL = /path|minor|pier|railway|boundary|building|aeroway|airport|highway-name|shield|waterway|landuse|landcover|park|label_other|label_village|label_town|label_state|label_country|water_name/;
@@ -47,7 +48,7 @@ export function createMap(container: HTMLElement, options: MapOptions, classes: 
       el.dataset.midonePart = "marker";
       el.dataset.state = "closed";
       el.setAttribute("aria-label", point.title);
-      const dot = Object.assign(document.createElement("span"), { className: classes.dot });
+      const dot = Object.assign(document.createElement("span"), { className: point.muted ? classes.dotMuted : classes.dot });
       const card = Object.assign(document.createElement("span"), { className: classes.card });
       card.dataset.midonePart = "marker-card";
       card.append(Object.assign(document.createElement("span"), { className: classes.cardTitle, textContent: point.title }));

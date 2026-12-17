@@ -26,7 +26,7 @@ export function createMap(container, options, classes) {
             el.dataset.midonePart = "marker";
             el.dataset.state = "closed";
             el.setAttribute("aria-label", point.title);
-            const dot = Object.assign(document.createElement("span"), { className: classes.dot });
+            const dot = Object.assign(document.createElement("span"), { className: point.muted ? classes.dotMuted : classes.dot });
             const card = Object.assign(document.createElement("span"), { className: classes.card });
             card.dataset.midonePart = "marker-card";
             card.append(Object.assign(document.createElement("span"), { className: classes.cardTitle, textContent: point.title }));
