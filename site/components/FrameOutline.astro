@@ -10,30 +10,34 @@ const { class: cls = "", tone = "frame", id, reachTop = false } = Astro.props as
 const dashes = tone === "frame" ? "border-dashed border-frame-foreground/22" : "border-dashed border-border";
 const square = `absolute size-[7px] -translate-1/2 border ${tone === "frame" ? "border-frame-foreground/45 bg-frame" : "border-foreground/20 bg-background"}`;
 ---
-<!-- Outlined sections one after another on the sheet share a line: the next moves up by the
-     room around both, so its top line falls on the last one's bottom line. -->
+<!-- On the frame, a section is outlined; on the sheet it is only its content (the sheet's edges
+     are its sides, and lines inside it read as leftovers). Outlined sections one after another
+     share a line: the next moves up by the room around both. -->
 <section
   id={id}
   data-outline={tone}
   class:list={[
     // A section reaching up to the top bar starts close under it.
-    reachTop ? "pt-2 pb-6 sm:pt-3 sm:pb-10" : "py-6 sm:py-10",
+    tone === "sheet" ? "" : reachTop ? "pt-2 pb-6 sm:pt-3 sm:pb-10" : "py-6 sm:py-10",
     // clip, not hidden: a sticky part inside (the docs' menu) keeps sticking to the window.
-    reachTop ? "overflow-x-clip" : "overflow-clip",
-    tone === "sheet" && "[[data-outline=sheet]+&]:-mt-12 sm:[[data-outline=sheet]+&]:-mt-20",
+    reachTop || tone === "sheet" ? "overflow-x-clip" : "overflow-clip",
+    // Sections one after another on the sheet: the room between them is one section's, not two.
+    tone === "sheet" && "[[data-outline=sheet]+&]:-mt-14 lg:[[data-outline=sheet]+&]:-mt-16",
   ]}
 >
-  <div class={RAIL}>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-      <div class:list={["absolute -inset-y-[100vh] start-0 border-s", dashes]}></div>
-      <div class:list={["absolute -inset-y-[100vh] end-0 border-e", dashes]}></div>
-      <div class:list={["absolute -inset-x-[100vw] top-0 border-t", dashes]}></div>
-      <div class:list={["absolute -inset-x-[100vw] bottom-0 border-b", dashes]}></div>
-      <span class:list={[square, "top-0 left-0"]}></span>
-      <span class:list={[square, "top-0 left-full"]}></span>
-      <span class:list={[square, "top-full left-0"]}></span>
-      <span class:list={[square, "top-full left-full"]}></span>
-    </div>
+  <div class={tone === "frame" ? RAIL : "relative"}>
+    {tone === "frame" && (
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class:list={["absolute -inset-y-[100vh] start-0 border-s", dashes]}></div>
+        <div class:list={["absolute -inset-y-[100vh] end-0 border-e", dashes]}></div>
+        <div class:list={["absolute -inset-x-[100vw] top-0 border-t", dashes]}></div>
+        <div class:list={["absolute -inset-x-[100vw] bottom-0 border-b", dashes]}></div>
+        <span class:list={[square, "top-0 left-0"]}></span>
+        <span class:list={[square, "top-0 left-full"]}></span>
+        <span class:list={[square, "top-full left-0"]}></span>
+        <span class:list={[square, "top-full left-full"]}></span>
+      </div>
+    )}
     <div class:list={["relative", cls]}>
       <slot />
     </div>

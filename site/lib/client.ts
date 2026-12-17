@@ -1,6 +1,18 @@
 // What every page does in the browser: light or dark, the stack you read and see the
 // components in, copy buttons, and the live demos.
 import { initCommand } from "../../registry/vanilla/command.js";
+import { initRibbon } from "./ribbon";
+import { initScrollArea } from "../../registry/vanilla/scroll-area.js";
+
+initRibbon();
+
+// The docs menu scrolls in a Scroll Area, opened at the page you are on.
+document.querySelectorAll<HTMLElement>("[data-docs-menu]").forEach((menu) => {
+  initScrollArea(menu);
+  const viewport = menu.querySelector<HTMLElement>('[data-midone-part="viewport"]');
+  const active = menu.querySelector<HTMLElement>("a.bg-accent");
+  if (viewport && active) viewport.scrollTop = Math.max(0, active.offsetTop - viewport.clientHeight / 3);
+});
 
 const html = document.documentElement;
 type Stack = "react" | "vue" | "svelte" | "vanilla";

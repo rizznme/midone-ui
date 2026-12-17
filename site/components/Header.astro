@@ -36,10 +36,14 @@ const CORNERS = [
       <div class="absolute inset-y-0 end-0 border-e border-dashed border-frame-foreground/22"></div>
     </div>
   </div>
-  <!-- And the sheet's top corners, kept as the page scrolls. -->
-  {CORNERS.map((corner) => (
-    <div aria-hidden="true" class:list={["pointer-events-none absolute top-full size-7 [clip-path:inset(0)]", corner]}><FrameFill /></div>
-  ))}
+  <!-- And the sheet's top corners, kept as the page scrolls; on the rail, just inside it, where the sheet's edges are. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-full h-7">
+    <div class:list={[RAIL, "h-full"]}>
+      {CORNERS.map((corner) => (
+        <div class:list={["absolute top-0 size-7 [clip-path:inset(0)]", corner]}><FrameFill /></div>
+      ))}
+    </div>
+  </div>
 
   <!-- The bar's content sits on the same rail as the sections' outlines, and draws their side
        lines too, so they run unbroken from the top of the page. -->

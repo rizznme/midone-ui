@@ -10,6 +10,7 @@ import FrameBackground from "../components/FrameBackground.astro";
 const { title, description, current, image, noindex = false } = Astro.props as { title: string; description: string; current?: string; image?: string; noindex?: boolean };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
+import { RAIL } from "../lib/rail";
 ---
 <!doctype html>
 <html lang="en">
@@ -49,8 +50,15 @@ const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
     <Header current={current} />
     <!-- A page's opening can stand on the frame itself, above the sheet. -->
     <slot name="hero" />
-    <div data-sheet class="mx-2 min-h-[calc(100vh-4rem)] overflow-clip rounded-[1.75rem] bg-background pb-20 sm:mx-3">
-      <slot />
+    <!-- The sheet: a box in the middle of the frame, on the rail and a little inside its side
+         lines, so they still show beside it. -->
+    <div class={RAIL}>
+      <!-- The rail's side lines, down the whole sheet, so they never break. -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 start-0 border-s border-dashed border-frame-foreground/22"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 end-0 border-e border-dashed border-frame-foreground/22"></div>
+      <div data-sheet class="mx-2 min-h-[calc(100vh-4rem)] overflow-clip rounded-[1.75rem] bg-background sm:mx-3">
+        <slot />
+      </div>
     </div>
     <Footer />
     <script>

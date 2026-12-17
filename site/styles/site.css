@@ -25,22 +25,21 @@ html {
   scroll-behavior: smooth;
 }
 
-/* The frame the docs sit on, as in Midone's template (Icewall): the primary, a fine grain and
-   blurred streaks of light, with the page as a white sheet on top. In dark it is the page's
-   own colour a step deeper, and the text on it is the page's text. */
+/* The frame the docs sit on: a night, with one ribbon of light across it (lib/ribbon.ts draws
+   it into --frame-ribbon), as on the Kez and Cosmic UI sites, and the page as a sheet on top.
+   The same in light and dark; the text on it is near white. */
 @theme {
-  --color-frame: var(--color-primary);
-  --color-frame-foreground: color-mix(in oklab, white 92%, var(--color-primary));
+  --color-frame: #020618;
+  --color-frame-foreground: #e4e8f1;
 }
-.dark {
-  --color-frame: color-mix(in oklab, var(--color-background) 72%, black);
-  --color-frame-foreground: var(--color-foreground);
+:root {
+  /* The ribbon in Midone's own blues: a pale sky edge along the bright blue of its dark theme. */
+  --ribbon-edge: #7dd3fc;
+  --ribbon-body: #4874f6;
 }
-@utility bg-noise {
-  background-image: url("/frame/noise.png");
-}
-@utility bg-accent-light {
-  background-image: url("/frame/accent.svg");
+@utility bg-ribbon {
+  background-image: var(--frame-ribbon, none);
+  background-size: 100% 100%;
 }
 
 /* Under the top bar the frame fades out along an eased curve (not a straight line, which shows
