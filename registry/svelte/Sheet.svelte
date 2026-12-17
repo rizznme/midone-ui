@@ -51,12 +51,19 @@
     layer.className = node.className;
     layer.append(...node.childNodes);
     document.body.append(layer);
+    moved = layer;
     return () => layer.remove();
   };
+  let moved = $state<HTMLElement | null>(null);
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({ id, open, defaultOpen, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));
   const api = $derived(zag.connect(service, normalizeProps));
+  // Overlays share one z-index, so the one opened last must come last: a dialog opened
+  // from a sheet goes over it, whichever was mounted first.
+  $effect(() => {
+    if (api.open && moved) document.body.append(moved);
+  });
 </script>
 
 <!-- <Sheet title="Filters" side="right">{#snippet trigger(props)}<Button {...props}>Filters</Button>{/snippet}</Sheet> -->

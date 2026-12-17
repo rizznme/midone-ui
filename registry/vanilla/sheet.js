@@ -51,8 +51,13 @@ export function initSheet(root, { onOpenChange, portal = true } = {}) {
   const content = part("content");
   root.removeAttribute("data-midone");
   content.setAttribute("data-midone", "sheet");
+  let wasOpen = false;
   const render = () => {
     const api = zag.connect(service.service, normalizeProps);
+    // Overlays share one z-index, so the one opened last must come last: a dialog opened
+    // from a sheet goes over it, whichever was set up first.
+    if (api.open && !wasOpen && portal && layer) document.body.append(layer);
+    wasOpen = api.open;
     if (part("trigger")) spreadProps(part("trigger"), api.getTriggerProps());
     spreadProps(part("backdrop"), api.getBackdropProps());
     spreadProps(part("positioner"), api.getPositionerProps());

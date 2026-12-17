@@ -41,8 +41,10 @@
     layer.className = node.className;
     layer.append(...node.childNodes);
     document.body.append(layer);
+    moved = layer;
     return () => layer.remove();
   };
+  let moved = $state<HTMLElement | null>(null);
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
@@ -56,6 +58,11 @@
   }));
   const api = $derived(zag.connect(service, normalizeProps));
   const close = () => api.setOpen(false);
+  // Overlays share one z-index, so the one opened last must come last: a dialog opened
+  // from a sheet goes over it, whichever was mounted first.
+  $effect(() => {
+    if (api.open && moved) document.body.append(moved);
+  });
 </script>
 
 <!--

@@ -45,11 +45,22 @@ export type SheetProps = {
 
 /** <Sheet title="Filters" side="right" trigger={(props) => <Button {...props}>Filters</Button>}>...</Sheet> */
 export function Sheet({ title, description, side = "right", trigger, children, open, defaultOpen, onOpenChange, portal = true, className }: SheetProps) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // Its own spot at the end of <body>; see the effect after the machine.
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = Object.assign(document.createElement("div"), { className: "contents" });
+    document.body.append(el);
+    setHost(el);
+    return () => el.remove();
+  }, []);
   const service = useMachine(zag.machine, { id: useId(), open, defaultOpen, onOpenChange: (d) => onOpenChange?.(d.open) });
   const api = zag.connect(service, normalizeProps);
   const close = () => api.setOpen(false);
+  // Overlays share one z-index, so the one opened last must come last: a dialog opened
+  // from a sheet goes over it, whichever was mounted first.
+  useEffect(() => {
+    if (api.open && host) document.body.append(host);
+  }, [api.open, host]);
   // A blurred or transformed parent would hold the fixed backdrop inside itself, so it
   // goes to the end of <body>.
   const layer = (
@@ -70,7 +81,7 @@ export function Sheet({ title, description, side = "right", trigger, children, o
   return (
     <>
       {trigger?.(api.getTriggerProps())}
-      {portal ? (mounted ? createPortal(layer, document.body) : null) : layer}
+      {portal ? (host ? createPortal(layer, host) : null) : layer}
     </>
   );
 }

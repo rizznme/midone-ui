@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/vue";
-import { computed, useId } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import { cn } from "./cn";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
@@ -36,13 +36,19 @@ const id = useId()!;
 const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, defaultOpen: props.defaultOpen, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 const close = () => api.value.setOpen(false);
+// Overlays share one z-index, so the one opened last must come last: a dialog opened
+// from a sheet goes over it, whichever was mounted first.
+const layer = ref<HTMLElement | null>(null);
+watch(() => api.value.open, (isOpen) => {
+  if (isOpen && props.portal && layer.value) document.body.append(layer.value);
+}, { flush: "post" });
 </script>
 
 <!-- <Sheet title="Filters" side="right"><template #trigger="{ props }"><Button v-bind="props">Filters</Button></template>...</Sheet> -->
 <template>
   <slot name="trigger" :props="api.getTriggerProps()" />
   <Teleport to="body" :disabled="!portal">
-  <div :class="classes.layer">
+  <div ref="layer" :class="classes.layer">
   <div v-bind="api.getBackdropProps()" :class="classes.backdrop" />
   <div v-bind="api.getPositionerProps()" :class="classes.positioner[side]">
     <div v-bind="api.getContentProps()" data-midone="sheet" :class="cn(classes.content, classes.side[side], props.class)">
