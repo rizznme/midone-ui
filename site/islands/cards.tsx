@@ -34,7 +34,9 @@ import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
 import { FileIcon } from "../../registry/react/file-icon";
 import { Illustration } from "../../registry/react/illustration";
-import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES } from "../../playground/components";
+import { Timeline } from "../../registry/react/timeline";
+import { FloatingPanel } from "../../registry/react/floating-panel";
+import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES, TIMELINE } from "../../playground/components";
 
 const ORDERS = [
   { id: "#1304", buyer: "Marcus Hale", total: "$73.90" },
@@ -155,11 +157,14 @@ export const CARDS: Record<string, () => JSX.Element> = {
     </div>
   ),
   alert: () => <Alert className="w-full max-w-72" variant="pending" look="outline" title="8 orders waiting">Confirm them to start packing.</Alert>,
-  progress: () => (
-    <div className="flex w-full max-w-64 items-center gap-4">
-      <Progress className="flex-1" value={64} label="Upload" />
-      <ProgressCircle value={64} />
-    </div>
+  // Progress has two cards on the home page (see SPLIT there): the bar, and the ring.
+  progress: () => <Progress className="w-full max-w-64" value={64} label="Upload" />,
+  "progress-circle": () => <ProgressCircle value={64} />,
+  timeline: () => <Timeline className="w-full max-w-64" items={TIMELINE.slice(0, 2)} />,
+  "floating-panel": () => (
+    <FloatingPanel title="Notes" description="Kept beside your work" defaultSize={{ width: 320, height: 220 }} trigger={(props) => <Button {...props} look="outline" variant="ghost">Open notes</Button>}>
+      <p className="p-4 text-sm text-muted-foreground">Drag the header to move it, an edge to resize it.</p>
+    </FloatingPanel>
   ),
   "scroll-area": () => (
     <ScrollArea className="h-32 w-full max-w-60 rounded-box border border-border">

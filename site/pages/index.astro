@@ -29,6 +29,15 @@ const ld = [
   },
 ];
 const byName = Object.fromEntries(all.map((e) => [e.name, e]));
+// One component, two cards, when it comes in two shapes that look nothing alike: each gets
+// its own preview and name, and both open the component's page.
+const SPLIT: Record<string, { card: string; label: string; description: string }[]> = {
+  progress: [
+    { card: "progress", label: "Progress", description: "A bar that fills to a value, with a label and the percent." },
+    { card: "progress-circle", label: "Progress circle", description: "A ring that fills to a value, the percent in its middle." },
+  ],
+};
+const cardsOf = (name: string) => (SPLIT[name] ?? [{ card: name, label: byName[name].label, description: byName[name].description }]).map((c) => ({ name, ...c }));
 const STEPS = [
   { title: "Add them", text: "One command finds your stack, Laravel and Django included, and writes the components into your project.", code: "npx midone-ui add dialog select" },
   { title: "Your AI reads MIDONE.md", text: "A short guide to the components you added, so new screens are built from them instead of from scratch.", code: "Read MIDONE.md before building any interface." },
@@ -67,15 +76,15 @@ const STEPS = [
       <div class="mt-10">
         <h3 class="mb-4 text-xs font-medium tracking-wider text-muted-foreground uppercase">{g.title}</h3>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {g.names.map((name) => (
+          {g.names.flatMap(cardsOf).map(({ name, card, label, description }) => (
             <div class="group flex flex-col rounded-box border border-border bg-card shadow-box">
               <!-- The live component, zoomed out a step so the card stays small. -->
               <div class="flex h-40 items-center justify-center overflow-hidden rounded-t-box bg-muted bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_12%,transparent)_1px,transparent_1px)] bg-size-[14px_14px] p-4">
-                <div class="flex w-full justify-center [zoom:0.8]"><CardPreview client:visible name={name} /></div>
+                <div class="flex w-full justify-center [zoom:0.8]"><CardPreview client:visible name={card} /></div>
               </div>
               <a href={`/docs/${name}/`} class="flex flex-1 flex-col gap-1 rounded-b-box border-t border-border px-3.5 py-3 hover:bg-accent">
-                <span class="text-sm font-medium text-foreground">{byName[name].label}</span>
-                <span class="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{byName[name].description}</span>
+                <span class="text-sm font-medium text-foreground">{label}</span>
+                <span class="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{description}</span>
               </a>
             </div>
           ))}
