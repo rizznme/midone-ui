@@ -22,6 +22,8 @@ export const classes = {
   title: "pe-10 text-lg font-medium",
   description: dialog.description,
   body: "mt-5 flex-1 overflow-y-auto",
+  // The actions, held at the bottom of the panel: the body above them scrolls, they stay.
+  footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
   close: dialog.close,
 };
 
@@ -30,7 +32,8 @@ export const combinations = (c) => Object.values(c.side).map((s) => [c.content, 
 const X = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 
 export const snippets = (c) => `<!-- sheet, from the right; for another edge use that side's positioner and side classes.
-     Anything with data-midone-close inside it closes it. -->
+     Anything with data-midone-close inside it closes it. The footer (optional) holds the actions
+     at the bottom of the panel while the body scrolls. -->
 <div data-midone="sheet">
   <button data-midone-part="trigger" type="button">Filters</button>
   <div data-midone-part="layer" class="${c.layer}">
@@ -40,6 +43,9 @@ export const snippets = (c) => `<!-- sheet, from the right; for another edge use
       <h2 data-midone-part="title" class="${c.title}">Filters</h2>
       <p data-midone-part="description" class="${c.description}">Narrow the orders down.</p>
       <div class="${c.body}"></div>
+      <div class="${c.footer}">
+        <button type="button" data-midone-close>Apply</button>
+      </div>
       <button data-midone-part="close" class="${c.close}">${X}</button>
     </div>
   </div>

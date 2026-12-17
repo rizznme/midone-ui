@@ -29,6 +29,7 @@ const classes = {
   title: "pe-10 text-lg font-medium",
   description: "mt-1.5 text-muted-foreground",
   body: "mt-5 flex-1 overflow-y-auto",
+  footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 };
 // @end

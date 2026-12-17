@@ -24,6 +24,7 @@ const classes = {
   title: "pe-10 text-lg font-medium",
   description: "mt-1.5 text-muted-foreground",
   body: "mt-5 flex-1 overflow-y-auto",
+  footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 } as const;
 // @end
@@ -35,6 +36,8 @@ export type SheetProps = {
   side?: keyof typeof classes.side;
   trigger?: (props: Record<string, unknown>) => ReactNode;
   children?: ReactNode | ((close: () => void) => ReactNode);
+  /** The actions, held at the bottom of the panel while the body scrolls. */
+  footer?: ReactNode | ((close: () => void) => ReactNode);
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -43,8 +46,8 @@ export type SheetProps = {
   className?: string;
 };
 
-/** <Sheet title="Filters" side="right" trigger={(props) => <Button {...props}>Filters</Button>}>...</Sheet> */
-export function Sheet({ title, description, side = "right", trigger, children, open, defaultOpen, onOpenChange, portal = true, className }: SheetProps) {
+/** <Sheet title="Filters" side="right" trigger={(props) => <Button {...props}>Filters</Button>} footer={(close) => <Button onClick={close}>Apply</Button>}>...</Sheet> */
+export function Sheet({ title, description, side = "right", trigger, children, footer, open, defaultOpen, onOpenChange, portal = true, className }: SheetProps) {
   // Its own spot at the end of <body>; see the effect after the machine.
   const [host, setHost] = useState<HTMLElement | null>(null);
   useEffect(() => {
@@ -71,6 +74,7 @@ export function Sheet({ title, description, side = "right", trigger, children, o
           <h2 {...api.getTitleProps()} className={classes.title}>{title}</h2>
           {description && <p {...api.getDescriptionProps()} className={classes.description}>{description}</p>}
           {children && <div className={classes.body}>{typeof children === "function" ? children(close) : children}</div>}
+          {footer && <div className={classes.footer}>{typeof footer === "function" ? footer(close) : footer}</div>}
           <button {...api.getCloseTriggerProps()} className={classes.close}>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           </button>

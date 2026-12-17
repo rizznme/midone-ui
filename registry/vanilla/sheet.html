@@ -1,6 +1,7 @@
 <!-- sheet: copy what you need. Written by npm run sync from spec/sheet.js. -->
 <!-- sheet, from the right; for another edge use that side's positioner and side classes.
-     Anything with data-midone-close inside it closes it. -->
+     Anything with data-midone-close inside it closes it. The footer (optional) holds the actions
+     at the bottom of the panel while the body scrolls. -->
 <div data-midone="sheet">
   <button data-midone-part="trigger" type="button">Filters</button>
   <div data-midone-part="layer" class="contents">
@@ -10,6 +11,9 @@
       <h2 data-midone-part="title" class="pe-10 text-lg font-medium">Filters</h2>
       <p data-midone-part="description" class="mt-1.5 text-muted-foreground">Narrow the orders down.</p>
       <div class="mt-5 flex-1 overflow-y-auto"></div>
+      <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4">
+        <button type="button" data-midone-close>Apply</button>
+      </div>
       <button data-midone-part="close" class="absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
   </div>

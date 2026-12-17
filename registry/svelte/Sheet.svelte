@@ -25,6 +25,7 @@
     title: "pe-10 text-lg font-medium",
     description: "mt-1.5 text-muted-foreground",
     body: "mt-5 flex-1 overflow-y-auto",
+    footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
     close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
   } as const;
   // @end
@@ -35,6 +36,8 @@
     side?: keyof typeof classes.side;
     trigger?: Snippet<[HTMLButtonAttributes]>;
     children?: Snippet<[() => void]>;
+    /** The actions, held at the bottom of the panel while the body scrolls. */
+    footer?: Snippet<[() => void]>;
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
@@ -42,7 +45,7 @@
     portal?: boolean;
     class?: string;
   };
-  let { title, description, side = "right", trigger, children, open = $bindable(), defaultOpen, onOpenChange, portal = true, class: className = "" }: Props = $props();
+  let { title, description, side = "right", trigger, children, footer, open = $bindable(), defaultOpen, onOpenChange, portal = true, class: className = "" }: Props = $props();
   // A blurred or transformed parent would hold the fixed backdrop inside itself, so it goes
   // to the end of <body>. Svelte has no portal: the layer's children move, and go with it.
   const toBody = (node: HTMLElement) => {
@@ -75,6 +78,7 @@
     <h2 {...api.getTitleProps()} class={classes.title}>{title}</h2>
     {#if description}<p {...api.getDescriptionProps()} class={classes.description}>{description}</p>{/if}
     {#if children}<div class={classes.body}>{@render children(() => api.setOpen(false))}</div>{/if}
+    {#if footer}<div class={classes.footer}>{@render footer(() => api.setOpen(false))}</div>{/if}
     <button {...api.getCloseTriggerProps()} class={classes.close}>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
     </button>
