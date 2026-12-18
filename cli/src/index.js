@@ -146,6 +146,11 @@ async function cmdAdd(cwd, flags, { onlySetup = false } = {}) {
 
   const s = await setup(cwd, flags);
   const { config } = s;
+  // A component brings the ones it's built from (a sheet's body is a Scroll Area), and those theirs.
+  for (let i = 0; i < names.length; i++) {
+    const item = await readJson(join(REGISTRY, config.stack, `${names[i]}.json`));
+    for (const used of item.uses ?? []) if (!names.includes(used)) names.push(used);
+  }
   const packages = new Set(s.fresh ? await writeSetup(cwd, s, idx) : []);
   if (s.tailwindPlan) ["tailwindcss", "@tailwindcss/vite"].forEach((p) => packages.add(p));
 

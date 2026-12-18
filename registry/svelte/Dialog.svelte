@@ -4,6 +4,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
+  import ScrollArea from "./ScrollArea.svelte";
 
   // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
   const classes = {
@@ -13,7 +14,8 @@
     content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
     title: "pe-10 text-base font-medium",
     description: "mt-1.5 text-muted-foreground",
-    body: "mt-5",
+    body: "-mx-6 mt-5 [&>[data-part=viewport]]:max-h-[calc(100dvh-12rem)]",
+    bodyInner: "px-6 py-1",
     close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
   } as const;
   // @end
@@ -78,7 +80,7 @@
   <div {...api.getContentProps()} data-midone="dialog" class={cn(classes.content, className)}>
     <h2 {...api.getTitleProps()} class={classes.title}>{title}</h2>
     {#if description}<p {...api.getDescriptionProps()} class={classes.description}>{description}</p>{/if}
-    {#if children}<div class={classes.body}>{@render children(close)}</div>{/if}
+    {#if children}<ScrollArea fade class={classes.body}><div class={classes.bodyInner}>{@render children(close)}</div></ScrollArea>{/if}
     <button {...api.getCloseTriggerProps()} class={classes.close}>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
     </button>

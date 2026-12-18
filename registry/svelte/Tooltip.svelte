@@ -29,7 +29,7 @@
   let { trigger, content, placement = "top", openDelay = 300, class: className = "" }: Props = $props();
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, openDelay, closeDelay: 100, positioning: { placement } }));
+  const service = useMachine(zag.machine, () => ({ id, openDelay, closeDelay: 100, positioning: { placement, strategy: "fixed" as const } }));
   const api = $derived(zag.connect(service, normalizeProps));
   const c = classes.tooltip;
 </script>

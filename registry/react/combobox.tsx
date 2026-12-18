@@ -48,6 +48,8 @@ export function Combobox({ items, label, placeholder, value, defaultValue, name,
   const collection = useMemo(() => zag.collection({ items: shown }), [shown]);
   const service = useMachine(zag.machine, {
     id: useId(),
+    // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+    positioning: { strategy: "fixed" },
     collection,
     placeholder,
     value: value === undefined ? undefined : value === null ? [] : [value],

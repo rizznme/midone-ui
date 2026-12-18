@@ -35,7 +35,7 @@ export type TooltipProps = {
 
 /** <Tooltip content="Saves without closing" trigger={(props) => <Button {...props}>Save</Button>} /> */
 export function Tooltip({ trigger, content, placement = "top", openDelay = 300, className }: TooltipProps) {
-  const service = useMachine(zag.machine, { id: useId(), openDelay, closeDelay: 100, positioning: { placement } });
+  const service = useMachine(zag.machine, { id: useId(), openDelay, closeDelay: 100, positioning: { placement, strategy: "fixed" } });
   const api = zag.connect(service, normalizeProps);
   const c = classes.tooltip;
   return (

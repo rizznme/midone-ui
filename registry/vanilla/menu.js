@@ -36,6 +36,8 @@ export function initMenu(root, { onSelect, onCheckedChange } = {}) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-menu-${++count}`,
+    // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+    positioning: { strategy: "fixed" },
     onSelect: (details) => onSelect?.(details.value),
   });
   const content = part("content");

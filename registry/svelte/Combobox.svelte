@@ -45,6 +45,8 @@
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
     id,
+    // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+    positioning: { strategy: "fixed" as const },
     collection: zag.collection({ items: shown }),
     placeholder,
     value: value === undefined ? undefined : value === null ? [] : [value],

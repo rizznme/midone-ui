@@ -39,7 +39,7 @@
   };
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, onSelect: (details: { value: string }) => onSelect?.(details.value) }));
+  const service = useMachine(zag.machine, () => ({ id, positioning: { strategy: "fixed" as const }, onSelect: (details: { value: string }) => onSelect?.(details.value) }));
   const api = $derived(zag.connect(service, normalizeProps));
 </script>
 

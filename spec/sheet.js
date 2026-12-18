@@ -1,5 +1,6 @@
 // Sheet: a dialog that slides in from an edge of the screen.
 import { classes as dialog } from "./dialog.js";
+import { classes as sa } from "./scroll-area.js";
 
 export const name = "sheet";
 
@@ -21,19 +22,24 @@ export const classes = {
   },
   title: "pe-10 text-lg font-medium",
   description: dialog.description,
-  body: "mt-5 flex-1 overflow-y-auto",
+  // The body is a Scroll Area (with its fading edges), not the browser's scroll: it reaches into
+  // the side padding so its thin bar runs down the panel's edge, clear of the content, and the
+  // content keeps that padding inside (room for focus rings). A sheet with other side padding
+  // sets --sheet-gutter to match.
+  body: "-mx-[var(--sheet-gutter,1.5rem)] mt-5 min-h-0 flex-1",
+  bodyInner: "px-[var(--sheet-gutter,1.5rem)] py-1",
   // The actions, held at the bottom of the panel: the body above them scrolls, they stay.
   footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
   close: dialog.close,
 };
 
-export const combinations = (c) => Object.values(c.side).map((s) => [c.content, s]);
+export const combinations = (c) => [...Object.values(c.side).map((s) => [c.content, s]), [sa.root, c.body]];
 
 const X = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 
 export const snippets = (c) => `<!-- sheet, from the right; for another edge use that side's positioner and side classes.
      Anything with data-midone-close inside it closes it. The footer (optional) holds the actions
-     at the bottom of the panel while the body scrolls. -->
+     at the bottom of the panel while the body scrolls. initSheet starts the body's scroll area. -->
 <div data-midone="sheet">
   <button data-midone-part="trigger" type="button">Filters</button>
   <div data-midone-part="layer" class="${c.layer}">
@@ -42,7 +48,16 @@ export const snippets = (c) => `<!-- sheet, from the right; for another edge use
     <div data-midone-part="content" class="${c.content} ${c.side.right}">
       <h2 data-midone-part="title" class="${c.title}">Filters</h2>
       <p data-midone-part="description" class="${c.description}">Narrow the orders down.</p>
-      <div class="${c.body}"></div>
+      <div data-midone-part="body" data-midone="scroll-area" class="${sa.root} ${c.body}">
+        <div data-midone-part="viewport" class="${sa.viewport}">
+          <div data-midone-part="content" class="${sa.content}"><div class="${c.bodyInner}"></div></div>
+        </div>
+        <div data-midone-part="fade" class="${sa.fadeTop}"></div>
+        <div data-midone-part="fade" class="${sa.fadeBottom}"></div>
+        <div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
+        <div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
+        <div data-midone-part="corner" class="${sa.corner}"></div>
+      </div>
       <div class="${c.footer}">
         <button type="button" data-midone-close>Apply</button>
       </div>

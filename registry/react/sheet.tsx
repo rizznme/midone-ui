@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "./cn";
+import { ScrollArea } from "./scroll-area";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
@@ -23,7 +24,8 @@ const classes = {
   },
   title: "pe-10 text-lg font-medium",
   description: "mt-1.5 text-muted-foreground",
-  body: "mt-5 flex-1 overflow-y-auto",
+  body: "-mx-[var(--sheet-gutter,1.5rem)] mt-5 min-h-0 flex-1",
+  bodyInner: "px-[var(--sheet-gutter,1.5rem)] py-1",
   footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 } as const;
@@ -73,7 +75,7 @@ export function Sheet({ title, description, side = "right", trigger, children, f
         <div {...api.getContentProps()} data-midone="sheet" className={cn(classes.content, classes.side[side], className)}>
           <h2 {...api.getTitleProps()} className={classes.title}>{title}</h2>
           {description && <p {...api.getDescriptionProps()} className={classes.description}>{description}</p>}
-          {children && <div className={classes.body}>{typeof children === "function" ? children(close) : children}</div>}
+          {children && <ScrollArea fade className={classes.body}><div className={classes.bodyInner}>{typeof children === "function" ? children(close) : children}</div></ScrollArea>}
           {footer && <div className={classes.footer}>{typeof footer === "function" ? footer(close) : footer}</div>}
           <button {...api.getCloseTriggerProps()} className={classes.close}>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>

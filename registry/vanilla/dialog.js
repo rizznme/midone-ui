@@ -8,6 +8,7 @@
 // From code: const dialog = initDialog(el); dialog.open(); dialog.close(); dialog.stop();
 import * as zag from "@zag-js/dialog";
 import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
+import { initScrollArea } from "./scroll-area.js";
 
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
@@ -17,7 +18,8 @@ const classes = {
   content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   title: "pe-10 text-base font-medium",
   description: "mt-1.5 text-muted-foreground",
-  body: "mt-5",
+  body: "-mx-6 mt-5 [&>[data-part=viewport]]:max-h-[calc(100dvh-12rem)]",
+  bodyInner: "px-6 py-1",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 };
 // @end
@@ -55,6 +57,8 @@ export function initDialog(root, { onOpenChange, portal = true } = {}) {
     if (part("description")) spreadProps(part("description"), api.getDescriptionProps());
     spreadProps(part("close"), api.getCloseTriggerProps());
   };
+  // The body scrolls in its own Scroll Area.
+  const stopScroll = part("body") ? initScrollArea(part("body")) : () => {};
   const onClose = (event) => event.target.closest("[data-midone-close]") && service.send({ type: "CLOSE" });
   content.addEventListener("click", onClose);
   // A blurred or transformed parent would hold the fixed backdrop inside itself, so the
@@ -66,6 +70,6 @@ export function initDialog(root, { onOpenChange, portal = true } = {}) {
   return {
     open: () => service.send({ type: "OPEN" }),
     close: () => service.send({ type: "CLOSE" }),
-    stop: () => { content.removeEventListener("click", onClose); service.stop(); if (portal && layer) layer.remove(); },
+    stop: () => { content.removeEventListener("click", onClose); stopScroll(); service.stop(); if (portal && layer) layer.remove(); },
   };
 }

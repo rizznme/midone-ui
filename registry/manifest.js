@@ -1,6 +1,7 @@
 // Every component the CLI can add: what it is, its files in each stack, and how it is
 // used. scripts/build-registry.mjs packs this (with the files) into cli/registry/, and
-// the CLI writes the usage lines into MIDONE.md for whoever builds on it next.
+// the CLI writes the usage lines into MIDONE.md for whoever builds on it next. `uses` (optional)
+// names the components one is built from; adding it adds them too, like a block's.
 
 /** Files every React, Vue and Svelte component needs. */
 export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
@@ -154,6 +155,8 @@ export const components = {
   sheet: {
     description: "a dialog that slides in from an edge of the screen, for filters, details and menus on phones",
     files: { react: ["sheet.tsx"], vue: ["Sheet.vue"], svelte: ["Sheet.svelte"], vanilla: ["sheet.js", "sheet.html"] },
+    // Its body scrolls in a Scroll Area, so adding a sheet adds one.
+    uses: ["scroll-area"],
     usage: {
       react: `<Sheet title="Filters" side="right" trigger={(props) => <Button {...props}>Filters</Button>}>{(close) => ...}</Sheet>`,
       vue: `<Sheet title="Filters" side="right"><template #trigger="{ props }"><Button v-bind="props">Filters</Button></template>...</Sheet>`,
@@ -344,6 +347,8 @@ export const components = {
   dialog: {
     description: "a modal card over a dimmed page, opened by a trigger, with a title, a description and what you put in it",
     files: { react: ["dialog.tsx"], vue: ["Dialog.vue"], svelte: ["Dialog.svelte"], vanilla: ["dialog.js", "dialog.html"] },
+    // Its body scrolls in a Scroll Area, so adding a dialog adds one.
+    uses: ["scroll-area"],
     usage: {
       react: `<Dialog title="Delete this file?" trigger={(props) => <Button {...props}>Delete</Button>}>{(close) => <Button onClick={close}>Cancel</Button>}</Dialog>`,
       vue: `<Dialog title="Delete this file?"><template #trigger="{ props }"><Button v-bind="props">Delete</Button></template><template #default="{ close }"><Button @click="close">Cancel</Button></template></Dialog>`,

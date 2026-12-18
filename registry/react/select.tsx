@@ -44,6 +44,8 @@ export function Select({ items, label, placeholder = "Select", value, defaultVal
   const collection = useMemo(() => zag.collection({ items }), [items]);
   const service = useMachine(zag.machine, {
     id: useId(),
+    // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+    positioning: { strategy: "fixed" },
     collection,
     value: value === undefined ? undefined : value === null ? [] : [value],
     defaultValue: defaultValue ? [defaultValue] : undefined,

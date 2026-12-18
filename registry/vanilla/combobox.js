@@ -58,6 +58,8 @@ export function initCombobox(root, { onValueChange } = {}) {
   const defaultValue = root.dataset.defaultValue;
   const props = () => ({
     id: root.id || id,
+    // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+    positioning: { strategy: "fixed" },
     placeholder: root.dataset.placeholder,
     defaultValue: defaultValue ? [defaultValue] : undefined,
     defaultInputValue: all.find((s) => s.item.value === defaultValue)?.item.label,

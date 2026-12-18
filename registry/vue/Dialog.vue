@@ -3,6 +3,7 @@ import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, ref, useId, watch } from "vue";
 import { cn } from "./cn";
+import ScrollArea from "./ScrollArea.vue";
 
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
@@ -12,7 +13,8 @@ const classes = {
   content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   title: "pe-10 text-base font-medium",
   description: "mt-1.5 text-muted-foreground",
-  body: "mt-5",
+  body: "-mx-6 mt-5 [&>[data-part=viewport]]:max-h-[calc(100dvh-12rem)]",
+  bodyInner: "px-6 py-1",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 } as const;
 // @end
@@ -58,7 +60,7 @@ watch(() => api.value.open, (isOpen) => {
     <div v-bind="api.getContentProps()" data-midone="dialog" :class="cn(classes.content, props.class)">
       <h2 v-bind="api.getTitleProps()" :class="classes.title">{{ title }}</h2>
       <p v-if="description" v-bind="api.getDescriptionProps()" :class="classes.description">{{ description }}</p>
-      <div v-if="$slots.default" :class="classes.body"><slot :close="close" /></div>
+      <ScrollArea v-if="$slots.default" fade :class="classes.body"><div :class="classes.bodyInner"><slot :close="close" /></div></ScrollArea>
       <button v-bind="api.getCloseTriggerProps()" :class="classes.close">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
       </button>

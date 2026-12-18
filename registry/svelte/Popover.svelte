@@ -38,7 +38,7 @@
   let { trigger, title, description, children, placement = "bottom", open = $bindable(), onOpenChange, class: className = "" }: Props = $props();
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, open, positioning: { placement }, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));
+  const service = useMachine(zag.machine, () => ({ id, open, positioning: { placement, strategy: "fixed" as const }, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));
   const api = $derived(zag.connect(service, normalizeProps));
   const c = classes.popover;
 </script>

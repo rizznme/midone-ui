@@ -32,7 +32,7 @@ const tick = (value: string, on: boolean) => {
 };
 
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, onSelect: (details: { value: string }) => emit("select", details.value) })));
+const service = useMachine(zag.machine, computed(() => ({ id, positioning: { strategy: "fixed" }, onSelect: (details: { value: string }) => emit("select", details.value) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

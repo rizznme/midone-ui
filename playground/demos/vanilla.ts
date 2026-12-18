@@ -34,6 +34,9 @@ import { classes as il, initIllustration } from "../../registry/vanilla/illustra
 import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
 import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE } from "../components";
 
+/** A sheet's or a dialog's body: a Scroll Area with fading edges, holding the content. */
+const scrollBody = (body: string, inner: string, html: string) => `<div data-midone-part="body" data-midone="scroll-area" class="${sa.root} ${body}"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="${inner}">${html}</div></div></div><div data-midone-part="fade" class="${sa.fadeTop}"></div><div data-midone-part="fade" class="${sa.fadeBottom}"></div><div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="corner" class="${sa.corner}"></div></div>`;
+
 const button = (cls: string, text: string) => `<button type="button" data-midone="button" class="${cls}">${text}</button>`;
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -73,10 +76,10 @@ const demos: Record<string, () => string | Promise<string>> = {
       <div data-midone-part="positioner" class="${dl.positioner}"><div data-midone-part="content" class="${dl.content}">
         <h2 data-midone-part="title" class="${dl.title}">Delete this file?</h2>
         <p data-midone-part="description" class="${dl.description}">It goes for good, with its history.</p>
-        <div class="${dl.body}"><div class="flex justify-end gap-2">
+        ${scrollBody(dl.body, dl.bodyInner, `<div class="flex justify-end gap-2">
           <button type="button" data-midone="button" data-midone-close class="${buttonClass({ look: "outline", variant: "ghost" })}">Cancel</button>
           <button type="button" data-midone="button" data-midone-close class="${buttonClass({ variant: "danger" })}">Delete</button>
-        </div></div>
+        </div>`)}
         <button data-midone-part="close" class="${dl.close}">${x}</button>
       </div></div></div></div>`;
   },
@@ -175,7 +178,7 @@ const demos: Record<string, () => string | Promise<string>> = {
       <div data-midone-part="layer" class="${sh.layer}"><div data-midone-part="backdrop" class="${sh.backdrop}"></div>
       <div data-midone-part="positioner" class="${sh.positioner.right}"><div data-midone-part="content" class="${sh.content} ${sh.side.right}">
         <h2 data-midone-part="title" class="${sh.title}">Filters</h2><p data-midone-part="description" class="${sh.description}">Narrow the orders down.</p>
-        <div class="${sh.body}"><button type="button" data-midone="button" data-midone-close class="${buttonClass()}">Show 12 orders</button></div>
+        ${scrollBody(sh.body, sh.bodyInner, `<button type="button" data-midone="button" data-midone-close class="${buttonClass()}">Show 12 orders</button>`)}
         <button data-midone-part="close" class="${sh.close}">${x}</button></div></div></div></div>`;
   },
   slider: () => {

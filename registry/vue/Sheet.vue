@@ -3,6 +3,7 @@ import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, ref, useId, watch } from "vue";
 import { cn } from "./cn";
+import ScrollArea from "./ScrollArea.vue";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
@@ -23,7 +24,8 @@ const classes = {
   },
   title: "pe-10 text-lg font-medium",
   description: "mt-1.5 text-muted-foreground",
-  body: "mt-5 flex-1 overflow-y-auto",
+  body: "-mx-[var(--sheet-gutter,1.5rem)] mt-5 min-h-0 flex-1",
+  bodyInner: "px-[var(--sheet-gutter,1.5rem)] py-1",
   footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 } as const;
@@ -55,7 +57,7 @@ watch(() => api.value.open, (isOpen) => {
     <div v-bind="api.getContentProps()" data-midone="sheet" :class="cn(classes.content, classes.side[side], props.class)">
       <h2 v-bind="api.getTitleProps()" :class="classes.title">{{ title }}</h2>
       <p v-if="description" v-bind="api.getDescriptionProps()" :class="classes.description">{{ description }}</p>
-      <div v-if="$slots.default" :class="classes.body"><slot :close="close" /></div>
+      <ScrollArea v-if="$slots.default" fade :class="classes.body"><div :class="classes.bodyInner"><slot :close="close" /></div></ScrollArea>
       <div v-if="$slots.footer" :class="classes.footer"><slot name="footer" :close="close" /></div>
       <button v-bind="api.getCloseTriggerProps()" :class="classes.close">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>

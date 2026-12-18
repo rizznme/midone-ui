@@ -66,6 +66,8 @@ export function DatePicker({ label, value, defaultValue, min, max, locale, name,
   const fromDates = (d: zag.DateValue[]) => (range ? (d.length ? `${d[0]}/${d[1] ?? ""}` : null) : (d[0]?.toString() ?? null));
   const service = useMachine(zag.machine, {
     id: useId(),
+    // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+    positioning: { strategy: "fixed" },
     selectionMode: range ? "range" : "single",
     numOfMonths: range ? 2 : 1,
     value: value === undefined ? undefined : toDates(value),

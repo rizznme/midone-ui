@@ -8,6 +8,7 @@
 // From code: const sheet = initSheet(el); sheet.open(); sheet.close(); sheet.stop();
 import * as zag from "@zag-js/dialog";
 import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
+import { initScrollArea } from "./scroll-area.js";
 
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
@@ -28,7 +29,8 @@ const classes = {
   },
   title: "pe-10 text-lg font-medium",
   description: "mt-1.5 text-muted-foreground",
-  body: "mt-5 flex-1 overflow-y-auto",
+  body: "-mx-[var(--sheet-gutter,1.5rem)] mt-5 min-h-0 flex-1",
+  bodyInner: "px-[var(--sheet-gutter,1.5rem)] py-1",
   footer: "mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 };
@@ -67,6 +69,8 @@ export function initSheet(root, { onOpenChange, portal = true } = {}) {
     if (part("description")) spreadProps(part("description"), api.getDescriptionProps());
     spreadProps(part("close"), api.getCloseTriggerProps());
   };
+  // The body scrolls in its own Scroll Area.
+  const stopScroll = part("body") ? initScrollArea(part("body")) : () => {};
   const onClose = (event) => event.target.closest("[data-midone-close]") && service.send({ type: "CLOSE" });
   content.addEventListener("click", onClose);
   // A blurred or transformed parent would hold the fixed backdrop inside itself, so the
@@ -78,6 +82,6 @@ export function initSheet(root, { onOpenChange, portal = true } = {}) {
   return {
     open: () => service.send({ type: "OPEN" }),
     close: () => service.send({ type: "CLOSE" }),
-    stop: () => { content.removeEventListener("click", onClose); service.stop(); if (portal && layer) layer.remove(); },
+    stop: () => { content.removeEventListener("click", onClose); stopScroll(); service.stop(); if (portal && layer) layer.remove(); },
   };
 }

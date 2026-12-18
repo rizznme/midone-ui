@@ -30,7 +30,7 @@ const props = withDefaults(
 );
 const open = defineModel<boolean | undefined>("open", { default: undefined });
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, positioning: { placement: props.placement }, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
+const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, positioning: { placement: props.placement, strategy: "fixed" as const }, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 const c = classes.popover;
 const close = () => api.value.setOpen(false);

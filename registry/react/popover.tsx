@@ -38,7 +38,7 @@ export type PopoverProps = {
 
 /** <Popover title="Share this store" trigger={(props) => <Button {...props}>Share</Button>}>{link}</Popover> */
 export function Popover({ trigger, title, description, children, placement = "bottom", open, onOpenChange, className }: PopoverProps) {
-  const service = useMachine(zag.machine, { id: useId(), open, positioning: { placement }, onOpenChange: (d) => onOpenChange?.(d.open) });
+  const service = useMachine(zag.machine, { id: useId(), open, positioning: { placement, strategy: "fixed" }, onOpenChange: (d) => onOpenChange?.(d.open) });
   const api = zag.connect(service, normalizeProps);
   const c = classes.popover;
   return (

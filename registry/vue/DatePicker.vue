@@ -53,6 +53,8 @@ const fromDates = (d: zag.DateValue[]) => (props.range ? (d.length ? `${d[0]}/${
 const id = useId()!;
 const service = useMachine(zag.machine, computed(() => ({
   id,
+  // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+  positioning: { strategy: "fixed" as const },
   selectionMode: props.range ? ("range" as const) : ("single" as const),
   numOfMonths: props.range ? 2 : 1,
   value: value.value === undefined ? undefined : toDates(value.value),

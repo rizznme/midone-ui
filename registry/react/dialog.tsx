@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "./cn";
+import { ScrollArea } from "./scroll-area";
 
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
@@ -12,7 +13,8 @@ const classes = {
   content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
   title: "pe-10 text-base font-medium",
   description: "mt-1.5 text-muted-foreground",
-  body: "mt-5",
+  body: "-mx-6 mt-5 [&>[data-part=viewport]]:max-h-[calc(100dvh-12rem)]",
+  bodyInner: "px-6 py-1",
   close: "absolute top-5 end-5 flex size-7 cursor-pointer items-center justify-center rounded-item text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
 } as const;
 // @end
@@ -68,7 +70,7 @@ export function Dialog({ title, description, trigger, children, open, defaultOpe
         <div {...api.getContentProps()} data-midone="dialog" className={cn(classes.content, className)}>
           <h2 {...api.getTitleProps()} className={classes.title}>{title}</h2>
           {description && <p {...api.getDescriptionProps()} className={classes.description}>{description}</p>}
-          {children && <div className={classes.body}>{typeof children === "function" ? children(close) : children}</div>}
+          {children && <ScrollArea fade className={classes.body}><div className={classes.bodyInner}>{typeof children === "function" ? children(close) : children}</div></ScrollArea>}
           <button {...api.getCloseTriggerProps()} className={classes.close}>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           </button>

@@ -147,6 +147,21 @@ test("blocks bring only the components they use, and build in every stack", () =
   }
 });
 
+test("a component brings the ones it's built from: a sheet adds its scroll area, and builds", () => {
+  const dir = project({
+    "package.json": pkg({ react: "*", "react-dom": "*", vite: "*", "@vitejs/plugin-react": "*", tailwindcss: "*", "@tailwindcss/vite": "*" }),
+    "vite.config.ts": `import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nimport tailwindcss from '@tailwindcss/vite'\nexport default defineConfig({ plugins: [tailwindcss(), react()] })\n`,
+    "index.html": html.replace("main.ts", "main.tsx"),
+    "src/index.css": tw,
+    "src/main.tsx": `import './index.css'\nimport { createRoot } from 'react-dom/client'\nimport { Sheet } from './components/ui/sheet'\ncreateRoot(document.getElementById('app')!).render(<Sheet title="t">x</Sheet>)\n`,
+  });
+  run(dir, "add", "sheet", "--no-install");
+  assert.ok(existsSync(join(dir, "src/components/ui/sheet.tsx")));
+  assert.ok(existsSync(join(dir, "src/components/ui/scroll-area.tsx")), "adding a sheet adds the scroll area its body uses");
+  build(dir);
+  rmSync(dir, { recursive: true, force: true });
+});
+
 test("Laravel: files go in resources/js/midone, theme next to resources/css/app.css", () => {
   const dir = project({
     artisan: "",

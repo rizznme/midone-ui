@@ -36,8 +36,9 @@ for (const [name, c] of Object.entries(components)) {
     const deps = new Set(files.flatMap((f) => packages(f.content)));
     const npm = Object.fromEntries([...deps].sort().map((d) => [d, version(d)]));
     for (const [d, v] of Object.entries(npm)) if (!v) throw new Error(`${stack}/${name}: ${d} is imported but not in package.json`);
-    out.set(`${stack}/${name}.json`, JSON.stringify({ name, stack, files, dependencies: npm }, null, 2) + "\n");
+    out.set(`${stack}/${name}.json`, JSON.stringify({ name, stack, files, ...(c.uses ? { uses: c.uses } : {}), dependencies: npm }, null, 2) + "\n");
   }
+  for (const used of c.uses ?? []) if (!components[used]) throw new Error(`${name} uses ${used}, which is no component`);
 }
 // Blocks: only their own files (the components they use are added by name, so they stay shared),
 // and the components they use.

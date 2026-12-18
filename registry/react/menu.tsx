@@ -41,7 +41,7 @@ export function Menu({ items, trigger, onSelect, header, checked, defaultChecked
     setOwn(next);
     onCheckedChange?.(next);
   };
-  const service = useMachine(zag.machine, { id: useId(), onSelect: (details) => onSelect?.(details.value) });
+  const service = useMachine(zag.machine, { id: useId(), positioning: { strategy: "fixed" }, onSelect: (details) => onSelect?.(details.value) });
   const api = zag.connect(service, normalizeProps);
   return (
     <>

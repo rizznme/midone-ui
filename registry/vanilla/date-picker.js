@@ -68,6 +68,8 @@ export function initDatePicker(root, { onValueChange } = {}) {
   const fromDates = (d) => (range ? (d.length ? `${d[0]}/${d[1] ?? ""}` : null) : (d[0]?.toString() ?? null));
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-date-picker-${++count}`,
+    // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
+    positioning: { strategy: "fixed" },
     selectionMode: range ? "range" : "single",
     numOfMonths: range ? 2 : 1,
     defaultValue: data.defaultValue ? toDates(data.defaultValue) : undefined,

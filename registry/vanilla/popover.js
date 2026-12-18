@@ -62,7 +62,7 @@ function start(root, machine, connect, props, marker) {
 export function initPopover(root, { onOpenChange } = {}) {
   const { service, content } = start(root, popover.machine, popover.connect, {
     id: root.id || `midone-popover-${++count}`,
-    positioning: { placement: root.dataset.placement || "bottom" },
+    positioning: { placement: root.dataset.placement || "bottom", strategy: "fixed" },
     onOpenChange: (d) => onOpenChange?.(d.open),
   }, "popover");
   const onClose = (event) => event.target.closest("[data-midone-close]") && service.send({ type: "CLOSE" });
@@ -76,7 +76,7 @@ export function initTooltip(root) {
     id: root.id || `midone-tooltip-${++count}`,
     openDelay: Number(root.dataset.openDelay ?? 300),
     closeDelay: 100,
-    positioning: { placement: root.dataset.placement || "top" },
+    positioning: { placement: root.dataset.placement || "top", strategy: "fixed" },
   }, "tooltip");
   return () => service.stop();
 }

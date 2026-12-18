@@ -7,15 +7,17 @@ import { cn } from "./cn";
 // @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)
 const classes = {
   root: "relative overflow-hidden",
-  viewport: "size-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+  viewport: "peer size-full outline-none [scrollbar-width:none] focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset [&::-webkit-scrollbar]:hidden",
   content: "",
-  scrollbar: "pointer-events-none relative m-1 flex rounded-full bg-accent opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:[&:not([data-overflow-x])]:hidden data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden",
+  scrollbar: "pointer-events-none relative z-20 m-1 flex rounded-full bg-accent opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:[&:not([data-overflow-x])]:hidden data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden",
   thumb: "rounded-[inherit] bg-muted-foreground/40 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
   corner: "bg-transparent",
+  fadeTop: "pointer-events-none absolute inset-x-0 top-0 z-10 h-10 bg-linear-to-b from-[var(--scroll-fade,var(--color-popover))] to-transparent transition-opacity duration-150 peer-data-at-top:opacity-0",
+  fadeBottom: "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-linear-to-t from-[var(--scroll-fade,var(--color-popover))] to-transparent transition-opacity duration-150 peer-data-at-bottom:opacity-0",
 } as const;
 // @end
 
-const props = defineProps<{ class?: string }>();
+const props = defineProps<{ class?: string; fade?: boolean }>();
 const emit = defineEmits<{ scroll: [event: Event] }>();
 /** The element that scrolls, for code that reads or sets its scroll position. */
 const viewport = ref<HTMLElement>();
@@ -25,12 +27,14 @@ const service = useMachine(zag.machine, { id });
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 
-<!-- <ScrollArea class="h-72" @scroll="onScroll">...</ScrollArea>; ref.viewport is the element that scrolls -->
+<!-- <ScrollArea class="h-72" @scroll="onScroll">...</ScrollArea>; ref.viewport is the element that scrolls; fade: the edges fade where content runs on -->
 <template>
   <div v-bind="api.getRootProps()" data-midone="scroll-area" :class="cn(classes.root, props.class)">
     <div ref="viewport" v-bind="api.getViewportProps()" :class="classes.viewport" @scroll.passive="emit('scroll', $event)">
       <div v-bind="api.getContentProps()" :class="classes.content"><slot /></div>
     </div>
+    <div v-if="props.fade" data-midone-part="fade" :class="classes.fadeTop" />
+    <div v-if="props.fade" data-midone-part="fade" :class="classes.fadeBottom" />
     <div v-bind="api.getScrollbarProps({ orientation: 'vertical' })" :class="classes.scrollbar"><div v-bind="api.getThumbProps({ orientation: 'vertical' })" :class="classes.thumb" /></div>
     <div v-bind="api.getScrollbarProps({ orientation: 'horizontal' })" :class="classes.scrollbar"><div v-bind="api.getThumbProps({ orientation: 'horizontal' })" :class="classes.thumb" /></div>
     <div v-bind="api.getCornerProps()" :class="classes.corner" />
