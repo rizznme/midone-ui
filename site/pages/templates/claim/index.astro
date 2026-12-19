@@ -1,0 +1,244 @@
+---
+// ThemeForest buyers get the private GitHub repository too: they show their purchase (Login
+// with Envato, or a purchase code), connect GitHub, and that account is invited. The live
+// demo's corner card links here (demo-widget/claim.js). Everything comes from the backend
+// (backend/, /api/claim) in the browser, so the page itself stays static.
+import Base from "../../../layouts/Base.astro";
+import FrameOutline from "../../../components/FrameOutline.astro";
+import { buttonClass } from "../../../../registry/vanilla/button.js";
+import { RAIL_INSET } from "../../../lib/rail";
+import { SUPPORT_EMAIL } from "../../../lib/store";
+
+const primary = buttonClass({ size: "lg" });
+const outline = buttonClass({ size: "lg", look: "outline", variant: "ghost" });
+const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
+---
+<Base title="Get the GitHub repository - Midone Templates" description="Bought Midone on ThemeForest? Connect your purchase and your GitHub account to get the private repository with every update." current="templates" noindex>
+  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-16 lg:py-24`}>
+    <section data-claim data-primary={primary} data-outline={outline} data-small={small} class="max-w-2xl">
+      <p class="text-sm font-medium text-primary">For ThemeForest buyers</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-foreground">Get the GitHub repository</h1>
+      <p class="mt-5 text-lg leading-relaxed text-foreground/80">
+        Bought Midone on ThemeForest? You also get the private GitHub repository: every template, and each update the day it
+        ships. Show your purchase, connect GitHub, and accept the invitation.
+      </p>
+
+      <p data-error class="mt-6 hidden rounded-lg border border-danger/30 bg-danger/8 px-4 py-3 text-sm text-danger"></p>
+
+      <ol class="mt-10 flex flex-col gap-4">
+        <li class="rounded-xl border border-border bg-background p-5 sm:p-6">
+          <div class="flex items-baseline gap-3">
+            <span class="text-sm font-medium text-muted-foreground">1</span>
+            <h2 class="text-lg font-semibold text-foreground">Your ThemeForest purchase</h2>
+          </div>
+          <div data-step="envato" class="mt-4 text-muted-foreground">Loading…</div>
+        </li>
+        <li class="rounded-xl border border-border bg-background p-5 sm:p-6">
+          <div class="flex items-baseline gap-3">
+            <span class="text-sm font-medium text-muted-foreground">2</span>
+            <h2 class="text-lg font-semibold text-foreground">Your GitHub account</h2>
+          </div>
+          <div data-step="github" class="mt-4 text-muted-foreground"></div>
+        </li>
+        <li class="rounded-xl border border-border bg-background p-5 sm:p-6">
+          <div class="flex items-baseline gap-3">
+            <span class="text-sm font-medium text-muted-foreground">3</span>
+            <h2 class="text-lg font-semibold text-foreground">The repository</h2>
+          </div>
+          <div data-step="repo" class="mt-4 text-muted-foreground"></div>
+        </li>
+      </ol>
+
+      <p class="mt-8 text-sm leading-relaxed text-muted-foreground">
+        We keep your Envato username, name, email and country, your purchases of Midone, and your GitHub username, to manage
+        your access and to reach you about Midone. A refunded purchase loses the access. Questions:{" "}
+        <a href={`mailto:${SUPPORT_EMAIL}`} class="text-primary hover:underline">{SUPPORT_EMAIL}</a>.
+      </p>
+      <p data-back class="mt-4 hidden"><a class="text-sm text-primary hover:underline">Back to the demo</a></p>
+    </section>
+  </FrameOutline>
+</Base>
+
+<script>
+  type Purchase = { id: number; item: string; license: string; sold_at: string; code: string; status: string; claimed_by: string | null };
+  type State = {
+    envato: { username: string; name: string; avatar: string | null } | null;
+    purchases: Purchase[];
+    github: { nickname: string; avatar: string | null } | null;
+    access: boolean;
+    repo: string | null;
+    open: boolean;
+    login: boolean;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-claim]");
+  if (root) start(root);
+
+  function start(root: HTMLElement) {
+    const { primary = "", outline = "", small = "" } = root.dataset;
+    const step = (name: string) => root.querySelector<HTMLElement>(`[data-step="${name}"]`)!;
+    const errorBox = root.querySelector<HTMLElement>("[data-error]")!;
+    const here = `${location.pathname}${location.search}`;
+    const params = new URLSearchParams(location.search);
+
+    // Back to the demo page the visitor came from, only if it really is the demo.
+    const from = params.get("from");
+    if (from) {
+      try {
+        const url = new URL(from);
+        if (url.protocol === "https:" && url.hostname === "demo.midone-ui.com") {
+          const back = root.querySelector<HTMLElement>("[data-back]")!;
+          back.querySelector("a")!.href = url.href;
+          back.classList.remove("hidden");
+        }
+      } catch {}
+    }
+
+    const xsrf = () => decodeURIComponent(document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)?.[1] ?? "");
+    const api = (path: string, init: RequestInit = {}) =>
+      fetch(`/api/${path}`, {
+        ...init,
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": xsrf(), ...(init.headers ?? {}) },
+      });
+    const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const date = (iso: string) => {
+      const day = new Date(iso);
+      return Number.isNaN(day.getTime()) ? "" : day.toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
+    };
+    const showError = (message: string | null) => {
+      errorBox.textContent = message ?? "";
+      errorBox.classList.toggle("hidden", !message);
+    };
+    /** The first message of a 422, or a plain one. */
+    const failure = async (response: Response) => {
+      const body = await response.json().catch(() => null);
+      const first = body?.errors ? (Object.values(body.errors)[0] as string[] | undefined)?.[0] : null;
+      if (first) return first;
+      if (response.status === 429) return "Too many tries. Please wait a minute and try again.";
+      return "Something went wrong. Please try again.";
+    };
+
+    if (params.get("error") === "envato") {
+      showError("Envato didn't let us read your purchases. Try again, or enter a purchase code instead.");
+    }
+
+    function render(state: State) {
+      // 1. Envato
+      const envato = step("envato");
+      if (state.envato) {
+        const rows = state.purchases.map((p) => {
+          const note =
+            p.status !== "valid" ? "Refunded" : p.claimed_by === "you" ? "Opened the repository for you" : p.claimed_by ? `Used by @${escape(p.claimed_by)}` : "";
+          return `<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
+            <span class="text-foreground">${escape(p.item)} <span class="text-sm text-muted-foreground">${escape(p.license)}, ${date(p.sold_at)}, code ${escape(p.code)}</span></span>
+            ${note ? `<span class="text-sm text-muted-foreground">${note}</span>` : ""}
+          </li>`;
+        });
+        envato.innerHTML = `
+          <p class="text-foreground">Envato account <strong class="font-medium">${escape(state.envato.username)}</strong>${state.envato.name ? ` (${escape(state.envato.name)})` : ""}</p>
+          ${rows.length
+            ? `<ul class="mt-2 divide-y divide-border">${rows.join("")}</ul>`
+            : `<p class="mt-2">No purchase of a Midone template on this account. Bought it with another account? Enter that purchase code below.</p>`}
+          <details class="mt-3"><summary class="cursor-pointer text-sm text-primary">Use a purchase code instead</summary>${codeForm()}</details>`;
+      } else if (!state.login) {
+        envato.innerHTML = `
+          <p>Enter the purchase code of your Midone template.</p>
+          ${codeForm()}`;
+      } else {
+        envato.innerHTML = `
+          <p>Sign in with the Envato account you bought with. We read only your purchases of Midone.</p>
+          <div class="mt-4 flex flex-wrap gap-2"><a href="/auth/envato/redirect?back=${encodeURIComponent(here)}" class="${primary}">Log in with Envato</a></div>
+          <details class="mt-4"><summary class="cursor-pointer text-sm text-primary">Or enter a purchase code</summary>${codeForm()}</details>`;
+      }
+      envato.querySelector("form")?.addEventListener("submit", submitCode);
+
+      // 2. GitHub
+      const github = step("github");
+      github.innerHTML = state.github
+        ? `<p class="text-foreground">Signed in as <strong class="font-medium">@${escape(state.github.nickname)}</strong>. This account gets the invitation.</p>
+           <button type="button" data-signout class="${small} mt-2 -ms-2">Use another GitHub account</button>`
+        : `<p>The account that should get the code. GitHub sends it the invitation.</p>
+           <div class="mt-4"><a href="/auth/github/redirect?back=${encodeURIComponent(here)}" class="${outline}">Sign in with GitHub</a></div>`;
+      github.querySelector("[data-signout]")?.addEventListener("click", async () => {
+        await api("session", { method: "DELETE" });
+        load();
+      });
+
+      // 3. The repository
+      const repo = step("repo");
+      if (state.access && state.repo) {
+        repo.innerHTML = `
+          <p class="text-foreground">Invitation sent to @${escape(state.github!.nickname)}. Accept it on GitHub, then clone the repository.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a href="https://github.com/${escape(state.repo)}/invitations" class="${primary}" target="_blank" rel="noopener">Accept the invitation</a>
+            <a href="https://github.com/${escape(state.repo)}" class="${outline}" target="_blank" rel="noopener">Open the repository</a>
+          </div>`;
+        return;
+      }
+      const usable = state.purchases.some((p) => p.status === "valid" && (!p.claimed_by || p.claimed_by === "you"));
+      const ready = Boolean(state.envato && usable && state.github && state.open);
+      const waiting = !state.open
+        ? "Invitations open soon. Please come back in a little while."
+        : !state.envato
+          ? "Show your purchase first."
+          : !usable
+            ? "None of these purchases can open the repository."
+            : !state.github
+              ? "Sign in with GitHub first."
+              : "";
+      repo.innerHTML = `
+        <p>${waiting || "Ready. We invite your GitHub account to read the repository."}</p>
+        <div class="mt-4"><button type="button" data-get class="${primary}" ${ready ? "" : "disabled"}>Get the repository</button></div>`;
+      repo.querySelector<HTMLButtonElement>("[data-get]")?.addEventListener("click", async (event) => {
+        const button = event.currentTarget as HTMLButtonElement;
+        button.disabled = true;
+        button.textContent = "Sending the invitation…";
+        const response = await api("claim", { method: "POST", body: "{}" });
+        if (!response.ok) {
+          showError(await failure(response));
+          button.disabled = false;
+          button.textContent = "Get the repository";
+          return;
+        }
+        showError(null);
+        render(await response.json());
+      });
+    }
+
+    function codeForm() {
+      return `<form class="mt-3 flex flex-wrap gap-2" data-code>
+        <label class="sr-only" for="purchase-code">Purchase code</label>
+        <input id="purchase-code" name="code" required autocomplete="off" spellcheck="false" placeholder="1a2b3c4d-1a2b-1a2b-1a2b-1a2b3c4d5e6f"
+          class="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 font-mono text-sm text-foreground outline-none focus:border-primary">
+        <button class="${outline}" type="submit">Check the code</button>
+        <p class="w-full text-sm text-muted-foreground">On ThemeForest: Downloads, then Download, then License certificate &amp; purchase code.</p>
+      </form>`;
+    }
+
+    async function submitCode(event: SubmitEvent) {
+      event.preventDefault();
+      const form = event.currentTarget as HTMLFormElement;
+      const button = form.querySelector<HTMLButtonElement>("button")!;
+      button.disabled = true;
+      const code = new FormData(form).get("code");
+      const response = await api("claim/code", { method: "POST", body: JSON.stringify({ code }) });
+      button.disabled = false;
+      if (!response.ok) {
+        showError(await failure(response));
+        return;
+      }
+      showError(null);
+      render(await response.json());
+    }
+
+    async function load() {
+      const response = await api("claim");
+      if (!response.ok) {
+        step("envato").textContent = "This page can't reach the server right now. Please try again later.";
+        return;
+      }
+      render(await response.json());
+    }
+    load();
+  }
+</script>

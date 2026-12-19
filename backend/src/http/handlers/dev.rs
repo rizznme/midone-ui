@@ -18,3 +18,38 @@ pub async fn sign_in(Params(nickname): Params<String>, auth: Auth<User>, Query(q
     let back = query.back.filter(|back| back.starts_with('/') && !back.starts_with("//")).unwrap_or_else(|| "/templates/".to_owned());
     Ok(Redirect::to(back))
 }
+
+/// The claim page on a laptop, where Envato can't send anyone back: be an Envato buyer with
+/// one sample Midone purchase. Only when APP_ENV is local.
+pub async fn envato(Params(username): Params<String>, session: Session) -> laravel::Result<Redirect> {
+    use crate::models::{EnvatoBuyer, EnvatoPurchase};
+    use laravel::model::create;
+
+    laravel::abort_unless(laravel::config().app.env.is_local(), 404)?;
+    let buyer = match EnvatoBuyer::first_where(EnvatoBuyer::username.eq(&username)).await? {
+        Some(buyer) => buyer,
+        None => {
+            let buyer = create!(EnvatoBuyer {
+                username: &username,
+                email: format!("{username}@example.com"),
+                first_name: "Sample",
+                surname: "Buyer",
+                country: "Indonesia",
+            })
+            .await?;
+            create!(EnvatoPurchase {
+                code: format!("00000000-0000-0000-0000-{:012}", buyer.id),
+                envato_buyer_id: buyer.id,
+                item_id: 26366820,
+                item_name: "Midone - HTML Admin Dashboard Template",
+                license: "Regular License",
+                sold_at: "2025-06-01T10:00:00+10:00",
+                status: "valid",
+            })
+            .await?;
+            buyer
+        }
+    };
+    session.put("envato_buyer", buyer.id);
+    Ok(Redirect::to("/templates/claim/"))
+}

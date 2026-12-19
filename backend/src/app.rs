@@ -9,6 +9,9 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(laravel::db::migrations!("database/migrations"))
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_services(|app| {
+            app.social().extend("envato", |_config| crate::envato::Envato);
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })

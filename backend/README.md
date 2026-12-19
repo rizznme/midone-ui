@@ -18,6 +18,12 @@ one is approved, their comments show right away. Replies go one level deep. Left
 | `GET /api/admin/comments?status=` | For the author: `pending` (default), `visible`, `hidden`, `all` |
 | `PATCH /api/admin/comments/{id}`, `PATCH /api/admin/users/{id}` | Approve or hide; ban or unban |
 
+| `GET /auth/envato/redirect?back=<path>` | Login with Envato, for ThemeForest buyers claiming the repository |
+| `GET /api/claim` | The claim page's state: Envato buyer and purchases, GitHub account, access |
+| `POST /api/claim/code` | `{ code }`: a purchase code instead of Login with Envato, 5 a minute and 30 a day |
+| `POST /api/claim` | Signed in with GitHub: invite that account to the repository |
+| `GET /api/admin/buyers` | For the author: the ThemeForest buyers who claimed, with their purchases |
+
 All of it is in the `web` group (session cookie, CSRF), under `/api` and `/auth`, which nginx
 passes on in production and the site's dev server in development.
 
@@ -36,6 +42,22 @@ cargo run -- author:make <github-username>   # after that account has signed in 
 
 Signing in needs a GitHub OAuth app (GitHub > Settings > Developer settings > OAuth Apps)
 with the callback `<APP_URL>/auth/github/callback`; put its ID and secret in `.env`.
+
+## ThemeForest buyers and the repository
+
+`/templates/claim/` lets a ThemeForest buyer show a purchase of a Midone item (Login with
+Envato, or a purchase code) and get their GitHub account invited to `BUYER_REPO`. One code
+opens it for one account. The live demo links there from a corner card (`site/public/embed/claim.js`,
+added to every demo page by nginx: `scripts/server/nginx-demo-claim.conf`).
+
+- `cargo run -- envato:check` (daily, by cron) asks Envato about every claimed code and takes
+  the repository back when all of an account's purchases were refunded. If many codes fail at
+  once it takes nothing back and fails, since that is Envato being down.
+- `cargo run -- envato:buyers > buyers.csv` exports the buyers: Envato username, name, email,
+  country, GitHub account, purchases.
+- On a laptop, `/auth/dev-envato/<username>` makes you a buyer with a sample purchase.
+
+The settings are in `.env.example` (`ENVATO_*`, `BUYER_REPO*`).
 
 ## Production
 

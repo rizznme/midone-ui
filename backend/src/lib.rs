@@ -1,5 +1,7 @@
 mod app;
 pub mod config;
+pub mod envato;
+pub mod github;
 mod console;
 pub mod http;
 pub mod models;
