@@ -416,7 +416,10 @@ for (const t of TEMPLATES.filter((x) => !only || x.id === only)) {
       // ThemeForest only (the description links it to the claim page): served from the site
       // with the description's other banners, not shown on the store page.
       mkdirSync(join(ROOT, `site/public/marketing/${t.id}`), { recursive: true });
-      await sharp(png).resize(1600, 1000).webp({ quality: 90 }).toFile(join(ROOT, `site/public/marketing/${t.id}/00-repo.webp`));
+      // Rounded corners, transparent, like the description's other banners (radius 38 at 1600).
+      const mask = Buffer.from('<svg width="1600" height="1000"><rect width="1600" height="1000" rx="38" ry="38"/></svg>');
+      await sharp(png).resize(1600, 1000).composite([{ input: mask, blend: "dest-in" }]).webp({ quality: 90, alphaQuality: 100 })
+        .toFile(join(ROOT, `site/public/marketing/${t.id}/00-repo.webp`));
     } else {
       await sharp(png).resize(2400, 1500).webp({ quality: 90 }).toFile(join(SITE, `${t.id}-${name}.webp`));
     }
