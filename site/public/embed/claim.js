@@ -122,8 +122,8 @@
 
   const mount = () => {
     document.body.appendChild(host);
-    // A few seconds in, so the demo itself is what people see first.
-    setTimeout(() => requestAnimationFrame(() => card.classList.add("shown")), 4000);
+    // A moment after the page, so it reads as an addition to the demo, not part of loading it.
+    setTimeout(() => requestAnimationFrame(() => card.classList.add("shown")), 1000);
   };
   if (document.body) mount();
   else document.addEventListener("DOMContentLoaded", mount, { once: true });
