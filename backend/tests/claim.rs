@@ -3,7 +3,6 @@
 //! src/testing.rs); anything else opens nothing.
 
 use app::models::{EnvatoPurchase, User};
-use laravel::auth::social::{self, Provider};
 use laravel::http::client::{self, Request};
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -37,25 +36,44 @@ fn sale(code: &str, item: i64, buyer: &str) -> serde_json::Value {
     })
 }
 
+fn state_of(location: &str) -> String {
+    location.split("state=").nth(1).unwrap_or_default().split('&').next().unwrap_or_default().to_owned()
+}
+
 #[laravel::test]
 async fn logging_in_with_envato_lists_the_midone_purchases(app: Application) {
-    let _social = social::fake().with(
-        Provider::new("envato"),
-        social::User::fake("ada_envato")
-            .unverified_email("ada@example.com")
-            .raw(json!({ "account": { "firstname": "Ada", "surname": "Lovelace", "country": "United Kingdom" } })),
-    );
-    let _http = client::fake().with(
-        "api.envato.com/v3/market/buyer/list-purchases*",
-        client::sequence().push(json!({
-            "count": 2,
-            "results": [sale(CODE, 26366820, "ada_envato"), sale(OTHER_CODE, 12345, "ada_envato")],
-        })),
-    );
+    let http = client::fake()
+        .with("api.envato.com/token", json!({ "access_token": "buyer-token", "token_type": "bearer", "expires_in": 3600 }))
+        .with("api.envato.com/v1/market/private/user/username.json", json!({ "username": "ada_envato" }))
+        .with("api.envato.com/v1/market/private/user/email.json", json!({ "email": "ada@example.com" }))
+        .with(
+            "api.envato.com/v1/market/private/user/account.json",
+            json!({ "account": { "firstname": "Ada", "surname": "Lovelace", "country": "United Kingdom" } }),
+        )
+        .with(
+            "api.envato.com/v3/market/buyer/list-purchases*",
+            json!({ "count": 2, "results": [sale(CODE, 26366820, "ada_envato"), sale(OTHER_CODE, 12345, "ada_envato")] }),
+        );
 
     let started = app.get("/auth/envato/redirect").await;
-    let back = app.get("/auth/envato/callback").with_cookies_from(&started).await;
+    let location = started.header("location").unwrap_or_default().to_owned();
+    assert!(location.starts_with(
+        "https://api.envato.com/authorization?response_type=code&client_id=test-client&redirect_uri=https%3A%2F%2Fmidone-ui.test%2Fauth%2Fenvato%2Fcallback&state="
+    ));
+    // No PKCE: Envato refuses a code_verifier it never got a challenge for.
+    assert!(!location.contains("code_challenge"));
+
+    let back = app
+        .get(format!("/auth/envato/callback?code=abc&state={}&iss=https%3A%2F%2Fapi.envato.com", state_of(&location)))
+        .with_cookies_from(&started)
+        .await;
     back.assert_redirect_to("/templates/claim/");
+    http.assert_sent(|request: &Request| {
+        request.url() == "https://api.envato.com/token"
+            && String::from_utf8_lossy(request.body()).contains("client_secret=test-secret")
+            && String::from_utf8_lossy(request.body()).contains("code=abc")
+            && !String::from_utf8_lossy(request.body()).contains("code_verifier")
+    });
 
     // Only the Midone item; the other purchase isn't kept.
     app.get("/api/claim")
@@ -74,6 +92,17 @@ async fn logging_in_with_envato_lists_the_midone_purchases(app: Application) {
         json!({ "username": "ada_envato", "email": "ada@example.com", "country": "United Kingdom" }),
     )
     .await;
+}
+
+#[laravel::test]
+async fn a_callback_this_session_did_not_start_is_turned_away(app: Application) {
+    let http = client::fake();
+    let started = app.get("/auth/envato/redirect").await;
+    app.get("/auth/envato/callback?code=abc&state=forged")
+        .with_cookies_from(&started)
+        .await
+        .assert_redirect_to("/templates/claim/?error=envato");
+    http.assert_nothing_sent();
 }
 
 #[laravel::test]

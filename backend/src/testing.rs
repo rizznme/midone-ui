@@ -20,6 +20,9 @@ pub fn configure() -> ApplicationBuilder {
             // nothing is skipped. Every request to Envato and GitHub is faked in the tests.
             ("ENVATO_ITEM_REPOS", "26366820:midone-ui-dev/midone-html, 999001:midone-ui-dev/midone-laravel"),
             ("ENVATO_PERSONAL_TOKEN", "test-personal-token"),
+            ("ENVATO_CLIENT_ID", "test-client"),
+            ("ENVATO_CLIENT_SECRET", "test-secret"),
+            ("APP_URL", "https://midone-ui.test"),
             ("BUYER_REPO_TOKEN", "test-repo-token"),
         ])
         .refresh_database()

@@ -8,9 +8,8 @@ pub struct TurnstileConfig {
     pub secret: String,
 }
 
-/// Envato (ThemeForest): which repository each item's buyers get, and the author's personal
-/// token for checking purchase codes. "Login with Envato" itself is the social provider
-/// `envato`, with ENVATO_CLIENT_ID and ENVATO_CLIENT_SECRET.
+/// Envato (ThemeForest): which repository each item's buyers get, the author's personal token
+/// for checking purchase codes, and the app for "Login with Envato".
 #[derive(Debug, Clone, Section)]
 pub struct EnvatoConfig {
     /// `item_id:owner/repo`, comma-separated: a buyer of the item gets that repository and no
@@ -21,9 +20,12 @@ pub struct EnvatoConfig {
     /// purchases of your items". Empty: purchase codes can't be checked.
     #[env("ENVATO_PERSONAL_TOKEN", default = "")]
     pub personal_token: String,
-    /// Read here only to tell the claim page whether "Login with Envato" is set up.
+    /// The app registered at build.envato.com (its "OAuth client ID") and its secret. Without
+    /// the ID the claim page offers the purchase code only.
     #[env("ENVATO_CLIENT_ID", default = "")]
     pub client_id: String,
+    #[env("ENVATO_CLIENT_SECRET", default = "")]
+    pub client_secret: String,
 }
 
 impl EnvatoConfig {

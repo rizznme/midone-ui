@@ -1,70 +1,118 @@
-//! Envato (ThemeForest): "Login with Envato" as a social provider, the buyer's purchases of
-//! Left4code's items, and checking a purchase code with the author's personal token.
+//! Envato (ThemeForest): "Login with Envato", the buyer's purchases of Left4code's items, and
+//! checking a purchase code with the author's personal token.
 //!
-//! The OAuth flow is the standard authorization-code one at api.envato.com; the permissions
-//! (username, email, account, purchases) are chosen when the app is registered at
-//! build.envato.com, not per request, so the driver asks for no scopes.
+//! Login with Envato is written out here rather than through the framework's social login:
+//! Envato ignores PKCE's code_challenge when authorizing, then refuses the token exchange that
+//! carries a code_verifier ("code_verifier must not be provided without a code_challenge",
+//! 19-12-2026), and social login always sends both. Envato does send `state` back, which is
+//! what keeps a login from being started elsewhere. The permissions (username, email, account,
+//! purchases of the app creator's items) are set on the app at build.envato.com, not per request.
 
-use laravel::auth::social::{self, Driver, Email, Profile, Tokens};
 use laravel::http::client;
 use laravel::prelude::*;
-use serde_json::{Value, json};
+use serde_json::Value;
 
 use crate::config::EnvatoConfig;
 
 const API: &str = "https://api.envato.com";
 
-pub struct Envato;
-
-impl Driver for Envato {
-    fn authorize_url(&self) -> String {
-        format!("{API}/authorization")
-    }
-
-    fn token_url(&self) -> String {
-        format!("{API}/token")
-    }
-
-    fn scopes(&self) -> &[&str] {
-        &[]
-    }
-
-    async fn user(&self, tokens: &Tokens<'_>) -> Result<Profile, social::Error> {
-        let token = tokens.access_token();
-        let username = get(token, "/v1/market/private/user/username.json").await?;
-        let username = username["username"].as_str().unwrap_or_default().to_owned();
-        // Email and account are extras: an app registered without them still signs in.
-        let email = get(token, "/v1/market/private/user/email.json").await.unwrap_or(Value::Null);
-        let account = get(token, "/v1/market/private/user/account.json").await.unwrap_or(Value::Null);
-        let account = &account["account"];
-        let text = |value: &Value| value.as_str().map(str::to_owned).filter(|s| !s.is_empty());
-        let name = [text(&account["firstname"]), text(&account["surname"])]
-            .into_iter()
-            .flatten()
-            .collect::<Vec<_>>()
-            .join(" ");
-
-        Ok(Profile {
-            id: username.clone(),
-            name: Some(name).filter(|name| !name.is_empty()),
-            nickname: Some(username),
-            // Envato doesn't say it verified the address, so it is never used to link accounts.
-            email: text(&email["email"]).map(|address| Email { address, verified: false }),
-            avatar: text(&account["image"]),
-            raw: json!({ "email": email, "account": account }),
-        })
-    }
+fn config() -> EnvatoConfig {
+    laravel::config().section::<EnvatoConfig>().clone()
 }
 
-async fn get(token: &str, path: &str) -> Result<Value, social::Error> {
-    client::get(format!("{API}{path}"))
+/// Where Envato sends the buyer back: Confirmation URL on the app, character for character.
+pub fn redirect_uri() -> String {
+    format!("{}/auth/envato/callback", laravel::config().app.url.trim_end_matches('/'))
+}
+
+/// Percent-encodes a query value (RFC 3986 unreserved characters stay as they are).
+fn encode(value: &str) -> String {
+    value
+        .bytes()
+        .map(|b| match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' => (b as char).to_string(),
+            _ => format!("%{b:02X}"),
+        })
+        .collect()
+}
+
+/// Envato's authorization page for this login, or None when the app isn't set up.
+pub fn authorize_url(state: &str) -> Option<String> {
+    let client_id = config().client_id;
+    if client_id.is_empty() {
+        return None;
+    }
+    Some(format!(
+        "{API}/authorization?response_type=code&client_id={}&redirect_uri={}&state={}",
+        encode(&client_id),
+        encode(&redirect_uri()),
+        encode(state)
+    ))
+}
+
+/// Trades the callback's code for an access token (valid for an hour; nothing here keeps it).
+pub async fn exchange(code: &str) -> laravel::Result<String> {
+    let EnvatoConfig { client_id, client_secret, .. } = config();
+    let answer: Value = client::post(format!("{API}/token"))
+        .form([
+            ("grant_type", "authorization_code"),
+            ("code", code),
+            ("client_id", client_id.as_str()),
+            ("client_secret", client_secret.as_str()),
+            ("redirect_uri", redirect_uri().as_str()),
+        ])
+        .accept_json()
+        .ensure_successful()
+        .timeout(10.seconds())
+        .await?
+        .json()?;
+    answer["access_token"]
+        .as_str()
+        .filter(|token| !token.is_empty())
+        .map(str::to_owned)
+        .ok_or_else(|| laravel::Error::msg("Envato's token answer has no access_token"))
+}
+
+/// Who signed in, from Envato's private user endpoints.
+#[derive(Debug, Clone, Default)]
+pub struct Buyer {
+    pub username: String,
+    pub email: Option<String>,
+    pub first_name: Option<String>,
+    pub surname: Option<String>,
+    pub country: Option<String>,
+    pub image: Option<String>,
+}
+
+async fn get(token: &str, path: &str) -> laravel::Result<Value> {
+    Ok(client::get(format!("{API}{path}"))
         .token(token)
         .accept_json()
         .ensure_successful()
         .timeout(10.seconds())
-        .await
-        .and_then(|response| response.json())
-        .map_err(|error| social::Error::Provider(format!("Envato {path}: {error}")))
+        .await?
+        .json()?)
+}
+
+pub async fn buyer(token: &str) -> laravel::Result<Buyer> {
+    let username = get(token, "/v1/market/private/user/username.json").await?;
+    let username = username["username"].as_str().unwrap_or_default().to_owned();
+    if username.is_empty() {
+        return Err(laravel::Error::msg("Envato sent no username"));
+    }
+    // Email and account are extras: an app registered without them still signs in.
+    let email = get(token, "/v1/market/private/user/email.json").await.unwrap_or(Value::Null);
+    let account = get(token, "/v1/market/private/user/account.json").await.unwrap_or(Value::Null);
+    let account = &account["account"];
+    let text = |value: &Value| value.as_str().map(str::to_owned).filter(|s| !s.is_empty());
+    Ok(Buyer {
+        username,
+        email: text(&email["email"]),
+        first_name: text(&account["firstname"]),
+        surname: text(&account["surname"]),
+        country: text(&account["country"]),
+        image: text(&account["image"]),
+    })
 }
 
 /// A purchase as both of Envato's answers describe it.
@@ -97,12 +145,12 @@ impl Sale {
 
 /// The items whose buyers are invited.
 pub fn items() -> Vec<u64> {
-    laravel::config().section::<EnvatoConfig>().items()
+    config().items()
 }
 
 /// The repository a purchase of the item opens.
 pub fn repo_for(item: i64) -> Option<String> {
-    laravel::config().section::<EnvatoConfig>().repo_for(item)
+    config().repo_for(item)
 }
 
 fn counts(sale: &Sale) -> bool {
@@ -149,7 +197,7 @@ pub enum Check {
 }
 
 pub async fn check(code: &str) -> Check {
-    let token = laravel::config().section::<EnvatoConfig>().personal_token.clone();
+    let token = config().personal_token;
     if token.is_empty() {
         return Check::Unavailable;
     }

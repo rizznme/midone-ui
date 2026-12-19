@@ -9,7 +9,6 @@
 //! GitHub account.
 
 use laravel::auth::Auth;
-use laravel::auth::social::{self, Provider};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
@@ -24,10 +23,6 @@ use crate::models::{EnvatoBuyer, EnvatoPurchase, User};
 const SESSION_KEY: &str = "envato_buyer";
 const PAGE: &str = "/templates/claim/";
 
-fn envato() -> Provider {
-    Provider::new("envato")
-}
-
 #[laravel::query]
 pub struct Back {
     back: Option<String>,
@@ -39,40 +34,58 @@ fn safe(back: Option<String>) -> String {
         .unwrap_or_else(|| PAGE.to_owned())
 }
 
+/// Off to Envato, with a random state the callback must bring back.
 pub async fn redirect(session: Session, Query(query): Query<Back>) -> laravel::Result<Redirect> {
+    let state = laravel::str::random(40);
+    let Some(url) = envato::authorize_url(&state) else {
+        return Err(laravel::abort(404));
+    };
     session.put("envato_back", safe(query.back));
-    social::redirect(envato())
+    session.put("envato_state", &state);
+    Ok(Redirect::to(url))
+}
+
+#[laravel::query]
+pub struct Callback {
+    code: Option<String>,
+    state: Option<String>,
+    error: Option<String>,
 }
 
 /// Back from Envato: keep who they are and every purchase of an item that counts.
-pub async fn callback(session: Session) -> laravel::Result<Redirect> {
+pub async fn callback(session: Session, Query(query): Query<Callback>) -> laravel::Result<Redirect> {
     let back = safe(session.pull("envato_back"));
-    let profile = match social::user(envato()).await {
-        Ok(profile) => profile,
-        Err(social::Error::Denied) => return Ok(Redirect::to(back)),
-        Err(error) => {
-            laravel::report(error);
-            return Ok(Redirect::to(with_error(&back, "envato")));
-        }
+    let expected: Option<String> = session.pull("envato_state");
+    if query.error.as_deref() == Some("access_denied") {
+        return Ok(Redirect::to(back));
+    }
+    // Each login's state works once, and only in the session that started it.
+    let started_here = expected.is_some_and(|expected| query.state.as_deref() == Some(expected.as_str()));
+    let Some(code) = query.code.filter(|code| !code.is_empty() && started_here) else {
+        return Ok(Redirect::to(with_error(&back, "envato")));
     };
-    let sales = match envato::purchases(&profile.token.access).await {
-        Ok(sales) => sales,
+    let signed_in = async {
+        let token = envato::exchange(&code).await?;
+        let buyer = envato::buyer(&token).await?;
+        let sales = envato::purchases(&token).await?;
+        Ok::<_, laravel::Error>((buyer, sales))
+    };
+    let (profile, sales) = match signed_in.await {
+        Ok(found) => found,
         Err(error) => {
             laravel::report(error);
             return Ok(Redirect::to(with_error(&back, "envato")));
         }
     };
 
-    let account = &profile.raw["account"];
-    let text = |value: &Value| value.as_str().unwrap_or_default().to_owned();
     let buyer = save_buyer(
-        &profile.id,
+        &profile.username,
         BuyerDetails {
-            email: profile.email.as_ref().map(|email| email.address.clone()),
-            first_name: Some(text(&account["firstname"])),
-            surname: Some(text(&account["surname"])),
-            country: Some(text(&account["country"])),
-            image: profile.avatar.clone(),
+            email: profile.email,
+            first_name: profile.first_name,
+            surname: profile.surname,
+            country: profile.country,
+            image: profile.image,
         },
     )
     .await?;
