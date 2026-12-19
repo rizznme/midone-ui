@@ -34,7 +34,9 @@
       .card {
         --bg: #ffffff; --fg: #0f172a; --muted: #64748b; --line: rgba(15, 23, 42, 0.1);
         --button: #0f172a; --button-fg: #ffffff;
-        position: fixed; right: 20px; bottom: 20px; z-index: 2147483000;
+        /* Above the demo's Customize pill (fixed, 20px from the corner, 40px tall), right
+           edges lined up, so that button stays in view and clickable. */
+        position: fixed; right: 20px; bottom: 76px; z-index: 2147483000;
         box-sizing: border-box; width: min(340px, calc(100vw - 32px));
         padding: 16px 16px 16px 18px; border-radius: 14px;
         background: var(--bg); color: var(--fg); border: 1px solid var(--line);
@@ -50,7 +52,7 @@
       }
       .card.shown { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) { .card { transition: opacity 120ms linear; transform: none; } }
-      @media (max-width: 480px) { .card { right: 16px; left: 16px; bottom: 16px; width: auto; } }
+      @media (max-width: 480px) { .card { right: 20px; left: 16px; bottom: 76px; width: auto; } }
       .title { margin: 0 28px 4px 0; font-weight: 600; font-size: 14px; }
       .text { margin: 0; color: var(--muted); }
       .actions { display: flex; gap: 8px; margin-top: 12px; }
