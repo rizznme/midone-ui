@@ -7,8 +7,8 @@ use crate::github;
 use crate::http::handlers::admin::buyers::buyers;
 use crate::models::{EnvatoPurchase, User};
 
-/// Checks every claimed ThemeForest purchase with Envato, and takes the repository back from
-/// a GitHub account whose purchases were all refunded. Run daily by cron on the server.
+/// Checks every claimed ThemeForest purchase with Envato, and takes an item's repository back
+/// from a GitHub account once no valid purchase of that item is left. Run daily by cron.
 ///
 /// A refunded purchase is one Envato no longer knows. An outage can look the same, so when
 /// many codes fail at once nothing is taken back and the command fails instead.
@@ -60,14 +60,19 @@ pub async fn check(
             continue;
         }
         update!(purchase { status: "refunded", revoked_at: Some(Timestamp::now()) }).await?;
-        let still = EnvatoPurchase::query()
+        let left = EnvatoPurchase::query()
             .filter(EnvatoPurchase::user_id.eq(user_id) & EnvatoPurchase::status.eq("valid"))
-            .exists()
+            .get()
             .await?;
-        if !still {
-            github::revoke(&user.nickname).await?;
+        // Another valid purchase can open the same repository (bought twice); then it stays.
+        if let Some(repo) = envato::repo_for(purchase.item_id) {
+            if !left.iter().any(|other| envato::repo_for(other.item_id).as_deref() == Some(repo.as_str())) {
+                github::revoke(&repo, &user.nickname).await?;
+                console.warn(format!("@{} no longer has {repo}.", user.nickname));
+            }
+        }
+        if left.is_empty() {
             update!(user { buyer: false }).await?;
-            console.warn(format!("@{} no longer has the repository.", user.nickname));
         }
     }
     Ok(0)

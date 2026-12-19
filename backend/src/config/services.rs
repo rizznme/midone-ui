@@ -8,14 +8,15 @@ pub struct TurnstileConfig {
     pub secret: String,
 }
 
-/// Envato (ThemeForest): which items give access to the repository, and the author's
-/// personal token for checking purchase codes. "Login with Envato" itself is the social
-/// provider `envato`, with ENVATO_CLIENT_ID and ENVATO_CLIENT_SECRET.
+/// Envato (ThemeForest): which repository each item's buyers get, and the author's personal
+/// token for checking purchase codes. "Login with Envato" itself is the social provider
+/// `envato`, with ENVATO_CLIENT_ID and ENVATO_CLIENT_SECRET.
 #[derive(Debug, Clone, Section)]
 pub struct EnvatoConfig {
-    /// The ThemeForest item IDs whose buyers are invited, comma-separated.
-    #[env("ENVATO_ITEM_IDS", default = "")]
-    pub item_ids: String,
+    /// `item_id:owner/repo`, comma-separated: a buyer of the item gets that repository and no
+    /// other, as their license says. Items not listed open nothing.
+    #[env("ENVATO_ITEM_REPOS", default = "")]
+    pub item_repos: String,
     /// A personal token (build.envato.com) with "View your items' sales history" and "Verify
     /// purchases of your items". Empty: purchase codes can't be checked.
     #[env("ENVATO_PERSONAL_TOKEN", default = "")]
@@ -26,20 +27,33 @@ pub struct EnvatoConfig {
 }
 
 impl EnvatoConfig {
-    pub fn items(&self) -> Vec<u64> {
-        self.item_ids
+    /// Each item with its repository.
+    pub fn repos(&self) -> Vec<(u64, String)> {
+        self.item_repos
             .split(',')
-            .filter_map(|id| id.trim().parse().ok())
+            .filter_map(|pair| {
+                let (item, repo) = pair.split_once(':')?;
+                let repo = repo.trim();
+                (repo.contains('/')).then(|| Some((item.trim().parse().ok()?, repo.to_owned())))?
+            })
             .collect()
+    }
+
+    pub fn items(&self) -> Vec<u64> {
+        self.repos().into_iter().map(|(item, _)| item).collect()
+    }
+
+    pub fn repo_for(&self, item: i64) -> Option<String> {
+        let item = u64::try_from(item).ok()?;
+        self.repos().into_iter().find(|(id, _)| *id == item).map(|(_, repo)| repo)
     }
 }
 
-/// The private repository buyers are invited to, and a token that may invite them: a
-/// fine-grained token for that repository with "Administration: read and write".
+/// A token that may invite buyers to the items' repositories: a fine-grained token for those
+/// repositories with "Administration: read and write". Empty: the claim page says
+/// invitations open soon.
 #[derive(Debug, Clone, Section)]
 pub struct RepoConfig {
-    #[env("BUYER_REPO", default = "midone-ui-dev/midone-templates")]
-    pub repo: String,
     #[env("BUYER_REPO_TOKEN", default = "")]
     pub token: String,
 }

@@ -46,18 +46,19 @@ with the callback `<APP_URL>/auth/github/callback`; put its ID and secret in `.e
 ## ThemeForest buyers and the repository
 
 `/templates/claim/` lets a ThemeForest buyer show a purchase of a Midone item (Login with
-Envato, or a purchase code) and get their GitHub account invited to `BUYER_REPO`. One code
-opens it for one account. The live demo links there from a corner card (`site/public/embed/claim.js`,
+Envato, or a purchase code) and get their GitHub account invited to that item's repository
+(`ENVATO_ITEM_REPOS`), which holds the same files as the item's download, filled by
+`midone-docs/publish-repo.sh`. One code opens it for one account. The live demo links there from a corner card (`site/public/embed/claim.js`,
 added to every demo page by nginx: `scripts/server/nginx-demo-claim.conf`).
 
 - `cargo run -- envato:check` (daily, by cron) asks Envato about every claimed code and takes
-  the repository back when all of an account's purchases were refunded. If many codes fail at
+  an item's repository back once the account has no valid purchase of it left. If many codes fail at
   once it takes nothing back and fails, since that is Envato being down.
 - `cargo run -- envato:buyers > buyers.csv` exports the buyers: Envato username, name, email,
   country, GitHub account, purchases.
 - On a laptop, `/auth/dev-envato/<username>` makes you a buyer with a sample purchase.
 
-The settings are in `.env.example` (`ENVATO_*`, `BUYER_REPO*`).
+The settings are in `.env.example` (`ENVATO_*`, `BUYER_REPO_TOKEN`).
 
 ## Production
 

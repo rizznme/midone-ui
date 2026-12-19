@@ -1,6 +1,8 @@
-//! ThemeForest buyers claiming the private GitHub repository: they show they bought a Midone
-//! item (Login with Envato, or a purchase code), sign in with GitHub, and that account is
-//! invited. The claim page (/templates/claim/) drives it; the live demo links there.
+//! ThemeForest buyers claiming the private GitHub repository of the item they bought: they
+//! show the purchase (Login with Envato, or a purchase code), sign in with GitHub, and that
+//! account is invited to the item's repository (ENVATO_ITEM_REPOS), the same files as the
+//! item's download and nothing more. The claim page (/templates/claim/) drives it; the live
+//! demo links there.
 //!
 //! The Envato side is kept in the session (`envato_buyer`) until GitHub is connected, so the
 //! two sign-ins can happen in either order. One purchase code opens the repository for one
@@ -14,7 +16,7 @@ use laravel::time::Timestamp;
 use laravel::validation::{InvalidInput, ValidRequest};
 use serde_json::{Value, json};
 
-use crate::config::{EnvatoConfig, RepoConfig};
+use crate::config::EnvatoConfig;
 use crate::envato::{self, Check, Sale};
 use crate::github;
 use crate::models::{EnvatoBuyer, EnvatoPurchase, User};
@@ -184,17 +186,23 @@ async fn state(session: &Session, viewer: Option<&User>) -> laravel::Result<Valu
         }
         None => Vec::new(),
     };
-    let access = match viewer {
+    // The repositories this GitHub account was invited to, by its valid purchases.
+    let mut repos: Vec<String> = match viewer {
         Some(viewer) => EnvatoPurchase::query()
             .filter(
                 EnvatoPurchase::user_id.eq(viewer.id)
                     & EnvatoPurchase::status.eq("valid")
                     & EnvatoPurchase::invited_at.is_not_null(),
             )
-            .exists()
-            .await?,
-        None => false,
+            .get()
+            .await?
+            .iter()
+            .filter_map(|purchase| envato::repo_for(purchase.item_id))
+            .collect(),
+        None => Vec::new(),
     };
+    repos.sort();
+    repos.dedup();
     let claimers = User::query()
         .filter(User::id.is_in(purchases.iter().filter_map(|purchase| purchase.user_id)))
         .get()
@@ -213,6 +221,7 @@ async fn state(session: &Session, viewer: Option<&User>) -> laravel::Result<Valu
             "sold_at": purchase.sold_at,
             "code": purchase.masked_code(),
             "status": purchase.status,
+            "repo": envato::repo_for(purchase.item_id),
             // Who it opened the repository for: this account, someone else, or no one yet.
             "claimed_by": purchase.user_id.map(|id| {
                 if viewer.is_some_and(|viewer| viewer.id == id) {
@@ -223,8 +232,8 @@ async fn state(session: &Session, viewer: Option<&User>) -> laravel::Result<Valu
             }),
         })).collect::<Vec<_>>(),
         "github": viewer.map(|viewer| json!({ "nickname": viewer.nickname, "avatar": viewer.avatar })),
-        "access": access,
-        "repo": access.then(|| laravel::config().section::<RepoConfig>().repo.clone()),
+        "access": !repos.is_empty(),
+        "repos": repos,
         "open": github::configured(),
         // Login with Envato is set up; without it the page offers the purchase code only.
         "login": !laravel::config().section::<EnvatoConfig>().client_id.is_empty(),
@@ -287,8 +296,8 @@ pub async fn code(
     Ok(Json(state(&session, viewer.as_ref()).await?))
 }
 
-/// Opens the repository for the GitHub account signed in, with the buyer's purchases that
-/// no other account has used.
+/// Opens, for the GitHub account signed in, the repository of each of the buyer's purchases
+/// that no other account has used: one repository per item, as its license says.
 pub async fn store(session: Session, auth: Auth<User>) -> laravel::Result<Json<Value>> {
     let user = auth.user().await?.ok_or_else(|| laravel::abort(401))?;
     laravel::abort_if(user.banned, 403)?;
@@ -302,6 +311,7 @@ pub async fn store(session: Session, auth: Auth<User>) -> laravel::Result<Json<V
     let free: Vec<EnvatoPurchase> = purchases
         .into_iter()
         .filter(|purchase| purchase.user_id.is_none_or(|id| id == user.id))
+        .filter(|purchase| envato::repo_for(purchase.item_id).is_some())
         .collect();
     if free.is_empty() {
         return Err(invalid(
@@ -313,12 +323,19 @@ pub async fn store(session: Session, auth: Auth<User>) -> laravel::Result<Json<V
         return Err(invalid("github", "The repository can't be shared yet. Please try again later."));
     }
 
-    if let Err(error) = github::invite(&user.nickname).await {
-        laravel::report(error);
-        return Err(invalid("github", "GitHub didn't take the invitation. Please try again in a few minutes."));
-    }
     let now = Timestamp::now();
+    let mut invited: Vec<String> = Vec::new();
     for mut purchase in free {
+        let Some(repo) = envato::repo_for(purchase.item_id) else { continue };
+        if !invited.contains(&repo) {
+            if let Err(error) = github::invite(&repo, &user.nickname).await {
+                laravel::report(error);
+                return Err(invalid("github", "GitHub didn't take the invitation. Please try again in a few minutes."));
+            }
+            invited.push(repo);
+        }
+        // Recorded per purchase as soon as its repository took the invitation, so a later
+        // failure doesn't leave an invited repository unrecorded.
         update!(purchase {
             user_id: Some(user.id),
             invited_at: Some(now),

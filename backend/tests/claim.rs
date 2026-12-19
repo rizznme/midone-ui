@@ -1,5 +1,6 @@
-//! ThemeForest buyers claiming the GitHub repository. Envato and GitHub are faked: item
-//! 26366820 and 999001 count (see src/testing.rs), anything else doesn't.
+//! ThemeForest buyers claiming their item's GitHub repository. Envato and GitHub are faked:
+//! item 26366820 opens midone-ui-dev/midone-html and 999001 midone-ui-dev/midone-laravel (see
+//! src/testing.rs); anything else opens nothing.
 
 use app::models::{EnvatoPurchase, User};
 use laravel::auth::social::{self, Provider};
@@ -95,14 +96,16 @@ async fn a_purchase_code_then_github_opens_the_repository(app: Application) {
         .assert_ok()
         .assert_json(json!({
             "access": true,
-            "repo": "midone-ui-dev/midone-templates",
-            "purchases": [{ "claimed_by": "you" }],
+            "repos": ["midone-ui-dev/midone-html"],
+            "purchases": [{ "claimed_by": "you", "repo": "midone-ui-dev/midone-html" }],
         }));
 
     http.assert_sent(|request: &Request| {
-        request.url() == "https://api.github.com/repos/midone-ui-dev/midone-templates/collaborators/ada"
+        request.url() == "https://api.github.com/repos/midone-ui-dev/midone-html/collaborators/ada"
             && request.has_header("authorization", "Bearer test-repo-token")
     });
+    // Only the item's own repository.
+    http.assert_not_sent(|request: &Request| request.url().contains("midone-laravel"));
     assert!(User::find(ada.id).await.unwrap().unwrap().buyer);
 }
 
@@ -163,13 +166,13 @@ async fn a_refund_takes_the_repository_back(app: Application) {
 
     let http = client::fake()
         .with("api.envato.com/v3/market/author/sale*", 404)
-        .with("api.github.com/repos/midone-ui-dev/midone-templates/invitations*", json!([]))
+        .with("api.github.com/repos/*/invitations*", json!([]))
         .with("api.github.com/*", 204);
     app.command("envato:check").await.assert_successful();
 
     http.assert_sent(|request: &Request| {
         request.method() == "DELETE"
-            && request.url() == "https://api.github.com/repos/midone-ui-dev/midone-templates/collaborators/ada"
+            && request.url() == "https://api.github.com/repos/midone-ui-dev/midone-html/collaborators/ada"
     });
     let purchase = EnvatoPurchase::query().first().await.unwrap().unwrap();
     assert_eq!(purchase.status, "refunded");
@@ -196,4 +199,38 @@ async fn an_envato_outage_takes_nothing_back(app: Application) {
     http.assert_not_sent(|request: &Request| request.url().contains("api.github.com"));
     app.assert_database_count("envato_purchases", 5).await;
     app.assert_database_missing("envato_purchases", json!({ "status": "refunded" })).await;
+}
+
+#[laravel::test]
+async fn each_item_opens_its_own_repository_and_a_refund_closes_only_that_one(app: Application) {
+    let ada = github_account("ada").await;
+    {
+        let _http = client::fake()
+            .with(&format!("author/sale?code={CODE}"), sale(CODE, 26366820, "ada_envato"))
+            .with(&format!("author/sale?code={OTHER_CODE}"), sale(OTHER_CODE, 999001, "ada_envato"))
+            .with("api.github.com/*", 201);
+        let first = app.post("/api/claim/code").json(json!({ "code": CODE })).await;
+        let second = app.post("/api/claim/code").with_cookies_from(&first).json(json!({ "code": OTHER_CODE })).await;
+        app.post("/api/claim")
+            .json(json!({}))
+            .with_cookies_from(&second)
+            .acting_as(&ada)
+            .await
+            .assert_ok()
+            .assert_json(json!({ "repos": ["midone-ui-dev/midone-html", "midone-ui-dev/midone-laravel"] }));
+    }
+
+    // The Laravel purchase is refunded; the HTML one isn't.
+    let http = client::fake()
+        .with(&format!("author/sale?code={CODE}"), sale(CODE, 26366820, "ada_envato"))
+        .with("api.envato.com/v3/market/author/sale*", 404)
+        .with("api.github.com/repos/*/invitations*", json!([]))
+        .with("api.github.com/*", 204);
+    app.command("envato:check").await.assert_successful();
+
+    http.assert_sent(|request: &Request| {
+        request.method() == "DELETE" && request.url().ends_with("/repos/midone-ui-dev/midone-laravel/collaborators/ada")
+    });
+    http.assert_not_sent(|request: &Request| request.method() == "DELETE" && request.url().contains("midone-html"));
+    assert!(User::find(ada.id).await.unwrap().unwrap().buyer);
 }

@@ -100,6 +100,11 @@ pub fn items() -> Vec<u64> {
     laravel::config().section::<EnvatoConfig>().items()
 }
 
+/// The repository a purchase of the item opens.
+pub fn repo_for(item: i64) -> Option<String> {
+    laravel::config().section::<EnvatoConfig>().repo_for(item)
+}
+
 fn counts(sale: &Sale) -> bool {
     u64::try_from(sale.item_id).is_ok_and(|id| items().contains(&id))
 }

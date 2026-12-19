@@ -13,13 +13,13 @@ const primary = buttonClass({ size: "lg" });
 const outline = buttonClass({ size: "lg", look: "outline", variant: "ghost" });
 const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
 ---
-<Base title="Get the GitHub repository - Midone Templates" description="Bought Midone on ThemeForest? Connect your purchase and your GitHub account to get the private repository with every update." current="templates" noindex>
+<Base title="Get the GitHub repository - Midone Templates" description="Bought Midone on ThemeForest? Connect your purchase and your GitHub account to get your template's private repository, with every update." current="templates" noindex>
   <FrameOutline tone="sheet" class={`${RAIL_INSET} py-16 lg:py-24`}>
     <section data-claim data-primary={primary} data-outline={outline} data-small={small} class="max-w-2xl">
       <p class="text-sm font-medium text-primary">For ThemeForest buyers</p>
       <h1 class="mt-3 text-4xl font-semibold tracking-tight text-foreground">Get the GitHub repository</h1>
       <p class="mt-5 text-lg leading-relaxed text-foreground/80">
-        Bought Midone on ThemeForest? You also get the private GitHub repository: every template, and each update the day it
+        Bought Midone on ThemeForest? Your template also comes as a private GitHub repository, with each update the day it
         ships. Show your purchase, connect GitHub, and accept the invitation.
       </p>
 
@@ -43,7 +43,7 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
         <li class="rounded-xl border border-border bg-background p-5 sm:p-6">
           <div class="flex items-baseline gap-3">
             <span class="text-sm font-medium text-muted-foreground">3</span>
-            <h2 class="text-lg font-semibold text-foreground">The repository</h2>
+            <h2 class="text-lg font-semibold text-foreground">Your repository</h2>
           </div>
           <div data-step="repo" class="mt-4 text-muted-foreground"></div>
         </li>
@@ -60,13 +60,13 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
 </Base>
 
 <script>
-  type Purchase = { id: number; item: string; license: string; sold_at: string; code: string; status: string; claimed_by: string | null };
+  type Purchase = { id: number; item: string; license: string; sold_at: string; code: string; status: string; repo: string | null; claimed_by: string | null };
   type State = {
     envato: { username: string; name: string; avatar: string | null } | null;
     purchases: Purchase[];
     github: { nickname: string; avatar: string | null } | null;
     access: boolean;
-    repo: string | null;
+    repos: string[];
     open: boolean;
     login: boolean;
   };
@@ -128,7 +128,7 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
       if (state.envato) {
         const rows = state.purchases.map((p) => {
           const note =
-            p.status !== "valid" ? "Refunded" : p.claimed_by === "you" ? "Opened the repository for you" : p.claimed_by ? `Used by @${escape(p.claimed_by)}` : "";
+            p.status !== "valid" ? "Refunded" : !p.repo ? "No repository for this item" : p.claimed_by === "you" ? "Opened for you" : p.claimed_by ? `Used by @${escape(p.claimed_by)}` : "";
           return `<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
             <span class="text-foreground">${escape(p.item)} <span class="text-sm text-muted-foreground">${escape(p.license)}, ${date(p.sold_at)}, code ${escape(p.code)}</span></span>
             ${note ? `<span class="text-sm text-muted-foreground">${note}</span>` : ""}
@@ -166,16 +166,23 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
 
       // 3. The repository
       const repo = step("repo");
-      if (state.access && state.repo) {
+      const unclaimed = state.purchases.some((p) => p.status === "valid" && p.repo && !p.claimed_by);
+      if (state.access && !unclaimed) {
+        const rows = state.repos.map(
+          (r) => `<li class="flex flex-wrap items-center justify-between gap-3 py-3">
+            <span class="font-mono text-sm text-foreground">${escape(r)}</span>
+            <span class="flex flex-wrap gap-2">
+              <a href="https://github.com/${escape(r)}/invitations" class="${primary}" target="_blank" rel="noopener">Accept the invitation</a>
+              <a href="https://github.com/${escape(r)}" class="${outline}" target="_blank" rel="noopener">Open</a>
+            </span>
+          </li>`,
+        );
         repo.innerHTML = `
-          <p class="text-foreground">Invitation sent to @${escape(state.github!.nickname)}. Accept it on GitHub, then clone the repository.</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a href="https://github.com/${escape(state.repo)}/invitations" class="${primary}" target="_blank" rel="noopener">Accept the invitation</a>
-            <a href="https://github.com/${escape(state.repo)}" class="${outline}" target="_blank" rel="noopener">Open the repository</a>
-          </div>`;
+          <p class="text-foreground">GitHub sent @${escape(state.github!.nickname)} ${state.repos.length > 1 ? "an invitation for each" : "the invitation"}. Accept it, then clone.</p>
+          <ul class="mt-2 divide-y divide-border">${rows.join("")}</ul>`;
         return;
       }
-      const usable = state.purchases.some((p) => p.status === "valid" && (!p.claimed_by || p.claimed_by === "you"));
+      const usable = state.purchases.some((p) => p.status === "valid" && p.repo && (!p.claimed_by || p.claimed_by === "you"));
       const ready = Boolean(state.envato && usable && state.github && state.open);
       const waiting = !state.open
         ? "Invitations open soon. Please come back in a little while."
@@ -187,7 +194,7 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
               ? "Sign in with GitHub first."
               : "";
       repo.innerHTML = `
-        <p>${waiting || "Ready. We invite your GitHub account to read the repository."}</p>
+        <p>${waiting || "Ready. We invite your GitHub account to read the repository of each template you bought."}</p>
         <div class="mt-4"><button type="button" data-get class="${primary}" ${ready ? "" : "disabled"}>Get the repository</button></div>`;
       repo.querySelector<HTMLButtonElement>("[data-get]")?.addEventListener("click", async (event) => {
         const button = event.currentTarget as HTMLButtonElement;

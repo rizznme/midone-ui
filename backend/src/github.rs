@@ -1,4 +1,4 @@
-//! Inviting a buyer's GitHub account to the private repository, and taking it back.
+//! Inviting a buyer's GitHub account to a private repository, and taking it back.
 
 use laravel::http::client;
 use laravel::prelude::*;
@@ -6,8 +6,8 @@ use serde_json::{Value, json};
 
 use crate::config::RepoConfig;
 
-fn config() -> RepoConfig {
-    laravel::config().section::<RepoConfig>().clone()
+fn token() -> String {
+    laravel::config().section::<RepoConfig>().token.clone()
 }
 
 fn request(pending: client::PendingRequest, token: &str) -> client::PendingRequest {
@@ -21,13 +21,13 @@ fn request(pending: client::PendingRequest, token: &str) -> client::PendingReque
 
 /// Whether the repository can be shared at all (a token is set).
 pub fn configured() -> bool {
-    !config().token.is_empty()
+    !token().is_empty()
 }
 
 /// Invites the account to read the repository. GitHub emails the invitation; an account that
 /// already has access is left as it is.
-pub async fn invite(login: &str) -> laravel::Result<()> {
-    let RepoConfig { repo, token } = config();
+pub async fn invite(repo: &str, login: &str) -> laravel::Result<()> {
+    let token = token();
     request(client::put(format!("https://api.github.com/repos/{repo}/collaborators/{login}")), &token)
         .json(json!({ "permission": "pull" }))
         .ensure_successful()
@@ -36,8 +36,8 @@ pub async fn invite(login: &str) -> laravel::Result<()> {
 }
 
 /// Takes access back: as a collaborator, and an invitation not yet accepted.
-pub async fn revoke(login: &str) -> laravel::Result<()> {
-    let RepoConfig { repo, token } = config();
+pub async fn revoke(repo: &str, login: &str) -> laravel::Result<()> {
+    let token = token();
     let removed = request(client::delete(format!("https://api.github.com/repos/{repo}/collaborators/{login}")), &token).await?;
     // 204 removed, 404 was not one: both fine.
     laravel::abort_if(removed.server_error(), 502)?;
