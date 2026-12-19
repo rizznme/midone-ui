@@ -10,12 +10,11 @@
  * It shows on the demo itself and inside ThemeForest's live preview frame (opening the claim
  * page in a new tab there), never inside midone-ui.com's own previews.
  *
- * Drawn in a shadow root so the demo's styles and the card's never touch. Closed once, it
- * stays closed for 30 days on every demo (they share one origin, so one localStorage).
+ * Drawn in a shadow root so the demo's styles and the card's never touch. It shows on every
+ * page load: closing it hides it on that page only (the user's choice, 19-12-2026, after a
+ * 30-day "closed" memory kept it hidden inside ThemeForest's preview).
  */
 (() => {
-  const KEY = "midone-claim-closed";
-  const DAYS = 30;
   const CLAIM_URL = "https://midone-ui.com/templates/claim/";
 
   // In a frame: show it on ThemeForest's live preview (where most visitors see the demo), but
@@ -27,10 +26,6 @@
   }
   const framed = window.top !== window.self;
   if (document.querySelector("midone-claim")) return;
-  try {
-    const closed = Number(localStorage.getItem(KEY));
-    if (closed && Date.now() - closed < DAYS * 86400000) return;
-  } catch {}
 
   const host = document.createElement("midone-claim");
   const root = host.attachShadow({ mode: "closed" });
@@ -105,20 +100,11 @@
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
 
   const close = () => {
-    try {
-      localStorage.setItem(KEY, String(Date.now()));
-    } catch {}
     card.classList.remove("shown");
     setTimeout(() => host.remove(), 250);
   };
   root.querySelector(".close").addEventListener("click", close);
   root.querySelector(".later").addEventListener("click", close);
-  // Going to claim counts as closing: back on the demo, it doesn't ask again.
-  root.querySelector(".get").addEventListener("click", () => {
-    try {
-      localStorage.setItem(KEY, String(Date.now()));
-    } catch {}
-  });
 
   const mount = () => {
     document.body.appendChild(host);
