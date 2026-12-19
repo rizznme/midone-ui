@@ -52,7 +52,15 @@ const ICONS = {
   colours: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
   ai: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
   search: '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+  folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
 };
+/** GitHub's mark (Simple Icons, CC0). */
+const GITHUB = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
+/** What an item's buyer repository holds, as midone-docs/publish-repo.sh fills it (the item's zip). */
+const repoFiles = (t) => [`midone-${t.id}/`, ...(t.id === "laravel" || t.id === "svelte" ? ["midone-html/"] : []), "documentation/", "LICENSE.md", "README.md"];
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
 
 /** A few lines of the template's own AGENTS.md: its title, where pages live, and its first rules. */
@@ -135,6 +143,62 @@ const shell = (t, { tag, texture = true }, body, css = "") => `<!doctype html><h
   </body></html>`;
 
 const BANNERS = {
+  // 00 GitHub: for ThemeForest buyers, at the top of the item's description, linked to the
+  // claim page. The item's private repository (its files as publish-repo.sh fills it) and the
+  // invitation GitHub sends, with the three steps under them.
+  repo(t) {
+    const files = repoFiles(t);
+    const steps = [
+      ["Show your purchase", "Log in with Envato, or enter your purchase code"],
+      ["Connect GitHub", "The account that should get the code"],
+      ["Accept the invitation", "Clone it, and pull each new version"],
+    ];
+    const body = `
+      <div class="copy"><span class="caps">For ThemeForest buyers</span>
+        <h1 class="h">Your purchase.<span>On GitHub too.</span></h1>
+        <p class="lead">Bought ${t.name}? Get its private GitHub repository at no extra cost, with every update the day it ships.</p>
+        <div class="cta"><span class="go">${GITHUB}Access the GitHub repository</span><span class="where">midone-ui.com/templates/claim</span></div>
+      </div>
+      <div class="right"><div class="repo">
+        <div class="rhead"><span class="gh">${GITHUB}</span><span class="path">midone-ui-dev / <b>midone-${t.id}</b></span><span class="private">${icon("lock")}Private</span></div>
+        <div class="commit"><span class="avatar"></span><b>left4code</b> ${t.name} 2.0.0<span class="ago">latest release</span></div>
+        ${files.map((f) => `<div class="row">${icon(f.endsWith("/") ? "folder" : "file")}<span>${f.replace(/\/$/, "")}</span></div>`).join("")}
+      </div>
+      <div class="invite"><span class="mail">${icon("mail")}</span><div><p>You are invited to join <b>midone-ui-dev/midone-${t.id}</b></p><span class="accept">Accept invitation</span></div></div></div>
+      ${steps.map(([title, text], i) => `<div class="card step" style="left:${90 + i * 480}px"><span class="n">${i + 1}</span><b>${title}</b><span class="txt">${text}</span></div>`).join("")}`;
+    return shell(t, { tag: "00 / GitHub" }, body, `
+      .copy { position: absolute; left: 90px; top: 196px; width: 640px; z-index: 4; }
+      .copy .h { margin-top: 20px; font-size: 80px; white-space: nowrap; }
+      .copy .lead { margin-top: 26px; max-width: 580px; text-wrap: pretty; }
+      .cta { margin-top: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+      .go { white-space: nowrap; display: inline-flex; align-items: center; gap: 14px; height: 64px; padding: 0 30px; border-radius: 16px; background: #fff; color: #1e3a8a; font-size: 22px; font-weight: 650; box-shadow: 0 20px 40px -20px rgb(6 12 40 / .8); }
+      .go svg { width: 24px; height: 24px; }
+      .where { padding-left: 4px; font: 500 18px ui-monospace, "SF Mono", Menlo, monospace; color: var(--soft); white-space: nowrap; }
+      .right { position: absolute; left: 820px; top: 170px; width: 690px; z-index: 4; }
+      .repo { position: relative; width: 690px; border: 2px solid var(--line); border-radius: 20px; background: rgb(255 255 255 / .06); padding: 0 0 52px; z-index: 4; box-shadow: 0 40px 80px -30px rgb(6 12 40 / .7); overflow: hidden; }
+      .rhead { height: 72px; display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 1.5px solid var(--card-line); }
+      .gh svg { width: 28px; height: 28px; display: block; }
+      .path { font-size: 22px; color: var(--soft); } .path b { color: #fff; font-weight: 600; }
+      .private { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; border: 1.5px solid rgb(255 255 255 / .3); font-size: 15px; color: var(--soft); }
+      .private svg { width: 14px; height: 14px; }
+      .commit { display: flex; align-items: center; gap: 12px; padding: 16px 26px; font-size: 18px; color: var(--soft); background: rgb(255 255 255 / .04); border-bottom: 1.5px solid var(--card-line); }
+      .commit b { color: #fff; font-weight: 600; }
+      .avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(140deg, #e9efff, #a9c1ff); }
+      .ago { margin-left: auto; font-size: 16px; }
+      .row { display: flex; align-items: center; gap: 14px; padding: 13px 26px; font-size: 20px; border-bottom: 1px solid rgb(255 255 255 / .08); }
+      .row:last-of-type { border-bottom: 0; }
+      .row svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+      .invite { position: relative; margin: -34px 0 0 -70px; width: max-content; display: flex; gap: 18px; padding: 22px 26px; border: 2px solid var(--line); border-radius: 20px; background: #1d3a8f; z-index: 5; box-shadow: 0 30px 60px -25px rgb(6 12 40 / .8); }
+      .mail { flex: none; width: 48px; height: 48px; border-radius: 14px; border: 1.5px solid var(--card-line); display: flex; align-items: center; justify-content: center; background: rgb(255 255 255 / .06); }
+      .mail svg { width: 24px; height: 24px; }
+      .invite p { font-size: 19px; line-height: 1.4; color: var(--soft); white-space: nowrap; } .invite p b { color: #fff; font-weight: 600; }
+      .accept { margin-top: 14px; display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 10px; background: #fff; color: #1e3a8a; font-size: 16px; font-weight: 650; }
+      .step { top: 776px; width: 460px; height: 170px; padding: 40px 32px 28px; display: flex; flex-direction: column; z-index: 4; }
+      .step .n { position: absolute; right: 30px; top: 30px; font-size: 86px; font-weight: 650; letter-spacing: -0.05em; color: rgb(255 255 255 / .08); line-height: 1; }
+      .step b { margin-top: auto; font-size: 27px; font-weight: 600; letter-spacing: -0.02em; }
+      .step .txt { margin-top: 6px; font-size: 18px; color: var(--soft); }`);
+  },
+
   // 01 Highlights: the six things to know, as outline cards under the texture.
   highlights(t) {
     const cells = [
@@ -348,7 +412,14 @@ for (const t of TEMPLATES.filter((x) => !only || x.id === only)) {
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
     const png = await page.screenshot();
     writeFileSync(join(OUT, `${t.id}-${name}.png`), png);
-    await sharp(png).resize(2400, 1500).webp({ quality: 90 }).toFile(join(SITE, `${t.id}-${name}.webp`));
+    if (name === "repo") {
+      // ThemeForest only (the description links it to the claim page): served from the site
+      // with the description's other banners, not shown on the store page.
+      mkdirSync(join(ROOT, `site/public/marketing/${t.id}`), { recursive: true });
+      await sharp(png).resize(1600, 1000).webp({ quality: 90 }).toFile(join(ROOT, `site/public/marketing/${t.id}/00-repo.webp`));
+    } else {
+      await sharp(png).resize(2400, 1500).webp({ quality: 90 }).toFile(join(SITE, `${t.id}-${name}.webp`));
+    }
     console.log(t.id, name);
     await page.close();
   }
