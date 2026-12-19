@@ -7,6 +7,9 @@
  * the demos' own code (and what buyers download) never carries it. Change it here, deploy the
  * site, and every demo has the new version.
  *
+ * It shows on the demo itself and inside ThemeForest's live preview frame (opening the claim
+ * page in a new tab there), never inside midone-ui.com's own previews.
+ *
  * Drawn in a shadow root so the demo's styles and the card's never touch. Closed once, it
  * stays closed for 30 days on every demo (they share one origin, so one localStorage).
  */
@@ -15,8 +18,14 @@
   const DAYS = 30;
   const CLAIM_URL = "https://midone-ui.com/templates/claim/";
 
-  // Inside an iframe (a preview on midone-ui.com) the card would cover someone else's page.
-  if (window.top !== window.self) return;
+  // In a frame: show it on ThemeForest's live preview (where most visitors see the demo), but
+  // not in midone-ui.com's own previews of a demo page. ancestorOrigins is Chromium and
+  // Safari; Firefox falls back to the referrer.
+  if (window.top !== window.self) {
+    const ancestors = location.ancestorOrigins ? Array.from(location.ancestorOrigins) : [document.referrer];
+    if (ancestors.some((origin) => /^https?:\/\/(www\.)?midone-ui\.com/.test(origin))) return;
+  }
+  const framed = window.top !== window.self;
   if (document.querySelector("midone-claim")) return;
   try {
     const closed = Number(localStorage.getItem(KEY));
@@ -80,7 +89,7 @@
       <p class="title">Bought Midone on ThemeForest?</p>
       <p class="text">Get your template's private GitHub repository too, with each update the day it ships.</p>
       <div class="actions">
-        <a class="get" href="${link.href}">Get the repository</a>
+        <a class="get" href="${link.href}" ${framed ? 'target="_blank" rel="noopener"' : ""}>Get the repository</a>
         <button class="later" type="button">Not now</button>
       </div>
     </aside>`;
