@@ -65,7 +65,7 @@ const message = computed(() =>
         </button>
       </div>
     </div>
-    <div v-if="open" class="mx-3 flex items-center gap-3 rounded-b-box border border-t-0 border-border bg-muted/40 py-2 ps-3 pe-2 text-xs">
+    <div v-if="open" class="mx-3 flex items-center gap-3 rounded-b-box border border-t-0 border-border bg-[color-mix(in_oklab,var(--color-card)_96%,var(--color-foreground))] py-2 ps-3 pe-2 text-xs">
       <span class="flex shrink-0">
         <span v-for="(app, i) in APPS" :key="app.name" :title="app.name" :class="['relative -ms-1 flex size-5 items-center justify-center rounded-full text-[0.625rem] font-semibold ring-2 ring-card first:ms-0', app.tone]">{{ app.letter }}<span v-if="linked !== null && i < linked" class="absolute -end-1 -bottom-1 flex size-3 items-center justify-center rounded-full bg-success text-success-foreground ring-2 ring-card"><svg v-bind="SVG" class="size-2"><path v-for="d in ICONS.check" :key="d" :d="d" /></svg></span></span>
       </span>

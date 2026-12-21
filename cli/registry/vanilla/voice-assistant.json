@@ -13,7 +13,7 @@
     },
     {
       "path": "blocks/voice-assistant.html",
-      "content": "<!-- voice-assistant: a block. Copy it into a page, then start it once:\n       import { initVoiceAssistant } from \"./blocks/voice-assistant.js\";\n       document.querySelectorAll('[data-midone=\"voice-assistant\"]').forEach((el) => initVoiceAssistant(el)); -->\n<div data-midone=\"voice-assistant\" class=\"relative rounded-box border border-border bg-linear-to-b shadow-box outline-none flex w-full min-w-0 max-w-xs flex-col items-center gap-2 bg-muted/12 from-transparent to-transparent p-4\"></div>\n"
+      "content": "<!-- voice-assistant: a block. Copy it into a page, then start it once:\n       import { initVoiceAssistant } from \"./blocks/voice-assistant.js\";\n       document.querySelectorAll('[data-midone=\"voice-assistant\"]').forEach((el) => initVoiceAssistant(el)); -->\n<div data-midone=\"voice-assistant\" class=\"relative rounded-box border border-border bg-linear-to-b shadow-box outline-none flex w-full min-w-0 max-w-xs flex-col items-center gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-4\"></div>\n"
     }
   ],
   "dependencies": {}

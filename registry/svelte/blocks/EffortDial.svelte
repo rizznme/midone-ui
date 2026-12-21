@@ -10,7 +10,7 @@
   // Lucide icons (ISC), as their path data, so the block needs no icon package.
   const INFO = ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "M12 16v-4", "M12 8h.01"];
 
-  const CARD = "flex w-full min-w-0 max-w-sm flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2";
+  const CARD = "flex w-full min-w-0 max-w-sm flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2";
   const PANEL = "rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card";
   const LEVELS = [
     { name: "Quick", text: "Answers right away", time: "~3 s", cost: "1×" },

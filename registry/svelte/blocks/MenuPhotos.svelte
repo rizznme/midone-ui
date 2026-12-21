@@ -14,7 +14,7 @@
     check: ["M20 6 9 17l-5-5"],
   };
 
-  const CARD = "flex w-full min-w-0 max-w-lg flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2";
+  const CARD = "flex w-full min-w-0 max-w-lg flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2";
   const PANEL = "rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card";
   const PROMPT = "Four winter drinks for the Braga menu: flat, bright, on a warm table.";
   // Each picture, and how many percent it gains in a tenth of a second.

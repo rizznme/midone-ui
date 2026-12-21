@@ -19,7 +19,7 @@ const ICONS = {
 };
 const SVG = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" } as const;
 
-const CARD = "flex w-full min-w-0 max-w-xs flex-col items-center gap-2 bg-muted/12 from-transparent to-transparent p-4";
+const CARD = "flex w-full min-w-0 max-w-xs flex-col items-center gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-4";
 // The orb: the primary colour, lit from the top left, glowing into the card.
 const ORB = {
   background: "radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--color-primary) 35%, var(--color-card)), var(--color-primary) 55%, color-mix(in oklab, var(--color-primary) 65%, var(--color-foreground)))",

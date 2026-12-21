@@ -15,7 +15,7 @@
     sparkles: ["M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"],
   };
 
-  const CARD = "flex w-full min-w-0 max-w-md flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2";
+  const CARD = "flex w-full min-w-0 max-w-md flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2";
   const PANEL = "rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card";
   const SUMMARY = "Kopi Pagi will raise the price of house beans by 6% from January. They offered to hold this month's price if we order 40 kg before Friday.";
   const DECISIONS = ["Order 40 kg of house beans this week, at today's price", "Try their new Flores single origin at the Braga counter"];

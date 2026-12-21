@@ -23,7 +23,7 @@ const Icon = ({ name, className }: { name: keyof typeof ICONS; className?: strin
   </svg>
 );
 
-const CARD = "flex w-full min-w-0 max-w-xs flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2";
+const CARD = "flex w-full min-w-0 max-w-xs flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2";
 const PANEL = "rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card";
 const MODELS = [
   { id: "deep", name: "Deep", text: "Long, careful answers", left: 12, of: 45 },

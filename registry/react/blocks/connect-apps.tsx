@@ -68,7 +68,7 @@ export function ConnectApps({ className }: { className?: string }) {
         </div>
       </div>
       {open && (
-        <div className="mx-3 flex items-center gap-3 rounded-b-box border border-t-0 border-border bg-muted/40 py-2 ps-3 pe-2 text-xs">
+        <div className="mx-3 flex items-center gap-3 rounded-b-box border border-t-0 border-border bg-[color-mix(in_oklab,var(--color-card)_96%,var(--color-foreground))] py-2 ps-3 pe-2 text-xs">
           <span className="flex shrink-0">
             {APPS.map((app, i) => (
               <span key={app.name} title={app.name} className={cn("relative -ms-1 flex size-5 items-center justify-center rounded-full text-[0.625rem] font-semibold ring-2 ring-card first:ms-0", app.tone)}>

@@ -21,7 +21,7 @@ const Icon = ({ name, className }: { name: keyof typeof ICONS; className?: strin
   </svg>
 );
 
-const CARD = "flex w-full min-w-0 max-w-md flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2";
+const CARD = "flex w-full min-w-0 max-w-md flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2";
 const PANEL = "rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card";
 const SUMMARY = "Kopi Pagi will raise the price of house beans by 6% from January. They offered to hold this month's price if we order 40 kg before Friday.";
 const DECISIONS = ["Order 40 kg of house beans this week, at today's price", "Try their new Flores single origin at the Braga counter"];

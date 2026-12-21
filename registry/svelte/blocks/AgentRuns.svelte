@@ -26,7 +26,7 @@
 
   // The card look of the Midone templates: a tinted card, a white panel inside, and the small
   // segmented switch of a card's header.
-  const CARD = "flex w-full min-w-0 max-w-md flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2";
+  const CARD = "flex w-full min-w-0 max-w-md flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2";
   const PANEL = "rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card";
   const SEGMENTS = "flex rounded-control border border-border p-[3px]";
   const SEGMENT =

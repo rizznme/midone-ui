@@ -14,7 +14,7 @@
     },
     {
       "path": "blocks/compare-answers.html",
-      "content": "<!-- compare-answers: a block. Copy it into a page, then start it once:\n       import { initCompareAnswers } from \"./blocks/compare-answers.js\";\n       document.querySelectorAll('[data-midone=\"compare-answers\"]').forEach((el) => initCompareAnswers(el)); -->\n<div data-midone=\"compare-answers\" class=\"relative rounded-box border border-border bg-linear-to-b shadow-box outline-none flex w-full min-w-0 max-w-2xl flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2\"></div>\n"
+      "content": "<!-- compare-answers: a block. Copy it into a page, then start it once:\n       import { initCompareAnswers } from \"./blocks/compare-answers.js\";\n       document.querySelectorAll('[data-midone=\"compare-answers\"]').forEach((el) => initCompareAnswers(el)); -->\n<div data-midone=\"compare-answers\" class=\"relative rounded-box border border-border bg-linear-to-b shadow-box outline-none flex w-full min-w-0 max-w-2xl flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2\"></div>\n"
     }
   ],
   "dependencies": {}

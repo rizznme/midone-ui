@@ -64,7 +64,7 @@
     </div>
   </div>
   {#if open}
-    <div class="mx-3 flex items-center gap-3 rounded-b-box border border-t-0 border-border bg-muted/40 py-2 ps-3 pe-2 text-xs">
+    <div class="mx-3 flex items-center gap-3 rounded-b-box border border-t-0 border-border bg-[color-mix(in_oklab,var(--color-card)_96%,var(--color-foreground))] py-2 ps-3 pe-2 text-xs">
       <span class="flex shrink-0">
         {#each APPS as app, i (app.name)}
           <span title={app.name} class={["relative -ms-1 flex size-5 items-center justify-center rounded-full text-[0.625rem] font-semibold ring-2 ring-card first:ms-0", app.tone]}>{app.letter}{#if linked !== null && i < linked}<span class="absolute -end-1 -bottom-1 flex size-3 items-center justify-center rounded-full bg-success text-success-foreground ring-2 ring-card">{@render icon("check", "size-2")}</span>{/if}</span>

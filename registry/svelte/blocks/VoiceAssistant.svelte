@@ -17,7 +17,7 @@
     phoneOff: ["M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2C10.611 22 2 13.389 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473", "M22 2 2 22"],
   };
 
-  const CARD = "flex w-full min-w-0 max-w-xs flex-col items-center gap-2 bg-muted/12 from-transparent to-transparent p-4";
+  const CARD = "flex w-full min-w-0 max-w-xs flex-col items-center gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-4";
   // The orb: the primary colour, lit from the top left, glowing into the card.
   const ORB = "background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--color-primary) 35%, var(--color-card)), var(--color-primary) 55%, color-mix(in oklab, var(--color-primary) 65%, var(--color-foreground))); box-shadow: 0 0 48px color-mix(in oklab, var(--color-primary) 40%, transparent);";
   // What the assistant is doing, in turn, and what the captions say meanwhile.

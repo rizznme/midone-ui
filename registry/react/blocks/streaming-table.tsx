@@ -9,7 +9,7 @@ import { Box } from "../box";
 import { Button } from "../button";
 import { cn } from "../cn";
 
-const CARD = "flex w-full min-w-0 max-w-lg flex-col gap-2 bg-muted/12 from-transparent to-transparent p-2";
+const CARD = "flex w-full min-w-0 max-w-lg flex-col gap-2 bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))] from-transparent to-transparent p-2";
 const PANEL = "rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card";
 const ROWS = [
   { order: "#2087", customer: "Mei Lin", courier: "GoFood", total: "$24.50" },

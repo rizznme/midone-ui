@@ -68,7 +68,7 @@ export function ReviewQueue({ className }: { className?: string }) {
         </ul>
       ) : b ? (
         <div className="relative pb-3">
-          <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-6 rounded-b-box border border-t-0 border-border bg-card/60" />
+          <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-6 rounded-b-box border border-t-0 border-border bg-[color-mix(in_oklab,var(--color-card)_55%,var(--color-background))]" />
           <span aria-hidden="true" className="absolute inset-x-2.5 bottom-1.5 h-6 rounded-b-box border border-t-0 border-border bg-card" />
           <div className="relative flex flex-col gap-3 rounded-box border border-border bg-card p-3.5 shadow-box">
             <div className="flex items-center gap-3">
