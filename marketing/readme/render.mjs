@@ -175,7 +175,10 @@ const IMAGES = {
 
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
-for (const [name, make] of Object.entries(IMAGES).filter(([n]) => !process.argv[2] || n === process.argv[2])) {
+// The README shows the site itself now (marketing/readme/shots.mjs); of these only the CLI
+// and the four stacks are still used. Name another to make it anyway.
+const USED = ["cli", "stacks"];
+for (const [name, make] of Object.entries(IMAGES).filter(([n]) => (process.argv[2] ? n === process.argv[2] : USED.includes(n)))) {
   const page = await browser.newPage({ viewport: { width: 1600, height: 800 }, deviceScaleFactor: 2 });
   const file = join(HERE, `.${name}.html`);
   writeFileSync(file, make());
