@@ -1,0 +1,77 @@
+---
+// The rail on the left of every page, on the frame, as in Kez and the Midone template: the name,
+// then where to go, scrolling on its own in Midone's Scroll Area. Components, Blocks, Mockups
+// and Templates unfold into their pages (NavParent), all unfolded at first; the same list is the
+// phone's drawer (Header).
+// current: the page's section. The open sub-page is found from the address.
+import Logo from "./Logo.astro";
+import NavParent from "./NavParent.astro";
+import { GROUPS, blockEntries, entries, label } from "../lib/catalog";
+import { TEMPLATES } from "../lib/store";
+import { MOCKUPS } from "../lib/mockups";
+
+const { current = "", place = "rail" } = Astro.props as { current?: string; place?: string };
+const path = Astro.url.pathname;
+const ICONS = {
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  blocks: '<rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/>',
+  template: '<rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/>',
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  terminal: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
+};
+
+const componentGroups = GROUPS.map((g) => ({ title: g.title, items: g.names.map((n) => ({ href: `/docs/${n}/`, label: label(n), key: n })) }));
+const blocks = blockEntries();
+const blockGroups = [...new Set(blocks.map((b) => b.group))].map((group) => ({ title: group, items: blocks.filter((b) => b.group === group).map((b) => ({ href: `/blocks/${b.name}/`, label: b.title })) }));
+const mockupGroups = [{ items: MOCKUPS.map((m) => ({ href: `/mockups/${m.name}/`, label: m.title })) }];
+const templateGroups = [{ items: [...TEMPLATES.map((t) => ({ href: `/templates/${t.id}/`, label: t.name })), { href: "/templates/license/", label: "License" }] }];
+/** The sub-page open now: the item whose address this page's starts with. */
+const openIn = (groups: { items: { href: string }[] }[]) => groups.flatMap((g) => g.items).find((i) => path.startsWith(i.href))?.href;
+
+// The few each long list shows before "Show all".
+const POPULAR = ["button", "input", "select", "dialog", "tabs", "table", "date-picker", "chart"].map((n) => `/docs/${n}/`);
+const FIRST_BLOCKS = blocks.slice(0, 5).map((b) => `/blocks/${b.name}/`);
+const row = "flex items-center gap-3 rounded-control px-3.5 py-2.5 transition-[background,color] duration-150";
+const on = "bg-frame-foreground/15 font-medium text-frame-foreground";
+const off = "text-frame-foreground/80 hover:bg-frame-foreground/5 hover:text-frame-foreground";
+---
+<div data-place={place} class="flex h-full flex-col text-sm text-frame-foreground">
+  <div class="my-5 flex shrink-0 items-center ps-3.5 rail-collapsed:flex-col rail-collapsed:gap-3 rail-collapsed:ps-0">
+    <a href="/" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight [&_svg]:text-frame-foreground"><Logo /><span class="rail-collapsed:sr-only">Midone UI</span></a>
+    <!-- Fold the rail to its icons, or open it again; desktop only (the drawer has no use for it). -->
+    {place === "rail" && (
+      <button type="button" data-rail-toggle aria-label="Fold or open the menu" title="Fold or open the menu" class="ms-auto flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-frame-foreground/70 transition-colors hover:bg-frame-foreground/10 hover:text-frame-foreground rail-collapsed:ms-0">
+        <svg viewBox="0 0 24 24" class="size-[18px] rail-collapsed:hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+        <svg viewBox="0 0 24 24" class="hidden size-[18px] rail-collapsed:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
+      </button>
+    )}
+  </div>
+
+  <!-- The list fades at its foot, and at its top once scrolled (data-scrolled, lib/client.ts),
+       so the first item never sits in the fade; it scrolls in a Scroll Area (a thin bar that shows while
+       scrolling), opened at the page you are on (lib/client.ts). -->
+  <div data-midone="scroll-area" data-side-menu class="relative -mx-1 min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-1.25rem),transparent)] data-scrolled:[mask-image:linear-gradient(to_bottom,transparent,#000_0.75rem,#000_calc(100%-1.25rem),transparent)]">
+    <div data-midone-part="viewport" class="size-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div data-midone-part="content">
+        <nav aria-label="Main" class="flex flex-col gap-0.5 px-1 py-2">
+          <a href="/" title="Home" aria-current={current === "home" ? "page" : undefined} class:list={[row, "rail-collapsed:justify-center rail-collapsed:px-0", current === "home" ? on : off]}>
+            <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.home} />
+            <span class="min-w-0 flex-1 truncate rail-collapsed:sr-only">Home</span>
+          </a>
+          <NavParent place={place} href="/components/" label="Components" icon={ICONS.grid} count={entries().length} components active={path === "/components/"} open groups={componentGroups} short={POPULAR} current={openIn(componentGroups)} />
+          <NavParent place={place} href="/blocks/" label="Blocks" icon={ICONS.blocks} badge="New" active={path === "/blocks/"} open groups={blockGroups} short={FIRST_BLOCKS} current={openIn(blockGroups)} />
+          <NavParent place={place} href="/mockups/" label="Mockups" icon={ICONS.phone} badge="New" active={path === "/mockups/"} open groups={mockupGroups} current={openIn(mockupGroups)} />
+          <NavParent place={place} href="/templates/" label="Templates" icon={ICONS.template} active={path === "/templates/"} open groups={templateGroups} current={openIn(templateGroups)} />
+          <a href="/docs/start/" title="Installation" aria-current={current === "docs" ? "page" : undefined} class:list={[row, "rail-collapsed:justify-center rail-collapsed:px-0", current === "docs" ? on : off]}>
+            <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.terminal} />
+            <span class="min-w-0 flex-1 truncate rail-collapsed:sr-only">Installation</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <div data-midone-part="scrollbar" data-orientation="vertical" class="pointer-events-none relative m-1 flex rounded-full opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=vertical]:w-1.5 data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden"><div data-midone-part="thumb" class="rounded-[inherit] bg-frame-foreground/30 data-[orientation=vertical]:w-full"></div></div>
+    <div data-midone-part="corner" class="bg-transparent"></div>
+  </div>
+
+</div>

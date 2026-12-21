@@ -5,14 +5,18 @@ import type { APIRoute } from "astro";
 import { blockEntries, entries } from "../lib/catalog";
 import { SITE } from "../lib/seo";
 import { TEMPLATES } from "../lib/store";
+import { MOCKUPS } from "../lib/mockups";
 
 export const GET: APIRoute = () => {
   const paths = [
     "/",
-    "/docs/",
+    "/components/",
+    "/docs/start/",
     ...entries().map((e) => `/docs/${e.name}/`),
     "/blocks/",
     ...blockEntries().map((b) => `/blocks/${b.name}/`),
+    "/mockups/",
+    ...MOCKUPS.map((m) => `/mockups/${m.name}/`),
     "/templates/",
     ...TEMPLATES.flatMap((t) => [`/templates/${t.id}/`, `/templates/${t.id}/docs/`]),
     "/templates/license/",

@@ -1,16 +1,19 @@
 ---
 import "../styles/site.css";
 import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import Sidebar from "../components/Sidebar.astro";
 import FrameBackground from "../components/FrameBackground.astro";
-// Every page sits on Midone's frame, as a sheet under a top bar drawn on it, as in the template.
+// Every page is laid out like an admin template (Kez, Midone): the rail on the frame at the left,
+// and the page a sheet beside it, its top bar sticking while it scrolls. The window does the
+// scrolling, so anchors, the keyboard and the scrollbar behave as usual.
 // image: the picture a link to the page shows when shared (an absolute URL); without one, the
 // site's own card (public/og/). noindex: kept out of search, its links still followed. Anything
-// a page adds to <head> (structured data) goes in its slot "head".
+// a page adds to <head> (structured data) goes in its slot "head". current: the page's section
+// in the rail. A page's "hero" slot opens the sheet
+// on a band of the frame (the store's pages).
 const { title, description, current, image, noindex = false } = Astro.props as { title: string; description: string; current?: string; image?: string; noindex?: boolean };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
-import { RAIL } from "../lib/rail";
 ---
 <!doctype html>
 <html lang="en">
@@ -37,8 +40,9 @@ import { RAIL } from "../lib/rail";
       // Before the page paints, so it never flashes the other theme or stack.
       (() => {
         const html = document.documentElement;
-        let theme = null, stack = null;
-        try { theme = localStorage.getItem("midone-theme"); stack = localStorage.getItem("midone-stack"); } catch {}
+        let theme = null, stack = null, rail = null;
+        try { theme = localStorage.getItem("midone-theme"); stack = localStorage.getItem("midone-stack"); rail = localStorage.getItem("midone-rail"); } catch {}
+        if (rail === "collapsed") html.dataset.rail = "collapsed";
         if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) html.classList.add("dark");
         html.dataset.stack = ["react", "vue", "svelte", "vanilla"].includes(stack) ? stack : "react";
       })();
@@ -47,20 +51,21 @@ import { RAIL } from "../lib/rail";
   </head>
   <body class="min-h-screen">
     <FrameBackground />
-    <Header current={current} />
-    <!-- A page's opening can stand on the frame itself, above the sheet. -->
-    <slot name="hero" />
-    <!-- The sheet: a box in the middle of the frame, on the rail and a little inside its side
-         lines, so they still show beside it. -->
-    <div class={RAIL}>
-      <!-- The rail's side lines, down the whole sheet, so they never break. -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 start-0 border-s border-dashed border-frame-foreground/22"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 end-0 border-e border-dashed border-frame-foreground/22"></div>
-      <div data-sheet class="mx-2 min-h-[calc(100vh-4rem)] overflow-clip rounded-[1.75rem] bg-background sm:mx-3">
+    <aside class="fixed inset-y-0 start-0 z-30 hidden w-64 px-3 transition-[width] duration-200 ease-out collapsed:w-20 lg:block">
+      <Sidebar current={current} />
+    </aside>
+    <div class="mx-2 transition-[margin] duration-200 ease-out lg:ms-64 lg:collapsed:ms-20">
+      <Header current={current} />
+      <main data-sheet class="mb-2 min-h-[calc(100vh-4.5rem)] overflow-clip rounded-b-[1.75rem] bg-background">
+        {Astro.slots.has("hero") && (
+          <div class="relative isolate m-2 overflow-hidden rounded-[1.25rem] [clip-path:inset(0_round_1.25rem)]">
+            <FrameBackground />
+            <slot name="hero" />
+          </div>
+        )}
         <slot />
-      </div>
+      </main>
     </div>
-    <Footer />
     <script>
       import "../lib/client";
     </script>

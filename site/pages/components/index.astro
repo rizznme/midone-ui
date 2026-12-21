@@ -1,0 +1,30 @@
+---
+// Every component (ComponentsView); a component's page opens over it in a slide-over
+// (ComponentSheet), here closed until a card or the rail's list opens one.
+import Base from "../../layouts/Base.astro";
+import ComponentsView from "../../components/ComponentsView.astro";
+import ComponentSheet from "../../components/ComponentSheet.astro";
+import { entries } from "../../lib/catalog";
+import { COMPONENTS_DESCRIPTION, COMPONENTS_TITLE, ORGANIZATION, REPO, breadcrumbs } from "../../lib/seo";
+
+const all = entries();
+// For search: the library itself, and where this page sits.
+const ld = [
+  breadcrumbs([["Components", "/components/"]]),
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "Midone UI",
+    description: `${all.length} free Tailwind CSS components for React, Vue, Svelte and plain HTML.`,
+    codeRepository: REPO,
+    programmingLanguage: ["TypeScript", "JavaScript", "React", "Vue", "Svelte", "HTML"],
+    license: "https://opensource.org/licenses/MIT",
+    author: { "@id": ORGANIZATION["@id"] },
+  },
+];
+---
+<Base current="components" title={COMPONENTS_TITLE} description={COMPONENTS_DESCRIPTION}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <ComponentsView />
+  <ComponentSheet />
+</Base>

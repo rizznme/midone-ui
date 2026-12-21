@@ -1,8 +1,9 @@
 ---
-// The search in the top bar (⌘K), on the frame: every component's page, the templates (the store, each
+// The search in the top bar (⌘K): every component's page, the templates (the store, each
 // live demo and guide) and the docs. Midone UI's own Command, started in lib/client.ts.
 import { classes as c } from "../../registry/vanilla/command.js";
 import { entries } from "../lib/catalog";
+import { MOCKUPS } from "../lib/mockups";
 
 const TEMPLATE_STACKS = [
   ["vue", "Vue"],
@@ -24,16 +25,24 @@ const groups = [
     items: entries().map((e) => ({ value: `/docs/${e.name}/`, label: e.label, description: e.description, keywords: e.name })),
   },
   {
+    label: "Mockups",
+    items: MOCKUPS.map((m) => ({ value: `/mockups/${m.name}/`, label: m.title, description: "A React mockup", keywords: "mockup device phone frame cover" })),
+  },
+  {
     label: "Docs",
-    items: [{ value: "/docs/", label: "Start here", description: "Add Midone UI to a project, with your AI", keywords: "install cli setup getting started" }],
+    items: [
+      { value: "/", label: "Home", description: "Midone UI", keywords: "home start" },
+      { value: "/components/", label: "All components", description: "Every component, live", keywords: "gallery list browse" },
+      { value: "/docs/start/", label: "Installation", description: "Add Midone UI to a project, with your AI", keywords: "install cli setup getting started start here" },
+    ],
   },
 ];
 ---
 <div data-midone="command" data-site-search>
-  <button data-midone-part="trigger" type="button" aria-label="Search" class="flex h-9 cursor-pointer items-center gap-2 rounded-control border border-frame-foreground/20 bg-frame-foreground/10 px-2.5 text-sm text-frame-foreground/75 transition-colors outline-none hover:bg-frame-foreground/15 hover:text-frame-foreground focus-visible:ring-3 focus-visible:ring-frame-foreground/30 max-md:w-9 max-md:justify-center md:w-56 md:ps-3">
+  <button data-midone-part="trigger" type="button" aria-label="Search" class="flex h-9 cursor-pointer items-center gap-2 rounded-control border border-input bg-card px-2.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30 max-md:w-9 max-md:justify-center md:w-56 md:ps-3">
     <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
     <span class="max-md:hidden">Search</span>
-    <kbd class="ms-auto rounded-md border border-frame-foreground/20 bg-frame-foreground/10 px-1.5 py-0.5 font-sans text-[11px] leading-none max-md:hidden">⌘K</kbd>
+    <kbd class="ms-auto rounded-md border border-border bg-muted px-1.5 py-0.5 font-sans text-[11px] leading-none max-md:hidden">⌘K</kbd>
   </button>
   <!-- Closed until the script opens it: without hidden, the palette shows for a moment while
        the page loads, before initCommand starts and closes it. -->

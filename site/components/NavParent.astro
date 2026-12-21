@@ -1,0 +1,78 @@
+---
+// A rail item with sub-items, as Kez's: click the name to open its page, the chevron to fold or
+// unfold without leaving (lib/client.ts). The sub-items hang on a thin line, by group. A long
+// list shows `short` first and the rest behind "Show all"; it opens whole when the page you are
+// on is not in the short list. Sub-items of Components open in the slide-over (`components`).
+export type NavItem = { href: string; label: string; key?: string };
+type Props = {
+  href: string;
+  label: string;
+  icon: string;
+  count?: number;
+  badge?: string;
+  /** This item's own page is open (not one of its sub-items). */
+  active: boolean;
+  /** Unfolded at first. */
+  open: boolean;
+  groups: { title?: string; items: NavItem[] }[];
+  /** The hrefs a long list shows before "Show all". */
+  short?: string[];
+  /** The open page's href, marked in the list. */
+  current?: string;
+  components?: boolean;
+  /** Where this copy of the rail is ("rail" or "drawer"), so the two copies' ids differ. */
+  place?: string;
+};
+const { href, label, icon, count, badge, active, open, groups, short, current = "", components = false, place = "rail" } = Astro.props as Props;
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+const showAll = !short || (!!current && !short.includes(current));
+const id = `${place}-${label.toLowerCase()}`;
+const item = "block truncate rounded-item px-3 py-[7px] text-[13.5px] text-frame-foreground/70 transition-colors hover:bg-frame-foreground/5 hover:text-frame-foreground aria-[current=page]:bg-frame-foreground/15 aria-[current=page]:font-medium aria-[current=page]:text-frame-foreground";
+const link = (i: NavItem) => ({
+  href: i.href,
+  class: item,
+  "aria-current": i.href === current ? "page" : undefined,
+  ...(components ? { "data-component-link": "", "data-nav-component": i.key } : {}),
+});
+const all = groups.flatMap((g) => g.items);
+---
+<div data-nav-parent data-open={open ? "" : undefined} class="group/parent">
+  <div class="flex items-center rounded-control text-frame-foreground/80 transition-colors hover:bg-frame-foreground/5 hover:text-frame-foreground has-[>a[aria-current=page]]:bg-frame-foreground/15 has-[>a[aria-current=page]]:font-medium has-[>a[aria-current=page]]:text-frame-foreground">
+    <a href={href} title={label} aria-current={active ? "page" : undefined} class="flex min-w-0 flex-1 items-center gap-3 py-2.5 ps-3.5 rail-collapsed:justify-center rail-collapsed:ps-0" {...(components ? { "data-sheet-close": "", "data-nav-home": "" } : {})}>
+      <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} />
+      <span class="min-w-0 flex-1 truncate rail-collapsed:sr-only">{label}</span>
+      {count && <span class="text-xs text-frame-foreground/55 tabular-nums rail-collapsed:hidden">{count}</span>}
+      {badge && <span class="rounded-full bg-frame-foreground/15 px-1.5 py-px text-[10px] font-medium tracking-wide rail-collapsed:hidden">{badge}</span>}
+    </a>
+    <button type="button" data-nav-toggle aria-expanded={open ? "true" : "false"} aria-controls={id} aria-label={`Show or hide ${label}`} class="me-1.5 ms-1 flex size-7 shrink-0 cursor-pointer rail-collapsed:hidden items-center justify-center rounded-item text-frame-foreground/70 transition-colors hover:bg-frame-foreground/10 hover:text-frame-foreground">
+      <svg viewBox="0 0 24 24" class="size-4 transition-transform duration-200 group-data-open/parent:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+  <!-- Height animates through grid rows, off for reduced motion; inert while folded. -->
+  <div data-nav-children class="rail-collapsed:hidden grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-open/parent:grid-rows-[1fr] motion-reduce:transition-none" inert={!open}>
+    <div class="min-h-0 overflow-hidden">
+      <div id={id} data-nav-more data-all={showAll ? "" : undefined} class="group/more ms-[25px] mt-1 mb-2 flex flex-col border-s border-frame-foreground/15 py-1 ps-2.5">
+        {short && (
+          <div data-nav-short class="flex flex-col gap-0.5 group-data-all/more:hidden">
+            {all.filter((i) => short.includes(i.href)).map((i) => <a {...link(i)}>{i.label}</a>)}
+          </div>
+        )}
+        <div class:list={["flex-col gap-4", short ? "hidden group-data-all/more:flex" : "flex"]}>
+          {groups.map((g) => (
+            <div class="flex flex-col gap-0.5">
+              {g.title && <p class="mb-1 ps-3 text-[11px] font-medium tracking-wider text-frame-foreground/45 uppercase">{g.title}</p>}
+              {g.items.map((i) => <a {...link(i)}>{i.label}</a>)}
+            </div>
+          ))}
+        </div>
+        {short && (
+          <button type="button" data-nav-more-toggle class="mt-1 flex cursor-pointer items-center gap-1.5 rounded-item px-3 py-[7px] text-start text-[13px] text-frame-foreground/55 transition-colors hover:bg-frame-foreground/5 hover:text-frame-foreground">
+            <span class="group-data-all/more:hidden">Show all {total}</span>
+            <span class="hidden group-data-all/more:inline">Show fewer</span>
+            <svg viewBox="0 0 24 24" class="size-3.5 group-data-all/more:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        )}
+      </div>
+    </div>
+  </div>
+</div>

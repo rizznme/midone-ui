@@ -61,3 +61,28 @@ html {
     transparent 100%
   );
 }
+
+/* The home page's picture drifts up and down a little, as Kez's onboarding pictures do. */
+@keyframes midone-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* The rail folded to its icons (the button by the name, remembered; set on <html> before
+   paint in Base.astro). `collapsed:` is for the layout around the rail; `rail-collapsed:` is
+   for what is in the rail itself, not its copy in the phone's drawer. */
+@custom-variant collapsed (&:where([data-rail="collapsed"] *));
+@custom-variant rail-collapsed (&:where([data-rail="collapsed"] [data-place="rail"] *));
+
+/* The ground a mockup stands on: pale, a little warmth at the top left and violet at the top
+   right, as a product cover's; and a night one for dark screens. Pictures, so the same in the
+   site's light and dark. */
+.mockup-stage {
+  background:
+    radial-gradient(60% 50% at 10% 0%, #f3dfe6 0%, transparent 70%),
+    radial-gradient(50% 45% at 90% 5%, #d9dcff 0%, transparent 70%),
+    linear-gradient(180deg, #f4f5f8, #e6e8ee);
+}
+.mockup-stage-dark {
+  background: linear-gradient(160deg, #1d2333, #0b0e14);
+}

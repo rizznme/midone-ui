@@ -1,126 +1,17 @@
 ---
+// The home page. Empty for now: what it says is still to be written. The components are at
+// /components/.
 import Base from "../layouts/Base.astro";
-import Command from "../components/Command.astro";
-import FrameOutline from "../components/FrameOutline.astro";
 import { RAIL_INSET } from "../lib/rail";
-import LiveDemo from "../components/LiveDemo.astro";
-import HeroArt from "../components/HeroArt.astro";
-import { STACK_LOGOS } from "../lib/stack-logos";
-import CardPreview from "../islands/cards";
-import { GROUPS, STACKS, entries } from "../lib/catalog";
-import { buttonClass } from "../../registry/vanilla/button.js";
-import { ORGANIZATION, REPO, SITE } from "../lib/seo";
-import { classes as box } from "../../registry/vanilla/box.js";
+import { HOME_DESCRIPTION, HOME_TITLE, ORGANIZATION, SITE } from "../lib/seo";
 
-const all = entries();
-// For search: the site, who makes it, and the library itself.
+// For search: the site and who makes it.
 const ld = [
   { "@context": "https://schema.org", "@type": "WebSite", name: "Midone UI", url: `${SITE}/`, publisher: { "@id": ORGANIZATION["@id"] } },
   { "@context": "https://schema.org", ...ORGANIZATION },
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    name: "Midone UI",
-    description: `${all.length} free Tailwind CSS components for React, Vue, Svelte and plain HTML.`,
-    codeRepository: REPO,
-    programmingLanguage: ["TypeScript", "JavaScript", "React", "Vue", "Svelte", "HTML"],
-    license: "https://opensource.org/licenses/MIT",
-    author: { "@id": ORGANIZATION["@id"] },
-  },
-];
-const byName = Object.fromEntries(all.map((e) => [e.name, e]));
-// One component, two cards, when it comes in two shapes that look nothing alike: each gets
-// its own preview and name, and both open the component's page.
-const SPLIT: Record<string, { card: string; label: string; description: string }[]> = {
-  progress: [
-    { card: "progress", label: "Progress", description: "A bar that fills to a value, with a label and the percent." },
-    { card: "progress-circle", label: "Progress circle", description: "A ring that fills to a value, the percent in its middle." },
-  ],
-};
-const cardsOf = (name: string) => (SPLIT[name] ?? [{ card: name, label: byName[name].label, description: byName[name].description }]).map((c) => ({ name, ...c }));
-const STEPS = [
-  { title: "Add them", text: "One command finds your stack, Laravel and Django included, and writes the components into your project.", code: "npx midone-ui add dialog select" },
-  { title: "Your AI reads MIDONE.md", text: "A short guide to the components you added, so new screens are built from them instead of from scratch.", code: "Read MIDONE.md before building any interface." },
-  { title: "Change anything", text: "Every class is written out in the component's file. Change it there, or pass a class where you use it.", code: '<Button className="w-full">Pay now</Button>' },
 ];
 ---
-<Base title="Midone UI: Free Tailwind Components for React, Vue, Svelte, HTML" description={`The Midone look as ${all.length} free, open source Tailwind CSS components for React, Vue, Svelte and plain HTML. Add them with one command; your AI reads how to use them.`}>
+<Base current="home" title={HOME_TITLE} description={HOME_DESCRIPTION}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <FrameOutline slot="hero" reachTop class={`${RAIL_INSET} grid items-center gap-16 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-28`}>
-    <div class="min-w-0">
-      <p class="text-sm font-medium text-frame-foreground/80">Free and open source, MIT</p>
-      <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance text-frame-foreground sm:text-5xl sm:leading-[1.1]">One set of components for React, Vue, Svelte and HTML</h1>
-      <p class="mt-7 max-w-xl text-base leading-relaxed text-frame-foreground/75">
-        The look of the Midone template as {all.length} components in Tailwind CSS. Each one is a file in your project with its classes written out, so you and your AI can read it and change it.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href="#components" class={buttonClass({ size: "lg", variant: "ghost" })}>Browse components</a>
-        <a href="/docs/" class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">Read the docs</a>
-      </div>
-      <div class="mt-10 max-w-md">
-        <Command command="npx midone-ui add --all" onFrame />
-      </div>
-      <p class="mt-8 text-xs text-frame-foreground/65">Works with React, Next.js, Vue, Nuxt, Svelte, SvelteKit, Laravel, Django and plain HTML.</p>
-    </div>
-    <div class="min-w-0"><HeroArt /></div>
-  </FrameOutline>
-
-  <FrameOutline tone="sheet" id="components" class={`${RAIL_INSET} py-14 lg:py-16`}>
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Components <span class="ms-1 text-base font-normal text-muted-foreground">{all.length}</span></h2>
-        <p class="mt-2 text-muted-foreground">Every card is the real component. Open its page to see it in your stack, with the code.</p>
-      </div>
-    </div>
-    {GROUPS.map((g) => (
-      <div class="mt-10">
-        <h3 class="mb-4 text-xs font-medium tracking-wider text-muted-foreground uppercase">{g.title}</h3>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {g.names.flatMap(cardsOf).map(({ name, card, label, description }) => (
-            <div class="group flex flex-col rounded-box border border-border bg-card shadow-box">
-              <!-- The live component, zoomed out a step so the card stays small. -->
-              <div class="flex h-40 items-center justify-center overflow-hidden rounded-t-box bg-muted bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_12%,transparent)_1px,transparent_1px)] bg-size-[14px_14px] p-4">
-                <div class="flex w-full justify-center [zoom:0.8]"><CardPreview client:visible name={card} /></div>
-              </div>
-              <a href={`/docs/${name}/`} class="flex flex-1 flex-col gap-1 rounded-b-box border-t border-border px-3.5 py-3 hover:bg-accent">
-                <span class="text-sm font-medium text-foreground">{label}</span>
-                <span class="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{description}</span>
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
-    ))}
-  </FrameOutline>
-
-  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-14 lg:py-16`}>
-    <h2 class="text-2xl font-semibold tracking-tight text-foreground">Same component, every stack</h2>
-    <p class="mt-2 max-w-2xl text-muted-foreground">Four Date Pickers, each from its own stack's file. They look and behave the same; tests compare all four, element by element, after every click.</p>
-    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-      {STACKS.map((s) => (
-        <div class={`${box.base} flex flex-col gap-4`}>
-          <span class="flex items-center gap-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            <svg viewBox="0 0 24 24" class="size-4.5 shrink-0" fill={STACK_LOGOS[s.id].hex} role="img" aria-label={STACK_LOGOS[s.id].title}><path d={STACK_LOGOS[s.id].path} /></svg>
-            {s.label}
-          </span>
-          <LiveDemo demo="date-picker" stack={s.id} />
-        </div>
-      ))}
-    </div>
-  </FrameOutline>
-
-  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-14 lg:py-16`}>
-    <h2 class="text-2xl font-semibold tracking-tight text-foreground">How it works</h2>
-    <p class="mt-2 text-muted-foreground">Three steps from here to your app.</p>
-    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-      {STEPS.map((step, i) => (
-        <div class={`${box.base} flex min-w-0 flex-col gap-3`}>
-          <span class="text-xs font-medium text-primary">0{i + 1}</span>
-          <p class="text-base font-medium text-foreground">{step.title}</p>
-          <p class="text-muted-foreground leading-relaxed">{step.text}</p>
-          <code class="mt-auto truncate rounded-item border border-border bg-background px-3 py-2 font-mono text-[12px] text-muted-foreground">{step.code}</code>
-        </div>
-      ))}
-    </div>
-  </FrameOutline>
+  <div class={`${RAIL_INSET} py-8 lg:py-10`}></div>
 </Base>

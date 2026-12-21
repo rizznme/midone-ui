@@ -1,40 +1,18 @@
 ---
 import Base from "./Base.astro";
-import FrameOutline from "../components/FrameOutline.astro";
-import { RAIL_INSET } from "../lib/rail";
-import { GROUPS, label } from "../lib/catalog";
 import ReactReady from "../islands/ReactReady";
-const { title, description, current } = Astro.props as { title: string; description: string; current: string };
-// Structured data a docs page adds goes through to <head> (slot "head").
-const link = (active: boolean) => `block rounded-item px-3 py-1.5 transition-colors ${active ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:text-foreground"}`;
+import { RAIL_INSET } from "../lib/rail";
+// A page of writing in the sheet beside the rail: the setup guide. (A component's page is the
+// home page with a slide-over, docs/[name].astro.) Structured data a page adds goes through to
+// <head> (slot "head").
+const { title, description } = Astro.props as { title: string; description: string; current?: string };
 ---
 <Base title={title} description={description} current="docs">
   <slot name="head" slot="head" />
-  <FrameOutline tone="sheet" class={`${RAIL_INSET} grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)]`}>
-    <!-- The menu, ruled off from the page by a hairline, scrolling on its own in Midone's Scroll
-         Area (a thin bar that shows while scrolling), not the browser's. -->
-    <aside class="sticky top-16 hidden h-[calc(100vh-4rem)] self-start border-e border-border lg:block">
-      <div data-midone="scroll-area" data-docs-menu class="relative h-full overflow-hidden">
-        <div data-midone-part="viewport" class="size-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div data-midone-part="content">
-      <nav class="flex flex-col gap-6 py-10 pe-5">
-        <a href="/docs/" class={link(current === "start")}>Start here</a>
-        {GROUPS.map((g) => (
-          <div class="flex flex-col gap-0.5">
-            <p class="mb-1 px-3 text-xs font-medium tracking-wider text-muted-foreground uppercase">{g.title}</p>
-            {g.names.map((n) => <a href={`/docs/${n}/`} class={link(current === n)}>{label(n)}</a>)}
-          </div>
-        ))}
-      </nav>
-          </div>
-        </div>
-        <div data-midone-part="scrollbar" data-orientation="vertical" class="pointer-events-none relative m-1 flex rounded-full bg-accent opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:[&:not([data-overflow-x])]:hidden data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden"><div data-midone-part="thumb" class="rounded-[inherit] bg-muted-foreground/40 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"></div></div>
-        <div data-midone-part="corner" class="bg-transparent"></div>
-      </div>
-    </aside>
-    <main class="min-w-0 py-10">
+  <div class={`${RAIL_INSET} py-10`}>
+    <div class="max-w-5xl">
       <slot />
-      <ReactReady client:load />
-    </main>
-  </FrameOutline>
+    </div>
+    <ReactReady client:load />
+  </div>
 </Base>

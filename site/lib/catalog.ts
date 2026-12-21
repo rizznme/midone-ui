@@ -39,6 +39,9 @@ export type Entry = {
   installs: Record<Stack, string[]>;
 };
 
+/** A group's anchor on the docs' first page: "Layout and data" is #layout-and-data. */
+export const groupId = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");
+
 export const label = (name: string) => name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const sentence = (s: string) => s[0].toUpperCase() + s.slice(1) + ".";
 
