@@ -1,10 +1,9 @@
 ---
 // The store: Midone Templates, the Midone admin template in Vue, React, Svelte, HTML and Laravel for one
-// price. The opening on the frame, then the templates listed as a marketplace lists items, with
+// price. The opening banner, then the templates listed as a marketplace lists items, with
 // a filter by stack. What it says comes from lib/store.ts.
 import Base from "../../layouts/Base.astro";
-import FrameOutline from "../../components/FrameOutline.astro";
-import StoreHero from "../../components/store/StoreHero.astro";
+import StoreJumbotron from "../../components/store/StoreJumbotron.astro";
 import TemplateCard from "../../components/store/TemplateCard.astro";
 import { RAIL_INSET } from "../../lib/rail";
 import { PRICE, TEMPLATES } from "../../lib/store";
@@ -28,9 +27,10 @@ const ld = {
   image={`${SITE}/og/midone-templates.jpg`}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <StoreHero slot="hero" />
+  <div class={`${RAIL_INSET} pt-1 pb-10`}>
+  <StoreJumbotron />
 
-  <FrameOutline tone="sheet" id="templates" class={`${RAIL_INSET} py-14 lg:py-16`}>
+  <section id="templates" class="mt-12 scroll-mt-24">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <h2 class="text-2xl font-semibold tracking-tight text-foreground">Templates <span class="ms-1 text-base font-normal text-muted-foreground">{TEMPLATES.length}</span></h2>
@@ -42,7 +42,7 @@ const ld = {
             type="button"
             data-show={id}
             aria-pressed={i === 0 ? "true" : "false"}
-            class="h-9 cursor-pointer rounded-full border border-border bg-card px-4 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring aria-pressed:border-primary/40 aria-pressed:bg-primary/8 aria-pressed:font-medium aria-pressed:text-primary"
+            class="h-9 cursor-pointer rounded-full border border-glass/[0.16] bg-glass/[0.05] px-4 text-sm text-muted-foreground transition-colors outline-none hover:bg-glass/[0.08] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring aria-pressed:border-glass/20 aria-pressed:bg-glass/[0.12] aria-pressed:font-medium aria-pressed:text-glass"
           >
             {label}
           </button>
@@ -50,10 +50,11 @@ const ld = {
       </div>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {TEMPLATES.map((t) => <TemplateCard template={t} />)}
     </div>
-  </FrameOutline>
+  </section>
+  </div>
 </Base>
 
 <script>

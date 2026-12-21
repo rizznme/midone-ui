@@ -1,6 +1,7 @@
 ---
 import "../styles/site.css";
 import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 import Sidebar from "../components/Sidebar.astro";
 import FrameBackground from "../components/FrameBackground.astro";
 // Every page is laid out like an admin template (Kez, Midone): the rail on the frame at the left,
@@ -16,7 +17,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,15 +36,19 @@ const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#1e3a8a" />
+    <meta name="theme-color" content="#121620" />
     <script is:inline>
-      // Before the page paints, so it never flashes the other theme or stack.
+      // Before the page paints, so it never flashes another theme, another stack or the rail unfolding.
       (() => {
         const html = document.documentElement;
-        let theme = null, stack = null, rail = null;
-        try { theme = localStorage.getItem("midone-theme"); stack = localStorage.getItem("midone-stack"); rail = localStorage.getItem("midone-rail"); } catch {}
+        let stack = null, rail = null, theme = null;
+        try { stack = localStorage.getItem("midone-stack"); rail = localStorage.getItem("midone-rail"); theme = localStorage.getItem("midone-theme"); } catch {}
         if (rail === "collapsed") html.dataset.rail = "collapsed";
-        if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) html.classList.add("dark");
+        // Dark unless light was picked (the top bar's button).
+        if (theme === "light") {
+          html.classList.remove("dark");
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#10205a");
+        }
         html.dataset.stack = ["react", "vue", "svelte", "vanilla"].includes(stack) ? stack : "react";
       })();
     </script>
@@ -51,19 +56,27 @@ const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
   </head>
   <body class="min-h-screen">
     <FrameBackground />
-    <aside class="fixed inset-y-0 start-0 z-30 hidden w-64 px-3 transition-[width] duration-200 ease-out collapsed:w-20 lg:block">
+    <!-- ps-3 pe-8: the rail's rows end 32 px before the hairline, as the content starts 32 px after it. -->
+    <aside class="fixed inset-y-0 start-0 z-30 hidden w-64 ps-3 pe-8 transition-[width] duration-200 ease-out collapsed:w-20 collapsed:pe-3 lg:block">
+      <!-- Where the rail ends and the content begins: a hairline that fades out at both ends. -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-6 end-0 w-px bg-linear-to-b from-transparent via-frame-foreground/14 to-transparent"></div>
       <Sidebar current={current} />
     </aside>
     <div class="mx-2 transition-[margin] duration-200 ease-out lg:ms-64 lg:collapsed:ms-20">
       <Header current={current} />
-      <main data-sheet class="mb-2 min-h-[calc(100vh-4.5rem)] overflow-clip rounded-b-[1.75rem] bg-background">
+      <main data-sheet class="min-h-[calc(100vh-4.5rem)] overflow-clip">
         {Astro.slots.has("hero") && (
           <div class="relative isolate m-2 overflow-hidden rounded-[1.25rem] [clip-path:inset(0_round_1.25rem)]">
             <FrameBackground />
             <slot name="hero" />
           </div>
         )}
-        <slot />
+        <!-- On a very wide screen the page stops growing and sits in the middle (the top bar's
+             row keeps the same width, so their edges line up). -->
+        <div class="mx-auto w-full max-w-[96rem]">
+          <slot />
+          <Footer />
+        </div>
       </main>
     </div>
     <script>

@@ -1,9 +1,10 @@
 // The light on the frame: one wide ribbon sweeping up from the left to the top right, a cool
 // edge (--ribbon-edge) along a warm body (--ribbon-body), with a little film grain, over the
-// frame's night (--color-frame). Drawn once by a GLSL shader (the one Kez and Cosmic UI run
-// live) and handed to CSS as --frame-ribbon, so every copy of the frame (behind the page,
-// under the top bar, in the sheet's corners) shows the same picture, lined up. It is drawn
-// again when the window is resized. Without WebGL there is no ribbon and the night shows.
+// frame's night (--color-frame). A GLSL shader (the one Kez and Cosmic UI run) draws it live,
+// drifting slowly, into one small WebGL canvas; each frame is then copied into every copy of
+// the frame (FrameFill's [data-ribbon] canvases: behind the page, under the top bar, in the
+// phone's drawer), all fixed to the window, so they line up. It stops while the tab is hidden
+// and stands still for reduced motion. Without WebGL there is no ribbon and the night shows.
 
 const VERT = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
 
@@ -67,18 +68,19 @@ function rgb(value: string, fallback: string): [number, number, number] {
   return [r / 255, g / 255, b / 255];
 }
 
-function paint() {
-  // The light is soft: half the window's size is plenty, and CSS stretches it back.
-  const w = Math.max(1, Math.round(innerWidth / 2));
-  const h = Math.max(1, Math.round(innerHeight / 2));
-  const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
-  const gl = canvas.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+// The light is soft: half the window's size is plenty, and CSS stretches it back.
+const SCALE = 0.5;
+// Frames a second: the ribbon moves slowly, so 30 is smooth and halves the work.
+const FPS = 30;
+
+export function initRibbon() {
+  const gl = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
   if (!gl) return;
   const shader = (type: number, src: string) => {
-    const s = gl.createShader(type)!;
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
+    const sh = gl.createShader(type)!;
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return sh;
   };
   const prog = gl.createProgram()!;
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
@@ -91,22 +93,65 @@ function paint() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const css = getComputedStyle(document.documentElement);
-  gl.uniform2f(gl.getUniformLocation(prog, "uRes"), w, h);
-  gl.uniform1f(gl.getUniformLocation(prog, "uTime"), 8);
-  gl.uniform3f(gl.getUniformLocation(prog, "uEdge"), ...rgb(css.getPropertyValue("--ribbon-edge"), "#14a0e6"));
-  gl.uniform3f(gl.getUniformLocation(prog, "uBody"), ...rgb(css.getPropertyValue("--ribbon-body"), "#ca4122"));
-  gl.viewport(0, 0, w, h);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-  document.documentElement.style.setProperty("--frame-ribbon", `url(${canvas.toDataURL("image/png")})`);
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-}
+  // Its two colors come from CSS (--ribbon-edge, --ribbon-body), which differ for light and dark:
+  // read again whenever <html>'s class changes (the theme button).
+  const uEdge = gl.getUniformLocation(prog, "uEdge");
+  const uBody = gl.getUniformLocation(prog, "uBody");
+  const colors = () => {
+    const css = getComputedStyle(document.documentElement);
+    gl.uniform3f(uEdge, ...rgb(css.getPropertyValue("--ribbon-edge"), "#14a0e6"));
+    gl.uniform3f(uBody, ...rgb(css.getPropertyValue("--ribbon-body"), "#ca4122"));
+  };
+  colors();
+  const uRes = gl.getUniformLocation(prog, "uRes");
+  const uTime = gl.getUniformLocation(prog, "uTime");
+  const source = gl.canvas as HTMLCanvasElement;
+  const copies = [...document.querySelectorAll<HTMLCanvasElement>("canvas[data-ribbon]")].map((c) => ({ c, ctx: c.getContext("2d") }));
 
-let timer = 0;
-export function initRibbon() {
-  paint();
+  function size() {
+    const w = Math.max(1, Math.round(innerWidth * SCALE));
+    const h = Math.max(1, Math.round(innerHeight * SCALE));
+    source.width = w;
+    source.height = h;
+    gl!.viewport(0, 0, w, h);
+    gl!.uniform2f(uRes, w, h);
+    for (const { c } of copies) {
+      c.width = w;
+      c.height = h;
+    }
+  }
+
+  // Starts where the still picture used to be, then drifts on at the shader's own pace.
+  const start = performance.now();
+  function draw(now: number) {
+    gl!.uniform1f(uTime, 8 + (now - start) / 1000);
+    gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+    for (const { c, ctx } of copies) {
+      // A copy that is not on screen (the closed drawer) is left alone.
+      if (!ctx || !c.getClientRects().length) continue;
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.drawImage(source, 0, 0);
+    }
+  }
+
+  size();
+  draw(start);
+  let timer = 0;
   addEventListener("resize", () => {
     clearTimeout(timer);
-    timer = window.setTimeout(paint, 200);
+    timer = window.setTimeout(() => (size(), draw(performance.now())), 150);
   });
+  new MutationObserver(() => (colors(), draw(performance.now()))).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  // The drawer's copy shows only when it opens: give it the current frame at once.
+  document.querySelector("[data-site-menu]")?.addEventListener("toggle", () => draw(performance.now()));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let last = 0;
+  const loop = (now: number) => {
+    requestAnimationFrame(loop);
+    if (document.hidden || now - last < 1000 / FPS - 2) return;
+    last = now;
+    draw(now);
+  };
+  requestAnimationFrame(loop);
 }

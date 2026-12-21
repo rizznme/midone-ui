@@ -39,10 +39,10 @@ const groups = [
 ];
 ---
 <div data-midone="command" data-site-search>
-  <button data-midone-part="trigger" type="button" aria-label="Search" class="flex h-9 cursor-pointer items-center gap-2 rounded-control border border-input bg-card px-2.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30 max-md:w-9 max-md:justify-center md:w-56 md:ps-3">
+  <button data-midone-part="trigger" type="button" aria-label="Search" class="flex h-9 cursor-pointer items-center gap-2 rounded-full border border-(--chip-edge) bg-(--chip) px-2.5 text-sm text-frame-foreground/80 transition-colors outline-none hover:bg-(--chip-hover) hover:text-frame-foreground focus-visible:ring-3 focus-visible:ring-frame-foreground/25 max-md:w-9 max-md:justify-center md:w-52 md:ps-3.5 md:pe-1.5">
     <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
     <span class="max-md:hidden">Search</span>
-    <kbd class="ms-auto rounded-md border border-border bg-muted px-1.5 py-0.5 font-sans text-[11px] leading-none max-md:hidden">⌘K</kbd>
+    <kbd class="ms-auto rounded-full bg-frame-foreground/[0.08] px-2 py-1 font-sans text-[11px] leading-none text-frame-foreground/70 max-md:hidden">⌘K</kbd>
   </button>
   <!-- Closed until the script opens it: without hidden, the palette shows for a moment while
        the page loads, before initCommand starts and closes it. -->

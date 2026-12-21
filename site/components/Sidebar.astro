@@ -21,23 +21,26 @@ const ICONS = {
   terminal: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
 };
 
-const componentGroups = GROUPS.map((g) => ({ title: g.title, items: g.names.map((n) => ({ href: `/docs/${n}/`, label: label(n), key: n })) }));
+const componentGroups = GROUPS.map((g) => ({ title: g.title, items: g.names.map((n) => ({ href: `/docs/${n}/`, label: label(n), key: n, gallery: "/components/" })) }));
 const blocks = blockEntries();
-const blockGroups = [...new Set(blocks.map((b) => b.group))].map((group) => ({ title: group, items: blocks.filter((b) => b.group === group).map((b) => ({ href: `/blocks/${b.name}/`, label: b.title })) }));
-const mockupGroups = [{ items: MOCKUPS.map((m) => ({ href: `/mockups/${m.name}/`, label: m.title })) }];
-const templateGroups = [{ items: [...TEMPLATES.map((t) => ({ href: `/templates/${t.id}/`, label: t.name })), { href: "/templates/license/", label: "License" }] }];
+const blockGroups = [...new Set(blocks.map((b) => b.group))].map((group) => ({ title: group, items: blocks.filter((b) => b.group === group).map((b) => ({ href: `/blocks/${b.name}/`, label: b.title, key: b.name, gallery: "/blocks/" })) }));
+const mockupGroups = [{ items: MOCKUPS.map((m) => ({ href: `/mockups/${m.name}/`, label: m.title, key: m.name, gallery: "/mockups/" })) }];
+const templateGroups = [{ items: [...TEMPLATES.map((t) => ({ href: `/templates/${t.id}/`, label: t.name, key: t.id, gallery: "/templates/", badge: "Pro" })), { href: "/templates/license/", label: "License" }] }];
 /** The sub-page open now: the item whose address this page's starts with. */
 const openIn = (groups: { items: { href: string }[] }[]) => groups.flatMap((g) => g.items).find((i) => path.startsWith(i.href))?.href;
 
 // The few each long list shows before "Show all".
 const POPULAR = ["button", "input", "select", "dialog", "tabs", "table", "date-picker", "chart"].map((n) => `/docs/${n}/`);
 const FIRST_BLOCKS = blocks.slice(0, 5).map((b) => `/blocks/${b.name}/`);
+const FIRST_MOCKUPS = MOCKUPS.slice(0, 5).map((m) => `/mockups/${m.name}/`);
 const row = "flex items-center gap-3 rounded-control px-3.5 py-2.5 transition-[background,color] duration-150";
-const on = "bg-frame-foreground/15 font-medium text-frame-foreground";
+const on = "bg-(--rail-on) font-medium text-frame-foreground ring-1 ring-(--chip-edge)";
 const off = "text-frame-foreground/80 hover:bg-frame-foreground/5 hover:text-frame-foreground";
 ---
 <div data-place={place} class="flex h-full flex-col text-sm text-frame-foreground">
-  <div class="my-5 flex shrink-0 items-center ps-3.5 rail-collapsed:flex-col rail-collapsed:gap-3 rail-collapsed:ps-0">
+  <!-- mt-5 centers it on the top bar; mb-7 starts the list (with its 8 px of padding) at 88 px,
+       where the content under the top bar starts, so the two columns begin on one line. -->
+  <div class="mt-5 mb-7 flex shrink-0 items-center ps-3.5 rail-collapsed:flex-col rail-collapsed:gap-3 rail-collapsed:ps-0">
     <a href="/" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight [&_svg]:text-frame-foreground"><Logo /><span class="rail-collapsed:sr-only">Midone UI</span></a>
     <!-- Fold the rail to its icons, or open it again; desktop only (the drawer has no use for it). -->
     {place === "rail" && (
@@ -48,29 +51,31 @@ const off = "text-frame-foreground/80 hover:bg-frame-foreground/5 hover:text-fra
     )}
   </div>
 
-  <!-- The list fades at its foot, and at its top once scrolled (data-scrolled, lib/client.ts),
+  <!-- The list runs on into the rail's gutter (the room before the hairline), so its scrollbar sits
+       in that gutter, clear of the rows, while the rows still end where they did.
+       The list fades at its foot, and at its top once scrolled (data-scrolled, lib/client.ts),
        so the first item never sits in the fade; it scrolls in a Scroll Area (a thin bar that shows while
        scrolling), opened at the page you are on (lib/client.ts). -->
-  <div data-midone="scroll-area" data-side-menu class="relative -mx-1 min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-1.25rem),transparent)] data-scrolled:[mask-image:linear-gradient(to_bottom,transparent,#000_0.75rem,#000_calc(100%-1.25rem),transparent)]">
+  <div data-midone="scroll-area" data-side-menu class:list={["relative -ms-1 min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-1.25rem),transparent)] data-scrolled:[mask-image:linear-gradient(to_bottom,transparent,#000_0.75rem,#000_calc(100%-1.25rem),transparent)]", place === "rail" ? "-me-8 rail-collapsed:-me-3" : "-me-3"]}>
     <div data-midone-part="viewport" class="size-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <div data-midone-part="content">
-        <nav aria-label="Main" class="flex flex-col gap-0.5 px-1 py-2">
+        <nav aria-label="Main" class:list={["flex flex-col gap-0.5 ps-1 py-2", place === "rail" ? "pe-8 rail-collapsed:pe-3" : "pe-3"]}>
           <a href="/" title="Home" aria-current={current === "home" ? "page" : undefined} class:list={[row, "rail-collapsed:justify-center rail-collapsed:px-0", current === "home" ? on : off]}>
             <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.home} />
             <span class="min-w-0 flex-1 truncate rail-collapsed:sr-only">Home</span>
           </a>
-          <NavParent place={place} href="/components/" label="Components" icon={ICONS.grid} count={entries().length} components active={path === "/components/"} open groups={componentGroups} short={POPULAR} current={openIn(componentGroups)} />
-          <NavParent place={place} href="/blocks/" label="Blocks" icon={ICONS.blocks} badge="New" active={path === "/blocks/"} open groups={blockGroups} short={FIRST_BLOCKS} current={openIn(blockGroups)} />
-          <NavParent place={place} href="/mockups/" label="Mockups" icon={ICONS.phone} badge="New" active={path === "/mockups/"} open groups={mockupGroups} current={openIn(mockupGroups)} />
-          <NavParent place={place} href="/templates/" label="Templates" icon={ICONS.template} active={path === "/templates/"} open groups={templateGroups} current={openIn(templateGroups)} />
           <a href="/docs/start/" title="Installation" aria-current={current === "docs" ? "page" : undefined} class:list={[row, "rail-collapsed:justify-center rail-collapsed:px-0", current === "docs" ? on : off]}>
             <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.terminal} />
             <span class="min-w-0 flex-1 truncate rail-collapsed:sr-only">Installation</span>
           </a>
+          <NavParent place={place} href="/templates/" label="Templates" icon={ICONS.template} active={path === "/templates/"} open groups={templateGroups} current={openIn(templateGroups)} />
+          <NavParent place={place} href="/components/" label="Components" icon={ICONS.grid} count={entries().length} active={path === "/components/"} open groups={componentGroups} short={POPULAR} current={openIn(componentGroups)} />
+          <NavParent place={place} href="/blocks/" label="Blocks" icon={ICONS.blocks} badge="New" active={path === "/blocks/"} open groups={blockGroups} short={FIRST_BLOCKS} current={openIn(blockGroups)} />
+          <NavParent place={place} href="/mockups/" label="Mockups" icon={ICONS.phone} badge="New" active={path === "/mockups/"} open groups={mockupGroups} short={FIRST_MOCKUPS} current={openIn(mockupGroups)} />
         </nav>
       </div>
     </div>
-    <div data-midone-part="scrollbar" data-orientation="vertical" class="pointer-events-none relative m-1 flex rounded-full opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=vertical]:w-1.5 data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden"><div data-midone-part="thumb" class="rounded-[inherit] bg-frame-foreground/30 data-[orientation=vertical]:w-full"></div></div>
+    <div data-midone-part="scrollbar" data-orientation="vertical" class="pointer-events-none relative my-1 me-[13px] flex rounded-full opacity-0 transition-opacity duration-150 data-hover:pointer-events-auto data-hover:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0 data-[orientation=vertical]:w-1.5 data-[orientation=vertical]:[&:not([data-overflow-y])]:hidden"><div data-midone-part="thumb" class="rounded-[inherit] bg-frame-foreground/30 data-[orientation=vertical]:w-full"></div></div>
     <div data-midone-part="corner" class="bg-transparent"></div>
   </div>
 

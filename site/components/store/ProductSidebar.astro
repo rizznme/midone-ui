@@ -9,7 +9,7 @@ const { t, class: cls = "" } = Astro.props as { t: (typeof TEMPLATES)[number]; c
 const demo = `${DEMO_URL}/${t.id}/`;
 const guide = `${DOCS_URL}/${t.id}/docs/`;
 const DETAILS: [string, string][] = [["Last update", LAST_UPDATE], ["Created", t.created], ...t.specs, ...COMMON_SPECS];
-const card = "rounded-box border border-border bg-card shadow-box";
+const card = "rounded-[1.5rem] border border-glass/[0.16] bg-glass/[0.05] backdrop-blur-xl";
 const check = "M20 6 9 17l-5-5";
 // The license switch is two radio buttons; what follows the pick (price, who it is for, help by
 // email, checkout) shows by CSS alone (:has(:checked)), so it works before any script loads.

@@ -1,0 +1,62 @@
+---
+// The template's real screens (every theme, light and dark, and its pages) on a tilted wall
+// whose columns drift on without end, in a rounded box: the store jumbotron's picture.
+import { Picture } from "astro:assets";
+import { shot } from "../../lib/shots";
+
+const { class: cls = "" } = Astro.props as { class?: string };
+
+// Five columns of screens; every other column runs the other way. Each is drawn three times,
+// one copy under the next, and moves by one copy's height, which brings it back to where it
+// began; three copies keep the box full at both ends of that move.
+const COLUMNS = [
+  ["theme-rubick-side-light", "page-pos", "page-calendar", "theme-enigma-side-dark", "page-wizard", "page-users"],
+  ["theme-enigma-top-light", "page-inbox", "theme-icewall-side-dark", "page-finance", "theme-tinker-top-light", "page-login"],
+  ["page-orders", "theme-tinker-side-light", "page-chat", "theme-rubick-top-dark", "page-invoice", "theme-icewall-top-light"],
+  ["theme-icewall-side-light", "page-sales", "theme-tinker-side-dark", "page-products", "theme-enigma-side-light", "page-profile"],
+  ["page-files", "theme-rubick-side-dark", "page-order-detail", "theme-enigma-top-dark", "page-pricing", "theme-rubick-top-light"],
+];
+---
+<div class:list={["relative aspect-[2592/1674] w-full overflow-hidden rounded-[1.5rem] bg-[#0b0c10] ring-1 ring-glass/10 [perspective:2400px]", cls]} aria-hidden="true">
+  <div class="wall absolute top-1/2 left-1/2 grid w-[100rem] grid-cols-5 gap-5">
+    {COLUMNS.map((column, i) => (
+      <div class:list={["wall-column flex flex-col", i % 2 && "wall-column-down"]} style={`--wall-time: ${64 + i * 9}s`}>
+        {[0, 1, 2].map((copy) => (
+          <div class="flex flex-col gap-5 pb-5">
+            {column.map((name) => (
+              <Picture src={shot(name)} alt="" formats={["avif", "webp"]} widths={[480, 720]} sizes="20rem" loading={copy ? "lazy" : "eager"} class="block h-auto w-full rounded-md border border-glass/15" />
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  /* The wall lies back and turns, as if on a table seen from above. */
+  .wall {
+    /* The box's centre falls one copy down the wall, so a column moving up or down by one
+       copy always has screens above and below it. */
+    transform-origin: 50% 33.333%;
+    transform: translate(-50%, -33.333%) rotateX(48deg) rotateZ(-36deg);
+  }
+  /* One copy's height is a third of the column, so moving by a third loops without a seam. */
+  .wall-column {
+    animation: wall-up var(--wall-time) linear infinite;
+  }
+  .wall-column-down {
+    animation-name: wall-down;
+  }
+  @keyframes wall-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-33.333%); }
+  }
+  @keyframes wall-down {
+    from { transform: translateY(-33.333%); }
+    to { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wall-column { animation: none; }
+  }
+</style>

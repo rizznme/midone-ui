@@ -8,7 +8,7 @@ import ComponentSheet from "../../components/ComponentSheet.astro";
 import ComponentDetail from "../../components/ComponentDetail.astro";
 import ReactReady from "../../islands/ReactReady";
 import { entries, type Entry } from "../../lib/catalog";
-import { ORGANIZATION, SITE, breadcrumbs } from "../../lib/seo";
+import { COMPONENTS_TITLE, ORGANIZATION, SITE, breadcrumbs } from "../../lib/seo";
 
 export const getStaticPaths = () => entries().map((entry) => ({ params: { name: entry.name }, props: { entry } }));
 const { entry } = Astro.props as { entry: Entry };
@@ -32,7 +32,7 @@ const ld = [
 <Base title={title} description={description} current="components">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <ComponentsView />
-  <ComponentSheet open>
+  <ComponentSheet open home="/components/" homeTitle={COMPONENTS_TITLE}>
     <ComponentDetail entry={entry} />
   </ComponentSheet>
   <ReactReady client:load />

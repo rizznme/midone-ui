@@ -1,68 +1,67 @@
 ---
-// A template page's top, on the frame: where it sits in the store, its name and what it is,
-// who made it, the demo and the guide, and the page's tabs (the item, its discussion), the
-// way a marketplace item heads its page. The discussion tab's count is asked of the backend
-// in the browser, so the page stays static.
-import FrameOutline from "../FrameOutline.astro";
-import { buttonClass } from "../../../registry/vanilla/button.js";
+// A template page's top, laid out as the store's jumbotron: its name and what it is, the checkout,
+// the live demo and the discussion (its count), who made it, and the template's screens on the right. The discussion count is asked of the backend in the
+// browser, so the page stays static.
+import ScreenWall from "./ScreenWall.astro";
 import { RAIL_INSET } from "../../lib/rail";
 import { STACK_LOGOS } from "../../lib/stack-logos";
-import { DEMO_URL, DOCS_URL, LAST_UPDATE, TEMPLATES } from "../../lib/store";
+import { CHECKOUT_URL, DEMO_URL, LAST_UPDATE, PRICE, TEMPLATES } from "../../lib/store";
 
 const { t, active } = Astro.props as { t: (typeof TEMPLATES)[number]; active: "details" | "discussion" };
 const logo = STACK_LOGOS[t.id === "html" ? "vanilla" : t.id];
-const TABS = [
-  { id: "details", label: "Item details", href: `/templates/${t.id}/` },
-  { id: "discussion", label: "Discussion", href: `/templates/${t.id}/discussion/` },
-];
-const tab = "flex items-center gap-2 border-b-2 pb-4 text-sm font-medium transition-colors";
+const discussion = `/templates/${t.id}/discussion/`;
+const pill = "inline-flex h-11 items-center gap-2 rounded-full border border-glass/12 bg-glass/[0.1] px-5 text-sm font-semibold whitespace-nowrap text-glass backdrop-blur-md transition-colors hover:bg-glass/[0.18]";
 ---
-<FrameOutline reachTop class={`${RAIL_INSET} pt-14 lg:pt-16`}>
-  <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-    <div class="min-w-0">
-      <nav class="flex items-center gap-2 text-sm text-frame-foreground/70" aria-label="Breadcrumb">
-        <a href="/templates/" class="hover:text-frame-foreground">Templates</a>
-        <span aria-hidden="true">/</span>
-        <span class="text-frame-foreground">{t.name}</span>
+<div class={`${RAIL_INSET} pt-1 pb-4`}>
+  <!-- Laid out and filled as the store's jumbotron: a solid panel in the see-through frame, the
+       words and the actions on the left, the template's screens drifting on a wall on the right. -->
+  <div class="rounded-[2rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm">
+  <section class="dark grid overflow-hidden rounded-[1.5rem] ring-1 ring-glass/[0.08] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]" style="background: radial-gradient(45% 80% at 78% 50%, rgb(72 116 246 / 0.28), transparent 72%), radial-gradient(30% 40% at 10% 0%, rgb(255 255 255 / 0.05), transparent 70%), #17181c">
+    <div class="min-w-0 self-center p-7 sm:p-10 lg:py-10 lg:ps-10 lg:pe-6 xl:ps-12">
+      <nav class="flex items-center gap-2 text-sm text-glass/55" aria-label="Breadcrumb">
+        <a href="/templates/" class="hover:text-glass">Templates</a>
+        <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        {active === "discussion" ? <a href={`/templates/${t.id}/`} class="hover:text-glass">{t.name}</a> : <span class="text-glass/85">{t.name}</span>}
       </nav>
-      <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance text-frame-foreground sm:text-5xl sm:leading-[1.1]">{active === "discussion" ? `${t.name} discussion` : t.title}</h1>
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-frame-foreground/75">{t.tagline}</p>
-      <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-frame-foreground/75">
-        <span class="flex size-7 items-center justify-center rounded-full bg-white"><svg viewBox="0 0 24 24" class="size-4" fill={logo.hex} aria-hidden="true"><path d={logo.path} /></svg></span>
-        <span class="text-frame-foreground">Left4code</span>
-        <span aria-hidden="true">·</span>
+      <h1 class="mt-5 text-3xl leading-[1.08] font-semibold tracking-[-0.04em] text-balance text-glass sm:text-4xl lg:text-3xl xl:text-[2.75rem]">{active === "discussion" ? `${t.name} discussion` : t.title}</h1>
+      <p class="mt-4 max-w-md leading-relaxed text-glass/60">{t.tagline}</p>
+
+      <!-- The checkout first, then the demo and the discussion. -->
+      <div class="mt-7 flex flex-wrap items-center gap-2.5">
+        <a href={CHECKOUT_URL || "/templates/"} class="inline-flex h-11 items-center gap-2 rounded-full bg-[#4874f6] px-5 text-sm font-semibold whitespace-nowrap text-glass transition-colors hover:bg-[#5b84f8]">
+          Get all {TEMPLATES.length} templates <span class="font-normal text-glass/70">{PRICE}</span>
+        </a>
+        <a href={`${DEMO_URL}/${t.id}/`} class={pill}>Live demo</a>
+        <a href={discussion} aria-current={active === "discussion" ? "page" : undefined} class:list={[pill, "ps-4 pe-2", active === "discussion" && "bg-glass/[0.2]"]}>
+          <svg viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /></svg>
+          Discussion
+          <span data-discussion-count class="ms-0.5 grid h-7 min-w-7 place-items-center rounded-full bg-glass/[0.14] px-2 text-xs tabular-nums">0</span>
+        </a>
+      </div>
+
+      <!-- Who made it, quietest, at the foot. -->
+      <div class="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-sm whitespace-nowrap text-glass/55">
+        <span class="grid size-8 place-items-center rounded-full bg-glass/[0.1] ring-1 ring-glass/[0.12]"><svg viewBox="0 0 24 24" class="size-4" fill={logo.hex} aria-hidden="true"><path d={logo.path} /></svg></span>
+        <span class="font-medium text-glass">Left4code</span>
+        <svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true"><path d="M9 6l7 6-7 6z" /></svg>
         <span>Admin templates</span>
-        <span aria-hidden="true">·</span>
-        <span>Updated {LAST_UPDATE}</span>
+        <span aria-hidden="true" class="text-glass/30 max-sm:hidden">·</span>
+        <span class="max-sm:basis-full">Updated {LAST_UPDATE}</span>
       </div>
     </div>
-    <div class="flex shrink-0 flex-wrap gap-3">
-      <a href={`${DEMO_URL}/${t.id}/`} class={buttonClass({ size: "lg", variant: "ghost" })}>Live demo</a>
-      <a href={`${DOCS_URL}/${t.id}/docs/`} class="inline-flex h-10 items-center rounded-control border border-frame-foreground/25 bg-frame-foreground/10 px-4.5 text-base font-medium text-frame-foreground transition-colors hover:bg-frame-foreground/15">Guide</a>
-    </div>
-  </div>
 
-  <!-- The tabs sit on the outline's bottom line, the one they're on underlined. -->
-  <nav class="mt-12 flex gap-7" aria-label={`${t.name} pages`}>
-    {TABS.map((item) => (
-      <a href={item.href} aria-current={item.id === active ? "page" : undefined} class:list={[tab, item.id === active ? "border-frame-foreground text-frame-foreground" : "border-transparent text-frame-foreground/65 hover:text-frame-foreground"]}>
-        {item.label}
-        {item.id === "discussion" && <span data-discussion-count hidden class="rounded-full bg-frame-foreground/15 px-2 py-0.5 text-xs tabular-nums"></span>}
-      </a>
-    ))}
-  </nav>
-</FrameOutline>
+    <div class="min-w-0 px-3 pb-3 lg:py-6 lg:ps-0 lg:pe-6"><ScreenWall class="lg:aspect-auto lg:h-full lg:min-h-[22rem]" /></div>
+  </section>
+  </div>
+</div>
 
 <script define:vars={{ template: t.id }}>
-  // How many comments the discussion has, 0 too, for its tab. Nothing shows when the backend can't be reached.
+  // How many comments the discussion has, for its button. It stays 0 when the backend can't be reached.
   fetch(`/api/templates/${template}/comments`, { headers: { Accept: "application/json" } })
     .then((response) => (response.ok ? response.json() : null))
     .then((data) => {
       if (!data) return;
-      document.querySelectorAll("[data-discussion-count]").forEach((badge) => {
-        badge.textContent = String(data.count);
-        badge.hidden = false;
-      });
+      document.querySelectorAll("[data-discussion-count]").forEach((badge) => (badge.textContent = String(data.count)));
     })
     .catch(() => {});
 </script>

@@ -1,0 +1,35 @@
+---
+// The bar at the top of a page shown in the slide-over: where it sits (its gallery, then its
+// group), the previous and next ones, and close. The gallery link and close both go back to the
+// gallery, so without a script they are plain links.
+const { gallery, galleryLabel, group, prev, next } = Astro.props as {
+  gallery: string;
+  galleryLabel: string;
+  group?: string;
+  prev?: { href: string; label: string };
+  next?: { href: string; label: string };
+};
+// The tools as the site's top bar has them: round, on a quiet fill; the bar fades into the panel
+// below it instead of ending on a line.
+const tool = "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glass/[0.08] text-glass/75 transition-colors outline-none hover:bg-glass/[0.16] hover:text-glass focus-visible:ring-3 focus-visible:ring-glass/25";
+const chevron = (d: string) => `<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+---
+<div class="sticky top-0 z-10 flex h-16 items-center gap-2 bg-linear-to-b from-background from-60% to-transparent ps-6 pe-4 sm:ps-7">
+  <p class="flex min-w-0 flex-1 items-center gap-2 truncate text-sm">
+    <a href={gallery} data-sheet-close class="text-glass/45 hover:text-glass">{galleryLabel}</a>
+    {group && (
+      <>
+        <svg viewBox="0 0 24 24" class="size-3.5 shrink-0 text-glass/30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        <span class="truncate font-medium text-glass">{group}</span>
+      </>
+    )}
+  </p>
+  <span class="flex items-center gap-1.5">
+    {prev ? <a href={prev.href} data-sheet-link aria-label={`Previous: ${prev.label}`} title={prev.label} class={tool} set:html={chevron("m15 18-6-6 6-6")} /> : <span aria-hidden="true" class:list={[tool, "pointer-events-none opacity-35"]} set:html={chevron("m15 18-6-6 6-6")} />}
+    {next ? <a href={next.href} data-sheet-link aria-label={`Next: ${next.label}`} title={next.label} class={tool} set:html={chevron("m9 18 6-6-6-6")} /> : <span aria-hidden="true" class:list={[tool, "pointer-events-none opacity-35"]} set:html={chevron("m9 18 6-6-6-6")} />}
+  </span>
+  <span class="mx-1.5 h-5 w-px bg-glass/15" aria-hidden="true"></span>
+  <a href={gallery} data-sheet-close aria-label="Close" class={tool}>
+    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </a>
+</div>

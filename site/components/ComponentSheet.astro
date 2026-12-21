@@ -1,13 +1,15 @@
 ---
-// The slide-over a component's page opens in, from the right, over the home page. On a
+// The slide-over a gallery's page (a component, a block, a mockup) opens in, from the right, over
+// the gallery. On a
 // component's own address it is open, its page inside (the slot), so the page is whole without
 // a script and for search. From the home page lib/client.ts fills it with the page it fetches,
 // changes the address to the page's, and closes it on the backdrop, Escape, close or Back.
 // The look is Midone's Sheet (registry/vanilla/sheet.js), wider, its body the scroller.
-const { open = false } = Astro.props as { open?: boolean };
+// home: the gallery it opens over, where closing it goes back to; homeTitle: that page's title.
+const { open = false, home, homeTitle } = Astro.props as { open?: boolean; home: string; homeTitle: string };
 ---
-<div data-component-sheet data-state={open ? "open" : "closed"} hidden={!open}>
-  <div data-sheet-backdrop class="fixed inset-0 z-60 bg-overlay backdrop-blur-xs animate-in fade-in-0"></div>
+<div data-component-sheet data-sheet-home={home} data-sheet-home-title={homeTitle} data-state={open ? "open" : "closed"} hidden={!open}>
+  <div data-sheet-backdrop class="fixed inset-0 z-60 bg-black/55 backdrop-blur-[2px] animate-in fade-in-0"></div>
   <div class="pointer-events-none fixed inset-0 z-60 flex justify-end p-2 sm:p-3">
     <div
       role="dialog"
@@ -15,7 +17,7 @@ const { open = false } = Astro.props as { open?: boolean };
       aria-labelledby="component-sheet-title"
       data-sheet-panel
       tabindex="-1"
-      class="pointer-events-auto relative flex h-full w-full max-w-4xl flex-col overflow-hidden rounded-box border border-border bg-popover text-foreground shadow-popup outline-none animate-in fade-in-0 slide-in-from-right duration-300"
+      class="pointer-events-auto relative flex h-full w-full max-w-4xl flex-col overflow-hidden rounded-[1.75rem] border border-glass/[0.16] bg-background/75 text-foreground shadow-popup backdrop-blur-2xl outline-none animate-in fade-in-0 slide-in-from-right duration-300"
     >
       <div data-sheet-scroll class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <slot />

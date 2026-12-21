@@ -1,0 +1,30 @@
+---
+// A template page's pictures: the mockups (site/mockups) laid two to a row, as a marketplace item
+// shows its preview images. Its own cover first, then the banners that say what is in it. Two
+// pictures of one shape share a row, so each row is even; each is shown whole in its box, as a
+// picture (mockups/shots.ts): ten live 3D mockups on one page run a phone's graphics out.
+import { Picture } from "astro:assets";
+import { shotOf } from "../../mockups/shots";
+
+const { t } = Astro.props as { t: { id: string; name: string } };
+
+// [mockup, stage, alt]; "cover" is the template's own cover. Each pair is one row.
+const ROWS: { ratio: string; items: [string, number, string][] }[] = [
+  { ratio: "aspect-[1600/1080]", items: [["cover", 0, `${t.name} cover`], ["side-banner", 0, "Every stack: Vue, React, Svelte, HTML and Laravel"]] },
+  { ratio: "aspect-[4/3]", items: [["pages-grid", 0, "45 pages, ready to ship"], ["theme-split", 0, "Every screen in light and dark"]] },
+  { ratio: "aspect-[4/3]", items: [["devices", 0, "Laid out for desktop, tablet and phone"], ["stat-grid", 0, "Everything in the box, in numbers"]] },
+  { ratio: "aspect-[1600/1180]", items: [["feature-cards", 0, "The pages in the template"], ["phone-steps", 0, "Your dashboard in three steps"]] },
+  { ratio: "aspect-[4/3]", items: [["dev-panels", 0, "Built for developers and their AI tools"], ["phone-trio", 1, "45 pages on phones"]] },
+];
+---
+<section aria-label={`${t.name} in pictures`} class="grid gap-4 sm:grid-cols-2">
+  {ROWS.flatMap((row) =>
+    row.items.map(([name, index, alt]) => (
+      <figure class="rounded-[1.5rem] border border-glass/[0.14] bg-glass/[0.04] p-1.5">
+        <div role="img" aria-label={alt} class:list={["overflow-hidden rounded-[1.1rem]", row.ratio]}>
+          <Picture pictureAttributes={{ class: "contents" }} src={shotOf(name === "cover" ? `cover-${t.id}` : `${name}-${index}`)} alt="" formats={["avif", "webp"]} widths={[640, 960, 1280, 1600]} sizes="(min-width: 640px) 50vw, 100vw" loading="lazy" class="block size-full object-cover" />
+        </div>
+      </figure>
+    )),
+  )}
+</section>

@@ -1,11 +1,11 @@
-// What every page does in the browser: light or dark, the stack you read and see the
+// What every page does in the browser: the stack you read and see the
 // components in, copy buttons, and the live demos.
 import { initCommand } from "../../registry/vanilla/command.js";
 import { initRibbon } from "./ribbon";
-import { COMPONENTS_TITLE } from "./seo";
 import { initScrollArea } from "../../registry/vanilla/scroll-area.js";
 
 initRibbon();
+
 
 // The rail's list of components scrolls in a Scroll Area, opened at the page you are on.
 document.querySelectorAll<HTMLElement>("[data-side-menu]").forEach((menu) => {
@@ -29,7 +29,6 @@ const save = (key: string, value: string) => {
 
 document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement;
-  if (target.closest("[data-theme-toggle]")) save("midone-theme", html.classList.toggle("dark") ? "dark" : "light");
   const stack = target.closest<HTMLElement>("[data-set-stack]")?.dataset.setStack as Stack | undefined;
   if (stack && stack !== html.dataset.stack) {
     html.dataset.stack = stack;
@@ -117,23 +116,40 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && drawer?.open) drawer.open = false;
 });
 
-// A component's page opens in the slide-over over the home page (ComponentSheet.astro). Each
-// component keeps its own address: from the home page, its links fetch that page, show its part
-// here and put its address in the bar; Back and Forward follow. Opened at its address, the
-// page arrives with the slide-over open. Elsewhere (Blocks, Templates) the links just go there.
+// A gallery's page (a component, a block, a mockup) opens in the slide-over over its gallery
+// (ComponentSheet.astro). Each keeps its own address: from the gallery, a card's link fetches that
+// page, shows its part here and puts its address in the bar; Back and Forward follow. Opened at its
+// address, the page arrives with the slide-over open.
 const sheet = document.querySelector<HTMLElement>("[data-component-sheet]");
 const sheetScroll = sheet?.querySelector<HTMLElement>("[data-sheet-scroll]");
-const COMPONENT_PATH = /^\/docs\/(?!start\/)[a-z-]+\/$/;
+const sheetPanel = sheet?.querySelector<HTMLElement>("[data-sheet-panel]");
+const home = sheet?.dataset.sheetHome ?? location.pathname;
+const homeTitle = sheet?.dataset.sheetHomeTitle ?? document.title;
 const pages = new Map<string, Promise<{ title: string; html: string } | null>>();
+/** A page that opens in this gallery's slide-over: one level under the gallery's own address. */
+const opensHere = (path: string) => !!sheet && path !== home && path.startsWith(home) && /^\/[a-z-]+\/[a-z0-9-]+\/$/.test(path) && path !== "/docs/start/";
+// The components' gallery is /components/ but their pages are /docs/<name>/.
+const isSheetPath = (path: string) =>
+  !!sheet &&
+  (home === "/components/"
+    ? /^\/docs\/(?!start\/)[a-z0-9-]+\/$/.test(path)
+    : // The home page shows a few of each gallery, and opens any of their pages.
+      home === "/"
+      ? /^\/(docs\/(?!start\/)|blocks\/|mockups\/)[a-z0-9-]+\/$/.test(path)
+      : opensHere(path));
 
-/** The rail marks the open component, or Components itself when none is open. */
-function markRail(name: string | null) {
+/** The rail marks the page open now: a sub-item's page, or a gallery itself. */
+function markRail() {
+  const path = location.pathname;
   const mark = (a: Element, on: boolean) => (on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  for (const a of document.querySelectorAll<HTMLElement>("[data-nav-component]")) mark(a, a.dataset.navComponent === name);
-  for (const a of document.querySelectorAll("[data-nav-home]")) mark(a, !name);
-  // A component the short list leaves out shows the whole list, so its row is there to see.
-  if (name && !document.querySelector(`[data-nav-short] [data-nav-component="${name}"]`))
-    for (const a of document.querySelectorAll(`[data-nav-component="${name}"]`)) a.closest("[data-nav-more]")?.setAttribute("data-all", "");
+  for (const a of document.querySelectorAll<HTMLElement>("[data-nav-page]")) mark(a, a.dataset.navPage === path);
+  for (const a of document.querySelectorAll<HTMLElement>("[data-nav-home]")) mark(a, a.dataset.navHome === path);
+  // A page the short list leaves out shows the whole list, so its row is there to see.
+  for (const more of document.querySelectorAll<HTMLElement>("[data-nav-more]")) {
+    const has = more.querySelector(`[data-nav-page="${path}"]`);
+    const inShort = more.querySelector(`[data-nav-short] [data-nav-page="${path}"]`);
+    if (has && !inShort && more.querySelector("[data-nav-short]")) more.setAttribute("data-all", "");
+  }
 }
 
 function fetchPage(path: string) {
@@ -144,7 +160,7 @@ function fetchPage(path: string) {
         .then((r) => (r.ok ? r.text() : Promise.reject()))
         .then((text) => {
           const doc = new DOMParser().parseFromString(text, "text/html");
-          const part = doc.querySelector("[data-sheet-content]");
+          const part = doc.querySelector<HTMLElement>("[data-sheet-content]");
           return part ? { title: doc.title, html: part.outerHTML } : null;
         })
         .catch(() => (pages.delete(path), null)),
@@ -153,14 +169,7 @@ function fetchPage(path: string) {
   return pages.get(path)!;
 }
 
-function showSheet() {
-  if (!sheet) return;
-  sheet.hidden = false;
-  sheet.dataset.state = "open";
-  html.style.overflow = "hidden";
-}
-
-async function openComponent(path: string, push: boolean) {
+async function openSheet(path: string, push: boolean) {
   if (!sheet || !sheetScroll) return;
   const page = await fetchPage(path);
   if (!page) return void (location.href = path); // could not fetch it: go there instead
@@ -168,14 +177,17 @@ async function openComponent(path: string, push: boolean) {
   sheetScroll.innerHTML = page.html;
   sheetScroll.scrollTop = 0;
   mountDemos(sheetScroll);
-  showSheet();
-  if (push) history.pushState({ component: path }, "", path);
+  fitIn(sheetScroll);
+  sheet.hidden = false;
+  sheet.dataset.state = "open";
+  html.style.overflow = "hidden";
+  if (push) history.pushState({ sheet: path }, "", path);
   document.title = page.title;
-  markRail(sheetScroll.querySelector<HTMLElement>("[data-component]")?.dataset.component ?? null);
-  sheet.querySelector<HTMLElement>("[data-sheet-panel]")?.focus({ preventScroll: true });
+  markRail();
+  sheetPanel?.focus({ preventScroll: true });
 }
 
-function closeComponent(push: boolean) {
+function closeSheet(push: boolean) {
   if (!sheet || sheet.hidden) return;
   sheet.hidden = true;
   sheet.dataset.state = "closed";
@@ -184,49 +196,108 @@ function closeComponent(push: boolean) {
     unmountDemos(sheetScroll);
     sheetScroll.replaceChildren();
   }
-  if (push) history.pushState({}, "", "/components/");
-  document.title = COMPONENTS_TITLE;
-  markRail(null);
+  if (push) history.pushState({}, "", home);
+  document.title = homeTitle;
+  markRail();
 }
+
+/** A hand-drawn arrow over a pinged card's top right corner: it comes in from outside, loops once
+ *  and points down at the card; site.css draws it in, then lets it nod. */
+function pingArrow() {
+  const arrow = Object.assign(document.createElement("span"), { className: "gallery-arrow", ariaHidden: "true" });
+  arrow.innerHTML =
+    '<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path class="gallery-arrow-line" pathLength="1" d="M112 6C84 2 62 16 66 32C70 48 92 46 88 31C84 17 56 20 42 40C34 52 28 64 22 80" />' +
+    '<path class="gallery-arrow-head" d="M31.3 72.4L22 80L20 68.2" /></svg>';
+  return arrow;
+}
+
+/** Brings a gallery's card into view and pings it, as a map marks a place. */
+function ping(key: string) {
+  const card = document.querySelector<HTMLElement>(`[data-gallery-item="${CSS.escape(key)}"]`);
+  if (!card) return;
+  card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  card.querySelector(".gallery-ping")?.remove();
+  card.classList.remove("is-pinged");
+  void card.offsetWidth; // so the animation starts again on a second ping
+  card.classList.add("is-pinged");
+  const dot = Object.assign(document.createElement("span"), { className: "gallery-ping", ariaHidden: "true" });
+  card.querySelector(".gallery-arrow")?.remove();
+  card.append(dot, pingArrow());
+  setTimeout(() => {
+    card.classList.remove("is-pinged");
+    dot.remove();
+    card.querySelector(".gallery-arrow")?.remove();
+  }, 3200);
+}
+
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const target = event.target as HTMLElement;
+
+  // The rail: a sub-item goes to its card in its gallery; a gallery's own name goes to its top.
+  // On that gallery already (or one of its pages, open over it), it stays: closes the slide-over
+  // and scrolls there.
+  const railLink = target.closest<HTMLAnchorElement>("a[data-gallery-link]");
+  if (railLink && (railLink.pathname === location.pathname || railLink.pathname === home)) {
+    event.preventDefault();
+    drawer?.removeAttribute("open");
+    closeSheet(false);
+    const key = railLink.hash.slice(1);
+    history.pushState({}, "", railLink.pathname + railLink.hash);
+    markRail();
+    if (key) ping(key);
+    else scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  if (!sheet) return;
+  const link = target.closest<HTMLAnchorElement>("a[data-sheet-link]");
+  if (link && isSheetPath(link.pathname)) {
+    event.preventDefault();
+    if (link.pathname !== location.pathname) openSheet(link.pathname, true);
+    return;
+  }
+  if (target.closest("[data-sheet-close], [data-sheet-backdrop]")) {
+    event.preventDefault();
+    closeSheet(true);
+  }
+});
 
 if (sheet) {
   if (!sheet.hidden) html.style.overflow = "hidden";
-  document.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = event.target as HTMLElement;
-    const link = target.closest<HTMLAnchorElement>("a[data-component-link]");
-    if (link && COMPONENT_PATH.test(link.pathname)) {
-      event.preventDefault();
-      drawer?.removeAttribute("open");
-      if (link.pathname !== location.pathname) openComponent(link.pathname, true);
-      return;
-    }
-    if (target.closest("[data-sheet-close], [data-sheet-backdrop]")) {
-      event.preventDefault();
-      drawer?.removeAttribute("open");
-      if (sheet.hidden) scrollTo({ top: 0 });
-      else closeComponent(true);
-    }
-  });
   // Escape closes the slide-over, unless a popup is open (a demo's menu, dialog or select, the
   // search): that one closes first. Caught before Zag's own handler, while it is still open.
   document.addEventListener(
     "keydown",
     (event) => {
       if (event.key !== "Escape" || sheet.hidden || drawer?.open) return;
-      if (!document.querySelector('[data-scope][data-part="content"][data-state="open"]')) closeComponent(true);
+      if (!document.querySelector('[data-scope][data-part="content"][data-state="open"]')) closeSheet(true);
     },
     { capture: true },
   );
-  addEventListener("popstate", () => {
-    if (COMPONENT_PATH.test(location.pathname)) openComponent(location.pathname, false);
-    else closeComponent(false);
-  });
-  // Hovering a link starts fetching its page, so it opens without a wait.
+  // Hovering a card starts fetching its page, so it opens without a wait.
   document.addEventListener("pointerover", (event) => {
-    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[data-component-link]");
-    if (link && COMPONENT_PATH.test(link.pathname)) fetchPage(link.pathname);
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[data-sheet-link]");
+    if (link && isSheetPath(link.pathname)) fetchPage(link.pathname);
   });
+}
+
+addEventListener("popstate", () => {
+  if (isSheetPath(location.pathname)) openSheet(location.pathname, false);
+  else {
+    closeSheet(false);
+    markRail();
+    if (location.hash) ping(location.hash.slice(1));
+  }
+});
+
+// Arriving from the rail of another page: ping the card the address names, once the page has
+// laid out (its pictures loaded), so the scroll lands where the card ends up.
+if (location.hash && (!sheet || sheet.hidden)) {
+  const go = () => requestAnimationFrame(() => ping(location.hash.slice(1)));
+  if (document.readyState === "complete") go();
+  else addEventListener("load", go, { once: true });
 }
 
 // The rail's Components folds and unfolds on its chevron, without leaving the page.
@@ -253,4 +324,47 @@ document.addEventListener("click", (event) => {
   if (fold) html.dataset.rail = "collapsed";
   else delete html.dataset.rail;
   save("midone-rail", fold ? "collapsed" : "open");
+});
+
+// Pictures that fit their box (GalleryCard fit, a mockup's looks in the slide-over): scale each
+// down until it fits. offsetWidth/Height are the picture's own size, before any transform.
+const fitObserver = new ResizeObserver((entries) => entries.forEach((e) => fitBox(e.target as HTMLElement)));
+function fitBox(box: HTMLElement) {
+  const inner = box.querySelector<HTMLElement>("[data-fit]");
+  if (!inner || !inner.offsetWidth) return;
+  const k = Math.min(box.clientWidth / inner.offsetWidth, box.clientHeight / inner.offsetHeight, 1);
+  inner.style.transform = `translate(-50%, -50%) scale(${k})`;
+  inner.style.opacity = "1";
+}
+function fitIn(root: ParentNode) {
+  for (const box of root.querySelectorAll<HTMLElement>("[data-fit-box]")) {
+    fitBox(box);
+    fitObserver.observe(box);
+  }
+}
+fitIn(document);
+
+// Light or dark, from the top bar's button or the footer's switch: remembered (Base.astro applies
+// it before paint), with the browser's bar colored to match. The ribbon follows <html>'s class.
+function syncThemeButtons() {
+  const dark = html.classList.contains("dark");
+  document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode"));
+  document.querySelectorAll<HTMLElement>("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.themeSet === "dark") === dark)));
+}
+function setTheme(dark: boolean) {
+  html.classList.toggle("dark", dark);
+  try {
+    localStorage.setItem("midone-theme", dark ? "dark" : "light");
+  } catch {
+    // Private mode: it lasts for this page.
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#121620" : "#10205a");
+  syncThemeButtons();
+}
+syncThemeButtons();
+document.addEventListener("click", (event) => {
+  const target = event.target as HTMLElement;
+  if (target.closest("[data-theme-toggle]")) setTheme(!html.classList.contains("dark"));
+  const set = target.closest<HTMLElement>("[data-theme-set]");
+  if (set) setTheme(set.dataset.themeSet === "dark");
 });

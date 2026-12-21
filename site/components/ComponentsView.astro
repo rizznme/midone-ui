@@ -1,59 +1,16 @@
 ---
-// The components page's body: a short opening card, laid out like Kez's "Getting started" (the words
-// and three steps on a white panel, the picture on a dotted tint beside them), then every
-// component, live. A component's page shows this too, under its slide-over (docs/[name].astro).
-import Command from "./Command.astro";
-import HeroArt from "./HeroArt.astro";
+// The components page's body: every component, live, by group. A component's page shows this
+// too, under its slide-over (docs/[name].astro).
 import ComponentGallery from "./ComponentGallery.astro";
 import { entries } from "../lib/catalog";
 import { RAIL_INSET } from "../lib/rail";
-import { buttonClass } from "../../registry/vanilla/button.js";
 
 const all = entries();
-const STEPS = [
-  { title: "Add them", text: "One command finds your stack, Laravel and Django included, and writes the files." },
-  { title: "Your AI reads MIDONE.md", text: "A short guide to what you added, so new screens are built from it." },
-  { title: "Change anything", text: "Every class is written out in the component's own file." },
-];
 ---
-<div data-component-home class={`${RAIL_INSET} py-8 lg:py-10`}>
-  <section aria-label="Getting started" class="rounded-box border border-border bg-muted/60 p-2 shadow-box">
-    <div class="grid overflow-hidden rounded-[calc(var(--radius-box)-0.25rem)] border border-border bg-card lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
-      <div class="flex min-w-0 flex-col p-5 sm:p-8">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">Getting started</span>
-          <span class="text-xs text-muted-foreground">Free and open source, MIT</span>
-        </div>
-        <h1 class="mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">One set of components for React, Vue, Svelte and HTML</h1>
-        <p class="mt-2 max-w-2xl text-muted-foreground">
-          The look of the Midone template as {all.length} components in Tailwind CSS. Each one is a file in your project with its classes written out, so you and your AI can read it and change it.
-        </p>
-
-        <ol class="mt-6 flex flex-col gap-2.5">
-          {STEPS.map((step, i) => (
-            <li class="flex items-baseline gap-3 text-sm">
-              <span class="grid size-5 shrink-0 translate-y-[3px] place-items-center self-start rounded-full border border-primary/30 bg-primary/10 text-[11px] font-medium text-primary tabular-nums">{i + 1}</span>
-              <p class="min-w-0"><span class="font-medium text-foreground">{step.title}.</span> <span class="text-muted-foreground">{step.text}</span></p>
-            </li>
-          ))}
-        </ol>
-
-        <div class="mt-auto flex flex-wrap items-center gap-3 pt-7">
-          <div class="min-w-0 max-w-sm flex-1 basis-64"><Command command="npx midone-ui add --all" /></div>
-          <a href="/docs/start/" class={buttonClass({ size: "lg" })}>Installation guide</a>
-        </div>
-        <p class="mt-3 text-xs text-muted-foreground">Works with React, Next.js, Vue, Nuxt, Svelte, SvelteKit, Laravel, Django and plain HTML.</p>
-      </div>
-      <!-- The picture, floating on the dotted tint; its desk legs drawn in the page's lines. -->
-      <div aria-hidden="true" class="hidden items-center justify-center border-s border-border bg-primary/[0.035] bg-[radial-gradient(color-mix(in_oklab,var(--color-primary)_22%,transparent)_1px,transparent_1.3px)] bg-size-[14px_14px] px-8 py-6 [--hero-art-line:color-mix(in_oklab,var(--color-foreground)_35%,transparent)] lg:flex">
-        <div class="w-full max-w-md motion-safe:animate-[midone-float_6s_ease-in-out_infinite]"><HeroArt /></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="components" class="mt-12 scroll-mt-20">
-    <h2 class="text-xl font-semibold tracking-tight text-foreground">Components <span class="ms-1 text-base font-normal text-muted-foreground">{all.length}</span></h2>
-    <p class="mt-1.5 text-muted-foreground">Every card is the real component. Open one for its code in React, Vue, Svelte or HTML.</p>
-    <ComponentGallery heading="h3" />
+<div data-component-home class={`${RAIL_INSET} pt-1 pb-8 lg:pb-10`}>
+  <section id="components" class="scroll-mt-20">
+    <h1 class="flex items-baseline gap-3 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Components <span class="rounded-full bg-glass/[0.08] px-2.5 py-0.5 text-sm font-medium tracking-normal text-muted-foreground">{all.length}</span></h1>
+    <p class="mt-2 max-w-2xl text-base text-muted-foreground">Every card is the real component. Open one for its code in React, Vue, Svelte or HTML.</p>
+    <ComponentGallery heading="h2" />
   </section>
 </div>

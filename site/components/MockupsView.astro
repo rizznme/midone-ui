@@ -1,0 +1,22 @@
+---
+// The mockups as a gallery, each card its first stage: what a mockup's page opens over
+// (MockupDetail in the slide-over).
+import GalleryCard from "./GalleryCard.astro";
+import { RAIL_INSET } from "../lib/rail";
+import { MOCKUPS } from "../lib/mockups";
+import { Picture } from "astro:assets";
+import { shotOf } from "../mockups/shots";
+---
+<div class={`${RAIL_INSET} pt-1 pb-10`}>
+  <h1 class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Mockups</h1>
+  <p class="mt-2 max-w-2xl text-base text-muted-foreground">Pictures for covers, banners and product pages, made as React components: pass your screens and they show in the device, sharp at any size. Change the angle or the metal with a prop.</p>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {MOCKUPS.map((m) => (
+      <GalleryCard stacks={["react"]} href={`/mockups/${m.name}/`} title={m.title} description={m.description} item={m.name} size="lg">
+        <!-- Its first stage as a picture (mockups/shots.ts); its page draws it live. -->
+        <Picture pictureAttributes={{ class: "contents" }} src={shotOf(`${m.name}-0`)} alt="" formats={["avif", "webp"]} widths={[480, 720, 960]} sizes="(min-width: 1280px) 26rem, (min-width: 640px) 45vw, 90vw" loading="lazy" class="h-auto max-h-full w-auto max-w-full object-contain" />
+      </GalleryCard>
+    ))}
+  </div>
+</div>

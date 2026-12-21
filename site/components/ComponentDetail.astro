@@ -7,6 +7,7 @@ import CodeBlock from "./CodeBlock.astro";
 import Command from "./Command.astro";
 import LiveDemo from "./LiveDemo.astro";
 import StackSwitch from "./StackSwitch.astro";
+import SheetBar from "./SheetBar.astro";
 import { STACKS, entries, type Entry } from "../lib/catalog";
 import { classes as box } from "../../registry/vanilla/box.js";
 
@@ -15,36 +16,23 @@ const all = entries();
 const at = all.findIndex((e) => e.name === entry.name);
 const [prev, next] = [all[at - 1], all[at + 1]];
 const USAGE_LANG = { react: "tsx", vue: "vue", svelte: "svelte", vanilla: "text" } as const;
-const h2 = "mt-12 mb-3 text-lg font-semibold text-foreground";
+const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
 // Demos made of a few small things (a trigger, a row of buttons or icons) take only their own
 // width, so the box can centre them; the rest (fields, tables, charts) keep the box's width.
 const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "sheet", "popover", "toast", "command", "avatar", "badge", "file-icon"]);
-const iconButton = "flex size-8 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30";
-const chevron = (d: string) => `<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 ---
-<div data-sheet-content data-component={entry.name}>
-  <div class="sticky top-0 z-10 flex h-14 items-center gap-1 border-b border-border bg-popover/95 ps-6 pe-3 backdrop-blur-sm sm:ps-8">
-    <p class="min-w-0 flex-1 truncate text-sm text-muted-foreground">
-      <a href="/components/" data-sheet-close class="hover:text-foreground">Components</a>
-      <span aria-hidden="true" class="mx-1.5">/</span>{entry.group}
-    </p>
-    {prev ? <a href={`/docs/${prev.name}/`} data-component-link aria-label={`Previous: ${prev.label}`} title={prev.label} class={iconButton} set:html={chevron("m15 18-6-6 6-6")} /> : <span class="size-8" />}
-    {next ? <a href={`/docs/${next.name}/`} data-component-link aria-label={`Next: ${next.label}`} title={next.label} class={iconButton} set:html={chevron("m9 18 6-6-6-6")} /> : <span class="size-8" />}
-    <span class="mx-1 h-5 w-px bg-border" aria-hidden="true"></span>
-    <a href="/components/" data-sheet-close aria-label="Close" class={iconButton}>
-      <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </a>
-  </div>
+<div data-sheet-content data-sheet-item={`/docs/${entry.name}/`}>
+  <SheetBar gallery="/components/" galleryLabel="Components" group={entry.group} prev={prev && { href: `/docs/${prev.name}/`, label: prev.label }} next={next && { href: `/docs/${next.name}/`, label: next.label }} />
 
-  <div class="px-6 pt-8 pb-12 sm:px-8">
-    <h1 id="component-sheet-title" class="text-2xl font-semibold tracking-tight text-foreground">{entry.label}</h1>
+  <div class="px-6 pt-2 pb-10 sm:px-7">
+    <h1 id="component-sheet-title" class="text-2xl font-semibold tracking-[-0.02em] text-foreground">{entry.label}</h1>
     <p class="mt-2 max-w-2xl text-muted-foreground">{entry.description}</p>
 
-    <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
       <StackSwitch />
       <span class="text-xs text-muted-foreground">Live: click it, type in it, open it.</span>
     </div>
-    <div class={`${box.base} mt-3 flex min-h-64 items-center justify-center p-6 sm:p-10`}>
+    <div class={`paper text-foreground ${box.base} mt-3 flex min-h-64 items-center justify-center p-6 sm:p-10`}>
       <LiveDemo demo={entry.demo} class={`w-full max-w-2xl [&>div>*]:mx-auto ${SNUG.has(entry.demo) ? "[&>div>*]:w-fit [&>div>*]:max-w-full" : ""}`} />
     </div>
 
@@ -68,8 +56,8 @@ const chevron = (d: string) => `<svg viewBox="0 0 24 24" class="size-4" fill="no
     ))}
 
     <nav class="mt-14 flex justify-between gap-4 border-t border-border pt-6">
-      {prev ? <a href={`/docs/${prev.name}/`} data-component-link class="text-muted-foreground hover:text-foreground"><span class="block text-xs">Previous</span>{prev.label}</a> : <span />}
-      {next && <a href={`/docs/${next.name}/`} data-component-link class="text-end text-muted-foreground hover:text-foreground"><span class="block text-xs">Next</span>{next.label}</a>}
+      {prev ? <a href={`/docs/${prev.name}/`} data-sheet-link class="text-muted-foreground hover:text-foreground"><span class="block text-xs">Previous</span>{prev.label}</a> : <span />}
+      {next && <a href={`/docs/${next.name}/`} data-sheet-link class="text-end text-muted-foreground hover:text-foreground"><span class="block text-xs">Next</span>{next.label}</a>}
     </nav>
   </div>
 </div>

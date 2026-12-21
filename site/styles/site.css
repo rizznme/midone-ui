@@ -25,48 +25,109 @@ html {
   scroll-behavior: smooth;
 }
 
-/* The frame the docs sit on: a night, with one ribbon of light across it (lib/ribbon.ts draws
-   it into --frame-ribbon), as on the Kez and Cosmic UI sites, and the page as a sheet on top.
-   The same in light and dark; the text on it is near white. */
+/* The frame the site sits on: a deep blue-grey night (#121620), with one ribbon of light across it (lib/ribbon.ts draws it
+   live into FrameFill's canvas), as on the Kez and Cosmic UI sites; the text on it is near white. */
 @theme {
-  --color-frame: #020618;
+  --color-frame: #121620;
   --color-frame-foreground: #e4e8f1;
+  /* The see-through surfaces' one color (cards' fill and edge, text on the frame): white on the
+     night, ink in the light. A .dark box inside a light page (the banners) turns it white again. */
+  --color-glass: #ffffff;
+}
+.dark {
+  --color-glass: #ffffff;
+  /* The ground of a thumbnail, and a darker inset (tables, mockup stages). */
+  --well: rgb(28 29 34 / 0.55);
+  --inset: rgb(0 0 0 / 0.4);
+  /* The top bar's round controls: a soft fill, no edge on the night. */
+  --chip: color-mix(in oklab, var(--color-frame-foreground) 13%, transparent);
+  --chip-hover: color-mix(in oklab, var(--color-frame-foreground) 20%, transparent);
+  --chip-edge: transparent;
+  /* The rail's open page, and the colour a pinged card rings in. */
+  --rail-on: color-mix(in oklab, var(--color-frame-foreground) 15%, transparent);
+  --ping: 125 162 255;
+  --ping-a: 0.9;
+  --ping-w: 3px;
+}
+/* Light: the frame turns Midone blue, a gradient from top to foot, and everything on it (the
+   rail, the top bar and the page) takes white words and see-through white cards, as the night
+   does. Only the live components keep the light theme they ship with: each one stands on a
+   "paper" island (.paper, below) with the theme's own light colors. Base.astro sets .dark, or
+   not, before paint; the top bar's button and the footer's switch change it. */
+html:not(.dark) {
+  /* The ribbon on the blue: a pale sky edge along a soft violet, so it reads as light, not more blue. */
+  --ribbon-edge: #e0f2fe;
+  --ribbon-body: #a78bfa;
+  --color-frame: #10205a;
+  --color-frame-foreground: #eef2ff;
+  --color-glass: #ffffff;
+  --well: rgb(255 255 255 / 0.16);
+  --inset: rgb(10 20 60 / 0.22);
+  /* The frame's round controls and the rail's open page: white, see-through, on the blue. */
+  --chip: rgb(255 255 255 / 0.14);
+  --chip-hover: rgb(255 255 255 / 0.22);
+  --chip-edge: rgb(255 255 255 / 0.1);
+  --rail-on: rgb(255 255 255 / 0.16);
+  --ping: 255 255 255;
+  --ping-a: 0.8;
+  --ping-w: 2px;
+}
+/* The page's own words and panels on the blue: the theme's text color turned white (so the quiet
+   colors made from it follow), its panels a deeper blue. */
+html:not(.dark) main[data-sheet] {
+  --color-foreground: #eef2ff;
+  --color-background: #0e1c4f;
+  --color-card: rgb(255 255 255 / 0.14);
+  --color-popover: #10205a;
+}
+/* A live component's ground in the light: the theme's light colors back, dark words on light. */
+html:not(.dark) .paper {
+  --color-foreground: var(--color-slate-700);
+  --color-background: var(--color-slate-50);
+  --color-card: #ffffff;
+  --color-popover: #ffffff;
+  --color-glass: #111827;
+}
+/* The blue runs from a brighter top to a deeper foot, the window's height, so every copy of the
+   frame (FrameFill: behind, under the top bar, in the drawer) lines up. */
+html:not(.dark) [data-frame-fill] {
+  background-image: linear-gradient(180deg, #172c70 0%, #10205a 50%, #08122f 100%);
+}
+/* A gallery thumbnail in the light: the component keeps its light look (white cards, fields and
+   popups with dark words), but what stands straight on the see-through blue (a field's label, a
+   timeline, a checkbox's words) takes white, as everything else on the blue does. */
+html:not(.dark) .paper-well {
+  --color-foreground: #eef2ff;
+}
+/* Only what is filled by the theme's light surfaces: the bare utility (bg-card, bg-card/60), a
+   mix made from it, or a variant of it while that state is on (the current page, the chosen tab). */
+html:not(.dark) .paper-well :is(
+  [class~="bg-card"], [class*=" bg-card/"], [class^="bg-card/"],
+  [class~="bg-popover"], [class~="bg-background"],
+  [class*="var(--color-card)"],
+  :is([aria-current="page"], [aria-selected="true"], [aria-pressed="true"], [data-selected], [data-state="active"], [data-state="on"])[class*="bg-card"],
+  /* A tab's raised card is a separate indicator under it, so the chosen tab is named here. */
+  [data-scope="tabs"][data-part="trigger"][data-selected],
+  input, textarea, select
+) {
+  --color-foreground: var(--color-slate-700);
+  color: var(--color-foreground);
+}
+/* Code on the blue reads in the dark theme's colors. */
+html:not(.dark) main .astro-code,
+html:not(.dark) main .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+/* The ribbon on the blue frame: a little softer than on the night. */
+html:not(.dark) canvas[data-ribbon] {
+  opacity: 0.8;
 }
 :root {
   /* The ribbon in Midone's own blues: a pale sky edge along the bright blue of its dark theme. */
   --ribbon-edge: #7dd3fc;
   --ribbon-body: #4874f6;
 }
-@utility bg-ribbon {
-  background-image: var(--frame-ribbon, none);
-  background-size: 100% 100%;
-}
 
-/* Under the top bar the frame fades out along an eased curve (not a straight line, which shows
-   as a band), so what scrolls under it melts away softly. */
-@utility mask-fade-down {
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    rgb(0 0 0 / 0.74) 19%,
-    rgb(0 0 0 / 0.54) 34%,
-    rgb(0 0 0 / 0.38) 47%,
-    rgb(0 0 0 / 0.28) 56.5%,
-    rgb(0 0 0 / 0.19) 65%,
-    rgb(0 0 0 / 0.13) 73%,
-    rgb(0 0 0 / 0.08) 80%,
-    rgb(0 0 0 / 0.04) 86%,
-    rgb(0 0 0 / 0.02) 91%,
-    rgb(0 0 0 / 0.008) 95%,
-    transparent 100%
-  );
-}
-
-/* The home page's picture drifts up and down a little, as Kez's onboarding pictures do. */
-@keyframes midone-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
 
 /* The rail folded to its icons (the button by the name, remembered; set on <html> before
    paint in Base.astro). `collapsed:` is for the layout around the rail; `rail-collapsed:` is
@@ -85,4 +146,86 @@ html {
 }
 .mockup-stage-dark {
   background: linear-gradient(160deg, #1d2333, #0b0e14);
+}
+
+/* The font the font specimen mockup shows: Kaushan Script by Impallari Type (SIL Open Font
+   License), its Latin set, kept here so the page loads nothing from elsewhere. */
+@font-face {
+  font-family: "Kaushan Script";
+  src: url("/mockups/fonts/kaushan-script.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* A gallery card the rail pointed to (lib/client.ts ping): a ring pulses around it three times,
+   and a dot at its corner sends out rings, as a map marks a place. */
+@keyframes gallery-ring {
+  0% { box-shadow: 0 0 0 0 rgb(var(--ping) / var(--ping-a)), 0 0 0 0 rgb(var(--ping) / calc(var(--ping-a) * 0.5)); }
+  70% { box-shadow: 0 0 0 var(--ping-w) rgb(var(--ping) / var(--ping-a)), 0 0 0 18px rgb(var(--ping) / 0); }
+  100% { box-shadow: 0 0 0 var(--ping-w) rgb(var(--ping) / var(--ping-a)), 0 0 0 18px rgb(var(--ping) / 0); }
+}
+@keyframes gallery-ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+.is-pinged {
+  animation: gallery-ring 1s ease-out 3;
+  box-shadow: 0 0 0 var(--ping-w) rgb(var(--ping) / var(--ping-a));
+}
+.gallery-ping {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 20;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: rgb(var(--ping));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-frame) 90%, transparent);
+  pointer-events: none;
+}
+.gallery-ping::before,
+.gallery-ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--ping));
+  animation: gallery-ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.gallery-ping::after { animation-delay: 0.6s; }
+/* The arrow that points at it (lib/client.ts pingArrow): drawn from its far end, the head comes
+   at the end of the stroke, then it nods toward the card until the ping is over. */
+.gallery-arrow {
+  position: absolute;
+  top: -4.1rem;
+  right: 1.75rem;
+  z-index: 20;
+  width: 8rem;
+  color: var(--color-glass);
+  pointer-events: none;
+  /* A thin edge in the other tone, so the line holds on the ribbon's light too. */
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.55));
+  animation: gallery-arrow-nod 0.9s ease-in-out 1s 2 alternate, gallery-arrow-out 0.4s ease-in 2.8s forwards;
+}
+.gallery-arrow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gallery-arrow-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: gallery-arrow-draw 0.75s cubic-bezier(0.55, 0, 0.3, 1) 0.15s forwards;
+}
+.gallery-arrow-head {
+  opacity: 0;
+  animation: gallery-arrow-head 0.15s ease-out 0.85s forwards;
+}
+html:not(.dark) .gallery-arrow {
+  filter: drop-shadow(0 1px 1.5px rgb(255 255 255 / 0.9));
+}
+@keyframes gallery-arrow-draw { to { stroke-dashoffset: 0; } }
+@keyframes gallery-arrow-head { to { opacity: 1; } }
+@keyframes gallery-arrow-nod { to { translate: -5px 6px; } }
+@keyframes gallery-arrow-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .is-pinged { animation: none; }
+  .gallery-ping::before, .gallery-ping::after { animation: none; opacity: 0; }
+  .gallery-arrow, .gallery-arrow-line, .gallery-arrow-head { animation: none; stroke-dashoffset: 0; opacity: 1; }
 }

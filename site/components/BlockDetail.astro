@@ -1,0 +1,54 @@
+---
+// One block, as the slide-over shows it: live in the picked stack, the command that adds it (with
+// the components it uses), how to use it and its source in each stack.
+import CodeBlock from "./CodeBlock.astro";
+import Command from "./Command.astro";
+import LiveDemo from "./LiveDemo.astro";
+import StackSwitch from "./StackSwitch.astro";
+import SheetBar from "./SheetBar.astro";
+import { STACKS, blockEntries, label, type Block } from "../lib/catalog";
+import { classes as box } from "../../registry/vanilla/box.js";
+
+const { block } = Astro.props as { block: Block };
+const all = blockEntries();
+const at = all.findIndex((b) => b.name === block.name);
+const [prev, next] = [all[at - 1], all[at + 1]];
+const USAGE_LANG = { react: "tsx", vue: "vue", svelte: "svelte", vanilla: "text" } as const;
+const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
+---
+<div data-sheet-content data-sheet-item={`/blocks/${block.name}/`}>
+  <SheetBar gallery="/blocks/" galleryLabel="Blocks" group={block.group} prev={prev && { href: `/blocks/${prev.name}/`, label: prev.title }} next={next && { href: `/blocks/${next.name}/`, label: next.title }} />
+  <div class="px-6 pt-2 pb-10 sm:px-7">
+    <h1 id="component-sheet-title" class="text-2xl font-semibold tracking-[-0.02em] text-foreground">{block.title}</h1>
+    <p class="mt-2 max-w-2xl text-muted-foreground">{block.description}</p>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <StackSwitch />
+      <span class="text-xs text-muted-foreground">Live: it runs on its own demo data.</span>
+    </div>
+    <div class={`paper text-foreground ${box.base} mt-3 flex min-h-96 items-center justify-center bg-muted/40 p-6 sm:p-10`}>
+      <LiveDemo demo={block.name} class="flex w-full min-w-0 justify-center [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center" />
+    </div>
+
+    <div>
+      <h2 class={h2}>Install</h2>
+      <p class="mb-4 text-muted-foreground">Run it in your project's folder. It adds the block to <code>blocks/</code> in your components' folder, with the components it uses: {block.uses.map(label).join(", ")}.</p>
+      <Command command={`npx midone-ui add ${block.name}`} />
+
+      <h2 class={h2}>Usage</h2>
+      {STACKS.map((s) => (
+        <div data-stack-only={s.id}>
+          <CodeBlock code={block.usage[s.id]} lang={USAGE_LANG[s.id]} title={s.label} />
+        </div>
+      ))}
+
+      <h2 class={h2}>Source</h2>
+      <p class="mb-4 text-muted-foreground">The whole block, as it lands in your project. The demo runs are at its top: swap them for yours.</p>
+      {STACKS.map((s) => (
+        <div data-stack-only={s.id} class="flex flex-col gap-4">
+          {block.files[s.id].map((f) => <CodeBlock code={f.code} lang={f.lang} title={f.path} tall />)}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

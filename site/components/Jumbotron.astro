@@ -1,0 +1,36 @@
+---
+// The opening banner the home and the store share: on the left the brand, a two-line title, a
+// short paragraph, the actions and a quiet line at the foot; the right half is the picture (the
+// `media` slot). A solid picture set in the see-through frame every card on the site has, so it
+// reads as something mounted there.
+//
+//   <Jumbotron brand="Kez" badge="New" title={["Introducing ...", "built from ..."]} text="...">
+//     <svg slot="logo" ... />   <a slot="actions" ...>   <p slot="foot">   <video slot="media">
+//   </Jumbotron>
+// framed: false leaves out the see-through frame, for a slide in HeroCarousel (which has its own).
+type Props = { brand: string; badge?: string; title: [string, string]; text: string; label?: string; framed?: boolean };
+const { brand, badge, title, text, label = brand, framed = true } = Astro.props;
+---
+<div class:list={[framed && "rounded-[2rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm", !framed && "contents"]}>
+<section aria-label={label} class="dark relative grid items-center overflow-hidden rounded-[1.5rem] ring-1 ring-glass/[0.08] lg:grid-cols-2" style="background: radial-gradient(45% 80% at 78% 50%, rgb(72 116 246 / 0.28), transparent 72%), radial-gradient(30% 40% at 10% 0%, rgb(255 255 255 / 0.05), transparent 70%), #17181c">
+  <!-- Read in one order: the brand, the title, the paragraph, the actions, and the quietest line
+       at the foot. -->
+  <div class="relative z-10 p-7 sm:p-10 lg:pt-9 lg:pb-[5.75rem] lg:ps-14 lg:pe-10 xl:ps-16">
+    <div class="flex items-center gap-3">
+      <span class="grid size-11 place-items-center rounded-xl bg-[#4874f6]"><slot name="logo" /></span>
+      <span class="text-xl font-semibold tracking-tight whitespace-nowrap text-glass sm:text-2xl">{brand}</span>
+      {badge && <span class="rounded-full bg-[#4874f6]/20 px-2.5 py-0.5 text-xs font-semibold tracking-[0.08em] text-[#9db8ff] uppercase">{badge}</span>}
+    </div>
+    <h1 class="mt-6 text-3xl leading-[1.08] font-semibold tracking-[-0.04em] text-glass sm:text-4xl lg:text-3xl xl:text-[2.75rem]">
+      <span class="block">{title[0]}</span>
+      <span class="block text-glass/55">{title[1]}</span>
+    </h1>
+    <p class="mt-4 max-w-md leading-relaxed text-glass/60">{text}</p>
+    <div class="mt-7 flex flex-wrap items-center gap-3"><slot name="actions" /></div>
+    <div class="mt-7 text-xs text-glass/40"><slot name="foot" /></div>
+  </div>
+
+  <!-- The picture: the right half on wide screens, under the words on narrow ones. -->
+  <div class="min-w-0 px-3 pb-3 lg:py-6 lg:ps-0 lg:pe-6"><slot name="media" /></div>
+</section>
+</div>

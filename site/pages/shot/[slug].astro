@@ -1,0 +1,27 @@
+---
+// One mockup alone on a clear page, 1040 px across, for scripts/mockup-shots.mjs to photograph.
+// Dev only: the built site has none of these pages (getStaticPaths gives nothing). The pictures
+// it makes are what the galleries show, since phones run out of graphics memory on dozens of live
+// 3D mockups at once.
+import "../../styles/site.css";
+import { MockupStage } from "../../mockups/demos";
+import { TemplateCover, TemplateDevice } from "../../mockups/covers";
+import { SHOT_SLUGS } from "../../mockups/shots";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? SHOT_SLUGS.map((slug) => ({ params: { slug } })) : [];
+}
+const { slug } = Astro.params as { slug: string };
+const cover = slug.startsWith("cover-") ? slug.slice(6) : null;
+const device = slug.startsWith("device-") ? slug.slice(7) : null;
+const m = cover || device ? null : slug.match(/^(.*)-(\d+)$/);
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /></head>
+  <body style="margin:0;background:transparent">
+    <!-- Room around it: a turned device reaches past its own box; the script trims the clear edge. -->
+    <div data-shot style={`display:inline-flex;padding:${device ? 900 : 240}px`}>
+      {cover ? <TemplateCover id={cover} width={1040} /> : device ? <TemplateDevice id={device} /> : <MockupStage name={m![1]} index={Number(m![2])} />}
+    </div>
+  </body>
+</html>

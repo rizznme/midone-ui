@@ -1,22 +1,17 @@
 ---
-// One block: live in the stack you pick, the command that adds it (with the components it uses),
-// how to use it, and its source in each stack.
+// A block's page: the blocks gallery with the block open over it in the slide-over. Its own
+// address, title and structured data, and its whole page in the HTML, for search; from the
+// gallery the slide-over fetches this page and shows its part.
 import Base from "../../layouts/Base.astro";
-import FrameOutline from "../../components/FrameOutline.astro";
-import CodeBlock from "../../components/CodeBlock.astro";
-import Command from "../../components/Command.astro";
-import LiveDemo from "../../components/LiveDemo.astro";
-import StackSwitch from "../../components/StackSwitch.astro";
-import { RAIL_INSET } from "../../lib/rail";
+import BlocksView from "../../components/BlocksView.astro";
+import BlockDetail from "../../components/BlockDetail.astro";
+import ComponentSheet from "../../components/ComponentSheet.astro";
 import ReactReady from "../../islands/ReactReady";
-import { STACKS, blockEntries, label, type Block } from "../../lib/catalog";
+import { blockEntries, type Block } from "../../lib/catalog";
 import { ORGANIZATION, SITE, breadcrumbs } from "../../lib/seo";
-import { classes as box } from "../../../registry/vanilla/box.js";
 
 export const getStaticPaths = () => blockEntries().map((block) => ({ params: { name: block.name }, props: { block } }));
 const { block } = Astro.props as { block: Block };
-const USAGE_LANG = { react: "tsx", vue: "vue", svelte: "svelte", vanilla: "text" } as const;
-const h2 = "mt-14 mb-3 text-lg font-semibold text-foreground";
 const ld = [
   breadcrumbs([["Blocks", "/blocks/"], [block.title, `/blocks/${block.name}/`]]),
   { "@context": "https://schema.org", "@type": "TechArticle", headline: `${block.title}: a block for React, Vue, Svelte and HTML`, description: block.description, url: `${SITE}/blocks/${block.name}/`, image: `${SITE}/og/midone-ui.jpg`, author: { "@id": ORGANIZATION["@id"] }, publisher: ORGANIZATION },
@@ -24,39 +19,9 @@ const ld = [
 ---
 <Base title={`${block.title}: a Tailwind block for React, Vue, Svelte and HTML | Midone UI`} description={`${block.description} A free Midone UI block, made from its components, for React, Vue, Svelte and plain HTML.`} current="blocks">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-16`}>
-    <p class="text-xs font-medium tracking-wider text-muted-foreground uppercase"><a href="/blocks/" class="hover:text-foreground">Blocks</a> · {block.group}</p>
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight text-foreground">{block.title}</h1>
-    <p class="mt-3 max-w-2xl text-base text-muted-foreground">{block.description}</p>
-
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-3">
-      <StackSwitch />
-      <span class="text-xs text-muted-foreground">Live: it runs on its own demo data.</span>
-    </div>
-    <div class={`${box.base} mt-3 flex min-h-96 items-center justify-center bg-muted/40 p-8 sm:p-12`}>
-      <LiveDemo demo={block.name} class="flex w-full min-w-0 justify-center [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center" />
-    </div>
-
-    <div class="max-w-3xl">
-      <h2 class={h2}>Install</h2>
-      <p class="mb-4 text-muted-foreground">Run it in your project's folder. It adds the block to <code>blocks/</code> in your components' folder, with the components it uses: {block.uses.map(label).join(", ")}.</p>
-      <Command command={`npx midone-ui add ${block.name}`} />
-
-      <h2 class={h2}>Usage</h2>
-      {STACKS.map((s) => (
-        <div data-stack-only={s.id}>
-          <CodeBlock code={block.usage[s.id]} lang={USAGE_LANG[s.id]} title={s.label} />
-        </div>
-      ))}
-
-      <h2 class={h2}>Source</h2>
-      <p class="mb-4 text-muted-foreground">The whole block, as it lands in your project. The demo runs are at its top: swap them for yours.</p>
-      {STACKS.map((s) => (
-        <div data-stack-only={s.id} class="flex flex-col gap-4">
-          {block.files[s.id].map((f) => <CodeBlock code={f.code} lang={f.lang} title={f.path} tall />)}
-        </div>
-      ))}
-    </div>
-  </FrameOutline>
+  <BlocksView />
+  <ComponentSheet open home="/blocks/" homeTitle="Midone UI Blocks: ready-made screens for React, Vue, Svelte and HTML">
+    <BlockDetail block={block} />
+  </ComponentSheet>
   <ReactReady client:load />
 </Base>

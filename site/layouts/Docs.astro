@@ -9,10 +9,8 @@ const { title, description } = Astro.props as { title: string; description: stri
 ---
 <Base title={title} description={description} current="docs">
   <slot name="head" slot="head" />
-  <div class={`${RAIL_INSET} py-10`}>
-    <div class="max-w-5xl">
-      <slot />
-    </div>
+  <div class={`${RAIL_INSET} pb-10`}>
+    <slot />
     <ReactReady client:load />
   </div>
 </Base>

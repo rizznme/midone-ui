@@ -3,6 +3,7 @@
 // what it is, which open its page. The home page's list of components.
 // columns: the grid's widest step. heading: the groups' level, h3 under a page's own heading.
 import CardPreview from "../islands/cards";
+import GalleryCard from "./GalleryCard.astro";
 import { GROUPS, entries, groupId } from "../lib/catalog";
 
 const { columns = 4, heading = "h2" } = Astro.props as { columns?: 3 | 4; heading?: "h2" | "h3" };
@@ -25,16 +26,11 @@ const grid = columns === 4 ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "s
       {g.title}<span class="font-normal tracking-normal normal-case">{g.names.flatMap(cardsOf).length}</span>
     </Heading>
     <div class:list={["grid grid-cols-1 gap-4", grid]}>
-      {g.names.flatMap(cardsOf).map(({ name, card, label, description }) => (
-        <div class="group flex flex-col rounded-box border border-border bg-card shadow-box">
-          <div class="flex h-40 items-center justify-center overflow-hidden rounded-t-box bg-muted bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_12%,transparent)_1px,transparent_1px)] bg-size-[14px_14px] p-4">
-            <div class="flex w-full justify-center [zoom:0.8]"><CardPreview client:visible name={card} /></div>
-          </div>
-          <a href={`/docs/${name}/`} data-component-link class="flex flex-1 flex-col gap-1 rounded-b-box border-t border-border px-3.5 py-3 hover:bg-accent">
-            <span class="text-sm font-medium text-foreground">{label}</span>
-            <span class="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{description}</span>
-          </a>
-        </div>
+      {g.names.flatMap(cardsOf).map(({ name, card, label, description }, i, cards) => (
+        <GalleryCard stacks={["react", "vue", "svelte", "vanilla"]} href={`/docs/${name}/`} title={label} description={description} item={cards.findIndex((c) => c.name === name) === i ? name : undefined}>
+          <!-- The live component, zoomed out a step so the card stays small. -->
+          <div class="flex w-full justify-center [zoom:0.8]"><CardPreview client:visible name={card} /></div>
+        </GalleryCard>
       ))}
     </div>
   </div>

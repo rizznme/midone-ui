@@ -1,0 +1,29 @@
+---
+// The blocks, each live on a quiet tile with its name: the gallery a block's page opens over
+// (BlockDetail in the slide-over).
+import LiveDemo from "./LiveDemo.astro";
+import GalleryCard from "./GalleryCard.astro";
+import StackSwitch from "./StackSwitch.astro";
+import { RAIL_INSET } from "../lib/rail";
+import { blockEntries } from "../lib/catalog";
+
+const all = blockEntries();
+---
+<div class={`${RAIL_INSET} pt-1 pb-10`}>
+  <h1 class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Blocks</h1>
+  <p class="mt-2 max-w-2xl text-base text-muted-foreground">Each block puts Midone UI components together into something an app needs, live and in the Midone look. One command adds a block and the components it uses.</p>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+    <StackSwitch />
+    <span class="text-xs text-muted-foreground">{all.length} {all.length === 1 ? "block" : "blocks"}. Open one to try it live.</span>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {all.map((b) => (
+      <GalleryCard stacks={["react", "vue", "svelte", "vanilla"]} href={`/blocks/${b.name}/`} title={b.title} description={b.description} item={b.name} size="lg">
+        <!-- The block live, zoomed out so a whole one fits the thumbnail. -->
+        <LiveDemo demo={b.name} class="flex w-full min-w-0 justify-center [zoom:0.62] [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center" />
+      </GalleryCard>
+    ))}
+  </div>
+</div>

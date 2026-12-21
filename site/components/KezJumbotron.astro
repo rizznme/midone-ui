@@ -1,0 +1,40 @@
+---
+// The home page's opening: on the left a small Kez label, the title, two short lines, a button and
+// what it is made with; the right half
+// is Kez running (public/home/kez-tour.mp4, from ~/Desktop/kez-threads-video, made smaller for
+// the web), muted and looping, shown whole with rounded corners.
+import Jumbotron from "./Jumbotron.astro";
+import { STACK_LOGOS } from "../lib/stack-logos";
+
+// The Kez symbol, from Kez's own brand files (kez/src/components/kez-logo-paths.ts, SYMBOL_SMALL).
+const KEZ = "M99.0 39.0H149.0A12 12 0 0 1 161.0 51.0V95.0A66 66 0 0 1 95.0 161.0H51.0A12 12 0 0 1 39.0 149.0V99.0A60 60 0 0 1 99.0 39.0ZM161.0 95.0H205.0A12 12 0 0 1 217.0 107.0V157.0A60 60 0 0 1 157.0 217.0H107.0A12 12 0 0 1 95.0 205.0V161.0A66 66 0 0 1 161.0 95.0Z";
+const MIDONE = "M26.52 151.42L94.17 83.76L161.83 151.42L94.17 219.08Z M94.17 104.58L161.83 36.92L229.48 104.58L161.83 172.24Z";
+const react = STACK_LOGOS.react;
+const tile = "grid size-7 place-items-center rounded-full border-2 border-[#17181c] bg-[#2b2d33]";
+---
+<Jumbotron framed={Astro.props.framed ?? true} brand="Kez" badge="New" title={["Introducing SaaS dashboards,", "built from Midone UI."]} text="Billing, Workforce and Energy apps in one design system. Light, dark and cosmic looks, with Ask AI on every page.">
+  <svg slot="logo" viewBox="36 36 184 184" class="size-6" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d={KEZ} /></svg>
+  <a slot="actions" href="/components/" class="inline-flex h-11 items-center gap-2 rounded-full border border-glass/12 bg-glass/[0.14] px-5 text-sm font-semibold whitespace-nowrap text-glass transition-colors hover:bg-glass/[0.22]">
+    See the components
+    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+  </a>
+  <p slot="foot" class="flex items-center gap-2.5">
+    <span class="flex">
+      <span class={tile} title="React"><svg viewBox="0 0 24 24" class="size-3.5" fill={react.hex} aria-hidden="true"><path d={react.path} /></svg></span>
+      <span class:list={[tile, "-ms-1.5"]} title="Midone UI"><svg viewBox="26.52 36.92 202.96 182.16" class="size-3.5" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d={MIDONE} /></svg></span>
+    </span>
+    Made with React, Tailwind CSS 4 and Midone UI
+  </p>
+  <video
+    slot="media"
+    class="block aspect-[2592/1674] w-full rounded-[1.25rem] bg-black object-cover ring-1 ring-glass/10"
+    src="/home/kez-tour.mp4"
+    poster="/home/kez-tour-poster.webp"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-label="Kez running: the billing overview, a workforce schedule and an energy dashboard"
+  ></video>
+</Jumbotron>

@@ -1,0 +1,88 @@
+---
+// The home page's opening, as a carousel: Kez first, then each Midone template as a wide banner
+// in its cover's look. One slide shows at a time, fading over the last; it moves on by itself
+// every few seconds (not while a pointer or the keyboard is on it, nor for reduced motion), and
+// the dots go to a slide. All slides share one cell, so the frame keeps the tallest one's height.
+import KezJumbotron from "./KezJumbotron.astro";
+import TemplateSlide from "./TemplateSlide.astro";
+import { TEMPLATES } from "../lib/store";
+
+const SLIDES = ["kez", ...TEMPLATES.map((t) => t.id)];
+const NAMES: Record<string, string> = { kez: "Kez", ...Object.fromEntries(TEMPLATES.map((t) => [t.id, t.name])) };
+---
+<div data-hero aria-roledescription="carousel" aria-label="Kez and the Midone templates" class="relative rounded-[2rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm">
+  <div class="grid overflow-hidden rounded-[1.5rem]">
+    {SLIDES.map((id, i) => (
+      <div
+        data-hero-slide={i}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${SLIDES.length}: ${NAMES[id]}`}
+        aria-hidden={i ? "true" : undefined}
+        inert={i ? true : undefined}
+        class:list={["col-start-1 row-start-1 grid transition-opacity duration-700 ease-out motion-reduce:transition-none", i ? "pointer-events-none opacity-0" : "opacity-100"]}
+      >
+        {id === "kez" ? <KezJumbotron framed={false} /> : <TemplateSlide id={id} />}
+      </div>
+    ))}
+  </div>
+
+  <!-- The dots: inside, under the words, on wide screens; under the slides on a phone. On a
+       small dark tile, so they read on a light slide and a dark one alike. Each button is 32 px
+       high for the finger and the pointer; the dot inside stays small. -->
+  <div class="flex justify-center pt-2 lg:absolute lg:bottom-10 lg:left-16 lg:z-20 lg:p-0 xl:left-[4.5rem]">
+    <div class="flex items-center rounded-full bg-black/[0.14] px-2 ring-1 ring-white/15 backdrop-blur-md">
+      {SLIDES.map((id, i) => (
+        <button
+          type="button"
+          data-hero-dot={i}
+          aria-label={`Show ${NAMES[id]}`}
+          aria-current={i ? undefined : "true"}
+          class="group flex h-8 cursor-pointer items-center justify-center px-[3px] outline-none"
+        >
+          <span class="h-3 w-3 rounded-full bg-white/60 transition-[width,background-color] duration-300 group-hover:bg-white/80 group-focus-visible:ring-2 group-focus-visible:ring-white/70 group-aria-[current]:w-8 group-aria-[current]:bg-white"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  if (hero) {
+    const slides = [...hero.querySelectorAll<HTMLElement>("[data-hero-slide]")];
+    const dots = [...hero.querySelectorAll<HTMLElement>("[data-hero-dot]")];
+    let at = 0;
+    const show = (next: number) => {
+      at = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === at;
+        s.classList.toggle("opacity-0", !on);
+        s.classList.toggle("pointer-events-none", !on);
+        s.classList.toggle("opacity-100", on);
+        s.inert = !on;
+        if (on) s.removeAttribute("aria-hidden");
+        else s.setAttribute("aria-hidden", "true");
+        // Only the slide in view plays its video.
+        s.querySelectorAll("video").forEach((v) => (on ? v.play().catch(() => {}) : v.pause()));
+      });
+      dots.forEach((d, i) => (i === at ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+    };
+    dots.forEach((d, i) => d.addEventListener("click", () => (show(i), restart())));
+
+    // On by itself, except while someone is looking (pointer over it, focus in it) or for reduced motion.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0;
+    let held = false;
+    const restart = () => {
+      clearInterval(timer);
+      if (!still) timer = window.setInterval(() => !held && !document.hidden && show(at + 1), 7000);
+    };
+    hero.addEventListener("pointerenter", () => (held = true));
+    hero.addEventListener("pointerleave", () => (held = false));
+    hero.addEventListener("focusin", () => (held = true));
+    hero.addEventListener("focusout", () => (held = false));
+    show(0);
+    restart();
+  }
+</script>

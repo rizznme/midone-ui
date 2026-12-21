@@ -1,8 +1,8 @@
 ---
-// The frame: the night (bg-frame) with the ribbon of light over it (bg-ribbon, drawn once by
-// lib/ribbon.ts). Fixed to the window, so every copy of it (behind the page, under the top bar,
-// in the sheet's corners) lines up with the others exactly.
+// The frame: black (bg-frame) with the ribbon of light over it, a canvas lib/ribbon.ts draws
+// into, live. Fixed to the window, so every copy of it (behind the page, under the top bar, in
+// the phone's drawer) lines up with the others exactly.
 ---
-<div class="fixed inset-0 bg-frame">
-  <div class="absolute inset-0 bg-ribbon"></div>
+<div data-frame-fill class="fixed inset-0 bg-frame">
+  <canvas data-ribbon aria-hidden="true" class="absolute inset-0 size-full"></canvas>
 </div>

@@ -1,0 +1,81 @@
+---
+// One Midone template as a wide banner, for the home page's carousel: the cover's look (its
+// ground, its pills, its stack's footer pill) laid out long, the words on the left and the
+// cover's own device on the right, running off the edge (a picture: mockups/shots.ts).
+import { Picture } from "astro:assets";
+import { shotOf } from "../mockups/shots";
+import { STACK_LOGOS } from "../lib/stack-logos";
+import { DEMO_URL, TEMPLATES } from "../lib/store";
+
+type Tone = "light" | "dark" | "violet";
+const { id } = Astro.props as { id: string };
+const t = TEMPLATES.find((x) => x.id === id)!;
+
+// As mockups/covers.tsx dresses each cover.
+const LOOK: Record<string, { tone: Tone; accent: string; tile: string; stack: string; label: string; line: string }> = {
+  vue: { tone: "light", accent: "#3d6be0", tile: "#1e3a8a", stack: "vue", label: "Vue 3 + TypeScript", line: "for Vue" },
+  react: { tone: "dark", accent: "#4874f6", tile: "#4874f6", stack: "react", label: "React 19 + TypeScript", line: "for React" },
+  svelte: { tone: "dark", accent: "#4874f6", tile: "#4874f6", stack: "svelte", label: "Svelte 5 + TypeScript", line: "for Svelte" },
+  html: { tone: "light", accent: "#3d6be0", tile: "#1e3a8a", stack: "vanilla", label: "HTML + Tailwind CSS 4", line: "in plain HTML" },
+  laravel: { tone: "violet", accent: "#d14a3d", tile: "#d14a3d", stack: "laravel", label: "Laravel + Blade", line: "for Laravel" },
+};
+const look = LOOK[id];
+// The covers' grounds and inks (mockups/ProductCover.tsx TONES).
+const TONES = {
+  light: {
+    ground: "radial-gradient(55% 60% at 8% 0%, #f6dfe7 0%, transparent 70%), radial-gradient(45% 55% at 92% 0%, #d8dbff 0%, transparent 72%), radial-gradient(60% 50% at 70% 100%, #e9ecf3 0%, transparent 70%), linear-gradient(180deg, #f5f6f9, #eceef3)",
+    ink: "#0b0d12", dim: "rgb(11 13 18 / 0.45)", soft: "rgb(11 13 18 / 0.62)", quiet: "rgb(11 13 18 / 0.5)",
+    tileBg: "#ffffff",
+    ghost: "background:#ffffff;color:#0b0d12;border-color:rgb(15 23 42 / 0.1)",
+  },
+  dark: {
+    ground: "radial-gradient(55% 60% at 8% 0%, #2a2140 0%, transparent 70%), radial-gradient(45% 55% at 92% 0%, #1c2a55 0%, transparent 72%), linear-gradient(180deg, #11141d, #0a0c12)",
+    ink: "#f3f5fa", dim: "rgb(243 245 250 / 0.5)", soft: "rgb(243 245 250 / 0.62)", quiet: "rgb(243 245 250 / 0.45)",
+    tileBg: "#0b0d13",
+    ghost: "background:rgb(255 255 255 / 0.1);color:#f3f5fa;border-color:rgb(255 255 255 / 0.14)",
+  },
+  violet: {
+    ground: "radial-gradient(55% 60% at 88% 100%, rgb(176 58 46 / 0.28) 0%, transparent 72%), radial-gradient(45% 50% at 10% 0%, rgb(255 255 255 / 0.04) 0%, transparent 70%), linear-gradient(180deg, #121013 0%, #17111a 55%, #22131a 100%)",
+    ink: "#f5f3fb", dim: "rgb(245 243 251 / 0.55)", soft: "rgb(245 243 251 / 0.68)", quiet: "rgb(245 243 251 / 0.5)",
+    tileBg: "#0b0d13",
+    ghost: "background:rgb(255 255 255 / 0.1);color:#f5f3fb;border-color:rgb(255 255 255 / 0.16)",
+  },
+}[look.tone];
+const logo = STACK_LOGOS[look.stack];
+const MIDONE = "M26.52 151.42L94.17 83.76L161.83 151.42L94.17 219.08Z M94.17 104.58L161.83 36.92L229.48 104.58L161.83 172.24Z";
+const btn = "inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold whitespace-nowrap transition-opacity hover:opacity-90";
+---
+<section aria-label={t.name} class="relative grid items-center overflow-hidden rounded-[1.5rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" style={`background:${TONES.ground};color:${TONES.ink}`}>
+  <!-- Read in one order, as Kez's slide: the brand, the title, one paragraph, the actions, and
+       the stack, quietest, at the foot. -->
+  <div class="relative z-10 p-7 sm:p-10 lg:pt-9 lg:pb-[5.75rem] lg:ps-14 lg:pe-10 xl:ps-16">
+    <div class="flex items-center gap-3">
+      <span class="grid size-11 place-items-center rounded-xl" style={`background:${look.tile}`}>
+        <svg viewBox="26.52 36.92 202.96 182.16" class="size-6" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d={MIDONE} /></svg>
+      </span>
+      <span class="text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">{t.name}</span>
+      <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-[0.08em] uppercase" style={`background:color-mix(in oklab, ${look.accent} 18%, transparent);color:${look.tone === "light" ? look.accent : look.tone === "violet" ? "#ffc9c2" : "#c7d4ff"}`}>Template</span>
+    </div>
+    <h2 class="mt-6 text-3xl leading-[1.08] font-semibold tracking-[-0.04em] sm:text-4xl lg:text-3xl xl:text-[2.75rem]">
+      <span class="block">Admin Dashboard</span>
+      <span class="block" style={`color:${TONES.dim}`}>{look.line}.</span>
+    </h2>
+    <p class="mt-4 max-w-md leading-relaxed" style={`color:${TONES.soft}`}>{t.tagline}</p>
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <a href={`/templates/${t.id}/`} class={btn} style={`background:${look.accent};color:#fff;border-color:transparent`}>
+        See {t.name}
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </a>
+      <a href={`${DEMO_URL}/${t.id}/`} class={btn} style={TONES.ghost}>Live demo</a>
+    </div>
+    <p class="mt-7 flex items-center gap-2.5 text-xs" style={`color:${TONES.quiet}`}>
+      <span class="grid size-7 place-items-center rounded-full" style={`background:${TONES.tileBg}`}><svg viewBox="0 0 24 24" class="size-3.5" fill={logo.hex} aria-hidden="true"><path d={logo.path} /></svg></span>
+      {look.label}, 45 pages, four themes
+    </p>
+  </div>
+
+  <!-- The template on two laptops back to back, whole: the right half on wide screens, under the words on narrow ones. -->
+  <div aria-hidden="true" class="flex items-center justify-center px-6 pb-8 lg:py-6 lg:ps-0 lg:pe-8">
+    <Picture pictureAttributes={{ class: "contents" }} src={shotOf(`device-${id}`)} alt="" formats={["avif", "webp"]} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 40vw, 90vw" loading="lazy" class="h-auto w-full max-w-2xl lg:max-w-none xl:max-w-[42rem]" />
+  </div>
+</section>
