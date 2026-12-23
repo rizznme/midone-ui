@@ -5,7 +5,7 @@
 import Base from "../../layouts/Base.astro";
 import TemplateRow from "../../components/store/TemplateRow.astro";
 import { PAGE } from "../../lib/rail";
-import { PRICE, TEMPLATES } from "../../lib/store";
+import { PLANS, TEMPLATES } from "../../lib/store";
 import { ORGANIZATION, SITE } from "../../lib/seo";
 
 const FILTERS = [["all", "All"], ...TEMPLATES.map((t) => [t.id, t.name.replace("Midone ", "")])];
@@ -21,7 +21,7 @@ const ld = {
 ---
 <Base
   title="Midone Admin Dashboard Templates: Vue, React, Svelte, HTML, Laravel"
-  description={`45 pages, four themes, light and dark, in Vue, React, Svelte, HTML and Laravel. One payment of ${PRICE} gets every version and every Midone template that comes after.`}
+  description={`45 pages, four themes, light and dark, in Vue, React, Svelte, HTML and Laravel. Pro gets every version, yearly from ${PLANS.yearly.list} or for good from ${PLANS.lifetime.list}.`}
   current="templates"
   image={`${SITE}/og/midone-templates.jpg`}
   rail={false}
@@ -30,7 +30,7 @@ const ld = {
   <div class:list={[PAGE, "pt-12 sm:pt-16"]}>
     <p class="text-xs font-medium tracking-[0.2em] text-glass/50 uppercase">Templates</p>
     <h1 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Admin dashboard templates</h1>
-    <p class="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">The Midone admin dashboard in Vue, React, Svelte, HTML and Laravel: 45 finished pages each, built from the same Midone UI components. One payment of {PRICE} gets all {TEMPLATES.length}, and every Midone template that comes next.</p>
+    <p class="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">The Midone admin dashboard in Vue, React, Svelte, HTML and Laravel: 45 finished pages each, built from the same Midone UI components. Pro gets all {TEMPLATES.length}: yearly, or once for good with every Midone template that comes next. See the <a href="/#pricing" class="text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass">plans</a>.</p>
     <div class="mt-7 flex max-w-full gap-1 overflow-x-auto rounded-full border border-glass/[0.12] bg-glass/[0.04] p-1 [scrollbar-width:none] sm:inline-flex" role="group" aria-label="Show" data-template-filter>
       {FILTERS.map(([id, label], i) => (
         <button type="button" data-show={id} aria-pressed={i === 0 ? "true" : "false"} class="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] whitespace-nowrap text-glass/65 transition-colors hover:text-glass aria-pressed:bg-glass aria-pressed:text-frame">

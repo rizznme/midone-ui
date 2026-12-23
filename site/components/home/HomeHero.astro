@@ -2,7 +2,8 @@
 // The top of the home page: what is new (a pill), what Midone UI is in one sentence, and the two
 // ways on: the free components, or every template.
 import { blockEntries, entries } from "../../lib/catalog";
-import { PRICE } from "../../lib/store";
+import PlanPrice from "../store/PlanPrice.astro";
+import { PLANS } from "../../lib/store";
 
 const chat = blockEntries().filter((b) => b.group === "AI chat").length;
 const count = entries().length;
@@ -23,6 +24,6 @@ const count = entries().length;
   </p>
   <div class="mt-8 flex flex-wrap justify-center gap-3">
     <a href="/components/" class="inline-flex h-10 items-center rounded-control bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90">Browse components</a>
-    <a href="/templates/" class="inline-flex h-10 items-center gap-1.5 rounded-control border border-glass/[0.18] bg-glass/[0.04] px-5 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Get all templates <span class="font-normal text-muted-foreground">{PRICE}</span></a>
+    <a href="/templates/" class="inline-flex h-10 items-center gap-1.5 rounded-control border border-glass/[0.18] bg-glass/[0.04] px-5 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Get all templates <span class="font-normal text-muted-foreground"><PlanPrice plan={PLANS.yearly} /></span></a>
   </div>
 </section>

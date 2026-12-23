@@ -2,24 +2,30 @@
 // what people ask before paying. The store page and its parts read from here, so they always
 // say the same.
 
-/** Polar's checkout link (org left4code-studio, product "Midone Templates"). Empty = the pages offer no checkout. */
-export const CHECKOUT_URL = "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJEN7Kq7dAQEKT8y5Co1oAaAv";
 /** Where buyers find their purchases and connect GitHub (the thanks page passes their session on). */
 export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
-export const PRICE = "$34";
-/** The Team license's own checkout (Polar product "Midone Templates, Team license"). */
-export const TEAM_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD";
-export const TEAM_PRICE = "$149";
+
 /**
- * The two licenses. Both cover every template, unlimited projects (client work and products
- * you sell included) and updates for life; they differ in who may work with the code and how
- * long help by email lasts.
+ * The plans, set by the owner on 23-12-2026. Every plan covers every template; Pro is for one
+ * developer, Team for everyone at one company. Yearly brings new templates and updates while it
+ * runs; lifetime, for good. Each is a Polar product of its own (org left4code-studio, "Midone
+ * Templates, <name>"). A visitor in Indonesia (REGION) gets the regional price and checkout of a plan
+ * that has one, with the list price struck through: the pages render both, and lib/client.ts swaps
+ * [data-list] for [data-regional] and an href for its data-regional-href.
  */
-export const LICENSES = [
-  { id: "personal", name: "Personal", price: PRICE, who: "For one developer", support: "6 months of help by email", checkout: CHECKOUT_URL },
-  { id: "team", name: "Team", price: TEAM_PRICE, who: "For a whole team at one company", support: "12 months of help by email", checkout: TEAM_CHECKOUT_URL },
-] as const;
-/** Said wherever PRICE is: Polar adds tax on top, so a buyer in the EU sees about $41. */
+export type Plan = { name: string; list: string; regional?: string; unit: string; short: string; checkout: string; regionalCheckout?: string };
+export const PLANS = {
+  yearly: { name: "Pro yearly", list: "$149", regional: "$75", unit: "per year", short: "/yr", checkout: "https://buy.polar.sh/polar_cl_tk9v6PzGEOvz8k9Mz6rbcMYlG1yoNZpefvNoq1AdJKz", regionalCheckout: "https://buy.polar.sh/polar_cl_Hd2orQSxgSsOBR59P7QP2jUhG1BXcIT8o3vJm0Dcfvg" },
+  lifetime: { name: "Pro lifetime", list: "$249", regional: "$125", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJEN7Kq7dAQEKT8y5Co1oAaAv", regionalCheckout: "https://buy.polar.sh/polar_cl_bM5DSEwOLpFYzUsZcR6GJaeNxv35voybRh5ug28Fq8p" },
+  teamYearly: { name: "Team yearly", list: "$449", unit: "per year", short: "/yr", checkout: "https://buy.polar.sh/polar_cl_p01mTCytqOR68VMfE36bscOEjBvDXrFihFS5u0N8ful" },
+  teamLifetime: { name: "Team lifetime", list: "$799", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD" },
+} satisfies Record<string, Plan>;
+/** Team's two prices in one line. */
+export const TEAM = `${PLANS.teamLifetime.list} once or ${PLANS.teamYearly.list}/yr`;
+/** Where the regional prices apply, told apart by the browser's time zone (no request needed). */
+export const REGION = { name: "Indonesia", zones: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"] } as const;
+
+/** Said beside the prices: Polar adds tax on top (exclusive), so a buyer in the EU pays about a fifth more. */
 export const TAX_NOTE = "plus local tax where it applies";
 export const SUPPORT_EMAIL = "leftforcode@gmail.com";
 export const DEMO_URL = "https://demo.midone-ui.com";
@@ -28,7 +34,6 @@ export const DOCS_URL = "https://midone-ui.com/templates";
 /** INCLUDED, short enough for one line each in a template page's price card. */
 export const INCLUDED_SHORT = [
   "All five stacks, 45 pages each",
-  "Every future Midone template",
   "Unlimited projects, client work too",
   "Updates in a private GitHub repo",
   "Guides for you and your AI",
@@ -36,11 +41,11 @@ export const INCLUDED_SHORT = [
 
 export const INCLUDED = [
   "Vue, React, Svelte, HTML and Laravel versions of all 45 pages",
-  "Every Midone template that comes later, at no extra cost",
+  "Every Midone template that comes later: for good with lifetime, while it runs with yearly",
   "Unlimited projects, client and commercial work",
   "Updates in a private GitHub repository",
   "Guides for you and for your AI coding tools",
-  "Help by email from the people who made it: 6 months, or 12 with the Team license",
+  "Help by email from the people who made it",
 ];
 
 /** The maker's record, as it stands on ThemeForest (December 2026). */
@@ -313,8 +318,12 @@ export const FAQ: Question[] = [
     a: "The full source of the Midone admin template in five versions: Vue, React, Svelte, plain HTML and Laravel. Each has all 45 pages, the four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js.",
   },
   {
-    q: "Which license do I need?",
-    a: "Personal if you work on the code alone, Team if several people at your company or agency do. Both cover every template, as many projects as you like (client work and products you sell, SaaS included) and updates for life. Personal comes with 6 months of help by email, Team with 12.",
+    q: "Which plan do I need?",
+    a: "Pro if you work on the code alone, Team if several people at your company or agency do. Every plan covers every template and as many projects as you like, client work and products you sell (SaaS included). Yearly brings new templates and updates while it runs; lifetime is one payment, with every template that comes later.",
+  },
+  {
+    q: "What happens when a yearly plan ends?",
+    a: "Everything you downloaded stays yours to use, in old projects and new ones. What stops is access to the private repository, so you no longer get updates or the templates that come out after it.",
   },
   {
     q: "Is it the same as Midone on ThemeForest?",

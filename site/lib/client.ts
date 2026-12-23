@@ -2,6 +2,7 @@
 // components in, copy buttons, and the live demos.
 import { initCommand } from "../../registry/vanilla/command.js";
 import { initRibbon } from "./ribbon";
+import { REGION } from "./store";
 import { initScrollArea } from "../../registry/vanilla/scroll-area.js";
 
 initRibbon();
@@ -20,6 +21,20 @@ document.querySelectorAll<HTMLElement>("[data-side-menu]").forEach((menu) => {
 });
 
 const html = document.documentElement;
+
+// Regional prices (lib/store.ts REGION): a visitor whose browser keeps time in the region gets every
+// plan's regional price and checkout. The pages hold both (components/store/PlanPrice.astro).
+let zone = "";
+try {
+  zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+} catch {
+  // No time zone to go by: the list price.
+}
+if ((REGION.zones as readonly string[]).includes(zone)) {
+  for (const el of document.querySelectorAll<HTMLElement>("[data-list]")) el.hidden = true;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-regional]")) el.hidden = false;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-regional-href]")) a.href = a.dataset.regionalHref!;
+}
 type Stack = "react" | "vue" | "svelte" | "vanilla";
 const save = (key: string, value: string) => {
   try {

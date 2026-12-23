@@ -1,0 +1,21 @@
+---
+// A plan's price: the list price, and the regional one beside it for lib/client.ts to swap in for a
+// visitor in the region (lib/store.ts REGION), with the list price then struck through. `big` sets
+// the number's own classes; without it the price runs inline, as in a button ("$149/yr").
+import type { Plan } from "../../lib/store";
+
+const { plan, big, unit = true } = Astro.props as { plan: Plan; big?: string; unit?: boolean };
+// Only a plan with a regional price marks its list price for swapping; the rest always show it.
+const list = plan.regional ? { "data-list": "" } : {};
+---
+{
+  big ? (
+    <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span class={big}><span {...list}>{plan.list}</span>{plan.regional && <span data-regional hidden>{plan.regional}</span>}</span>
+      {plan.regional && <s data-regional hidden class="text-glass/50">{plan.list}</s>}
+      {unit && <span class="text-muted-foreground">{plan.unit}</span>}
+    </span>
+  ) : (
+    <span><span {...list}>{plan.list}</span>{plan.regional && <span data-regional hidden>{plan.regional}</span>}{unit && plan.short}</span>
+  )
+}

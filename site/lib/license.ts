@@ -1,8 +1,8 @@
 // The Midone Templates license, in plain words: what a purchase on this site allows. One
-// license for all five templates, held by one person (Personal) or one company (Team). /templates/license/ shows it, and
+// license for all five templates, held by one person (Pro) or one company (Team), yearly or for good. /templates/license/ shows it, and
 // the same text goes into LICENSE.md in the buyers' repository (midone-docs/publish-repo.sh).
 // Copies bought on ThemeForest come under Envato's own license instead.
-export const LICENSE_UPDATED = "December 13, 2026";
+export const LICENSE_UPDATED = "December 23, 2026";
 
 export const LICENSE_SUMMARY = {
   can: [
@@ -15,7 +15,7 @@ export const LICENSE_SUMMARY = {
     "Sell, share or give away the templates themselves, changed or not",
     "Make them part of a UI kit, theme, template or code generator that others can use",
     "Publish the source where others can copy it, such as a public repository",
-    "Share a Personal license between several people (a team needs the Team license)",
+    "Share a Pro license between several people (a team needs Team)",
   ],
 };
 
@@ -23,15 +23,15 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
   {
     title: "Who holds the license",
     text: [
-      "A Personal license belongs to one person: the one who bought it, or the one a company bought it for. Everyone else who works with the template code needs a license of their own.",
-      "A Team license belongs to one company or organisation, including an agency, and covers everyone there who works with the template code: its employees, and the contractors working on its own projects. It does not cover other companies, such as a client's own developers, or a company it is part of.",
+      "A Pro license, yearly or lifetime, belongs to one person: the one who bought it, or the one a company bought it for. Everyone else who works with the template code needs a license of their own.",
+      "A Team license, yearly or lifetime, belongs to one company or organisation, including an agency, and covers everyone there who works with the template code: its employees, and the contractors working on its own projects. It does not cover other companies, such as a client's own developers, or a company it is part of.",
       "People who only use what you build, such as your clients, your users or the staff of a store, need no license.",
     ],
   },
   {
     title: "What it covers",
     text: [
-      "Midone Vue, Midone React, Midone Svelte, Midone HTML and Midone Laravel, any Midone template added later, and their updates, for as long as you hold the license. The free Midone UI component library stays under its own MIT license. A copy bought on ThemeForest comes under Envato's license, not this one.",
+      "Midone Vue, Midone React, Midone Svelte, Midone HTML and Midone Laravel, and their updates. A lifetime license also covers every Midone template added later; a yearly one, those added while it runs. The free Midone UI component library stays under its own MIT license. A copy bought on ThemeForest comes under Envato's license, not this one.",
     ],
   },
   {
@@ -51,7 +51,8 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
   {
     title: "Updates and support",
     text: [
-      "Updates to the templates, and every Midone template added later, arrive in the private GitHub repository for as long as you hold the license. Help by email, from the people who made the templates, lasts 6 months from the purchase with a Personal license and 12 months with a Team license.",
+      "Updates, and the Midone templates added later, arrive in the private GitHub repository: for good with a lifetime license, and while a yearly one runs. Help by email, from the people who made the templates, lasts 12 months from the purchase with a lifetime license and as long as a yearly one runs.",
+      "When a yearly license is not renewed, access to the repository stops, and with it new templates, updates and help. Everything you downloaded before then stays yours to use under these terms, in old projects and new ones.",
     ],
   },
   {

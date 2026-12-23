@@ -4,7 +4,8 @@
 // and price, who made it, and its guide.
 import { Picture } from "astro:assets";
 import { shotOf } from "../../mockups/shots";
-import { DOCS_URL, PRICE } from "../../lib/store";
+import PlanPrice from "./PlanPrice.astro";
+import { DOCS_URL, PLANS } from "../../lib/store";
 
 type Template = { id: string; name: string; title: string };
 const { template: t } = Astro.props as { template: Template };
@@ -19,7 +20,7 @@ const page = `/templates/${t.id}/`;
   <div class="px-2.5 pt-3 pb-2">
     <div class="flex items-baseline justify-between gap-4">
       <h3 class="truncate font-semibold tracking-tight text-foreground"><a href={page} class="hover:underline hover:underline-offset-4">{t.title}</a></h3>
-      <p class="shrink-0 font-semibold text-foreground">{PRICE}</p>
+      <p class="shrink-0 font-semibold text-foreground"><PlanPrice plan={PLANS.yearly} /></p>
     </div>
     <div class="mt-1 flex items-center justify-between gap-4 text-sm text-muted-foreground">
       <p class="truncate">Left4code · Admin templates</p>

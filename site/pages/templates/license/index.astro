@@ -1,48 +1,59 @@
 ---
 // The license a purchase on this site comes with (lib/license.ts, also LICENSE.md in the
 // buyers' repository), laid out as the installation page is: a card per part, beside them the
-// list of parts that stays in view. First the two licenses and the short version, then the terms.
+// list of parts that stays in view. First the plans side by side, with their checkouts, and the short
+// version, then the terms.
 import Base from "../../../layouts/Base.astro";
 import DocCard from "../../../components/DocCard.astro";
 import { RAIL_INSET } from "../../../lib/rail";
 import { LICENSE_SECTIONS, LICENSE_SUMMARY, LICENSE_UPDATED } from "../../../lib/license";
-import { LICENSES, SUPPORT_EMAIL, TAX_NOTE } from "../../../lib/store";
+import PlanPrice from "../../../components/store/PlanPrice.astro";
+import { PLANS, REGION, SUPPORT_EMAIL, TAX_NOTE, type Plan } from "../../../lib/store";
 
 /** A section's anchor: "Who holds the license" is #who-holds-the-license. */
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const SECTIONS = [["licenses", "Personal or Team"], ["short", "In short"], ...LICENSE_SECTIONS.map((s) => [slug(s.title), s.title]), ["questions", "Questions"]];
+const SECTIONS = [["plans", "Plans"], ["short", "In short"], ...LICENSE_SECTIONS.map((s) => [slug(s.title), s.title]), ["questions", "Questions"]];
 const table = "overflow-hidden rounded-xl border border-glass/[0.1] bg-(--inset)";
 const mark = (path: string, tone: string) => `<svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 ${tone}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 const YES = mark("M20 6 9 17l-5-5", "text-success");
 const NO = mark("M18 6 6 18M6 6l12 12", "text-danger");
+// The four plans as a two by two: Pro over Team, yearly beside lifetime.
+const GRID: { plan: Plan; who: string; gets: string }[] = [
+  { plan: PLANS.yearly, who: "One developer", gets: "New templates and updates while it runs. Help by email while it runs." },
+  { plan: PLANS.lifetime, who: "One developer", gets: "Every template that comes later, and updates, for good. 12 months of help by email." },
+  { plan: PLANS.teamYearly, who: "Everyone at one company or agency", gets: "New templates and updates while it runs. Help by email while it runs." },
+  { plan: PLANS.teamLifetime, who: "Everyone at one company or agency", gets: "Every template that comes later, and updates, for good. 12 months of help by email." },
+];
 ---
-<Base title="License - Midone Templates" description="What a Midone Templates license lets you do: unlimited projects, client and commercial work, for one developer (Personal) or a whole company (Team)." current="templates">
+<Base title="License - Midone Templates" description="The Midone Templates plans and what a license lets you do: unlimited projects, client and commercial work, for one developer (Pro) or a whole company (Team), yearly or for good." current="templates">
   <div class={`${RAIL_INSET} pb-10`}>
   <!-- Centered: the page is narrow, so it sits in the middle of the space beside the rail. -->
   <div class="mx-auto w-full max-w-[73rem]">
   <div class="max-w-3xl pt-1">
     <h1 class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">License</h1>
     <p class="mt-2 max-w-2xl text-base leading-relaxed text-glass/75">
-      One license covers every Midone template and its updates: Personal for one developer, Team for everyone at one company. Updated {LICENSE_UPDATED}.
+      One license covers every Midone template and its updates: Pro for one developer, Team for everyone at one company, each yearly or for good. Updated {LICENSE_UPDATED}.
     </p>
   </div>
 
   <div class="mt-8 grid items-start gap-6 xl:grid-cols-[minmax(0,56rem)_15.5rem]">
     <div class="flex min-w-0 flex-col gap-4">
-      <DocCard step="1" title="Personal or Team" id="licenses">
-        <p>Both cover all five templates, every one that comes later, unlimited projects and updates for life. They differ in who may work with the code and how long help by email lasts.</p>
+      <DocCard step="1" title="Plans" id="plans">
+        <p>Every plan covers all five templates and as many projects as you like. Yearly brings new templates and updates while it runs, and what you downloaded stays yours when it ends; lifetime is one payment for good.</p>
         <div class="grid gap-3 sm:grid-cols-2">
-          {LICENSES.map((l) => (
-            <div class={`${table} p-5`}>
-              <p class="text-sm font-medium text-foreground">{l.name}</p>
-              <p class="mt-2 flex items-baseline gap-2"><span class="text-3xl font-semibold tracking-tight text-foreground">{l.price}</span><span class="text-sm text-glass/60">one-time</span></p>
-              <p class="mt-3 text-sm text-glass/75">{l.who}</p>
-              <p class="mt-1 text-sm text-glass/75">{l.support}</p>
-              {l.checkout && <a href={l.checkout} class="mt-4 inline-flex h-9 items-center rounded-control bg-foreground px-3.5 text-sm font-semibold text-background transition-opacity hover:opacity-90">Get the {l.name} license</a>}
+          {GRID.map(({ plan, who, gets }) => (
+            <div class:list={[table, "flex flex-col p-5", plan === PLANS.lifetime && "border-primary/40"]}>
+              <p class="flex items-center gap-2 text-sm font-medium text-foreground">{plan.name}{plan.regional && <span data-regional hidden class="rounded-full bg-glass/[0.12] px-2 text-xs text-glass">{REGION.name} price</span>}</p>
+              <p class="mt-2"><PlanPrice plan={plan} big="text-3xl font-semibold tracking-tight text-foreground" /></p>
+              <p class="mt-3 text-sm text-glass/75">{who}</p>
+              <p class="mt-1 text-sm text-glass/75">{gets}</p>
+              <div class="mt-auto pt-4">
+                <a href={plan.checkout} data-regional-href={plan.regionalCheckout} class:list={["inline-flex h-9 items-center rounded-control px-3.5 text-sm font-semibold transition-opacity hover:opacity-90", plan === PLANS.lifetime ? "bg-primary text-primary-foreground" : "bg-foreground text-background"]}>Get {plan.name}</a>
+              </div>
             </div>
           ))}
         </div>
-        <p class="text-sm text-glass/60">US dollars, {TAX_NOTE}.</p>
+        <p class="text-sm text-glass/60">US dollars, {TAX_NOTE}. <span data-regional hidden>The {REGION.name} prices are for buyers paying with a card from {REGION.name}.</span></p>
       </DocCard>
 
       <DocCard step="2" title="In short" id="short">

@@ -4,59 +4,73 @@
 // demo's corner card links here (demo-widget/claim.js). Everything comes from the backend
 // (backend/, /api/claim) in the browser, so the page itself stays static.
 import Base from "../../../layouts/Base.astro";
-import FrameOutline from "../../../components/FrameOutline.astro";
-import { buttonClass } from "../../../../registry/vanilla/button.js";
 import { RAIL_INSET } from "../../../lib/rail";
-import { SUPPORT_EMAIL } from "../../../lib/store";
+import { SUPPORT_EMAIL, TEMPLATES } from "../../../lib/store";
 
-const primary = buttonClass({ size: "lg" });
-const outline = buttonClass({ size: "lg", look: "outline", variant: "ghost" });
-const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
+// Laid out as the license and installation pages are: a see-through card per step, numbered (the
+// number turns into a check once the step is done), and beside them what the repository brings.
+// The buttons the script writes are the site's own (data-primary etc. hand it the classes).
+const primary = "inline-flex h-10 items-center justify-center rounded-control bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-40";
+const outline = "inline-flex h-10 items-center justify-center rounded-control border border-glass/[0.16] bg-glass/[0.04] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1] disabled:pointer-events-none disabled:opacity-40";
+const small = "inline-flex h-8 cursor-pointer items-center text-sm text-glass/70 underline decoration-glass/30 underline-offset-4 transition-colors hover:text-glass";
+const STEPS = [
+  ["envato", "Your ThemeForest purchase"],
+  ["github", "Your GitHub account"],
+  ["repo", "Your repository"],
+];
+const GETS = [
+  "A private repository for each template you bought",
+  "Each update the day it ships",
+  "Clone, pull and branch it like your own code",
+  `${TEMPLATES.length} stacks to pick from: Vue, React, Svelte, HTML and Laravel`,
+];
+const check = '<svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const link = "text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass";
 ---
 <Base title="Get the GitHub repository - Midone Templates" description="Bought Midone on ThemeForest? Connect your purchase and your GitHub account to get your template's private repository, with every update." current="templates" noindex>
-  <FrameOutline tone="sheet" class={`${RAIL_INSET} py-16 lg:py-24`}>
-    <section data-claim data-primary={primary} data-outline={outline} data-small={small} class="max-w-2xl">
-      <p class="text-sm font-medium text-primary">For ThemeForest buyers</p>
-      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-foreground">Get the GitHub repository</h1>
-      <p class="mt-5 text-lg leading-relaxed text-foreground/80">
-        Bought Midone on ThemeForest? Your template also comes as a private GitHub repository, with each update the day it
-        ships. Show your purchase, connect GitHub, and accept the invitation.
+  <div class={`${RAIL_INSET} pb-10`}>
+  <div class="mx-auto w-full max-w-[73rem]" data-claim data-primary={primary} data-outline={outline} data-small={small} data-check={check}>
+    <div class="max-w-3xl pt-1">
+      <p class="text-sm font-medium text-glass/60">For ThemeForest buyers</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Get the GitHub repository</h1>
+      <p class="mt-2 max-w-2xl text-base leading-relaxed text-glass/75">
+        Bought Midone on ThemeForest? Your template also comes as a private GitHub repository, with each update the day it ships. Show your purchase, connect GitHub, and accept the invitation.
       </p>
+    </div>
 
-      <p data-error class="mt-6 hidden rounded-lg border border-danger/30 bg-danger/8 px-4 py-3 text-sm text-danger"></p>
+    <div class="mt-8 grid items-start gap-6 xl:grid-cols-[minmax(0,56rem)_15.5rem]">
+      <div class="flex min-w-0 flex-col gap-4">
+        <p data-error role="alert" class="hidden rounded-[1.25rem] border border-danger/30 bg-danger/10 px-5 py-3.5 text-sm text-danger"></p>
+        <ol class="flex flex-col gap-4">
+          {STEPS.map(([id, title], i) => (
+            <li class="rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.06] p-5 backdrop-blur-xl sm:p-6">
+              <h2 class="flex items-center gap-3 text-base font-semibold text-foreground">
+                <span data-badge={id} class="grid size-7 shrink-0 place-items-center rounded-full bg-glass/[0.1] text-xs font-semibold tabular-nums text-glass/80 data-done:bg-success/15">{i + 1}</span>
+                {title}
+              </h2>
+              <div data-step={id} class="mt-4 text-[15px] leading-relaxed text-glass/75">{i === 0 ? "Loading…" : ""}</div>
+            </li>
+          ))}
+        </ol>
+        <p data-back class="hidden"><a class={`text-sm ${link}`}>Back to the demo</a></p>
+      </div>
 
-      <ol class="mt-10 flex flex-col gap-4">
-        <li class="rounded-xl border border-border bg-background p-5 sm:p-6">
-          <div class="flex items-baseline gap-3">
-            <span class="text-sm font-medium text-muted-foreground">1</span>
-            <h2 class="text-lg font-semibold text-foreground">Your ThemeForest purchase</h2>
-          </div>
-          <div data-step="envato" class="mt-4 text-muted-foreground">Loading…</div>
-        </li>
-        <li class="rounded-xl border border-border bg-background p-5 sm:p-6">
-          <div class="flex items-baseline gap-3">
-            <span class="text-sm font-medium text-muted-foreground">2</span>
-            <h2 class="text-lg font-semibold text-foreground">Your GitHub account</h2>
-          </div>
-          <div data-step="github" class="mt-4 text-muted-foreground"></div>
-        </li>
-        <li class="rounded-xl border border-border bg-background p-5 sm:p-6">
-          <div class="flex items-baseline gap-3">
-            <span class="text-sm font-medium text-muted-foreground">3</span>
-            <h2 class="text-lg font-semibold text-foreground">Your repository</h2>
-          </div>
-          <div data-step="repo" class="mt-4 text-muted-foreground"></div>
-        </li>
-      </ol>
-
-      <p class="mt-8 text-sm leading-relaxed text-muted-foreground">
-        We keep your Envato username, name, email and country, your purchases of Midone, and your GitHub username, to manage
-        your access and to reach you about Midone. A refunded purchase loses the access. Questions:{" "}
-        <a href={`mailto:${SUPPORT_EMAIL}`} class="text-primary hover:underline">{SUPPORT_EMAIL}</a>.
-      </p>
-      <p data-back class="mt-4 hidden"><a class="text-sm text-primary hover:underline">Back to the demo</a></p>
-    </section>
-  </FrameOutline>
+      <!-- What the repository brings, and what is kept: beside the steps on wide screens. -->
+      <aside class="flex flex-col gap-4 rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.06] p-5 backdrop-blur-xl xl:sticky xl:top-24">
+        <div>
+          <p class="text-xs font-medium tracking-wider text-glass/55 uppercase">What you get</p>
+          <ul class="mt-3 flex flex-col gap-2.5 text-sm text-glass/85">
+            {GETS.map((g) => <li class="flex gap-2.5"><span class="mt-0.5" set:html={check} />{g}</li>)}
+          </ul>
+        </div>
+        <div class="border-t border-glass/[0.08] pt-4 text-[13px] leading-relaxed text-glass/60">
+          We keep your Envato username, name, email and country, your purchases of Midone, and your GitHub username, to manage your access and to reach you about Midone. A refunded purchase loses the access.
+        </div>
+        <p class="border-t border-glass/[0.08] pt-4 text-[13px] text-glass/60">Questions? <a href={`mailto:${SUPPORT_EMAIL}`} class={link}>{SUPPORT_EMAIL}</a></p>
+      </aside>
+    </div>
+  </div>
+  </div>
 </Base>
 
 <script>
@@ -75,8 +89,16 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
   if (root) start(root);
 
   function start(root: HTMLElement) {
-    const { primary = "", outline = "", small = "" } = root.dataset;
+    const { primary = "", outline = "", small = "", check = "" } = root.dataset;
     const step = (name: string) => root.querySelector<HTMLElement>(`[data-step="${name}"]`)!;
+    // A done step's number becomes a check.
+    const done = (name: string, yes: boolean, n: number) => {
+      const badge = root.querySelector<HTMLElement>(`[data-badge="${name}"]`)!;
+      badge.toggleAttribute("data-done", yes);
+      badge.innerHTML = yes ? check : String(n);
+    };
+    const LINK = "text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass";
+    const INSET = "overflow-hidden rounded-xl border border-glass/[0.1] bg-(--inset) px-4";
     const errorBox = root.querySelector<HTMLElement>("[data-error]")!;
     const here = `${location.pathname}${location.search}`;
     const params = new URLSearchParams(location.search);
@@ -108,6 +130,7 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
     const showError = (message: string | null) => {
       errorBox.textContent = message ?? "";
       errorBox.classList.toggle("hidden", !message);
+      if (message) errorBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
     /** The first message of a 422, or a plain one. */
     const failure = async (response: Response) => {
@@ -123,23 +146,27 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
     }
 
     function render(state: State) {
+      const usable = state.purchases.some((p) => p.status === "valid" && p.repo && (!p.claimed_by || p.claimed_by === "you"));
+      done("envato", Boolean(state.envato && usable), 1);
+      done("github", Boolean(state.github), 2);
+      done("repo", state.access, 3);
       // 1. Envato
       const envato = step("envato");
       if (state.envato) {
         const rows = state.purchases.map((p) => {
           const note =
             p.status !== "valid" ? "Refunded" : !p.repo ? "No repository for this item" : p.claimed_by === "you" ? "Opened for you" : p.claimed_by ? `Used by @${escape(p.claimed_by)}` : "";
-          return `<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
-            <span class="text-foreground">${escape(p.item)} <span class="text-sm text-muted-foreground">${escape(p.license)}, ${date(p.sold_at)}, code ${escape(p.code)}</span></span>
-            ${note ? `<span class="text-sm text-muted-foreground">${note}</span>` : ""}
+          return `<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-glass/[0.07] py-3 last:border-0">
+            <span class="text-foreground">${escape(p.item)} <span class="block text-sm text-glass/55">${escape(p.license)}, ${date(p.sold_at)}, code ${escape(p.code)}</span></span>
+            ${note ? `<span class="text-sm text-glass/60">${note}</span>` : ""}
           </li>`;
         });
         envato.innerHTML = `
-          <p class="text-foreground">Envato account <strong class="font-medium">${escape(state.envato.username)}</strong>${state.envato.name ? ` (${escape(state.envato.name)})` : ""}</p>
+          <p>Envato account <strong class="font-medium text-foreground">${escape(state.envato.username)}</strong>${state.envato.name ? ` (${escape(state.envato.name)})` : ""}</p>
           ${rows.length
-            ? `<ul class="mt-2 divide-y divide-border">${rows.join("")}</ul>`
+            ? `<ul class="mt-3 ${INSET}">${rows.join("")}</ul>`
             : `<p class="mt-2">No purchase of a Midone template on this account. Bought it with another account? Enter that purchase code below.</p>`}
-          <details class="mt-3"><summary class="cursor-pointer text-sm text-primary">Use a purchase code instead</summary>${codeForm()}</details>`;
+          <details class="group mt-4">${summary("Use a purchase code instead")}${codeForm()}</details>`;
       } else if (!state.login) {
         envato.innerHTML = `
           <p>Enter the purchase code of your Midone template.</p>
@@ -148,15 +175,18 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
         envato.innerHTML = `
           <p>Sign in with the Envato account you bought with. We read only your purchases of Midone.</p>
           <div class="mt-4 flex flex-wrap gap-2"><a href="/auth/envato/redirect?back=${encodeURIComponent(here)}" class="${primary}">Log in with Envato</a></div>
-          <details class="mt-4"><summary class="cursor-pointer text-sm text-primary">Or enter a purchase code</summary>${codeForm()}</details>`;
+          <details class="group mt-4">${summary("Or enter a purchase code")}${codeForm()}</details>`;
       }
       envato.querySelector("form")?.addEventListener("submit", submitCode);
 
       // 2. GitHub
       const github = step("github");
       github.innerHTML = state.github
-        ? `<p class="text-foreground">Signed in as <strong class="font-medium">@${escape(state.github.nickname)}</strong>. This account gets the invitation.</p>
-           <button type="button" data-signout class="${small} mt-2 -ms-2">Use another GitHub account</button>`
+        ? `<div class="flex flex-wrap items-center gap-3">
+             ${state.github.avatar ? `<img src="${escape(state.github.avatar)}" alt="" class="size-9 rounded-full border border-glass/[0.16]">` : ""}
+             <p class="min-w-0 flex-1">Signed in as <strong class="font-medium text-foreground">@${escape(state.github.nickname)}</strong>. This account gets the invitation.</p>
+           </div>
+           <button type="button" data-signout class="${small} mt-2">Use another GitHub account</button>`
         : `<p>The account that should get the code. GitHub sends it the invitation.</p>
            <div class="mt-4"><a href="/auth/github/redirect?back=${encodeURIComponent(here)}" class="${outline}">Sign in with GitHub</a></div>`;
       github.querySelector("[data-signout]")?.addEventListener("click", async () => {
@@ -169,7 +199,7 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
       const unclaimed = state.purchases.some((p) => p.status === "valid" && p.repo && !p.claimed_by);
       if (state.access && !unclaimed) {
         const rows = state.repos.map(
-          (r) => `<li class="flex flex-wrap items-center justify-between gap-3 py-3">
+          (r) => `<li class="flex flex-wrap items-center justify-between gap-3 border-b border-glass/[0.07] py-3 last:border-0">
             <span class="font-mono text-sm text-foreground">${escape(r)}</span>
             <span class="flex flex-wrap gap-2">
               <a href="https://github.com/${escape(r)}/invitations" class="${primary}" target="_blank" rel="noopener">Accept the invitation</a>
@@ -178,11 +208,10 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
           </li>`,
         );
         repo.innerHTML = `
-          <p class="text-foreground">GitHub sent @${escape(state.github!.nickname)} ${state.repos.length > 1 ? "an invitation for each" : "the invitation"}. Accept it, then clone.</p>
-          <ul class="mt-2 divide-y divide-border">${rows.join("")}</ul>`;
+          <p>GitHub sent <strong class="font-medium text-foreground">@${escape(state.github!.nickname)}</strong> ${state.repos.length > 1 ? "an invitation for each" : "the invitation"}. Accept it, then clone.</p>
+          <ul class="mt-3 ${INSET}">${rows.join("")}</ul>`;
         return;
       }
-      const usable = state.purchases.some((p) => p.status === "valid" && p.repo && (!p.claimed_by || p.claimed_by === "you"));
       const ready = Boolean(state.envato && usable && state.github && state.open);
       const waiting = !state.open
         ? "Invitations open soon. Please come back in a little while."
@@ -212,13 +241,19 @@ const small = buttonClass({ size: "sm", look: "text", variant: "ghost" });
       });
     }
 
+    /** A details' summary, with a chevron that turns when it opens. */
+    function summary(text: string) {
+      return `<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm ${LINK} [&::-webkit-details-marker]:hidden">
+        <svg viewBox="0 0 24 24" class="size-3.5 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>${text}</summary>`;
+    }
+
     function codeForm() {
       return `<form class="mt-3 flex flex-wrap gap-2" data-code>
         <label class="sr-only" for="purchase-code">Purchase code</label>
         <input id="purchase-code" name="code" required autocomplete="off" spellcheck="false" placeholder="1a2b3c4d-1a2b-1a2b-1a2b-1a2b3c4d5e6f"
-          class="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 font-mono text-sm text-foreground outline-none focus:border-primary">
+          class="h-10 min-w-0 flex-1 rounded-control border border-glass/[0.16] bg-(--inset) px-3 font-mono text-sm text-foreground outline-none placeholder:text-glass/35 focus:border-primary">
         <button class="${outline}" type="submit">Check the code</button>
-        <p class="w-full text-sm text-muted-foreground">On ThemeForest: Downloads, then Download, then License certificate &amp; purchase code.</p>
+        <p class="w-full text-sm text-glass/55">On ThemeForest: Downloads, then Download, then License certificate &amp; purchase code.</p>
       </form>`;
     }
 

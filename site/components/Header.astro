@@ -9,7 +9,8 @@ import Sidebar from "./Sidebar.astro";
 import SiteSearch from "./SiteSearch.astro";
 import { blockEntries, entries } from "../lib/catalog";
 import { MOCKUPS } from "../lib/mockups";
-import { DEMO_URL, PRICE, TEMPLATES } from "../lib/store";
+import PlanPrice from "./store/PlanPrice.astro";
+import { DEMO_URL, PLANS, TEMPLATES } from "../lib/store";
 
 const { current = "" } = Astro.props as { current?: string };
 const path = Astro.url.pathname;
@@ -80,11 +81,11 @@ const tile = "flex size-9 shrink-0 items-center justify-center rounded-control b
                 </a>
               ))}
               {m.cta && (
-                <a href="/templates/" class="mt-1.5 flex items-center gap-3.5 rounded-control border-t border-frame-foreground/10 bg-primary/15 px-3 py-2.5 transition-colors hover:bg-primary/25">
+                <a href="/#pricing" class="mt-1.5 flex items-center gap-3.5 rounded-control border-t border-frame-foreground/10 bg-primary/15 px-3 py-2.5 transition-colors hover:bg-primary/25">
                   <span class:list={[tile, "border-primary/30 bg-primary/25"]}><svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5 14 9l5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9L9 9z"/></svg></span>
                   <span class="min-w-0 flex-1">
-                    <span class="block text-sm font-medium text-frame-foreground">All {TEMPLATES.length} templates for {PRICE}</span>
-                    <span class="mt-0.5 block truncate text-[13px] text-frame-foreground/60">Every stack, one payment</span>
+                    <span class="block text-sm font-medium text-frame-foreground">All {TEMPLATES.length} templates from <PlanPrice plan={PLANS.yearly} /></span>
+                    <span class="mt-0.5 block truncate text-[13px] text-frame-foreground/60">Yearly, lifetime or for your team</span>
                   </span>
                   <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-frame-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
@@ -94,7 +95,7 @@ const tile = "flex size-9 shrink-0 items-center justify-center rounded-control b
         </div>
       ))}
       <a href="/docs/start/" class={link} aria-current={path.startsWith("/docs/start") ? "page" : undefined}>Docs</a>
-      <a href="/templates/license/" class={link} aria-current={path.startsWith("/templates/license") ? "page" : undefined}>Pricing</a>
+      <a href="/#pricing" class={link}>Pricing</a>
     </nav>
 
     <div class="ms-auto flex items-center gap-1">
@@ -129,8 +130,8 @@ const tile = "flex size-9 shrink-0 items-center justify-center rounded-control b
           </div>
         </div>
       </div>
-      <a href="/templates/" title={`Every Midone template, Vue, React, Svelte, HTML and Laravel, for one payment of ${PRICE}`} class="hidden h-9 items-center gap-1.5 rounded-full bg-frame-foreground px-4 text-sm font-semibold whitespace-nowrap text-frame transition-opacity hover:opacity-90 sm:inline-flex">
-        All {TEMPLATES.length} templates <span class="font-normal opacity-60">{PRICE}</span>
+      <a href="/templates/" title="Every Midone template, Vue, React, Svelte, HTML and Laravel" class="hidden h-9 items-center gap-1.5 rounded-full bg-frame-foreground px-4 text-sm font-semibold whitespace-nowrap text-frame transition-opacity hover:opacity-90 sm:inline-flex">
+        All {TEMPLATES.length} templates <span class="font-normal opacity-60"><PlanPrice plan={PLANS.yearly} /></span>
       </a>
     </div>
   </header>
