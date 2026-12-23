@@ -1,0 +1,229 @@
+---
+// Signing in: Google, GitHub, or a six-digit code sent by email (backend/: social.rs and
+// email_login.rs). An account is made the first time, with no password; one person keeps one
+// account whichever way they come in. The page is static; the script asks the backend which
+// ways are set up and who is signed in. ?back=<path> is where to go after.
+import Base from "../../layouts/Base.astro";
+import Logo from "../../components/Logo.astro";
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+// On the frame, as the top menu: words in frame-foreground, the one action solid.
+const social = "flex h-10 cursor-pointer items-center justify-center gap-2.5 rounded-control border border-frame-foreground/15 bg-frame-foreground/[0.06] text-sm font-medium text-frame-foreground transition-colors outline-none hover:bg-frame-foreground/[0.11] focus-visible:ring-3 focus-visible:ring-frame-foreground/25";
+const primary = "flex h-10 w-full cursor-pointer items-center justify-center rounded-control bg-frame-foreground text-sm font-semibold text-frame transition-opacity outline-none hover:opacity-90 focus-visible:ring-3 focus-visible:ring-frame-foreground/40 disabled:cursor-default disabled:opacity-60";
+const field = "h-10 w-full rounded-control border border-frame-foreground/15 bg-frame-foreground/[0.04] px-3.5 text-[15px] text-frame-foreground outline-none transition-[border-color,box-shadow] placeholder:text-frame-foreground/35 focus:border-frame-foreground/35 focus:ring-3 focus:ring-frame-foreground/15";
+const quiet = "cursor-pointer text-frame-foreground/70 underline-offset-4 hover:text-frame-foreground hover:underline";
+const tile = "flex size-7 shrink-0 items-center justify-center rounded-item border border-frame-foreground/[0.12] bg-frame-foreground/[0.06] text-frame-foreground/80";
+const perks = [
+  { title: "Discussions", text: "ask and answer under every template", icon: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>' },
+  { title: "Your repository", text: "ThemeForest buyers get the GitHub access", icon: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>' },
+  { title: "Free", text: "no card, no password", icon: '<path d="M20 6 9 17l-5-5"/>' },
+];
+---
+<Base title="Sign in - Midone UI" description="Sign in to Midone UI with Google, GitHub or a code sent to your email. No password." noindex bare>
+  <div class="flex min-h-screen flex-col text-frame-foreground">
+    <header class="flex h-16 items-center justify-between px-4 sm:px-6">
+      <a href="/" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight [&_svg]:text-frame-foreground"><Logo />Midone UI</a>
+      <nav class="flex items-center gap-5 text-sm text-frame-foreground/70">
+        <a href="/docs/start/" class="hover:text-frame-foreground">Docs</a>
+        <a href="/templates/license/" class="hover:text-frame-foreground">Pricing</a>
+      </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-[25rem] flex-1 px-4 pt-14 pb-16 sm:pt-20" data-login data-site-key={siteKey}>
+      <h1 class="text-2xl font-semibold tracking-tight">Sign in to Midone UI</h1>
+      <p class="mt-2 text-[15px] leading-relaxed text-frame-foreground/65">No account yet? One is made the first time you sign in. There is no password to remember.</p>
+
+      <!-- Signed in already (the script fills it). -->
+      <div data-step="signed-in" hidden class="mt-8">
+        <p class="text-[15px]">You're signed in as <strong data-who class="font-semibold"></strong>.</p>
+        <div class="mt-5 flex flex-col gap-3">
+          <a data-continue href="/" class={primary}>Continue</a>
+          <button type="button" data-sign-out class:list={[quiet, "self-start text-sm"]}>Sign out</button>
+        </div>
+      </div>
+
+      <div data-step="start" class="mt-8">
+        <div data-providers class="grid grid-cols-2 gap-3">
+          <a data-provider="google" href="/auth/google/redirect" class={social}>
+            <svg viewBox="0 0 24 24" class="size-4" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>
+            Google
+          </a>
+          <a data-provider="github" href="/auth/github/redirect" class={social}>
+            <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12.1c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div data-or class="my-6 flex items-center gap-3 text-[13px] text-frame-foreground/50">
+          <span class="h-px flex-1 bg-frame-foreground/12"></span>Or continue with email<span class="h-px flex-1 bg-frame-foreground/12"></span>
+        </div>
+        <form data-email-form novalidate class="flex flex-col gap-3">
+          <label for="login-email" class="text-sm font-medium">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@company.com" class={field} />
+          {siteKey && <div data-turnstile></div>}
+          <p data-error="email" class="text-sm text-red-300" hidden></p>
+          <button type="submit" class:list={[primary, "mt-1"]}>Continue with email</button>
+        </form>
+        <p data-email-note class="mt-3 text-center text-[13px] text-frame-foreground/55">We email you a 6-digit code. No password needed.</p>
+      </div>
+
+      <div data-step="code" hidden class="mt-8">
+        <p class="text-[15px] leading-relaxed text-frame-foreground/80">We sent a code to <strong data-sent-to class="font-semibold text-frame-foreground"></strong>. It works for 10 minutes.</p>
+        <form data-code-form novalidate class="mt-5 flex flex-col gap-3">
+          <label for="login-code" class="text-sm font-medium">Code</label>
+          <input id="login-code" name="code" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="7" required placeholder="123456" class:list={[field, "text-center text-lg tracking-[0.4em] tabular-nums placeholder:tracking-[0.4em]"]} />
+          <p data-error="code" class="text-sm text-red-300" hidden></p>
+          <button type="submit" class:list={[primary, "mt-1"]}>Sign in</button>
+        </form>
+        <p class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px]">
+          <button type="button" data-again class={quiet}>Send a new code</button>
+          <button type="button" data-other-email class={quiet}>Use another email</button>
+        </p>
+      </div>
+
+      <div class="mt-10 border-t border-frame-foreground/10 pt-7">
+        <p class="flex items-center gap-2 text-sm font-medium">Your <span class="rounded bg-frame-foreground/[0.12] px-1.5 text-[10px] leading-4 font-semibold tracking-wide uppercase">Free</span> account includes:</p>
+        <ul class="mt-4 flex flex-col gap-3 text-sm">
+          {perks.map((p) => (
+            <li class="flex items-center gap-3">
+              <span class={tile}><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.icon} /></span>
+              <span><span class="font-medium">{p.title}</span> <span class="text-frame-foreground/60">{p.text}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </main>
+  </div>
+</Base>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-login]")!;
+  const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+  const show = (name: string) => steps.forEach((step) => (step.hidden = step.dataset.step !== name));
+
+  // Where to go after: a path on this site only.
+  const asked = new URLSearchParams(location.search).get("back") ?? "/";
+  const back = asked.startsWith("/") && !asked.startsWith("//") && !asked.includes("\\") ? asked : "/";
+  root.querySelectorAll<HTMLAnchorElement>("[data-provider]").forEach((a) => (a.href = `/auth/${a.dataset.provider}/redirect?back=${encodeURIComponent(back)}`));
+  root.querySelector<HTMLAnchorElement>("[data-continue]")!.href = back;
+
+  const xsrf = () => decodeURIComponent(document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)?.[1] ?? "");
+  const api = (path: string, body: object) =>
+    fetch(`/api/${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": xsrf() },
+      body: JSON.stringify(body),
+    });
+  /** The backend's message for a refused field, or a general one. */
+  async function failure(response: Response | null, field: string) {
+    if (response?.status === 429) return "Too many tries from here. Please wait a minute.";
+    const data = await response?.json().catch(() => null);
+    const errors = data?.errors ?? {};
+    return errors[field]?.[0] ?? errors.turnstile?.[0] ?? errors.email?.[0] ?? "Something went wrong. Please try again.";
+  }
+  function error(field: string, message: string) {
+    const p = root.querySelector<HTMLElement>(`[data-error="${field}"]`)!;
+    p.textContent = message;
+    p.hidden = !message;
+  }
+
+  // Who is signed in, and which ways in this server has keys for (also sets the CSRF cookie).
+  fetch("/api/session", { headers: { Accept: "application/json" } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      if (data.user) {
+        root.querySelector("[data-who]")!.textContent = data.user.name;
+        show("signed-in");
+      }
+      const providers = data.providers ?? {};
+      root.querySelectorAll<HTMLElement>("[data-provider]").forEach((a) => (a.hidden = !providers[a.dataset.provider!]));
+      // The buttons for the providers with keys; the email form while codes can be sent.
+      const social = [providers.github, providers.google].filter(Boolean).length;
+      const email = providers.email !== false;
+      root.querySelector<HTMLElement>("[data-providers]")!.hidden = !social;
+      root.querySelector<HTMLElement>("[data-providers]")!.classList.toggle("grid-cols-2", social === 2);
+      root.querySelector<HTMLElement>("[data-or]")!.hidden = !social || !email;
+      emailForm.hidden = !email;
+      root.querySelector<HTMLElement>("[data-email-note]")!.hidden = !email;
+    })
+    .catch(() => {});
+
+  // Turnstile, when the site has a key: the email form waits for its token.
+  let token = "";
+  const siteKey = root.dataset.siteKey ?? "";
+  const slot = root.querySelector<HTMLElement>("[data-turnstile]");
+  const turnstile = () => (window as unknown as { turnstile?: { render: (el: HTMLElement, o: object) => void; reset: () => void } }).turnstile;
+  if (siteKey && slot) {
+    const mount = () => (turnstile() ? turnstile()!.render(slot, { sitekey: siteKey, theme: "dark", callback: (t: string) => (token = t) }) : setTimeout(mount, 200));
+    mount();
+  }
+
+  const emailForm = root.querySelector<HTMLFormElement>("[data-email-form]")!;
+  const codeForm = root.querySelector<HTMLFormElement>("[data-code-form]")!;
+  const emailInput = emailForm.elements.namedItem("email") as HTMLInputElement;
+  const codeInput = codeForm.elements.namedItem("code") as HTMLInputElement;
+  let email = "";
+
+  async function sendCode(button: HTMLButtonElement | null) {
+    if (button) button.disabled = true;
+    const response = await api("login/code", { email: emailInput.value, turnstile: token }).catch(() => null);
+    if (button) button.disabled = false;
+    if (siteKey) { token = ""; turnstile()?.reset(); }
+    if (!response?.ok) {
+      const message = await failure(response, "email");
+      if (root.querySelector<HTMLElement>('[data-step="code"]')!.hidden) error("email", message);
+      else error("code", message);
+      return false;
+    }
+    email = (await response.json()).email;
+    return true;
+  }
+
+  emailForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    error("email", "");
+    if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+      error("email", "Enter your email address, like you@company.com.");
+      emailInput.focus();
+      return;
+    }
+    if (await sendCode(emailForm.querySelector("button[type=submit]"))) {
+      root.querySelector("[data-sent-to]")!.textContent = email;
+      show("code");
+      codeInput.value = "";
+      codeInput.focus();
+    }
+  });
+
+  codeForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    error("code", "");
+    const button = codeForm.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    button.disabled = true;
+    const response = await api("login/verify", { email, code: codeInput.value }).catch(() => null);
+    if (!response?.ok) {
+      button.disabled = false;
+      error("code", await failure(response, "code"));
+      codeInput.select();
+      return;
+    }
+    location.href = back;
+  });
+  // Six digits typed (or pasted from the email): sign in without a click.
+  codeInput.addEventListener("input", () => {
+    if (codeInput.value.replace(/\D/g, "").length === 6) codeForm.requestSubmit();
+  });
+
+  root.querySelector("[data-again]")!.addEventListener("click", async () => {
+    error("code", "");
+    if (await sendCode(null)) error("code", "");
+    const note = root.querySelector<HTMLElement>('[data-error="code"]')!;
+    if (note.hidden) { note.textContent = "A new code is on its way."; note.hidden = false; note.className = "text-sm text-frame-foreground/70"; setTimeout(() => { note.hidden = true; note.className = "text-sm text-red-300"; }, 4000); }
+  });
+  root.querySelector("[data-other-email]")!.addEventListener("click", () => {
+    show("start");
+    emailInput.select();
+  });
+</script>

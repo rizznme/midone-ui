@@ -1,0 +1,113 @@
+---
+// The MCP server (cli/src/mcp.js, `npx midone-ui mcp`): how to add it to each coding agent, what
+// it gives the agent, and something to ask once it is there.
+import Docs from "../../layouts/Docs.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import Command from "../../components/Command.astro";
+import DocCard from "../../components/DocCard.astro";
+
+const SECTIONS = [["connect", "Add it to your agent"], ["tools", "What your agent gets"], ["try", "Try it"], ["how", "How it works"]];
+const table = "overflow-hidden rounded-xl border border-glass/[0.1] bg-(--inset)";
+const row = "border-b border-glass/[0.07] last:border-0";
+const server = { command: "npx", args: ["-y", "midone-ui@latest", "mcp"] };
+const json = (key: string) => JSON.stringify({ [key]: { "midone-ui": server } }, null, 2);
+const AGENTS: { name: string; where: string; file?: string; lang: string; code: string }[] = [
+  { name: "Claude Code", where: "your project's folder, run", lang: "sh", code: "claude mcp add midone-ui -- npx -y midone-ui@latest mcp" },
+  { name: "Cursor", where: ".cursor/mcp.json in the project, or ~/.cursor/mcp.json for every project", file: ".cursor/mcp.json", lang: "json", code: json("mcpServers") },
+  { name: "VS Code", where: ".vscode/mcp.json in the project (GitHub Copilot's agent mode)", file: ".vscode/mcp.json", lang: "json", code: json("servers") },
+  { name: "Codex", where: "~/.codex/config.toml", file: "~/.codex/config.toml", lang: "toml", code: `[mcp_servers.midone-ui]\ncommand = "npx"\nargs = ["-y", "midone-ui@latest", "mcp"]` },
+  { name: "Windsurf", where: "~/.codeium/windsurf/mcp_config.json", file: "mcp_config.json", lang: "json", code: json("mcpServers") },
+  { name: "Other", where: "the app's MCP settings (Claude Desktop, Zed, Cline and most others take this form)", file: "mcpServers", lang: "json", code: json("mcpServers") },
+];
+const TOOLS = [
+  ["get_project_rules", "How to build with Midone UI in this project: where the components live and how to import them, the color, corner and shadow classes, dark mode and color themes."],
+  ["list_items", "Every component and block, with one line on each."],
+  ["search_items", "Components and blocks for a need, such as \"date range\" or \"confirm before delete\"."],
+  ["get_item", "One component or block in full: what it is, how to use it, the command that adds it and its whole source, in the project's stack."],
+  ["get_add_command", "The one command that adds what it picked, with what blocks are built from."],
+  ["get_theme", "midone.css: the theme's colors, corners and shadows."],
+];
+const PROMPTS = [
+  "Build a settings page with Midone UI: a profile form with name, email and a save button, and a danger zone that asks in a dialog before deleting the account.",
+  "Add Midone UI's agent-runs block to the dashboard and feed it our jobs from /api/jobs.",
+  "Which Midone UI components fit a filter bar with a date range, a status select and a search field? Then build it.",
+];
+---
+<Docs title="Midone UI MCP server: components for your coding agent" description="Give Claude Code, Cursor, VS Code, Codex and Windsurf the real Midone UI components and blocks through an MCP server: npx midone-ui mcp. Free, local, no account." current="start">
+  <div class="mx-auto w-full max-w-[73rem]">
+  <div class="max-w-3xl pt-1">
+    <h1 class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">MCP server</h1>
+    <p class="mt-2 max-w-2xl text-base leading-relaxed text-glass/75">
+      Your coding agent reads the real Midone UI components and blocks, with their source and the rules of the theme, instead of guessing at them. It runs on your machine from the npm package: free, no account, no limits.
+    </p>
+  </div>
+
+  <div class="mt-8 grid items-start gap-6 xl:grid-cols-[minmax(0,56rem)_15.5rem]">
+    <div class="flex min-w-0 flex-col gap-4">
+      <DocCard step="1" title="Add it to your agent" id="connect">
+        <!-- One tab per agent; the script under the page switches them. -->
+        <div role="tablist" aria-label="Agent" class="flex flex-wrap gap-1.5">
+          {AGENTS.map((a, i) => (
+            <button type="button" role="tab" data-agent-tab={i} aria-selected={i === 0 ? "true" : "false"} class="h-8 cursor-pointer rounded-full border border-glass/[0.12] px-3.5 text-[13px] text-glass/70 transition-colors hover:bg-glass/[0.06] hover:text-glass aria-selected:border-transparent aria-selected:bg-glass aria-selected:text-frame">{a.name}</button>
+          ))}
+        </div>
+        {AGENTS.map((a, i) => (
+          <div role="tabpanel" data-agent-panel={i} hidden={i !== 0} class="flex flex-col gap-3">
+            <p>In {a.where}:</p>
+            {a.lang === "sh" ? <Command command={a.code} /> : <CodeBlock code={a.code} lang={a.lang} title={a.file} />}
+          </div>
+        ))}
+        <p>Then restart the agent, or reload its MCP servers, and it lists <code>midone-ui</code> with six tools.</p>
+      </DocCard>
+
+      <DocCard step="2" title="What your agent gets" id="tools">
+        <div class={table}>
+          <table class="w-full text-start text-sm">
+            <tbody>
+              {TOOLS.map(([name, text]) => (
+                <tr class={row}>
+                  <td class="px-4 py-2.5 align-top font-mono text-[13px] whitespace-nowrap text-foreground">{name}</td>
+                  <td class="px-4 py-2.5 text-glass/70">{text}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>The source comes in the project's own stack, which it reads from <code>midone.json</code> or, before Midone UI is set up, from <code>package.json</code>: React, Vue, Svelte, or plain HTML for Laravel and Django.</p>
+      </DocCard>
+
+      <DocCard step="3" title="Try it" id="try">
+        <p>Ask for an interface and name Midone UI; the agent looks up what fits, reads it, and adds it with the CLI.</p>
+        <ul class="flex flex-col gap-2">
+          {PROMPTS.map((p) => <li class="rounded-xl border border-glass/[0.1] bg-(--inset) px-4 py-3 text-glass/85">{p}</li>)}
+        </ul>
+      </DocCard>
+
+      <DocCard title="How it works" id="how">
+        <p><code>npx midone-ui mcp</code> starts the server the agent talks to over stdio. Everything it answers comes from the registry inside the npm package, so it works offline and sends nothing anywhere. <code>@latest</code> fetches the newest components each time the agent starts it.</p>
+        <p>It only reads. Adding components is still <code>npx midone-ui add</code>, which the agent runs like you would, so you see every file it writes.</p>
+      </DocCard>
+    </div>
+
+    <!-- On this page: stays in view beside the cards on wide screens. -->
+    <nav aria-label="On this page" class="sticky top-24 hidden rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.06] p-4 backdrop-blur-xl xl:block">
+      <p class="px-2 text-xs font-medium tracking-wider text-glass/55 uppercase">On this page</p>
+      <ul class="mt-2 flex flex-col gap-0.5">
+        {SECTIONS.map(([id, title]) => (
+          <li><a href={`#${id}`} class="block rounded-item px-2 py-1.5 text-sm text-glass/80 transition-colors hover:bg-glass/[0.06] hover:text-glass">{title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  </div>
+</Docs>
+
+<script>
+  // The agents' tabs: one panel shows at a time.
+  const tabs = [...document.querySelectorAll<HTMLElement>("[data-agent-tab]")];
+  for (const tab of tabs)
+    tab.addEventListener("click", () => {
+      for (const t of tabs) t.setAttribute("aria-selected", String(t === tab));
+      for (const panel of document.querySelectorAll<HTMLElement>("[data-agent-panel]")) panel.hidden = panel.dataset.agentPanel !== tab.dataset.agentTab;
+    });
+</script>

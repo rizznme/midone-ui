@@ -12,6 +12,7 @@ export const GET: APIRoute = () => {
     "/",
     "/components/",
     "/docs/start/",
+    "/docs/mcp/",
     ...entries().map((e) => `/docs/${e.name}/`),
     "/blocks/",
     ...blockEntries().map((b) => `/blocks/${b.name}/`),

@@ -1,0 +1,28 @@
+---
+// The top of the home page: what is new (a pill), what Midone UI is in one sentence, and the two
+// ways on: the free components, or every template.
+import { blockEntries, entries } from "../../lib/catalog";
+import { PRICE } from "../../lib/store";
+
+const chat = blockEntries().filter((b) => b.group === "AI chat").length;
+const count = entries().length;
+---
+<section class="flex flex-col items-center px-4 pt-14 text-center sm:pt-20">
+  <a href="/blocks/" class="group inline-flex h-8 max-w-full items-center gap-2 rounded-full border border-glass/[0.14] bg-glass/[0.06] ps-3 pe-1 text-[13px] text-foreground transition-colors hover:bg-glass/[0.1]">
+    <svg viewBox="0 0 24 24" class="size-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5 14 9l5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9L9 9z"/></svg>
+    <span class="truncate">New: {chat} AI chat blocks, live in every stack</span>
+    <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-glass/[0.1] transition-transform group-hover:translate-x-0.5">
+      <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </span>
+  </a>
+  <h1 class="mt-6 max-w-4xl text-[2.25rem] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]">
+    The Midone look, as components for React, Vue, Svelte and HTML
+  </h1>
+  <p class="mt-5 max-w-2xl text-[17px] leading-relaxed text-balance text-muted-foreground">
+    {count} free components and the blocks built from them. One command adds them to your project, or your AI does: every class sits in the file, so there is nothing to learn.
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href="/components/" class="inline-flex h-10 items-center rounded-control bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90">Browse components</a>
+    <a href="/templates/" class="inline-flex h-10 items-center gap-1.5 rounded-control border border-glass/[0.18] bg-glass/[0.04] px-5 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Get all templates <span class="font-normal text-muted-foreground">{PRICE}</span></a>
+  </div>
+</section>

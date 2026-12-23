@@ -1,15 +1,14 @@
 ---
-// The store: Midone Templates, the Midone admin template in Vue, React, Svelte, HTML and Laravel for one
-// price. The opening banner, then the templates listed as a marketplace lists items, with
-// a filter by stack. What it says comes from lib/store.ts.
+// The store: the Midone admin template in Vue, React, Svelte, HTML and Laravel for one price, a
+// page without the rail. Its heading and a filter by stack, then a row per template (what it is,
+// the ways on, three of its screens). What it says comes from lib/store.ts.
 import Base from "../../layouts/Base.astro";
-import StoreJumbotron from "../../components/store/StoreJumbotron.astro";
-import TemplateCard from "../../components/store/TemplateCard.astro";
-import { RAIL_INSET } from "../../lib/rail";
+import TemplateRow from "../../components/store/TemplateRow.astro";
+import { PAGE } from "../../lib/rail";
 import { PRICE, TEMPLATES } from "../../lib/store";
 import { ORGANIZATION, SITE } from "../../lib/seo";
 
-const FILTERS = [["all", "All templates"], ...TEMPLATES.map((t) => [t.id, t.name.replace("Midone ", "")])];
+const FILTERS = [["all", "All"], ...TEMPLATES.map((t) => [t.id, t.name.replace("Midone ", "")])];
 // For search: the store as a list of its templates, each one a product page.
 const ld = {
   "@context": "https://schema.org",
@@ -25,36 +24,27 @@ const ld = {
   description={`45 pages, four themes, light and dark, in Vue, React, Svelte, HTML and Laravel. One payment of ${PRICE} gets every version and every Midone template that comes after.`}
   current="templates"
   image={`${SITE}/og/midone-templates.jpg`}
+  rail={false}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <div class={`${RAIL_INSET} pt-1 pb-10`}>
-  <StoreJumbotron />
-
-  <section id="templates" class="mt-12 scroll-mt-24">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div>
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Templates <span class="ms-1 text-base font-normal text-muted-foreground">{TEMPLATES.length}</span></h2>
-        <p class="mt-2 text-muted-foreground">One payment of {PRICE} gets all of them, and every one that comes next.</p>
-      </div>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Show" data-template-filter>
-        {FILTERS.map(([id, label], i) => (
-          <button
-            type="button"
-            data-show={id}
-            aria-pressed={i === 0 ? "true" : "false"}
-            class="h-9 cursor-pointer rounded-full border border-glass/[0.16] bg-glass/[0.05] px-4 text-sm text-muted-foreground transition-colors outline-none hover:bg-glass/[0.08] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring aria-pressed:border-glass/20 aria-pressed:bg-glass/[0.12] aria-pressed:font-medium aria-pressed:text-glass"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+  <div class:list={[PAGE, "pt-12 sm:pt-16"]}>
+    <p class="text-xs font-medium tracking-[0.2em] text-glass/50 uppercase">Templates</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Admin dashboard templates</h1>
+    <p class="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">The Midone admin dashboard in Vue, React, Svelte, HTML and Laravel: 45 finished pages each, built from the same Midone UI components. One payment of {PRICE} gets all {TEMPLATES.length}, and every Midone template that comes next.</p>
+    <div class="mt-7 flex max-w-full gap-1 overflow-x-auto rounded-full border border-glass/[0.12] bg-glass/[0.04] p-1 [scrollbar-width:none] sm:inline-flex" role="group" aria-label="Show" data-template-filter>
+      {FILTERS.map(([id, label], i) => (
+        <button type="button" data-show={id} aria-pressed={i === 0 ? "true" : "false"} class="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] whitespace-nowrap text-glass/65 transition-colors hover:text-glass aria-pressed:bg-glass aria-pressed:text-frame">
+          {label}<span class="text-[11px] opacity-60 tabular-nums">{id === "all" ? TEMPLATES.length : 1}</span>
+        </button>
+      ))}
     </div>
+  </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      {TEMPLATES.map((t) => <TemplateCard template={t} />)}
+  <section id="templates" aria-label="Templates" class:list={[PAGE, "mt-8 scroll-mt-24"]}>
+    <div class="border-t border-glass/[0.08]">
+      {TEMPLATES.map((t) => <TemplateRow t={t} />)}
     </div>
   </section>
-  </div>
 </Base>
 
 <script>

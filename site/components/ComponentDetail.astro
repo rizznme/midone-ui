@@ -9,7 +9,7 @@ import LiveDemo from "./LiveDemo.astro";
 import StackSwitch from "./StackSwitch.astro";
 import SheetBar from "./SheetBar.astro";
 import { STACKS, entries, type Entry } from "../lib/catalog";
-import { classes as box } from "../../registry/vanilla/box.js";
+import { STAGE } from "../lib/rail";
 
 const { entry } = Astro.props as { entry: Entry };
 const all = entries();
@@ -32,7 +32,7 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
       <StackSwitch />
       <span class="text-xs text-muted-foreground">Live: click it, type in it, open it.</span>
     </div>
-    <div class={`paper text-foreground ${box.base} mt-3 flex min-h-64 items-center justify-center p-6 sm:p-10`}>
+    <div class={`${STAGE} mt-3 flex min-h-64 items-center justify-center p-6 sm:p-10`}>
       <LiveDemo demo={entry.demo} class={`w-full max-w-2xl [&>div>*]:mx-auto ${SNUG.has(entry.demo) ? "[&>div>*]:w-fit [&>div>*]:max-w-full" : ""}`} />
     </div>
 

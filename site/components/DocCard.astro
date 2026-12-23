@@ -1,6 +1,7 @@
 ---
 // One part of a docs page, set in the card every surface on the site uses: see-through with a
 // fine edge. A small number and a title head it; what it says and shows goes in the slot.
+// Inline code gets a soft chip; a code block's own <pre><code> doesn't, or every line got one.
 const { step, title, id } = Astro.props as { step?: string; title: string; id?: string };
 ---
 <section id={id} class="scroll-mt-24 rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.06] p-5 backdrop-blur-xl sm:p-6">
@@ -8,7 +9,7 @@ const { step, title, id } = Astro.props as { step?: string; title: string; id?: 
     {step && <span class="grid size-7 shrink-0 place-items-center rounded-full bg-glass/[0.1] text-xs font-semibold tabular-nums text-glass/80">{step}</span>}
     {title}
   </h2>
-  <div class="mt-4 flex flex-col gap-4 text-[15px] leading-relaxed text-glass/75 [&_code]:rounded-md [&_code]:bg-glass/[0.08] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_code]:text-foreground">
+  <div class="mt-4 flex flex-col gap-4 text-[15px] leading-relaxed text-glass/75 [&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:bg-glass/[0.08] [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-foreground">
     <slot />
   </div>
 </section>

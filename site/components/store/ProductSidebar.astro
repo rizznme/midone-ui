@@ -1,27 +1,30 @@
 ---
-// A template page's sidebar, beside its content: the price and licence, the maker, and the
-// item's details as a spec sheet. On the item page and on its discussion.
+// A template page's sidebar, beside its content: the price and licence with the checkout and the
+// live demo, then the item's details as a spec sheet, then what it is built with. On the item
+// page and on its discussion.
 import { buttonClass } from "../../../registry/vanilla/button.js";
-import symbol from "../../assets/brand/midone-template-symbol.svg?raw";
 import { CHECKOUT_URL, COMMON_SPECS, DEMO_URL, DOCS_URL, INCLUDED_SHORT, LAST_UPDATE, LICENSES, MAKER, TAX_NOTE, TEMPLATES } from "../../lib/store";
 
 const { t, class: cls = "" } = Astro.props as { t: (typeof TEMPLATES)[number]; class?: string };
 const demo = `${DEMO_URL}/${t.id}/`;
 const guide = `${DOCS_URL}/${t.id}/docs/`;
-const DETAILS: [string, string][] = [["Last update", LAST_UPDATE], ["Created", t.created], ...t.specs, ...COMMON_SPECS];
-const card = "rounded-[1.5rem] border border-glass/[0.16] bg-glass/[0.05] backdrop-blur-xl";
+const DETAILS: [string, string][] = [...t.specs.filter(([label]) => label !== "Files"), ...COMMON_SPECS, ["Created", t.created], ["Updated", LAST_UPDATE]];
+// What it is built with: its own stack, then the libraries every template credits (lib/store.ts CREDITS).
+const BUILT = [...new Set([...t.specs.filter(([label]) => label !== "Files").map(([, value]) => value), "Midone UI", "Zag.js", "Lucide icons", "MapLibre GL"])];
+const card = "rounded-[1.25rem] border border-glass/[0.14] bg-glass/[0.05] backdrop-blur-xl";
+const heading = "text-sm font-semibold text-foreground";
 const check = "M20 6 9 17l-5-5";
 // The license switch is two radio buttons; what follows the pick (price, who it is for, help by
 // email, checkout) shows by CSS alone (:has(:checked)), so it works before any script loads.
 const only = (id: string) => (id === "team" ? "hidden group-has-[#license-team:checked]/license:flex" : "flex group-has-[#license-team:checked]/license:hidden");
 ---
 <aside class:list={["flex flex-col gap-4 self-start", cls]}>
-  <div class={`${card} group/license p-6`}>
+  <div class={`${card} group/license p-5`}>
     <fieldset>
-      <legend class="text-sm font-medium text-muted-foreground">All-templates license</legend>
-      <div class="mt-3 flex rounded-control bg-muted p-1">
+      <legend class="sr-only">License</legend>
+      <div class="flex rounded-control bg-glass/[0.06] p-1">
         {LICENSES.map((l, i) => (
-          <label class="flex-1 cursor-pointer rounded-[calc(var(--radius-control)-2px)] px-3 py-1.5 text-center text-sm text-muted-foreground transition-colors has-checked:bg-card has-checked:font-medium has-checked:text-foreground has-checked:shadow-control has-focus-visible:ring-3 has-focus-visible:ring-ring">
+          <label class="flex-1 cursor-pointer rounded-[calc(var(--radius-control)-2px)] px-3 py-1.5 text-center text-sm text-muted-foreground transition-colors has-checked:bg-glass/[0.12] has-checked:font-medium has-checked:text-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring">
             <input type="radio" name="license" id={`license-${l.id}`} value={l.id} checked={i === 0} class="sr-only" />
             {l.name}
           </label>
@@ -32,12 +35,26 @@ const only = (id: string) => (id === "team" ? "hidden group-has-[#license-team:c
       <div class={`${only(l.id)} mt-5 flex-col`}>
         <p class="flex items-baseline gap-2">
           <span class="text-4xl font-semibold tracking-tight text-foreground">{l.price}</span>
-          <span class="text-sm text-muted-foreground">one-time</span>
+          <span class="text-sm text-muted-foreground">one-time, all {TEMPLATES.length} templates</span>
         </p>
         <p class="mt-1 text-sm text-muted-foreground">{l.who}</p>
       </div>
     ))}
-    <ul class="mt-5 flex flex-col gap-2.5 border-t border-dashed border-border pt-5 text-sm text-foreground">
+    <div class="mt-5 flex flex-col gap-2">
+      {CHECKOUT_URL ? (
+        LICENSES.map((l) => (
+          <div class={only(l.id)}>
+            <a href={l.checkout} class={`${buttonClass({ size: "lg" })} w-full`}>Get the {l.name} license</a>
+          </div>
+        ))
+      ) : (
+        <p class="flex h-10 w-full items-center justify-center rounded-control border border-dashed border-input text-base text-muted-foreground">Checkout opens soon</p>
+      )}
+      <a href={demo} class="flex h-10 w-full items-center justify-center gap-1.5 rounded-control border border-glass/[0.14] text-sm font-medium text-foreground transition-colors hover:bg-glass/[0.08]">Live preview
+        <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </div>
+    <ul class="mt-5 flex flex-col gap-2.5 border-t border-glass/[0.08] pt-5 text-sm text-foreground">
       {INCLUDED_SHORT.map((item) => (
         <li class="flex items-center gap-2.5">
           <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
@@ -51,57 +68,38 @@ const only = (id: string) => (id === "team" ? "hidden group-has-[#license-team:c
         </li>
       ))}
     </ul>
-    <div class="mt-6 flex flex-col gap-2.5">
-      {CHECKOUT_URL ? (
-        LICENSES.map((l) => (
-          <div class={only(l.id)}>
-            <a href={l.checkout} class={`${buttonClass({ size: "lg" })} w-full`}>Get the {l.name} license</a>
-          </div>
-        ))
-      ) : (
-        <p class="flex h-10 w-full items-center justify-center rounded-control border border-dashed border-input text-base text-muted-foreground">Checkout opens soon</p>
-      )}
-      <a href={demo} class={`${buttonClass({ size: "lg", look: "outline", variant: "ghost" })} w-full`}>Live demo</a>
-    </div>
-    <p class="mt-4 text-center text-xs text-muted-foreground">US dollars, {TAX_NOTE}. <a href="/templates/license/" class="underline underline-offset-2 hover:text-foreground">Which license?</a></p>
+    <p class="mt-5 text-xs leading-relaxed text-muted-foreground">US dollars, {TAX_NOTE}. <a href="/templates/license/" class="underline underline-offset-2 hover:text-foreground">Which license?</a></p>
+    <!-- Who makes it: the record on ThemeForest, quietly. -->
+    <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-glass/[0.08] pt-4 text-xs text-muted-foreground">
+      {MAKER.map(([value, label]) => <span><strong class="font-semibold text-foreground">{value}</strong> {label}</span>)}
+    </p>
   </div>
 
-  <div class={`${card} divide-y divide-dashed divide-border`}>
-    {MAKER.map(([value, label]) => (
-      <div class="flex items-center gap-4 px-5 py-3.5">
-        <span class="w-14 shrink-0 text-lg font-semibold tracking-tight text-foreground">{value}</span>
-        <span class="text-sm text-muted-foreground">{label}</span>
-      </div>
-    ))}
-  </div>
-
-  <div class={`${card} p-5`}>
-    <div class="flex items-center gap-4">
-      <span class="flex size-14 shrink-0 items-center justify-center rounded-control bg-primary [&>svg]:size-9" set:html={symbol} />
-      <div>
-        <p class="font-semibold text-foreground">Left4code</p>
-        <p class="text-sm text-muted-foreground">The makers of Midone</p>
-      </div>
-    </div>
-    <a href="/templates/" class={`${buttonClass({ look: "flat", variant: "ghost" })} mt-4 w-full`}>All templates</a>
-  </div>
-
-  <!-- The details, as a spec sheet: a row each, then the tags. -->
-  <div class={`${card} px-5 pt-2 pb-5 text-sm`}>
-    <dl class="divide-y divide-dashed divide-border">
+  <!-- The details, as a spec sheet. -->
+  <div class={`${card} px-5 pt-4 pb-3 text-sm`}>
+    <h2 class={heading}>Details</h2>
+    <dl class="mt-2">
       {DETAILS.map(([label, value]) => (
-        <div class="flex items-baseline justify-between gap-4 py-2.5">
+        <div class="flex items-baseline justify-between gap-4 py-1.5">
           <dt class="shrink-0 text-muted-foreground">{label}</dt>
           <dd class="text-end font-medium text-foreground">{value}</dd>
         </div>
       ))}
-      <div class="flex items-baseline justify-between gap-4 py-2.5">
+      <div class="flex items-baseline justify-between gap-4 py-1.5">
+        <dt class="shrink-0 text-muted-foreground">License</dt>
+        <dd><span class="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-200 uppercase">Pro</span></dd>
+      </div>
+      <div class="flex items-baseline justify-between gap-4 py-1.5">
         <dt class="shrink-0 text-muted-foreground">Documentation</dt>
-        <dd class="text-end"><a href={guide} class="font-medium text-primary hover:underline hover:underline-offset-4">Read the guide</a></dd>
+        <dd class="text-end"><a href={guide} class="font-medium text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass">Read the guide</a></dd>
       </div>
     </dl>
-    <div class="mt-2 flex flex-wrap gap-1.5 border-t border-dashed border-border pt-4">
-      {t.tags.map((tag) => <span class="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">{tag}</span>)}
-    </div>
+  </div>
+
+  <div class={`${card} p-5`}>
+    <h2 class={heading}>Built with</h2>
+    <ul class="mt-3 flex flex-wrap gap-1.5">
+      {BUILT.map((name) => <li class="rounded-full border border-glass/[0.12] px-2.5 py-0.5 text-xs text-glass/70">{name}</li>)}
+    </ul>
   </div>
 </aside>

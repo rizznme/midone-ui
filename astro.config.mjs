@@ -11,6 +11,8 @@ import tailwindcss from "@tailwindcss/vite";
  * Vite's proxy sees it, so /api/session would never reach the backend. This adds the slash to
  * the backend's paths first; the backend answers either way. Production has nginx, not this.
  */
+const backend = process.env.MIDONE_BACKEND ?? "http://127.0.0.1:8030";
+
 const backendPaths = {
   name: "midone-backend-paths",
   configureServer(server) {
@@ -38,6 +40,7 @@ export default defineConfig({
   integrations: [react({ include: ["**/*.tsx"] }), vue(), svelte()],
   devToolbar: { enabled: false },
   server: { port: 4330 },
-  // The discussion's backend (backend/, cargo run): its API and the GitHub sign-in.
-  vite: { plugins: [backendPaths, tailwindcss()], server: { proxy: { "/api": "http://127.0.0.1:8030", "/auth": "http://127.0.0.1:8030" } } },
+  // The backend (backend/, cargo run): its API and the sign-in. MIDONE_BACKEND points
+  // elsewhere when 8030 is taken (with SERVER_PORT set to match on the backend).
+  vite: { plugins: [backendPaths, tailwindcss()], server: { proxy: { "/api": backend, "/auth": backend } } },
 });

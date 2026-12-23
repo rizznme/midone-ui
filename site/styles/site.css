@@ -25,10 +25,10 @@ html {
   scroll-behavior: smooth;
 }
 
-/* The frame the site sits on: a deep blue-grey night (#121620), with one ribbon of light across it (lib/ribbon.ts draws it
+/* The frame the site sits on: black (#000), with one ribbon of light across it (lib/ribbon.ts draws it
    live into FrameFill's canvas), as on the Kez and Cosmic UI sites; the text on it is near white. */
 @theme {
-  --color-frame: #121620;
+  --color-frame: #000000;
   --color-frame-foreground: #e4e8f1;
   /* The see-through surfaces' one color (cards' fill and edge, text on the frame): white on the
      night, ink in the light. A .dark box inside a light page (the banners) turns it white again. */
@@ -58,6 +58,7 @@ html:not(.dark) {
   /* The ribbon on the blue: a pale sky edge along a soft violet, so it reads as light, not more blue. */
   --ribbon-edge: #e0f2fe;
   --ribbon-body: #a78bfa;
+  --ribbon-warm: #fb7185;
   --color-frame: #10205a;
   --color-frame-foreground: #eef2ff;
   --color-glass: #ffffff;
@@ -91,7 +92,7 @@ html:not(.dark) .paper {
 /* The blue runs from a brighter top to a deeper foot, the window's height, so every copy of the
    frame (FrameFill: behind, under the top bar, in the drawer) lines up. */
 html:not(.dark) [data-frame-fill] {
-  background-image: linear-gradient(180deg, #172c70 0%, #10205a 50%, #08122f 100%);
+  background-image: linear-gradient(180deg, #283d83 0%, #10205a 50%, #08122f 100%);
 }
 /* A gallery thumbnail in the light: the component keeps its light look (white cards, fields and
    popups with dark words), but what stands straight on the see-through blue (a field's label, a
@@ -119,13 +120,19 @@ html:not(.dark) main .astro-code span {
   color: var(--shiki-dark) !important;
 }
 /* The ribbon on the blue frame: a little softer than on the night. */
-html:not(.dark) canvas[data-ribbon] {
+/* The ribbon a little see-through, so it sits back behind the page: more so on the blue. */
+canvas[data-ribbon] {
   opacity: 0.8;
+}
+html:not(.dark) canvas[data-ribbon] {
+  opacity: 0.65;
 }
 :root {
   /* The ribbon in Midone's own blues: a pale sky edge along the bright blue of its dark theme. */
   --ribbon-edge: #7dd3fc;
   --ribbon-body: #4874f6;
+  /* Where the ribbon warms toward its turn: a soft rose. */
+  --ribbon-warm: #f43f5e;
 }
 
 

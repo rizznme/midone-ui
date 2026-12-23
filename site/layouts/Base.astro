@@ -12,7 +12,9 @@ import FrameBackground from "../components/FrameBackground.astro";
 // a page adds to <head> (structured data) goes in its slot "head". current: the page's section
 // in the rail. A page's "hero" slot opens the sheet
 // on a band of the frame (the store's pages).
-const { title, description, current, image, noindex = false } = Astro.props as { title: string; description: string; current?: string; image?: string; noindex?: boolean };
+// bare: the page alone on the frame, without the top menu, the rail or the footer (/login/).
+// rail: false leaves the rail off and gives the page the whole width (the home page).
+const { title, description, current, image, noindex = false, bare = false, rail = true } = Astro.props as { title: string; description: string; current?: string; image?: string; noindex?: boolean; bare?: boolean; rail?: boolean };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
 ---
@@ -36,7 +38,7 @@ const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#121620" />
+    <meta name="theme-color" content="#000000" />
     <script is:inline>
       // Before the page paints, so it never flashes another theme, another stack or the rail unfolding.
       (() => {
@@ -56,14 +58,16 @@ const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
   </head>
   <body class="min-h-screen">
     <FrameBackground />
+    {bare ? <slot /> : <Fragment>
+    <!-- The top menu runs the whole width; the rail starts under it. -->
+    <Header current={current} />
     <!-- ps-3 pe-8: the rail's rows end 32 px before the hairline, as the content starts 32 px after it. -->
-    <aside class="fixed inset-y-0 start-0 z-30 hidden w-64 ps-3 pe-8 transition-[width] duration-200 ease-out collapsed:w-20 collapsed:pe-3 lg:block">
-      <!-- Where the rail ends and the content begins: a hairline that fades out at both ends. -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-y-6 end-0 w-px bg-linear-to-b from-transparent via-frame-foreground/14 to-transparent"></div>
+    {rail && <aside class="fixed top-16 bottom-0 start-0 z-30 hidden w-64 ps-3 pe-8 transition-[width] duration-200 ease-out collapsed:w-20 collapsed:pe-3 lg:block">
+      <!-- Where the rail ends and the content begins: a hairline that fades out at the foot. -->
+      <div aria-hidden="true" class="pointer-events-none absolute top-0 bottom-6 end-0 w-px bg-linear-to-b from-frame-foreground/10 via-frame-foreground/14 to-transparent"></div>
       <Sidebar current={current} />
-    </aside>
-    <div class="mx-2 transition-[margin] duration-200 ease-out lg:ms-64 lg:collapsed:ms-20">
-      <Header current={current} />
+    </aside>}
+    <div class:list={["mx-2 pt-2 transition-[margin] duration-200 ease-out", rail && "lg:ms-64 lg:collapsed:ms-20"]}>
       <main data-sheet class="min-h-[calc(100vh-4.5rem)] overflow-clip">
         {Astro.slots.has("hero") && (
           <div class="relative isolate m-2 overflow-hidden rounded-[1.25rem] [clip-path:inset(0_round_1.25rem)]">
@@ -73,12 +77,13 @@ const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
         )}
         <!-- On a very wide screen the page stops growing and sits in the middle (the top bar's
              row keeps the same width, so their edges line up). -->
-        <div class="mx-auto w-full max-w-[96rem]">
+        <div class:list={["mx-auto w-full", rail && "max-w-[96rem]"]}>
           <slot />
-          <Footer />
+          <Footer page={!rail} />
         </div>
       </main>
     </div>
+    </Fragment>}
     <script>
       import "../lib/client";
     </script>

@@ -1,19 +1,22 @@
 ---
-// The home page: a carousel opens it (Kez, the admin dashboards made from Midone UI, then each
-// Midone template); then a row each for the
-// templates, the blocks and the components, a few of each with a link to the whole list. A card
-// opens its page in the slide-over here, as in its own gallery (templates go to their page).
+// The home page, without the rail: the hero, every block live (the showcase), everything on the
+// site in one list, then a row each for the templates and the components, a few of each with a
+// link to the whole list. A card opens its page in the slide-over here, as in its own gallery
+// (templates go to their page).
 import Base from "../layouts/Base.astro";
-import HeroCarousel from "../components/HeroCarousel.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import BlockShowcase from "../components/home/BlockShowcase.astro";
+import CatalogIndex from "../components/home/CatalogIndex.astro";
+import HomeFaq from "../components/home/HomeFaq.astro";
+import { TOPICS } from "../lib/faq";
 import HomeSection from "../components/HomeSection.astro";
 import GalleryCard from "../components/GalleryCard.astro";
-import LiveDemo from "../components/LiveDemo.astro";
 import ComponentSheet from "../components/ComponentSheet.astro";
 import TemplateCard from "../components/store/TemplateCard.astro";
 import CardPreview from "../islands/cards";
 import ReactReady from "../islands/ReactReady";
-import { RAIL_INSET } from "../lib/rail";
-import { blockEntries, entries } from "../lib/catalog";
+import { entries } from "../lib/catalog";
+import { PAGE } from "../lib/rail";
 import { PRICE, TEMPLATES } from "../lib/store";
 import { HOME_DESCRIPTION, HOME_TITLE, ORGANIZATION, SITE } from "../lib/seo";
 
@@ -21,19 +24,21 @@ import { HOME_DESCRIPTION, HOME_TITLE, ORGANIZATION, SITE } from "../lib/seo";
 const ld = [
   { "@context": "https://schema.org", "@type": "WebSite", name: "Midone UI", url: `${SITE}/`, publisher: { "@id": ORGANIZATION["@id"] } },
   { "@context": "https://schema.org", ...ORGANIZATION },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: TOPICS.flatMap((t) => t.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
 ];
 
 const components = entries();
 const byName = Object.fromEntries(components.map((e) => [e.name, e]));
 // The ones people reach for first, as the rail's short list.
 const POPULAR = ["button", "input", "select", "dialog", "tabs", "table", "date-picker", "chart"].map((n) => byName[n]).filter(Boolean);
-const blocks = blockEntries();
 const STACKS = ["react", "vue", "svelte", "vanilla"];
 ---
-<Base current="home" title={HOME_TITLE} description={HOME_DESCRIPTION}>
+<Base current="home" title={HOME_TITLE} description={HOME_DESCRIPTION} rail={false}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <div class={`${RAIL_INSET} pt-1 pb-12`}>
-    <HeroCarousel />
+  <HomeHero />
+  <BlockShowcase />
+  <CatalogIndex />
+  <div class:list={[PAGE, "pt-6 pb-12"]}>
 
     <HomeSection title="Templates" count={TEMPLATES.length} text={`The Midone admin dashboard in every stack. One payment of ${PRICE} gets all of them.`} href="/templates/">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -41,15 +46,6 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
       </div>
     </HomeSection>
 
-    <HomeSection title="Blocks" count={blocks.length} text="Components put together into what an app needs, live and ready to paste." href="/blocks/">
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {blocks.slice(0, 6).map((b) => (
-          <GalleryCard stacks={STACKS} href={`/blocks/${b.name}/`} title={b.title} description={b.description} size="lg">
-            <LiveDemo demo={b.name} class="flex w-full min-w-0 justify-center [zoom:0.62] [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center" />
-          </GalleryCard>
-        ))}
-      </div>
-    </HomeSection>
     <HomeSection title="Components" count={components.length} text="Free, in React, Vue, Svelte and plain HTML. Every class sits in the component's own file." href="/components/">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {POPULAR.map((c) => (
@@ -61,6 +57,7 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
     </HomeSection>
 
   </div>
+  <HomeFaq />
   <ComponentSheet home="/" homeTitle={HOME_TITLE} />
   <ReactReady client:load />
 </Base>

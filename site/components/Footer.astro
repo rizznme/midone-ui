@@ -2,7 +2,7 @@
 // The foot of every page: the brand (mark, one line, the five stacks, GitHub and npm) beside four columns of links,
 // the year and who makes it with a light or dark switch, and the name set huge and fading.
 import Logo from "./Logo.astro";
-import { RAIL_INSET } from "../lib/rail";
+import { PAGE, RAIL_INSET } from "../lib/rail";
 import { REPO } from "../lib/seo";
 import { STACK_LOGOS } from "../lib/stack-logos";
 import { DEMO_URL, PORTAL_URL, PRICE, SUPPORT_EMAIL, TEMPLATES } from "../lib/store";
@@ -11,17 +11,19 @@ const NPM = "https://www.npmjs.com/package/midone-ui";
 const COLUMNS: [string, [string, string][]][] = [
   ["Library", [["Installation", "/docs/start/"], ["Components", "/components/"], ["Blocks", "/blocks/"], ["Mockups", "/mockups/"]]],
   ["Templates", [["All templates", "/templates/"], ...TEMPLATES.map((t) => [t.name, `/templates/${t.id}/`] as [string, string]), ["Live demo", DEMO_URL]]],
-  ["For coding agents", [["Building with AI", "/docs/start/#ai"], ["Colors, corners and shadows", "/docs/start/#tokens"], ["Plain HTML, Laravel and Django", "/docs/start/#html"], ["Commands", "/docs/start/#commands"]]],
+  ["For coding agents", [["MCP server", "/docs/mcp/"], ["Building with AI", "/docs/start/#ai"], ["Colors, corners and shadows", "/docs/start/#tokens"], ["Plain HTML, Laravel and Django", "/docs/start/#html"], ["Commands", "/docs/start/#commands"]]],
   ["Buyers", [["License", "/templates/license/"], ["Get your repository", "/templates/claim/"], ["Manage your purchase", PORTAL_URL], ["Email support", `mailto:${SUPPORT_EMAIL}`]]],
 ];
+// page: under a page without the rail, in its box (lib/rail.ts PAGE), so its edges are the page's.
+const { page = false } = Astro.props as { page?: boolean };
 const STACKS = ["react", "vue", "svelte", "vanilla", "laravel"];
 const NAMES: Record<string, string> = { react: "React", vue: "Vue", svelte: "Svelte", vanilla: "HTML", laravel: "Laravel" };
 const round = "grid size-9 place-items-center rounded-full border border-(--chip-edge) bg-glass/[0.06] text-glass/70 transition-colors hover:bg-glass/[0.12] hover:text-glass";
 const seg = "grid size-8 cursor-pointer place-items-center rounded-full text-glass/60 transition-colors outline-none hover:text-glass focus-visible:ring-2 focus-visible:ring-glass/30 aria-pressed:bg-glass/[0.1] aria-pressed:text-glass";
 ---
-<footer class:list={["relative mt-20 overflow-hidden", RAIL_INSET]}>
+<footer class:list={["relative mt-20 overflow-hidden", page ? PAGE : RAIL_INSET]}>
   <!-- The same room on the left and the right. -->
-  <div class="sm:px-4 lg:px-8">
+  <div class:list={[!page && "sm:px-4 lg:px-8"]}>
   <!-- The brand, then the links. -->
   <div class="grid gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">
     <div class="max-w-xs">
@@ -70,6 +72,6 @@ const seg = "grid size-8 cursor-pointer place-items-center rounded-full text-gla
 
   </div>
 
-  <!-- The name, huge, fading toward the foot and cut off by it: a signature rather than a heading. -->
-  <p aria-hidden="true" class="pointer-events-none mt-8 -mb-[0.5em] bg-linear-to-b from-glass/[0.18] to-glass/[0.05] bg-clip-text text-center text-[clamp(3.5rem,16vw,19rem)] leading-none font-semibold tracking-[-0.06em] whitespace-nowrap text-transparent select-none">Midone UI</p>
+  <!-- The name, huge, fading toward the foot, its descent cut off by it: a signature rather than a heading. -->
+  <p aria-hidden="true" class="pointer-events-none mt-8 -mb-[0.2em] bg-linear-to-b from-glass/[0.32] to-glass/[0.08] bg-clip-text text-center text-[clamp(3.5rem,16vw,19rem)] leading-none font-semibold tracking-[-0.06em] whitespace-nowrap text-transparent select-none">Midone UI</p>
 </footer>

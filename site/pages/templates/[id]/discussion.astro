@@ -2,10 +2,10 @@
 // A template's discussion page: the same top and sidebar as the item page, with the comments
 // where the item's content would be.
 import Base from "../../../layouts/Base.astro";
-import ProductHero from "../../../components/store/ProductHero.astro";
+import TemplateHeader from "../../../components/store/TemplateHeader.astro";
 import ProductSidebar from "../../../components/store/ProductSidebar.astro";
 import Discussion from "../../../components/store/Discussion.astro";
-import { RAIL_INSET } from "../../../lib/rail";
+import { PAGE } from "../../../lib/rail";
 import { TEMPLATES } from "../../../lib/store";
 
 export function getStaticPaths() {
@@ -13,9 +13,9 @@ export function getStaticPaths() {
 }
 const { t } = Astro.props as { t: (typeof TEMPLATES)[number] };
 ---
-<Base title={`${t.name} discussion - questions and answers`} description={`Questions and answers about ${t.name}, the ${t.keyword}, from people using it and from Left4code.`} current="templates" noindex>
-  <ProductHero t={t} active="discussion" />
-  <div class={`${RAIL_INSET} grid gap-4 pt-10 pb-10 lg:grid-cols-[minmax(0,1fr)_21rem]`}>
+<Base title={`${t.name} discussion - questions and answers`} description={`Questions and answers about ${t.name}, the ${t.keyword}, from people using it and from Left4code.`} current="templates" noindex rail={false}>
+  <TemplateHeader t={t} active="discussion" />
+  <div class:list={[PAGE, "mt-8 grid gap-10 pb-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12"]}>
     <Discussion template={t.id} name={t.name} />
     <ProductSidebar t={t} class="lg:sticky lg:top-24" />
   </div>

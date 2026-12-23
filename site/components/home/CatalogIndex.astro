@@ -1,0 +1,47 @@
+---
+// Everything on the site in one list under the showcase: each component, block, mockup and
+// template by name, a tab for each kind (lib/client.ts filters). A component's, block's or
+// mockup's page opens in the slide-over here; a template's opens its own page.
+import { blockEntries, entries } from "../../lib/catalog";
+import { MOCKUPS } from "../../lib/mockups";
+import { TEMPLATES } from "../../lib/store";
+import { PAGE } from "../../lib/rail";
+
+type Item = { kind: string; label: string; href: string; badge?: string };
+const components: Item[] = entries().map((e) => ({ kind: "components", label: e.label, href: `/docs/${e.name}/` }));
+const blocks: Item[] = blockEntries().map((b) => ({ kind: "blocks", label: b.title, href: `/blocks/${b.name}/` }));
+const mockups: Item[] = MOCKUPS.map((m) => ({ kind: "mockups", label: m.title, href: `/mockups/${m.name}/` }));
+const templates: Item[] = TEMPLATES.map((t) => ({ kind: "templates", label: t.name, href: `/templates/${t.id}/`, badge: "Pro" }));
+const items = [...components, ...blocks, ...mockups, ...templates];
+const TABS = [
+  { id: "all", label: "All", count: items.length },
+  { id: "components", label: "Components", count: components.length },
+  { id: "blocks", label: "Blocks", count: blocks.length },
+  { id: "mockups", label: "Mockups", count: mockups.length },
+  { id: "templates", label: "Templates", count: templates.length },
+];
+---
+<section data-catalog class:list={[PAGE, "mt-20"]}>
+  <p class="mx-auto max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground">
+    <strong class="font-semibold text-foreground">{components.length}</strong> components and <strong class="font-semibold text-foreground">{blocks.length}</strong> blocks in React, Vue, Svelte and HTML, with <strong class="font-semibold text-foreground">{mockups.length}</strong> mockups and <strong class="font-semibold text-foreground">{templates.length}</strong> full templates around them.
+  </p>
+  <div class="mt-6 flex justify-center">
+    <div role="tablist" aria-label="Kind" class="flex max-w-full gap-1 overflow-x-auto rounded-full border border-glass/[0.12] bg-glass/[0.04] p-1 [scrollbar-width:none]">
+      {TABS.map((t, i) => (
+        <button type="button" role="tab" data-catalog-tab={t.id} aria-selected={i === 0 ? "true" : "false"} class="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] whitespace-nowrap text-glass/65 transition-colors hover:text-glass aria-selected:bg-glass aria-selected:text-frame">
+          {t.label}<span class="text-[11px] opacity-60 tabular-nums">{t.count}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <ul class="mt-9 columns-2 gap-x-8 sm:columns-3 lg:columns-5">
+    {items.map((it) => (
+      <li data-kind={it.kind} class="break-inside-avoid py-1.5">
+        <a href={it.href} class="inline-flex items-center gap-1.5 text-sm text-glass/75 transition-colors hover:text-glass">
+          {it.label}
+          {it.badge && <span class="rounded bg-amber-400/20 px-1 text-[10px] leading-4 font-semibold tracking-wide text-amber-200 uppercase">{it.badge}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

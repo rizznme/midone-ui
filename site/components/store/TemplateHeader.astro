@@ -1,0 +1,43 @@
+---
+// A template page's top, on a page without the rail: where it is (Templates / Admin dashboards /
+// its name), its full name and one line, and its two tabs: the overview and the discussion, with
+// the discussion's count (asked of the backend in the browser, so the page stays static).
+import { PAGE } from "../../lib/rail";
+import { TEMPLATES } from "../../lib/store";
+
+const { t, active } = Astro.props as { t: (typeof TEMPLATES)[number]; active: "details" | "discussion" };
+const kind = t.keyword.replace(/\b\w/g, (c) => c.toUpperCase());
+const tab = "inline-flex h-10 items-center gap-2 border-b-2 border-transparent px-1 text-sm text-glass/60 transition-colors hover:text-glass aria-[current=page]:border-glass aria-[current=page]:font-medium aria-[current=page]:text-glass";
+const chevron = '<svg viewBox="0 0 24 24" class="size-3.5 text-glass/35" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>';
+---
+<header class:list={[PAGE, "pt-10 sm:pt-12"]}>
+  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm text-glass/55">
+    <a href="/templates/" class="hover:text-glass">Templates</a>
+    <Fragment set:html={chevron} />
+    <span>Admin dashboards</span>
+    <Fragment set:html={chevron} />
+    {active === "discussion" ? <a href={`/templates/${t.id}/`} class="hover:text-glass">{t.name}</a> : <span class="text-glass/85">{t.name}</span>}
+  </nav>
+  <h1 class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-4xl">
+    {active === "discussion" ? `${t.name} discussion` : <>{t.name} <span class="text-glass/55">- {kind}</span></>}
+  </h1>
+  <p class="mt-3 max-w-3xl text-[17px] leading-relaxed text-muted-foreground">{t.tagline}</p>
+  <nav aria-label={`${t.name} pages`} class="mt-6 flex gap-6 border-b border-glass/[0.08]">
+    <a href={`/templates/${t.id}/`} class={tab} aria-current={active === "details" ? "page" : undefined}>Overview</a>
+    <a href={`/templates/${t.id}/discussion/`} class={tab} aria-current={active === "discussion" ? "page" : undefined}>
+      Discussion
+      <span data-discussion-count class="grid h-5 min-w-5 place-items-center rounded-full bg-glass/[0.1] px-1.5 text-[11px] tabular-nums">0</span>
+    </a>
+  </nav>
+</header>
+
+<script define:vars={{ template: t.id }}>
+  // How many comments the discussion has, for its tab. It stays 0 when the backend can't be reached.
+  fetch(`/api/templates/${template}/comments`, { headers: { Accept: "application/json" } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data) return;
+      document.querySelectorAll("[data-discussion-count]").forEach((badge) => (badge.textContent = String(data.count)));
+    })
+    .catch(() => {});
+</script>

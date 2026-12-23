@@ -1,5 +1,6 @@
 // The light on the frame: one wide ribbon sweeping up from the left to the top right, a cool
-// edge (--ribbon-edge) along a warm body (--ribbon-body), with a little film grain, over the
+// edge (--ribbon-edge) along a body (--ribbon-body) that warms to red (--ribbon-warm) toward the
+// right, with a little film grain, over the
 // frame's night (--color-frame). A GLSL shader (the one Kez and Cosmic UI run) draws it live,
 // drifting slowly, into one small WebGL canvas; each frame is then copied into every copy of
 // the frame (FrameFill's [data-ribbon] canvases: behind the page, under the top bar, in the
@@ -12,7 +13,7 @@ const FRAG = `
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
-uniform vec3 uEdge, uBody;
+uniform vec3 uEdge, uBody, uWarm;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
@@ -39,7 +40,10 @@ void main() {
   float side = twist < 0.0 ? 1.0 : -1.0;
 
   vec3 edge = mix(uEdge, vec3(1.0), 0.35);
-  vec3 body = mix(uBody, vec3(1.0, 0.55, 0.4), 0.18);
+  // The body warms along its length: the theme's color on the left, a touch of red (--ribbon-warm)
+  // by the time it turns over on the right.
+  vec3 body = mix(uBody, uWarm, smoothstep(0.3, 0.95, u) * 0.6);
+  body = mix(body, vec3(1.0, 0.55, 0.4), 0.12);
   float core = exp(-s * s * 1.5);
   float rim = exp(-pow((s - side * 0.85) / 0.3, 2.0)) * smoothstep(0.05, 0.4, abs(twist));
   float hot = pow(1.0 - abs(twist), 5.0) * exp(-s * s * 2.5);
@@ -93,14 +97,16 @@ export function initRibbon() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  // Its two colors come from CSS (--ribbon-edge, --ribbon-body), which differ for light and dark:
+  // Its colors come from CSS (--ribbon-edge, --ribbon-body, --ribbon-warm), which differ for light and dark:
   // read again whenever <html>'s class changes (the theme button).
   const uEdge = gl.getUniformLocation(prog, "uEdge");
   const uBody = gl.getUniformLocation(prog, "uBody");
+  const uWarm = gl.getUniformLocation(prog, "uWarm");
   const colors = () => {
     const css = getComputedStyle(document.documentElement);
     gl.uniform3f(uEdge, ...rgb(css.getPropertyValue("--ribbon-edge"), "#14a0e6"));
     gl.uniform3f(uBody, ...rgb(css.getPropertyValue("--ribbon-body"), "#ca4122"));
+    gl.uniform3f(uWarm, ...rgb(css.getPropertyValue("--ribbon-warm"), "#f43f5e"));
   };
   colors();
   const uRes = gl.getUniformLocation(prog, "uRes");

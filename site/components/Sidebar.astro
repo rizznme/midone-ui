@@ -38,10 +38,10 @@ const on = "bg-(--rail-on) font-medium text-frame-foreground ring-1 ring-(--chip
 const off = "text-frame-foreground/80 hover:bg-frame-foreground/5 hover:text-frame-foreground";
 ---
 <div data-place={place} class="flex h-full flex-col text-sm text-frame-foreground">
-  <!-- mt-5 centers it on the top bar; mb-7 starts the list (with its 8 px of padding) at 88 px,
-       where the content under the top bar starts, so the two columns begin on one line. -->
-  <div class="mt-5 mb-7 flex shrink-0 items-center ps-3.5 rail-collapsed:flex-col rail-collapsed:gap-3 rail-collapsed:ps-0">
-    <a href="/" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight [&_svg]:text-frame-foreground"><Logo /><span class="rail-collapsed:sr-only">Midone UI</span></a>
+  <!-- The name is in the top menu over the rail, so the rail opens with its fold button only;
+       the phone's drawer keeps the name. -->
+  <div class:list={["flex shrink-0 items-center ps-3.5 rail-collapsed:flex-col rail-collapsed:gap-3 rail-collapsed:ps-0", place === "rail" ? "mt-3 mb-1 justify-end rail-collapsed:justify-center" : "mt-5 mb-7"]}>
+    {place !== "rail" && <a href="/" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight [&_svg]:text-frame-foreground"><Logo /><span>Midone UI</span></a>}
     <!-- Fold the rail to its icons, or open it again; desktop only (the drawer has no use for it). -->
     {place === "rail" && (
       <button type="button" data-rail-toggle aria-label="Fold or open the menu" title="Fold or open the menu" class="ms-auto flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-frame-foreground/70 transition-colors hover:bg-frame-foreground/10 hover:text-frame-foreground rail-collapsed:ms-0">

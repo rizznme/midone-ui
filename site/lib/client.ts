@@ -104,8 +104,131 @@ function unmountDemos(root: Node) {
 }
 mountDemos(document);
 
+// The home page's blocks (home/BlockShowcase.astro): picking one (its name in the list, or the
+// arrows) stops the one running and starts it in its place, in the picked stack; the width
+// buttons narrow the stage to a tablet's or a phone's.
+const showcase = document.querySelector<HTMLElement>("[data-showcase]");
+if (showcase) {
+  type ShowBlock = { name: string; title: string; group: string; description: string };
+  const blocks = JSON.parse(showcase.dataset.blocks ?? "[]") as ShowBlock[];
+  const stage = showcase.querySelector<HTMLElement>("[data-showcase-stage]")!;
+  const frame = showcase.querySelector<HTMLElement>("[data-showcase-frame]")!;
+  const set = (selector: string, text: string) => showcase.querySelectorAll(selector).forEach((el) => (el.textContent = text));
+  let at = 0;
+  const pick = (index: number, scroll = false) => {
+    at = (index + blocks.length) % blocks.length;
+    const block = blocks[at];
+    unmountDemos(stage);
+    const demo = document.createElement("div");
+    demo.dataset.liveDemo = block.name;
+    demo.className = "flex w-full min-w-0 justify-center [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center";
+    stage.replaceChildren(demo);
+    mountDemos(stage);
+    set("[data-showcase-title]", block.title);
+    set("[data-showcase-group]", block.group);
+    set("[data-showcase-text]", block.description);
+    set("[data-showcase-command-text]", `npx midone-ui add ${block.name}`);
+    showcase.querySelector<HTMLElement>("[data-showcase-command]")!.dataset.copy = `npx midone-ui add ${block.name}`;
+    showcase.querySelector<HTMLAnchorElement>("[data-showcase-open]")!.href = `/blocks/${block.name}/`;
+    for (const button of showcase.querySelectorAll<HTMLElement>("[data-showcase-pick]")) {
+      const on = Number(button.dataset.showcasePick) === at;
+      button.setAttribute("aria-pressed", String(on));
+      // The row of chips on a phone keeps the picked one in view, without moving the page.
+      if (on && scroll) button.parentElement?.parentElement?.scrollTo({ left: button.offsetLeft - 16, behavior: "smooth" });
+    }
+  };
+  showcase.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const picked = target.closest<HTMLElement>("[data-showcase-pick]");
+    if (picked) pick(Number(picked.dataset.showcasePick));
+    const step = target.closest<HTMLElement>("[data-showcase-step]");
+    if (step) pick(at + Number(step.dataset.showcaseStep), true);
+    if (target.closest("[data-showcase-reload]")) pick(at);
+    const width = target.closest<HTMLElement>("[data-showcase-width]");
+    if (width) {
+      // The frame's own padding (p-5, sm:p-10) goes on top, so the block gets the whole width.
+      const pad = parseFloat(getComputedStyle(frame).paddingLeft) * 2;
+      frame.style.maxWidth = width.dataset.showcaseWidth === "full" ? "" : `${Number(width.dataset.showcaseWidth) + pad}px`;
+      for (const b of showcase.querySelectorAll("[data-showcase-width]")) b.setAttribute("aria-pressed", String(b === width));
+    }
+  });
+}
+
+// The home page's list of everything (home/CatalogIndex.astro): a tab shows one kind.
+const catalog = document.querySelector<HTMLElement>("[data-catalog]");
+catalog?.addEventListener("click", (event) => {
+  const tab = (event.target as HTMLElement).closest<HTMLElement>("[data-catalog-tab]");
+  if (!tab) return;
+  const kind = tab.dataset.catalogTab!;
+  for (const t of catalog.querySelectorAll("[data-catalog-tab]")) t.setAttribute("aria-selected", String(t === tab));
+  for (const li of catalog.querySelectorAll<HTMLElement>("[data-kind]")) li.hidden = kind !== "all" && li.dataset.kind !== kind;
+});
+
 // The top bar's search (⌘K): picking an entry opens its page.
 document.querySelectorAll<HTMLElement>("[data-site-search]").forEach((el) => initCommand(el, { onSelect: (value: string) => (location.href = value) }));
+
+// The top menu's panels (Header.astro): a click on Products or Resources opens its panel and
+// closes the other; a click outside, Escape, or focus moving out closes it.
+const topMenus = [...document.querySelectorAll<HTMLElement>("[data-top-menu]")];
+function openTopMenu(menu: HTMLElement | null) {
+  for (const m of topMenus) {
+    const on = m === menu;
+    m.toggleAttribute("data-open", on);
+    m.querySelector("[data-top-menu-trigger]")?.setAttribute("aria-expanded", String(on));
+  }
+}
+for (const m of topMenus) {
+  m.querySelector("[data-top-menu-trigger]")?.addEventListener("click", () => openTopMenu(m.hasAttribute("data-open") ? null : m));
+  m.addEventListener("focusout", (event) => {
+    if (m.hasAttribute("data-open") && !m.contains(event.relatedTarget as Node | null)) openTopMenu(null);
+  });
+}
+document.addEventListener("click", (event) => {
+  if (!(event.target as HTMLElement).closest("[data-top-menu]")) openTopMenu(null);
+});
+document.addEventListener("keydown", (event) => {
+  const open = topMenus.find((m) => m.hasAttribute("data-open"));
+  if (event.key !== "Escape" || !open) return;
+  openTopMenu(null);
+  open.querySelector<HTMLElement>("[data-top-menu-trigger]")?.focus();
+});
+
+// Who is signed in (Header.astro): the page is static and shows "Sign in"; the backend says
+// whether someone is, and then their menu takes its place. Without the backend (it is down, or
+// the site runs on its own) the page stays as it is.
+type Viewer = { name: string; email?: string; avatar: string | null; author: boolean };
+const signInLink = document.querySelector<HTMLElement>("[data-sign-in]");
+const account = document.querySelector<HTMLElement>("[data-account]");
+if (signInLink && account) {
+  fetch("/api/session", { headers: { Accept: "application/json" } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data: { user: Viewer | null } | null) => data?.user && showAccount(data.user))
+    .catch(() => {});
+}
+function showAccount(user: Viewer) {
+  const avatar = account!.querySelector<HTMLElement>("[data-account-avatar]")!;
+  if (user.avatar) {
+    const img = document.createElement("img");
+    img.src = user.avatar;
+    img.alt = "";
+    img.referrerPolicy = "no-referrer";
+    img.className = "size-full object-cover";
+    avatar.replaceChildren(img);
+  } else {
+    avatar.textContent = (user.name.trim()[0] ?? "?").toUpperCase();
+  }
+  account!.querySelector("[data-account-name]")!.textContent = user.name;
+  account!.querySelector("[data-account-email]")!.textContent = user.email ?? "";
+  account!.querySelector<HTMLElement>("[data-account-author]")!.hidden = !user.author;
+  signInLink!.hidden = true;
+  account!.hidden = false;
+}
+document.addEventListener("click", async (event) => {
+  if (!(event.target as HTMLElement).closest("[data-sign-out]")) return;
+  const xsrf = decodeURIComponent(document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)?.[1] ?? "");
+  await fetch("/api/session", { method: "DELETE", headers: { Accept: "application/json", "X-XSRF-TOKEN": xsrf } }).catch(() => null);
+  location.reload();
+});
 
 // The phone's drawer closes on a click outside it (the dimmed page) or on Escape.
 const drawer = document.querySelector<HTMLDetailsElement>("[data-site-menu]");
@@ -127,7 +250,9 @@ const home = sheet?.dataset.sheetHome ?? location.pathname;
 const homeTitle = sheet?.dataset.sheetHomeTitle ?? document.title;
 const pages = new Map<string, Promise<{ title: string; html: string } | null>>();
 /** A page that opens in this gallery's slide-over: one level under the gallery's own address. */
-const opensHere = (path: string) => !!sheet && path !== home && path.startsWith(home) && /^\/[a-z-]+\/[a-z0-9-]+\/$/.test(path) && path !== "/docs/start/";
+/** Pages under /docs/ that are writing of their own, not a component: they never open in a slide-over. */
+const DOC_PAGES = ["/docs/start/", "/docs/mcp/"];
+const opensHere = (path: string) => !!sheet && path !== home && path.startsWith(home) && /^\/[a-z-]+\/[a-z0-9-]+\/$/.test(path) && !DOC_PAGES.includes(path);
 // The components' gallery is /components/ but their pages are /docs/<name>/.
 const isSheetPath = (path: string) =>
   !!sheet &&
@@ -135,7 +260,7 @@ const isSheetPath = (path: string) =>
     ? /^\/docs\/(?!start\/)[a-z0-9-]+\/$/.test(path)
     : // The home page shows a few of each gallery, and opens any of their pages.
       home === "/"
-      ? /^\/(docs\/(?!start\/)|blocks\/|mockups\/)[a-z0-9-]+\/$/.test(path)
+      ? /^\/(docs\/|blocks\/|mockups\/)[a-z0-9-]+\/$/.test(path) && !DOC_PAGES.includes(path)
       : opensHere(path));
 
 /** The rail marks the page open now: a sub-item's page, or a gallery itself. */
@@ -358,7 +483,7 @@ function setTheme(dark: boolean) {
   } catch {
     // Private mode: it lasts for this page.
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#121620" : "#10205a");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#10205a");
   syncThemeButtons();
 }
 syncThemeButtons();
