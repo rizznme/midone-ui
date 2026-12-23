@@ -7,6 +7,7 @@
 //   npx midone-ui init                   only the setup: theme, config, MIDONE.md
 //   npx midone-ui list [--json]
 //   npx midone-ui guide                  write MIDONE.md again
+//   npx midone-ui mcp                    an MCP server for coding agents (src/mcp.js)
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -225,6 +226,7 @@ const HELP = `${c.bold("midone-ui")} adds Midone UI components to React, Vue, Sv
   npx midone-ui init              only the setup: theme, midone.json, MIDONE.md
   npx midone-ui list [--json]     every component
   npx midone-ui guide             write MIDONE.md again
+  npx midone-ui mcp               an MCP server, for Claude Code, Cursor, VS Code, Codex...
 
   --framework <react|vue|svelte|vanilla>   instead of what it finds
   --dir <path>       where the components go
@@ -240,4 +242,5 @@ else if (command === "add") await cmdAdd(cwd, flags);
 else if (command === "init") await cmdAdd(cwd, flags, { onlySetup: true });
 else if (command === "list") await cmdList(flags);
 else if (command === "guide") await cmdGuide(cwd);
+else if (command === "mcp") await (await import("./mcp.js")).serve(cwd);
 else fail(`unknown command "${command}"`, "See: npx midone-ui --help");

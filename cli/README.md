@@ -27,6 +27,7 @@ ones that do something (`initDialog(el)`).
 | `init` | Only the setup |
 | `list` | Every component (`--json` for scripts) |
 | `guide` | Write `MIDONE.md` again |
+| `mcp` | An MCP server for coding agents (below) |
 
 | Option | |
 |---|---|
@@ -36,4 +37,24 @@ ones that do something (`initDialog(el)`).
 | `--overwrite` | Replace files that are there already (otherwise kept) |
 | `--no-install` | Print the install command instead of running it |
 
-36 components: `npx midone-ui list` shows them all, and https://midone-ui.com/docs/ shows each one live.
+38 components and 21 blocks: `npx midone-ui list` shows them all, and https://midone-ui.com/components/ shows each one live.
+
+## MCP server
+
+`npx midone-ui mcp` lets a coding agent look the components and blocks up and read their real
+source, in the project's own stack, instead of guessing. It runs locally over stdio from the
+registry in this package: no network, no account. Claude Code:
+
+```bash
+claude mcp add midone-ui -- npx -y midone-ui@latest mcp
+```
+
+Cursor, Windsurf and most others (`mcpServers`; VS Code calls it `servers`):
+
+```json
+{ "mcpServers": { "midone-ui": { "command": "npx", "args": ["-y", "midone-ui@latest", "mcp"] } } }
+```
+
+Its tools: `get_project_rules`, `list_items`, `search_items`, `get_item` (description, usage, add
+command and source), `get_add_command` and `get_theme`. Every agent's setup:
+https://midone-ui.com/docs/mcp/

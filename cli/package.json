@@ -1,7 +1,7 @@
 {
   "name": "midone-ui",
-  "version": "0.2.4",
-  "description": "Add Midone UI components to a React, Vue, Svelte, Laravel, Django or plain HTML project.",
+  "version": "0.3.0",
+  "description": "Add Midone UI components to a React, Vue, Svelte, Laravel, Django or plain HTML project, by hand or through its MCP server.",
   "keywords": [
     "midone",
     "ui",
@@ -12,7 +12,8 @@
     "svelte",
     "laravel",
     "django",
-    "zag"
+    "zag",
+    "mcp"
   ],
   "license": "MIT",
   "type": "module",
