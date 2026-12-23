@@ -3,6 +3,7 @@
 //! src/testing.rs); anything else opens nothing.
 
 use app::models::{EnvatoPurchase, User};
+use laravel::auth::social::Provider;
 use laravel::http::client::{self, Request};
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -15,6 +16,9 @@ async fn github_account(nickname: &str) -> User {
         name: nickname,
         nickname,
         email: format!("{nickname}@example.com"),
+        // Signed in with GitHub: only such an account can be invited.
+        provider: Provider::GITHUB,
+        provider_id: nickname,
         role: "member",
         trusted: false,
         banned: false,

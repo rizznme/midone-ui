@@ -58,7 +58,7 @@ async fn coming_back_never_leaves_the_site(app: Application) {
     app.get("/auth/github/callback")
         .with_cookies_from(&started)
         .await
-        .assert_redirect_to("/templates/");
+        .assert_redirect_to("/");
 }
 
 #[laravel::test]

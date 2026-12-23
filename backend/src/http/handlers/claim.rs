@@ -244,7 +244,9 @@ async fn state(session: &Session, viewer: Option<&User>) -> laravel::Result<Valu
                 }
             }),
         })).collect::<Vec<_>>(),
-        "github": viewer.map(|viewer| json!({ "nickname": viewer.nickname, "avatar": viewer.avatar })),
+        // Only a GitHub account can be invited; signed in with Google or an email code, the
+        // page asks for GitHub as if no one were signed in.
+        "github": viewer.filter(|viewer| viewer.is_github()).map(|viewer| json!({ "nickname": viewer.nickname, "avatar": viewer.avatar })),
         "access": !repos.is_empty(),
         "repos": repos,
         "open": github::configured(),
@@ -314,6 +316,11 @@ pub async fn code(
 pub async fn store(session: Session, auth: Auth<User>) -> laravel::Result<Json<Value>> {
     let user = auth.user().await?.ok_or_else(|| laravel::abort(401))?;
     laravel::abort_if(user.banned, 403)?;
+    // The invitation goes to `nickname` on GitHub: only an account that signed in with GitHub
+    // has one that is really theirs.
+    if !user.is_github() {
+        return Err(invalid("github", "Sign in with GitHub first: the invitation goes to a GitHub account."));
+    }
     let Some(mut buyer) = session_buyer(&session).await? else {
         return Err(invalid("envato", "Show your purchase first: log in with Envato, or enter a purchase code."));
     };

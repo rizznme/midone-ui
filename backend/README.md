@@ -4,14 +4,20 @@ The discussions under each template on midone-ui.com (`/templates/<id>/discussio
 with [Laravel for Rust](https://github.com/laravel/rust). Small on purpose: the site is static
 and only the discussion needs it.
 
-People sign in with GitHub, the only way in. A person's first comment waits for review; once
+People sign in on the site's `/login/` page with GitHub, Google, or a six-digit code sent by
+email; there are no passwords. One person keeps one account: an address the provider verified
+(or the code proved) signs in to the account that has it. Only an account that signed in with
+GitHub can claim a repository, since the invitation goes to its GitHub username. A person's first comment waits for review; once
 one is approved, their comments show right away. Replies go one level deep. Left4code is the
 `author`: its replies carry the Author badge, and it moderates at `/admin/discussion/`.
 
 | | |
 |---|---|
 | `GET /auth/github/redirect?back=<path>` | Off to GitHub; back to `<path>` on this site after |
-| `GET /api/session`, `DELETE /api/session` | Who is signed in (and the CSRF cookie); sign out |
+| `GET /auth/google/redirect?back=<path>` | The same with Google |
+| `POST /api/login/code` | `{ email, turnstile? }`: emails a six-digit code (10 minutes, 5 tries; 5 codes an address an hour) |
+| `POST /api/login/verify` | `{ email, code }`: signs in, making the account the first time |
+| `GET /api/session`, `DELETE /api/session` | Who is signed in, the providers set up (and the CSRF cookie); sign out |
 | `GET /api/templates/{id}/comments` | The discussion: visible comments with replies, plus your own waiting ones |
 | `POST /api/templates/{id}/comments` | `{ body, parent_id?, turnstile? }`, signed in, 5 a minute and 50 a day |
 | `DELETE /api/comments/{id}` | Your own comment, or any for the author |
@@ -40,8 +46,11 @@ cargo test
 cargo run -- author:make <github-username>   # after that account has signed in once
 ```
 
-Signing in needs a GitHub OAuth app (GitHub > Settings > Developer settings > OAuth Apps)
-with the callback `<APP_URL>/auth/github/callback`; put its ID and secret in `.env`.
+Signing in with GitHub needs a GitHub OAuth app (GitHub > Settings > Developer settings > OAuth Apps)
+with the callback `<APP_URL>/auth/github/callback`, and Google an OAuth client with
+`<APP_URL>/auth/google/callback`; put their IDs and secrets in `.env`. Locally the email codes
+go to the log (`MAIL_MAILER=log`). When port 8030 is taken, run the backend with
+`SERVER_PORT=8031` and the site with `MIDONE_BACKEND=http://127.0.0.1:8031`.
 
 ## ThemeForest buyers and the repository
 

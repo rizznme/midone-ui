@@ -3,14 +3,17 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 use laravel::rate_limit::Limit;
 
-use crate::http::handlers::{admin, claim, comments, dev, session, social};
+use crate::http::handlers::{admin, claim, comments, dev, email_login, session, social};
 
 /// Everything is in the `web` group, for the session cookie and the CSRF check: the
 /// site's discussion signs people in and posts as them. Under /api like Cosmic's, so
 /// nginx and the site's dev server forward one prefix.
 pub fn routes(route: &mut Router) {
-    route.get("/auth/github/redirect", social::redirect);
-    route.get("/auth/github/callback", social::callback);
+    // Signing in: GitHub, Google, or a code sent by email (the site's /login/ page).
+    route.get("/auth/github/redirect", social::github_redirect);
+    route.get("/auth/github/callback", social::github_callback);
+    route.get("/auth/google/redirect", social::google_redirect);
+    route.get("/auth/google/callback", social::google_callback);
     // ThemeForest buyers showing their purchase, for the repository (/templates/claim/).
     route.get("/auth/envato/redirect", claim::redirect);
     route.get("/auth/envato/callback", claim::callback);
@@ -21,6 +24,13 @@ pub fn routes(route: &mut Router) {
     route.prefix("/api").group(|route| {
         route.get("/session", session::show);
         route.delete("/session", session::destroy);
+        // A person asks for a code or two; more is someone flooding an inbox, or guessing.
+        route
+            .post("/login/code", email_login::send)
+            .middleware(Throttle::per_minute(3).bucket("login-code").and(Limit::per_day(20)));
+        route
+            .post("/login/verify", email_login::verify)
+            .middleware(Throttle::per_minute(10).bucket("login-verify").and(Limit::per_day(100)));
 
         route.get("/templates/{template}/comments", comments::index);
 
