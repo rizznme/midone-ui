@@ -48,6 +48,10 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
         <span data-copy-label>Copy page</span>
       </button>
       <a href={`/docs/${entry.name}.md`} class={tool}>View as Markdown</a>
+      <button type="button" data-save={`/docs/${entry.name}/`} data-save-title={entry.label} aria-pressed="false" class={`${tool} aria-pressed:bg-glass/[0.12]`}>
+        <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span data-save-label>Save</span>
+      </button>
     </div>
 
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3">

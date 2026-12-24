@@ -237,8 +237,47 @@ if (showcase) {
   });
 }
 
-// The home page's list of everything (home/CatalogIndex.astro): a tab shows one kind.
+// What the visitor saved with a page's Save button: in this browser only, newest first.
+type Saved = { href: string; label: string };
+const SAVED_KEY = "midone-saved";
+const savedList = (): Saved[] => {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+};
+function syncSaveButtons() {
+  const hrefs = new Set(savedList().map((s) => s.href));
+  document.querySelectorAll<HTMLElement>("[data-save]").forEach((b) => {
+    const on = hrefs.has(b.dataset.save!);
+    b.setAttribute("aria-pressed", String(on));
+    const label = b.querySelector("[data-save-label]");
+    if (label) label.textContent = on ? "Saved" : "Save";
+  });
+}
+document.addEventListener("click", (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLElement>("[data-save]");
+  if (!button) return;
+  const href = button.dataset.save!;
+  const list = savedList();
+  const next = list.some((s) => s.href === href) ? list.filter((s) => s.href !== href) : [{ href, label: button.dataset.saveTitle ?? href }, ...list];
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+  } catch {}
+  syncSaveButtons();
+  catalogApply();
+});
+syncSaveButtons();
+// A page fetched into the slide-over brings its own Save button; checked once a frame at most, as
+// live demos change the page all the time.
+let saveFrame = 0;
+new MutationObserver(() => (saveFrame ||= requestAnimationFrame(() => ((saveFrame = 0), syncSaveButtons())))).observe(document.body, { childList: true, subtree: true });
+
+// The home page's list of everything (home/CatalogIndex.astro): a tab shows one kind (or New, or
+// Saved), and the search narrows it to names that have the words typed.
 const catalog = document.querySelector<HTMLElement>("[data-catalog]");
+let catalogKind = "all";
 /** As many rows as the shown entries need over the columns that fit (the list's --cols). */
 function catalogRows() {
   const list = catalog?.querySelector<HTMLElement>("[data-catalog-list]");
@@ -247,16 +286,53 @@ function catalogRows() {
   const shown = list.querySelectorAll("[data-kind]:not([hidden])").length;
   list.style.setProperty("--rows", String(Math.max(1, Math.ceil(shown / cols))));
 }
-catalogRows();
+function catalogApply() {
+  if (!catalog) return;
+  const query = (catalog.querySelector<HTMLInputElement>("[data-catalog-search]")?.value ?? "").trim().toLowerCase();
+  const fits = (label: string) => !query || query.split(/\s+/).every((w) => label.toLowerCase().includes(w));
+  const list = catalog.querySelector<HTMLElement>("[data-catalog-list]")!;
+  const savedUl = catalog.querySelector<HTMLElement>("[data-saved-list]")!;
+  const empty = catalog.querySelector<HTMLElement>("[data-catalog-empty]")!;
+  const saved = savedList();
+  const count = catalog.querySelector('[data-count="saved"]');
+  if (count) count.textContent = String(saved.length);
+  let shown = 0;
+  if (catalogKind === "saved") {
+    list.hidden = true;
+    savedUl.hidden = false;
+    const mine = saved.filter((s) => fits(s.label));
+    savedUl.replaceChildren(...mine.map((s) => {
+      const li = document.createElement("li");
+      const a = Object.assign(document.createElement("a"), { href: s.href, textContent: s.label });
+      a.className = "inline-flex h-8 items-center rounded-full border border-glass/[0.12] px-3.5 text-sm text-glass/80 transition-colors hover:bg-glass/[0.06] hover:text-glass";
+      li.append(a);
+      return li;
+    }));
+    shown = mine.length;
+    empty.textContent = saved.length ? "Nothing saved matches." : "Nothing saved yet: a component's or a block's page has a Save button.";
+  } else {
+    list.hidden = false;
+    savedUl.hidden = true;
+    for (const li of list.querySelectorAll<HTMLElement>("[data-kind]")) {
+      const kind = catalogKind === "all" || (catalogKind === "new" ? li.hasAttribute("data-new") : li.dataset.kind === catalogKind);
+      li.hidden = !(kind && fits(li.textContent ?? ""));
+      if (!li.hidden) shown++;
+    }
+    empty.textContent = "Nothing matches. The top bar's search (⌘K) looks through every page.";
+    catalogRows();
+  }
+  empty.hidden = shown > 0;
+}
+catalogApply();
 addEventListener("resize", catalogRows);
 catalog?.addEventListener("click", (event) => {
   const tab = (event.target as HTMLElement).closest<HTMLElement>("[data-catalog-tab]");
   if (!tab) return;
-  const kind = tab.dataset.catalogTab!;
+  catalogKind = tab.dataset.catalogTab!;
   for (const t of catalog.querySelectorAll("[data-catalog-tab]")) t.setAttribute("aria-selected", String(t === tab));
-  for (const li of catalog.querySelectorAll<HTMLElement>("[data-kind]")) li.hidden = kind !== "all" && li.dataset.kind !== kind;
-  catalogRows();
+  catalogApply();
 });
+catalog?.querySelector("[data-catalog-search]")?.addEventListener("input", catalogApply);
 
 // The top bar's search (⌘K): picking an entry opens its page.
 document.querySelectorAll<HTMLElement>("[data-site-search]").forEach((el) => initCommand(el, { onSelect: (value: string) => (location.href = value) }));

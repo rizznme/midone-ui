@@ -98,6 +98,10 @@ const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
           <>
             <a href="/templates/license/#plans" class="inline-flex h-9 items-center gap-1.5 rounded-control bg-foreground px-3.5 text-sm font-semibold text-background transition-opacity hover:opacity-90">Get all access <span class="font-normal opacity-60"><PlanPrice plan={PLANS.yearly} /></span></a>
             <a href={source.template} class="inline-flex h-9 items-center rounded-control bg-glass/[0.08] px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-glass/[0.14]">See {source.name}</a>
+            <button type="button" data-save={`/blocks/${b.slug}/`} data-save-title={b.title} aria-pressed="false" class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control bg-glass/[0.08] px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-glass/[0.14] aria-pressed:bg-glass/[0.18]">
+              <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span data-save-label>Save</span>
+            </button>
           </>
         )}
       </div>
