@@ -4,12 +4,14 @@
 // carry a picture or an icon, and a line after its name. With a limit, each group shows its
 // first few and a "See all" that narrows to it. The palette goes to the end of <body>
 // (portal), so a parent with a backdrop blur or a transform cannot hold its fixed backdrop.
+// A label puts words in the pill ("Quick search..."), between the icon and the shortcut.
 import { overlay, popup, holder } from "./_parts.js";
 
 export const name = "command";
 
 export const classes = {
   trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+  triggerLabel: "me-auto",
   layer: "contents",
   backdrop: overlay,
   positioner: `fixed inset-0 z-70 flex items-start justify-center px-4 pt-[10vh] ${holder} duration-150`,

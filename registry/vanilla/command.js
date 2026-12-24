@@ -18,6 +18,7 @@ import { commandStep, commandView } from "./command-core.js";
 // @midone-classes command (written by npm run sync from spec/command.js: change them there)
 const classes = {
   trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+  triggerLabel: "me-auto",
   layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs transition-[opacity,display] duration-200 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150",
   positioner: "fixed inset-0 z-70 flex items-start justify-center px-4 pt-[10vh] transition-[display] transition-discrete duration-150",

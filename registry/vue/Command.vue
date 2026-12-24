@@ -8,6 +8,7 @@ import { commandGroups, commandStep, commandView, type CommandItem } from "./com
 // @midone-classes command (written by npm run sync from spec/command.js: change them there)
 const classes = {
   trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+  triggerLabel: "me-auto",
   layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs transition-[opacity,display] duration-200 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150",
   positioner: "fixed inset-0 z-70 flex items-start justify-center px-4 pt-[10vh] transition-[display] transition-discrete duration-150",
@@ -46,6 +47,8 @@ const props = withDefaults(
     empty?: string;
     /** The letter that opens it with ⌘ or Ctrl; false for none. */
     shortcut?: string | false;
+    /** Words in the pill, between the icon and the shortcut. */
+    label?: string;
     /** A chip per group above the list, to search in that group only. */
     filters?: boolean;
     /** An icon for a group's chip, by the group's name. */
@@ -128,6 +131,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onShortcut));
 <template>
   <button v-bind="api.getTriggerProps()" :aria-label="title" :class="cn(classes.trigger, props.class)">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+    <span v-if="label" :class="classes.triggerLabel">{{ label }}</span>
     <span v-if="shortcut">⌘{{ shortcut.toUpperCase() }}</span>
   </button>
   <Teleport to="body" :disabled="!portal">

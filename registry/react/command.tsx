@@ -8,6 +8,7 @@ import { commandGroups, commandStep, commandView, type CommandItem } from "./com
 // @midone-classes command (written by npm run sync from spec/command.js: change them there)
 const classes = {
   trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+  triggerLabel: "me-auto",
   layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs transition-[opacity,display] duration-200 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150",
   positioner: "fixed inset-0 z-70 flex items-start justify-center px-4 pt-[10vh] transition-[display] transition-discrete duration-150",
@@ -46,6 +47,8 @@ export type CommandProps = {
   empty?: string;
   /** The letter that opens it with ⌘ or Ctrl; false for none. */
   shortcut?: string | false;
+  /** Words in the pill, between the icon and the shortcut. */
+  label?: string;
   /** A chip per group above the list, to search in that group only. */
   filters?: boolean;
   /** An icon for a group's chip, by the group's name. */
@@ -60,7 +63,7 @@ export type CommandProps = {
 };
 
 /** <Command items={[{ value: "/orders", label: "Orders", group: "Pages", description: "Every order today", icon: <ReceiptText /> }]} filters limit={3} onSelect={(to) => router.push(to)} /> */
-export function Command({ items, onSelect, placeholder = "Search...", title = "Search", empty = "Nothing found.", shortcut = "k", filters = false, groupIcons, limit = 0, seeAll = "See all", portal = true, className }: CommandProps) {
+export function Command({ items, onSelect, label, placeholder = "Search...", title = "Search", empty = "Nothing found.", shortcut = "k", filters = false, groupIcons, limit = 0, seeAll = "See all", portal = true, className }: CommandProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const id = useId();
@@ -136,6 +139,7 @@ export function Command({ items, onSelect, placeholder = "Search...", title = "S
     <>
       <button {...api.getTriggerProps()} aria-label={title} className={cn(classes.trigger, className)}>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+        {label && <span className={classes.triggerLabel}>{label}</span>}
         {shortcut && <span>⌘{shortcut.toUpperCase()}</span>}
       </button>
       {(() => {
