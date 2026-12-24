@@ -3,7 +3,7 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 use laravel::rate_limit::Limit;
 
-use crate::http::handlers::{admin, claim, comments, dev, email_login, session, social};
+use crate::http::handlers::{admin, claim, comments, dev, email_login, pro, session, social};
 
 /// Everything is in the `web` group, for the session cookie and the CSRF check: the
 /// site's discussion signs people in and posts as them. Under /api like Cosmic's, so
@@ -33,6 +33,14 @@ pub fn routes(route: &mut Router) {
             .middleware(Throttle::per_minute(10).bucket("login-verify").and(Limit::per_day(100)));
 
         route.get("/templates/{template}/comments", comments::index);
+
+        // The Pro templates' files for a buyer's CLI and AI agent, opened by their Polar license
+        // key. An agent reads many files while it works; thousands a day is a scraper.
+        route.prefix("/pro").middleware(Throttle::per_minute(240).bucket("pro").and(Limit::per_day(20000))).group(|route| {
+            route.get("/key", pro::key);
+            route.get("/files", pro::files);
+            route.get("/file", pro::file);
+        });
 
         route.get("/claim", claim::show);
         // A real buyer pastes a code once or twice; many tries is guessing.

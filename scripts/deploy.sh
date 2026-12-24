@@ -5,6 +5,9 @@
 #   ./scripts/deploy.sh            the site
 #   ./scripts/deploy.sh backend    the discussions' backend (backend/), built here for Linux
 #   ./scripts/deploy.sh all        both
+#   ./scripts/deploy.sh pro        the Pro templates' text files, for buyers' CLI and AI agents
+#                                  (backend/src/http/handlers/pro.rs): the last commit of
+#                                  ../midone-templates, or MIDONE_PRO_REPO
 #
 # A failed build sends nothing. After sending, it fetches the live home page and
 # checks that it is the page just built, so "done" means it is what people see.
@@ -36,7 +39,30 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WHAT="${1:-site}"
 TARGET="x86_64-unknown-linux-gnu"
 export PATH="$HOME/.cargo/bin:$PATH"
-case "$WHAT" in all | site | backend) ;; *) echo "usage: $0 [site|backend|all]" >&2; exit 2 ;; esac
+case "$WHAT" in all | site | backend | pro) ;; *) echo "usage: $0 [site|backend|all|pro]" >&2; exit 2 ;; esac
+
+if [[ "$WHAT" == pro ]]; then
+  REPO="${MIDONE_PRO_REPO:-$ROOT/../midone-templates}"
+  echo "== pro: the last commit of $REPO, text files only"
+  # Committed work only: what buyers get from the repository, nothing half-done.
+  STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+  git -C "$REPO" archive HEAD | tar -x -C "$STAGE"
+  find "$STAGE" -type f ! \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' -o -name '*.mjs' -o -name '*.cjs' \
+    -o -name '*.vue' -o -name '*.svelte' -o -name '*.html' -o -name '*.css' -o -name '*.scss' -o -name '*.json' -o -name '*.md' \
+    -o -name '*.php' -o -name '*.txt' -o -name '*.yml' -o -name '*.yaml' -o -name '*.toml' -o -name '*.njk' -o -name '*.svg' \
+    -o -name '*.lock' -o -name 'README' -o -name 'LICENSE' -o -name '.env.example' -o -name 'artisan' \) -delete
+  find "$STAGE" -type f -size +512k -delete
+  echo "   $(find "$STAGE" -type f | wc -l | tr -d ' ') files, $(du -sh "$STAGE" | cut -f1)"
+  rsync -az --delete "$STAGE/" "$HOST:/tmp/midone-pro/"
+  ssh "$HOST" 'set -e
+    sudo mkdir -p /var/www/midone/backend/storage/pro
+    sudo rsync -a --delete --chown=midone:midone /tmp/midone-pro/ /var/www/midone/backend/storage/pro/
+    rm -rf /tmp/midone-pro'
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${PIN[@]}" "$SITE_URL/api/pro/key")"
+  [[ "$code" == 401 ]] || { echo "the live /api/pro/key answered $code without a key (expected 401)" >&2; exit 1; }
+  echo "pro files live: $SITE_URL/api/pro/ (a key opens them)"
+  exit 0
+fi
 
 if [[ "$WHAT" != site ]]; then
   echo "== backend: build for Linux"

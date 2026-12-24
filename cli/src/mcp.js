@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { guide } from "./guide.js";
+import * as pro from "./pro.js";
 import { inspectProject, libAlias, readDependencies } from "./project.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -56,6 +57,16 @@ const TOOLS = [
     name: "get_project_rules",
     description: "How to build with Midone UI in this project: where the components live and how to import them, which color, corner and shadow classes to use, dark mode and color themes. Follow these rules for every interface you write.",
     inputSchema: { type: "object", properties: { stack: stackArg } },
+  },
+  {
+    name: "list_pro_files",
+    description: "Midone Pro (for buyers with a Pro key: npx midone-ui pro login <key>): the full Midone and Kez admin templates in every stack. Without a template, lists the templates (midone-vue, kez-react...); with one, every file in it. Use it to see how a whole page or app is built before writing one like it.",
+    inputSchema: { type: "object", properties: { template: { type: "string", description: "A template folder, such as midone-react or kez-vue. Leave it out to list them." } } },
+  },
+  {
+    name: "get_pro_file",
+    description: "One file of a Midone Pro template, by the path list_pro_files gives (e.g. midone-react/src/pages/dashboard-overview-1.tsx). Needs a Pro key.",
+    inputSchema: { type: "object", properties: { path: { type: "string", description: "The file's path, as list_pro_files gives it." } }, required: ["path"] },
   },
   {
     name: "get_theme",
@@ -146,6 +157,18 @@ async function callTool(name, args, cwd) {
     return guide({ stack, kind: here.kind ?? stack, dir, lib: await libAlias(cwd), installed, index: idx }) + note;
   }
 
+  if (name === "list_pro_files" || name === "get_pro_file") {
+    try {
+      if (name === "get_pro_file") return await pro.file(String(args.path ?? ""));
+      if (!args.template) return `Midone Pro templates:\n${(await pro.templates()).map((t) => `- ${t}`).join("\n")}\n\nList one's files with list_pro_files { template }.`;
+      const list = await pro.files(String(args.template));
+      return `${list.length} files in ${args.template}:\n${list.join("\n")}\n\nRead one with get_pro_file { path }.`;
+    } catch (e) {
+      // No key, or not a good one: say how to get one, and don't make the Pro template up.
+      if (e instanceof pro.ProError) throw new ToolError(`${e.message}\nWithout Pro access, don't recreate the Pro templates: build from the free components and blocks (list_items).`);
+      throw e;
+    }
+  }
   if (name === "get_theme") return `\`\`\`css\n${(await readFile(join(REGISTRY, "theme.css"), "utf8")).trimEnd()}\n\`\`\``;
 
   throw new ToolError(`There is no tool "${name}".`);

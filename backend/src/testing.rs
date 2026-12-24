@@ -24,6 +24,9 @@ pub fn configure() -> ApplicationBuilder {
             ("ENVATO_CLIENT_SECRET", "test-secret"),
             ("APP_URL", "https://midone-ui.test"),
             ("BUYER_REPO_TOKEN", "test-repo-token"),
+            // The Pro files: a small copy in tests/fixtures/pro, opened by a faked Polar.
+            ("PRO_DIR", concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/pro")),
+            ("PRO_BENEFIT_ID", "test-benefit"),
         ])
         .refresh_database()
 }

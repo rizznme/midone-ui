@@ -219,6 +219,27 @@ async function cmdGuide(cwd) {
   await writeGuide(cwd, await readJson(join(cwd, CONFIG)), await index());
 }
 
+async function cmdPro([sub, key]) {
+  const pro = await import("./pro.js");
+  try {
+    if (sub === "login") {
+      if (!key) fail("give the key: npx midone-ui pro login <key>", pro.WHERE_KEY);
+      const { found, file } = await pro.login(key.trim());
+      console.log(`${c.green("✔")} Pro key saved in ${file}`);
+      console.log(`  It opens ${found.length} templates: ${found.join(", ")}`);
+      console.log(`  Your AI agent reads them through ${c.bold("npx midone-ui mcp")} (list_pro_files, get_pro_file).`);
+    } else if (sub === "status") {
+      const found = await pro.templates();
+      console.log(`${c.green("✔")} The Pro key works. It opens: ${found.join(", ")}`);
+    } else if (sub === "logout") {
+      console.log(`${c.green("✔")} Forgot the key (${await pro.logout()})`);
+    } else fail(`unknown pro command "${sub ?? ""}"`, "Use: npx midone-ui pro login <key> | status | logout");
+  } catch (e) {
+    if (e instanceof pro.ProError) fail(e.message.split("\n")[0], e.message.split("\n").slice(1).join(" "));
+    throw e;
+  }
+}
+
 const HELP = `${c.bold("midone-ui")} adds Midone UI components to React, Vue, Svelte, Laravel, Django or HTML projects.
 
   npx midone-ui add <name...>     add components and what they need (sets the project up the first time)
@@ -227,6 +248,9 @@ const HELP = `${c.bold("midone-ui")} adds Midone UI components to React, Vue, Sv
   npx midone-ui list [--json]     every component
   npx midone-ui guide             write MIDONE.md again
   npx midone-ui mcp               an MCP server, for Claude Code, Cursor, VS Code, Codex...
+  npx midone-ui pro login <key>   let the MCP server read the Pro templates (key from your Polar purchase)
+  npx midone-ui pro status        which templates the key opens
+  npx midone-ui pro logout        forget the key
 
   --framework <react|vue|svelte|vanilla>   instead of what it finds
   --dir <path>       where the components go
@@ -243,4 +267,5 @@ else if (command === "init") await cmdAdd(cwd, flags, { onlySetup: true });
 else if (command === "list") await cmdList(flags);
 else if (command === "guide") await cmdGuide(cwd);
 else if (command === "mcp") await (await import("./mcp.js")).serve(cwd);
+else if (command === "pro") await cmdPro(process.argv.slice(3));
 else fail(`unknown command "${command}"`, "See: npx midone-ui --help");

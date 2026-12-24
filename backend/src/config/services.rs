@@ -59,3 +59,16 @@ pub struct RepoConfig {
     #[env("BUYER_REPO_TOKEN", default = "")]
     pub token: String,
 }
+
+/// The Pro templates for a buyer's CLI and AI agent (handlers/pro.rs): the Polar organization and
+/// the license-key benefit every Midone plan carries, and where the copy of the templates is.
+#[derive(Debug, Clone, Section)]
+pub struct ProConfig {
+    #[env("POLAR_ORGANIZATION_ID", default = "28d087c5-63f9-4cc4-bc59-3c0e59fd87ee")]
+    pub organization_id: String,
+    /// "Pro key for the Midone CLI and AI agents". Empty: no key opens anything.
+    #[env("PRO_BENEFIT_ID", default = "24107c6c-63b6-4b4c-a2d6-216f8c6b0593")]
+    pub benefit_id: String,
+    #[env("PRO_DIR", default = "storage/pro")]
+    pub dir: String,
+}

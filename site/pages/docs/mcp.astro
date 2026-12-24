@@ -6,7 +6,7 @@ import CodeBlock from "../../components/CodeBlock.astro";
 import Command from "../../components/Command.astro";
 import DocCard from "../../components/DocCard.astro";
 
-const SECTIONS = [["connect", "Add it to your agent"], ["tools", "What your agent gets"], ["try", "Try it"], ["how", "How it works"]];
+const SECTIONS = [["connect", "Add it to your agent"], ["tools", "What your agent gets"], ["pro", "Pro templates"], ["try", "Try it"], ["how", "How it works"]];
 const table = "overflow-hidden rounded-xl border border-glass/[0.1] bg-(--inset)";
 const row = "border-b border-glass/[0.07] last:border-0";
 const server = { command: "npx", args: ["-y", "midone-ui@latest", "mcp"] };
@@ -26,6 +26,8 @@ const TOOLS = [
   ["get_item", "One component or block in full: what it is, how to use it, the command that adds it and its whole source, in the project's stack."],
   ["get_add_command", "The one command that adds what it picked, with what blocks are built from."],
   ["get_theme", "midone.css: the theme's colors, corners and shadows."],
+  ["list_pro_files", "With a Pro key: the Midone and Kez templates in every stack, and the files in one."],
+  ["get_pro_file", "With a Pro key: one file of a Pro template, to see how a whole page is built."],
 ];
 const PROMPTS = [
   "Build a settings page with Midone UI: a profile form with name, email and a save button, and a danger zone that asks in a dialog before deleting the account.",
@@ -57,7 +59,7 @@ const PROMPTS = [
             {a.lang === "sh" ? <Command command={a.code} /> : <CodeBlock code={a.code} lang={a.lang} title={a.file} />}
           </div>
         ))}
-        <p>Then restart the agent, or reload its MCP servers, and it lists <code>midone-ui</code> with six tools.</p>
+        <p>Then restart the agent, or reload its MCP servers, and it lists <code>midone-ui</code> with eight tools.</p>
       </DocCard>
 
       <DocCard step="2" title="What your agent gets" id="tools">
@@ -76,6 +78,12 @@ const PROMPTS = [
         <p>The source comes in the project's own stack, which it reads from <code>midone.json</code> or, before Midone UI is set up, from <code>package.json</code>: React, Vue, Svelte, or plain HTML for Laravel and Django.</p>
       </DocCard>
 
+      <DocCard title="Pro templates" id="pro">
+        <p>With a Pro plan, your agent can also read the full Midone and Kez templates, in every stack, and build pages the way they do. Every plan comes with a key: it is on your purchases page at Polar (the link in your receipt), as "Pro key for the Midone CLI and AI agents". In your project's folder, run:</p>
+        <Command command="npx midone-ui pro login <your-key>" />
+        <p>The CLI checks the key and keeps it in <code>~/.config/midone-ui/pro.json</code>, readable by you alone. From then on <code>list_pro_files</code> and <code>get_pro_file</code> answer; <code>npx midone-ui pro status</code> says what the key opens and <code>pro logout</code> forgets it. A yearly plan's key stops when the plan ends.</p>
+      </DocCard>
+
       <DocCard step="3" title="Try it" id="try">
         <p>Ask for an interface and name Midone UI; the agent looks up what fits, reads it, and adds it with the CLI.</p>
         <ul class="flex flex-col gap-2">
@@ -85,6 +93,7 @@ const PROMPTS = [
 
       <DocCard title="How it works" id="how">
         <p><code>npx midone-ui mcp</code> starts the server the agent talks to over stdio. Everything it answers comes from the registry inside the npm package, so it works offline and sends nothing anywhere. <code>@latest</code> fetches the newest components each time the agent starts it.</p>
+        <p>The Pro tools are the only ones that go online: they ask midone-ui.com, with your key, for the templates' files.</p>
         <p>It only reads. Adding components is still <code>npx midone-ui add</code>, which the agent runs like you would, so you see every file it writes.</p>
       </DocCard>
     </div>

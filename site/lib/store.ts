@@ -573,6 +573,10 @@ export const FAQ: Question[] = [
     a: "Polar, who handles the payment, emails your receipt and a link to your purchases. Connect your GitHub account there and you are invited to the private repository with every template. Updates and new templates arrive there.",
   },
   {
+    q: "Can my AI agent read the templates?",
+    a: "Yes. Your purchases page also has a Pro key: run npx midone-ui pro login with it, and the MCP server lets your agent list and read every template's files, to build new pages the way they are built.",
+  },
+  {
     q: "Who handles tax and receipts?",
     a: "Polar sells on our behalf, so tax is worked out at checkout and the receipt comes from them.",
   },
