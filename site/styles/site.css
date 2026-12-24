@@ -54,12 +54,11 @@ html {
    keep the light theme they ship with, on their "paper" (.paper, below). Base.astro sets .dark,
    or not, before paint; the top bar's button and the footer's switch change it. */
 html:not(.dark) {
-  /* The ribbon on the light: a rainbow along it (lib/ribbon.ts), blue through cyan, green and yellow
-     to orange, on a blue body. */
-  --ribbon-edge: #22d3ee;
-  --ribbon-body: #2563eb;
-  --ribbon-warm: #f59e0b;
-  --ribbon-rainbow: 0.8;
+  /* The ribbon on the light: pale blues and a soft violet warming to rose, a notch deeper than
+     pastel so it reads on the off-white. (--ribbon-rainbow would turn it into a rainbow.) */
+  --ribbon-edge: #7dd3fc;
+  --ribbon-body: #818cf8;
+  --ribbon-warm: #f9a8d4;
   --color-frame: #f3f4f7;
   --color-frame-foreground: #1e293b;
   --color-glass: #0f172a;
@@ -137,7 +136,7 @@ canvas[data-ribbon] {
   opacity: 0.8;
 }
 html:not(.dark) canvas[data-ribbon] {
-  opacity: 0.75;
+  opacity: 0.6;
 }
 :root {
   /* The ribbon in Midone's own blues: a pale sky edge along the bright blue of its dark theme. */
