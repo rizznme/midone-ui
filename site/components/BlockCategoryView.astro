@@ -24,7 +24,7 @@ const later = (i: number) => i >= FIRST;
     <span class="text-foreground">{group.name}</span>
   </nav>
   <h1 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">{group.name}</h1>
-  <p class="mt-2 max-w-2xl text-base text-muted-foreground">{group.text} {pro.length > 0 && "The Pro ones run live in the Midone and Kez demos; their code comes with all access, in React, Vue, Svelte, HTML and Laravel."}</p>
+  <p class="mt-2 max-w-2xl text-base text-muted-foreground">{group.text} {pro.length > 0 && (pro.some((b) => b.source === "rocketman") ? "The Pro ones run live in their templates' demos; Midone's and Kez's code comes with all access, in React, Vue, Svelte, HTML and Laravel, and Rocketman's with Rocketman, in HTML on ThemeForest." : "The Pro ones run live in the Midone and Kez demos; their code comes with all access, in React, Vue, Svelte, HTML and Laravel.")}</p>
 
   <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
     {free.length > 0 ? <StackSwitch /> : <span />}
