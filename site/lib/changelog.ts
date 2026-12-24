@@ -1,0 +1,85 @@
+// What changed, newest first, for the changelog page (pages/changelog.astro): the releases people
+// would notice, told from the git history in a few lines each. The small fixes stay in git.
+
+export type Release = { date: string; title: string; items: string[] };
+
+export const CHANGELOG: Release[] = [
+  {
+    date: "2026-12-24",
+    title: "Motion, Kez in the store, every template block live",
+    items: [
+      "Motion across the components: a press on Button, a spring on Switch, and a new Animated Number that rolls to its value.",
+      "Kez joins the store as five items (React, Vue, Svelte, HTML, Laravel), in every plan.",
+      "Blocks: every card of the Midone and Kez templates as a Pro block, running live.",
+      "Table: a column's heading can differ from its label. Command: a label can sit in the pill.",
+      "The site is dark unless you pick light, and the home page has the reviews and a section on building with agents.",
+    ],
+  },
+  {
+    date: "2026-12-23",
+    title: "CLI 0.3.0 with an MCP server, new prices",
+    items: [
+      "npx midone-ui mcp: your coding agent lists and searches the components and blocks, reads their source in your stack and gets the command that adds them.",
+      "Plans: yearly, lifetime and team, with a regional price for Indonesia.",
+      "Sign in with Google or a code by email; the claim page for ThemeForest buyers remade.",
+    ],
+  },
+  {
+    date: "2026-12-21",
+    title: "Light mode and a new site",
+    items: [
+      "A light look for the whole site, beside the dark one.",
+      "Mockups: device frames and covers for your screens.",
+      "Scroll Area only fades where there is more to scroll to.",
+    ],
+  },
+  {
+    date: "2026-12-19",
+    title: "GitHub access for ThemeForest buyers",
+    items: [
+      "Bought Midone on ThemeForest? Sign in with Envato or a purchase code, connect GitHub, and you are invited to that item's repository.",
+    ],
+  },
+  {
+    date: "2026-12-17",
+    title: "Timeline, Floating Panel and a calmer look",
+    items: [
+      "New: Timeline, for what happened, newest first, and Floating Panel, a small window you move and resize.",
+      "Sheet has a footer for actions; the overlay opened last goes on top.",
+      "Alert, Progress, Tabs, Chart and Map refined: thinner lines, softer tracks, labels that never tilt.",
+    ],
+  },
+  {
+    date: "2026-12-14",
+    title: "20 AI chat blocks",
+    items: [
+      "Connect apps, voice assistant, prompt box, call recap, cited answers, thinking steps, a streaming table and more, in every stack.",
+      "Blocks became a kind of item of their own, starting with Agents at work.",
+    ],
+  },
+  {
+    date: "2026-12-12",
+    title: "The store opens",
+    items: [
+      "Midone templates on this site with a Polar checkout, a license, and a discussion under each template.",
+      "Midone Svelte joins the Vue, React, HTML and Laravel versions.",
+    ],
+  },
+  {
+    date: "2026-12-10",
+    title: "Illustration, Command and richer Menus",
+    items: [
+      "Illustration: sixteen dishes and drinks drawn in the Midone style.",
+      "Command palette with filter chips and pictures; Menu items with icons and a header; Radio Group descriptions.",
+    ],
+  },
+  {
+    date: "2026-12-09",
+    title: "Midone UI, rewritten",
+    items: [
+      "One source for React, Vue, Svelte and plain HTML: the components live in every stack, with their docs.",
+      "npx midone-ui add, for every stack, writing MIDONE.md so your agent knows the rules.",
+      "Chart, Map, File Icon, Date Picker, Combobox, Carousel and the rest of the first set.",
+    ],
+  },
+];

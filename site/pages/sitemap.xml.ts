@@ -24,6 +24,9 @@ export const GET: APIRoute = () => {
     "/templates/",
     ...TEMPLATES.flatMap((t) => (t.family === "midone" ? [`/templates/${t.id}/`, `/templates/${t.id}/docs/`] : [`/templates/${t.id}/`])),
     "/templates/license/",
+    "/changelog/",
+    "/compare/",
+    "/refund/",
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

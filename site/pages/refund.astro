@@ -1,0 +1,27 @@
+---
+// The refund policy in full: the FAQ's answer (lib/store.ts), and how to ask, what happens after,
+// and yearly plans. Linked from the prices, the footer and the license.
+import ProsePage from "../components/ProsePage.astro";
+import { PORTAL_URL, SUPPORT_EMAIL } from "../lib/store";
+
+const h2 = "mt-10 text-lg font-semibold tracking-tight text-foreground first:mt-0";
+const p = "mt-3 text-[15px] leading-relaxed text-glass/80";
+const link = "text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass";
+---
+<ProsePage title="Refunds" lead="You get the full source the moment you pay, so sales are usually final. If something does not work as described, write within 14 days and it will be fixed or refunded." description="The Midone Templates refund policy: 14 days to have something that doesn't work as described fixed or refunded, and how to ask.">
+  <h2 class={h2}>When you can have your money back</h2>
+  <p class={p}>Within 14 days of paying, if a template does not work as its page and its guide describe (it doesn't install or build when you follow the guide, or a page is broken), write to us. We fix it first; if we can't, you get a full refund.</p>
+  <p class={p}>Changing your mind after downloading, or finding the template isn't the look you wanted, isn't covered: the live demo and every block on this site are there to try it all before you buy.</p>
+
+  <h2 class={h2}>How to ask</h2>
+  <p class={p}>Email <a href={`mailto:${SUPPORT_EMAIL}`} class={link}>{SUPPORT_EMAIL}</a> from the address you bought with, say which template and what goes wrong.</p>
+
+  <h2 class={h2}>Who pays you back</h2>
+  <p class={p}>Polar sells the templates on our behalf, so a refund goes back the way you paid, through them, and they send the receipt. Your purchases are at <a href={PORTAL_URL} class={link}>Polar's customer portal</a>.</p>
+
+  <h2 class={h2}>After a refund</h2>
+  <p class={p}>A refunded purchase ends the license, as the <a href="/templates/license/" class={link}>license</a> says: access to the private repository stops, and the templates may not be used in new work.</p>
+
+  <h2 class={h2}>Yearly plans</h2>
+  <p class={p}>Cancel any time from Polar's portal: the plan runs to the end of the year you paid for and doesn't renew. What you downloaded stays yours to use.</p>
+</ProsePage>

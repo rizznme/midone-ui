@@ -1,0 +1,45 @@
+---
+// Midone UI beside the library people most often weigh it against, from each project's own
+// pages, with the date they were checked. Only what those pages say: no prices or claims we
+// couldn't read there.
+import ProsePage from "../components/ProsePage.astro";
+import { blockEntries, entries } from "../lib/catalog";
+import { templateBlocks } from "../lib/template-blocks";
+import { TEMPLATES } from "../lib/store";
+
+const CHECKED = "December 24, 2026";
+const ROWS: [string, string, string][] = [
+  ["Frameworks", "React, Vue, Svelte and plain HTML, from one source (plain HTML also covers Laravel Blade and Django)", "React. Vue and Svelte through separate community ports"],
+  ["What you get", `${entries().length} components and ${blockEntries().length} blocks, free; with Pro, ${TEMPLATES.length} full admin templates and their ${templateBlocks.length} blocks`, "Components and blocks, all free"],
+  ["Installed as", "Source files in your project: npx midone-ui add", "Source files in your project: npx shadcn add, from an open registry"],
+  ["For coding agents", "A local MCP server (npx midone-ui mcp) and MIDONE.md, the rules it writes for your agent", "An MCP server and a registry agents can read"],
+  ["Look", "The Midone admin look, light and dark, five color themes", "Neutral defaults, meant to be themed into your own"],
+  ["License", "MIT for the components and blocks; a paid license for the templates", "MIT"],
+];
+const th = "px-4 py-3 text-start text-sm font-medium text-muted-foreground";
+const td = "px-4 py-3 align-top text-[15px] leading-relaxed text-glass/85";
+const h2 = "mt-12 text-lg font-semibold tracking-tight text-foreground";
+const p = "mt-3 text-[15px] leading-relaxed text-glass/80";
+const link = "text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass";
+---
+<ProsePage title="Midone UI and shadcn/ui" eyebrow="Compare" lead="Both put the components' source in your project instead of a package. Where they differ is the stacks, the look and what else comes with them." description="Midone UI compared with shadcn/ui: frameworks, what you get, installing, AI agents, look and license, from each project's own pages.">
+  <p class="text-sm text-muted-foreground">Checked {CHECKED}, from <a href="https://ui.shadcn.com/docs" class={link}>ui.shadcn.com</a> and <a href="https://github.com/shadcn-ui/ui" class={link}>its repository</a>. This page is written by Midone UI.</p>
+
+  <div class="mt-6 overflow-x-auto rounded-[1.25rem] border border-glass/[0.12] bg-glass/[0.03]">
+    <table class="w-full min-w-[36rem] border-collapse">
+      <thead class="border-b border-glass/[0.1]"><tr><th class={th}></th><th class={th}>Midone UI</th><th class={th}>shadcn/ui</th></tr></thead>
+      <tbody>
+        {ROWS.map(([label, a, b]) => (
+          <tr class="border-b border-glass/[0.06] last:border-0"><th scope="row" class={`${th} align-top text-foreground`}>{label}</th><td class={td}>{a}</td><td class={td}>{b}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class={h2}>Pick shadcn/ui when</h2>
+  <p class={p}>You build in React, want neutral pieces to turn into a design system of your own, and want the registries others build on it.</p>
+
+  <h2 class={h2}>Pick Midone UI when</h2>
+  <p class={p}>Your project is in Vue, Svelte or plain HTML (or several), you want an admin look that is finished out of the box, or you would rather start from a whole dashboard: the <a href="/templates/" class={link}>Midone and Kez templates</a> are built from these same components.</p>
+
+</ProsePage>
