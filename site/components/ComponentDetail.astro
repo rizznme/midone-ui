@@ -1,7 +1,8 @@
 ---
 // A component's page, as the slide-over shows it: its bar (where it sits, previous and next,
 // close), the live demo in the picked stack, the command that adds it, how it is used and its
-// whole source. The same HTML whether the page was opened at its address or fetched into the
+// whole source; between them, when to use it, its props (lib/props.ts, from the React source) and
+// its keys (lib/guidance.ts), and the whole page as Markdown to copy or open. The same HTML whether the page was opened at its address or fetched into the
 // slide-over from the home page (lib/client.ts reads [data-sheet-content]).
 import CodeBlock from "./CodeBlock.astro";
 import Command from "./Command.astro";
@@ -10,6 +11,8 @@ import StackSwitch from "./StackSwitch.astro";
 import SheetBar from "./SheetBar.astro";
 import { STACKS, entries, type Entry } from "../lib/catalog";
 import { STAGE } from "../lib/rail";
+import { GUIDANCE } from "../lib/guidance";
+import { apisOf, componentMarkdown } from "../lib/component-md";
 
 const { entry } = Astro.props as { entry: Entry };
 const all = entries();
@@ -17,6 +20,13 @@ const at = all.findIndex((e) => e.name === entry.name);
 const [prev, next] = [all[at - 1], all[at + 1]];
 const USAGE_LANG = { react: "tsx", vue: "vue", svelte: "svelte", vanilla: "text" } as const;
 const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
+const guide = GUIDANCE[entry.name];
+const apis = apisOf(entry);
+const markdown = componentMarkdown(entry);
+const table = "w-full min-w-[34rem] border-collapse text-sm";
+const th = "px-3.5 py-2.5 text-start text-xs font-medium text-muted-foreground";
+const td = "px-3.5 py-2.5 align-top";
+const tool = "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-control border border-glass/[0.14] px-3 text-xs font-medium text-foreground transition-colors hover:bg-glass/[0.08]";
 // Demos made of a few small things (a trigger, a row of buttons or icons) take only their own
 // width, so the box can centre them; the rest (fields, tables, charts) keep the box's width.
 const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "sheet", "popover", "toast", "command", "avatar", "badge", "file-icon"]);
@@ -27,6 +37,13 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
   <div class="px-6 pt-2 pb-10 sm:px-7">
     <h1 id="component-sheet-title" class="text-2xl font-semibold tracking-[-0.02em] text-foreground">{entry.label}</h1>
     <p class="mt-2 max-w-2xl text-muted-foreground">{entry.description}</p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button type="button" data-copy={markdown} class={tool}>
+        <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span data-copy-label>Copy page</span>
+      </button>
+      <a href={`/docs/${entry.name}.md`} class={tool}>View as Markdown</a>
+    </div>
 
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
       <StackSwitch />
@@ -46,6 +63,67 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
         <CodeBlock code={entry.usage[s.id]} lang={USAGE_LANG[s.id]} title={s.label} />
       </div>
     ))}
+
+    {guide && (
+      <div class="mt-9 grid gap-4 sm:grid-cols-2">
+        <div>
+          <h2 class="mb-3 text-base font-semibold text-foreground">When to use</h2>
+          <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-glass/80 marker:text-glass/30">{guide.use.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        {guide.avoid.length > 0 && (
+          <div>
+            <h2 class="mb-3 text-base font-semibold text-foreground">When not to use</h2>
+            <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-glass/80 marker:text-glass/30">{guide.avoid.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        )}
+      </div>
+    )}
+
+    {apis.length > 0 && (
+      <>
+        <h2 class={h2}>API reference</h2>
+        <p class="mb-4 text-sm text-muted-foreground">Read from the React version's source.</p>
+        <div class="flex flex-col gap-5">
+          {apis.map((api) => (
+            <div>
+              {apis.length > 1 && <p class="mb-2 font-mono text-sm text-foreground">{api.name}</p>}
+              {api.props.length > 0 && (
+                <div class="overflow-x-auto rounded-xl border border-glass/[0.1]">
+                  <table class={table}>
+                    <thead class="border-b border-glass/[0.1] bg-glass/[0.03]"><tr><th class={th}>Prop</th><th class={th}>Type</th><th class={th}>Default</th><th class={th}>Description</th></tr></thead>
+                    <tbody>
+                      {api.props.map((p) => (
+                        <tr class="border-b border-glass/[0.06] last:border-0">
+                          <td class={`${td} whitespace-nowrap font-mono text-foreground`}>{p.name}{p.required && <span class="ms-1.5 font-sans text-[11px] text-warning">Required</span>}</td>
+                          <td class={td}><code class="font-mono text-xs break-words text-glass/80">{p.type}</code></td>
+                          <td class={td}>{p.default ? <code class="font-mono text-xs text-glass/80">{p.default}</code> : <span class="text-muted-foreground">-</span>}</td>
+                          <td class={`${td} text-glass/80`}>{p.doc ?? ""}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {api.rest && <p class="mt-2 text-sm text-muted-foreground">Also takes every attribute of <code class="font-mono text-foreground">&lt;{api.rest}&gt;</code>.</p>}
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+
+    {guide?.keys && (
+      <>
+        <h2 class={h2}>Keyboard</h2>
+        <div class="overflow-x-auto rounded-xl border border-glass/[0.1]">
+          <table class="w-full border-collapse text-sm">
+            <thead class="border-b border-glass/[0.1] bg-glass/[0.03]"><tr><th class={th}>Key</th><th class={th}>Does</th></tr></thead>
+            <tbody>
+              {guide.keys.map(([k, d]) => <tr class="border-b border-glass/[0.06] last:border-0"><td class={`${td} whitespace-nowrap font-mono text-foreground`}>{k}</td><td class={`${td} text-glass/80`}>{d}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
 
     <h2 class={h2}>Source</h2>
     <p class="mb-4 text-muted-foreground">The whole component, as it lands in your project. Its classes are written out, so this is the file you change.</p>
