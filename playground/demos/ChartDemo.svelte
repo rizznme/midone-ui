@@ -1,10 +1,13 @@
 <script lang="ts">
   import Chart from "../../registry/svelte/Chart.svelte";
-  import { MONTHS, SALES, BY_CHANNEL, SHARE } from "../components";
+  import { MONTHS, SALES, BY_CHANNEL, SHARE, SKILLS, SKILL_SERIES, GAUGE } from "../components";
 </script>
 
 <div class="grid gap-10">
   <Chart type="area" labels={MONTHS} series={SALES} prefix="$" />
   <Chart type="bar" labels={MONTHS} series={BY_CHANNEL} stacked height={220} />
   <Chart type="doughnut" {...SHARE} center="1,304" centerLabel="orders" class="max-w-xs" />
+  <Chart type="area" labels={MONTHS} series={SALES.slice(0, 1)} axes={false} legend={false} height={80} />
+  <Chart type="doughnut" {...GAUGE} half height={140} class="max-w-xs" />
+  <Chart type="radar" labels={SKILLS} series={SKILL_SERIES} height={240} />
 </div>

@@ -43,6 +43,8 @@
     colors?: ChartColor[];
     stacked?: boolean;
     prefix?: string;
+    axes?: boolean;
+    half?: boolean;
     suffix?: string;
     /** In pixels; 260 by default, 200 for a doughnut. */
     height?: number;
@@ -52,9 +54,9 @@
     centerLabel?: string;
     class?: string;
   };
-  let { type, labels, series, colors, stacked, prefix, suffix, height, legend = true, center, centerLabel, class: className = "" }: Props = $props();
+  let { type, labels, series, colors, stacked, prefix, suffix, axes, half, height, legend = true, center, centerLabel, class: className = "" }: Props = $props();
 
-  const options = $derived({ type, labels, series, colors, stacked, prefix, suffix });
+  const options = $derived({ type, labels, series, colors, stacked, prefix, suffix, axes, half });
   const list = $derived(type === "doughnut");
   let canvas: HTMLCanvasElement;
   let chart: ReturnType<typeof createChart> | null = null;
@@ -83,7 +85,7 @@
     <ul class={classes.legend[list ? "list" : "row"]}>
       {#each chartLegend(options) as item (item.label)}
         <li class={classes.legendItem}>
-          <span class={cn(classes.swatch, (type === "line" || type === "area" ? classes.color : classes.slice)[item.color])}></span>{item.label}{#if item.value}<span class={classes.legendValue}>{item.value}</span>{/if}
+          <span class={cn(classes.swatch, (type === "line" || type === "area" || type === "radar" ? classes.color : classes.slice)[item.color])}></span>{item.label}{#if item.value}<span class={classes.legendValue}>{item.value}</span>{/if}
         </li>
       {/each}
     </ul>

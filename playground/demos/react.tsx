@@ -42,7 +42,7 @@ import { HoldToConfirm } from "../../registry/react/hold-to-confirm";
 import { Calendar } from "../../registry/react/calendar";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, CALENDAR_EVENTS, CALENDAR_TODAY } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY } from "../components";
 
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -279,6 +279,9 @@ const demos: Record<string, () => JSX.Element> = {
       <Chart type="area" labels={MONTHS} series={SALES} prefix="$" />
       <Chart type="bar" labels={MONTHS} series={BY_CHANNEL} stacked height={220} />
       <Chart type="doughnut" {...SHARE} center="1,304" centerLabel="orders" className="max-w-xs" />
+      <Chart type="area" labels={MONTHS} series={SALES.slice(0, 1)} axes={false} legend={false} height={80} />
+      <Chart type="doughnut" {...GAUGE} half height={140} className="max-w-xs" />
+      <Chart type="radar" labels={SKILLS} series={SKILL_SERIES} height={240} />
     </div>
   ),
   map: () => <MapView markers={STORES} />,

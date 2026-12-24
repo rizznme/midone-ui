@@ -101,3 +101,6 @@ export const CALENDAR_EVENTS = [
   { id: "party", title: "Holiday party", start: "2026-12-23", end: "2026-12-24", variant: "success" as const },
   { id: "plan", title: "Year-end planning", start: "2026-12-29", end: "2027-01-02" },
 ];
+export const SKILLS = ["Speed", "Quality", "Cost", "Safety", "Delivery"];
+export const SKILL_SERIES = [{ label: "This year", data: [80, 72, 64, 90, 76] }, { label: "Last year", data: [65, 70, 58, 82, 60], color: "secondary" as const, dashed: true }];
+export const GAUGE = { labels: ["Used", "Left"], series: [{ label: "Storage", data: [68, 32] }], colors: ["primary" as const, "secondary" as const] };

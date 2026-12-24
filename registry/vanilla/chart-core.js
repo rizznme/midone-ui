@@ -2,8 +2,8 @@
 // The chart engine every stack's Chart uses: Chart.js, drawn in the theme's colors, and
 // drawn again when they change (dark mode, a color theme). The legend is HTML, written
 // by each stack from chartLegend(), so it looks like the rest of the interface.
-import { ArcElement, BarController, BarElement, CategoryScale, Chart, DoughnutController, Filler, LinearScale, LineController, LineElement, PointElement, Tooltip } from "chart.js";
-Chart.register(ArcElement, BarController, BarElement, CategoryScale, DoughnutController, Filler, LinearScale, LineController, LineElement, PointElement, Tooltip);
+import { ArcElement, BarController, BarElement, CategoryScale, Chart, DoughnutController, Filler, LinearScale, LineController, LineElement, PointElement, RadarController, RadialLinearScale, Tooltip } from "chart.js";
+Chart.register(ArcElement, BarController, BarElement, CategoryScale, DoughnutController, Filler, LinearScale, LineController, LineElement, PointElement, RadarController, RadialLinearScale, Tooltip);
 /** The order colors are taken in when a series (or slice) names none. */
 export const CHART_COLORS = ["primary", "pending", "success", "warning", "danger", "secondary"];
 const nth = (i) => CHART_COLORS[i % CHART_COLORS.length];
@@ -76,7 +76,22 @@ function config(o, t) {
             type: "doughnut",
             // A thin ring of light slices drawn with a fine line, an even gap between them.
             data: { labels: o.labels, datasets: [{ data: o.series[0]?.data ?? [], backgroundColor: colors.map((c) => t.slice[c]), borderColor: colors.map((c) => t.sliceLine[c]), borderWidth: 1, borderRadius: 4, spacing: 4, hoverOffset: 4 }] },
-            options: { ...base, cutout: "85%", layout: { padding: 8 } },
+            options: { ...base, cutout: "85%", layout: { padding: 8 }, ...(o.half ? { rotation: -90, circumference: 180 } : {}) },
+        };
+    }
+    if (o.type === "radar") {
+        // Each series a light shape inside a fine line, on rings in the grid's color.
+        return {
+            type: "radar",
+            data: {
+                labels: o.labels,
+                datasets: o.series.map((s, i) => ({ label: s.label, data: s.data, backgroundColor: t.tint[colors[i]], borderColor: t.solid[colors[i]], borderWidth: 1.5, borderDash: s.dashed ? [4, 4] : [], pointRadius: 0, pointHoverRadius: 4, pointHoverBackgroundColor: t.card, pointHoverBorderColor: t.solid[colors[i]] })),
+            },
+            options: {
+                ...base,
+                plugins: { ...base.plugins, tooltip: { ...tooltip, callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${format(ctx.parsed.r)}` } } },
+                scales: { r: { beginAtZero: true, grid: { color: t.grid }, angleLines: { color: t.grid }, pointLabels: { color: t.muted, font: { size: 12 } }, ticks: { display: false, maxTicksLimit: 5 } } },
+            },
         };
     }
     const datasets = o.series.map((s, i) => {
@@ -112,7 +127,9 @@ function config(o, t) {
         options: {
             ...base,
             interaction: { mode: "index", intersect: false },
-            scales: {
+            // No axes: a sparkline, the line to the card's edges.
+            ...(o.axes === false ? { layout: { padding: { top: 4, bottom: 4 } } } : {}),
+            scales: o.axes === false ? { x: { display: false, stacked: o.stacked }, y: { display: false, stacked: o.stacked, beginAtZero: o.type === "bar" } } : {
                 // Labels stay level; when they don't fit, some are left out rather than tilted.
                 x: { stacked: o.stacked, grid: { display: false }, border: { display: false }, ticks: { ...ticks, maxRotation: 0, autoSkip: true, autoSkipPadding: 24 } },
                 y: { stacked: o.stacked, beginAtZero: true, grid: { color: t.grid, drawTicks: false }, border: { display: false, dash: [4, 4] }, ticks: { ...ticks, maxTicksLimit: 5, callback: (v) => format(v) } },

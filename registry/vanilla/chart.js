@@ -5,7 +5,7 @@
 //   document.querySelectorAll('[data-midone="chart"]').forEach((el) => initChart(el));
 //
 // On the root: data-type (line, area, bar, doughnut), data-labels and data-series (JSON),
-// data-colors (JSON, a doughnut's slices), data-stacked, data-prefix, data-suffix.
+// data-colors (JSON, a doughnut's slices), data-stacked, data-prefix, data-suffix, data-axes="false" (a sparkline), data-half (a gauge).
 import { chartLegend, createChart } from "./chart-core.js";
 
 // @midone-classes chart (written by npm run sync from spec/chart.js: change them there)
@@ -54,6 +54,8 @@ export function initChart(root) {
     series: json(d.series, []),
     colors: json(d.colors, undefined),
     stacked: root.hasAttribute("data-stacked"),
+    axes: d.axes === undefined ? undefined : d.axes !== "false",
+    half: root.hasAttribute("data-half"),
     prefix: d.prefix,
     suffix: d.suffix,
   };
@@ -63,7 +65,7 @@ export function initChart(root) {
     legend.replaceChildren(
       ...chartLegend(options).map((item) => {
         const li = Object.assign(document.createElement("li"), { className: classes.legendItem });
-        li.append(Object.assign(document.createElement("span"), { className: `${classes.swatch} ${(options.type === "line" || options.type === "area" ? classes.color : classes.slice)[item.color]}` }), item.label);
+        li.append(Object.assign(document.createElement("span"), { className: `${classes.swatch} ${(options.type === "line" || options.type === "area" || options.type === "radar" ? classes.color : classes.slice)[item.color]}` }), item.label);
         if (item.value) li.append(Object.assign(document.createElement("span"), { className: classes.legendValue, textContent: item.value }));
         return li;
       }),

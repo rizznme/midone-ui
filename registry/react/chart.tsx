@@ -72,7 +72,7 @@ export function Chart({ height, legend = true, center, centerLabel, className, .
         <ul className={classes.legend[list ? "list" : "row"]}>
           {chartLegend(options).map((item) => (
             <li key={item.label} className={classes.legendItem}>
-              <span className={cn(classes.swatch, (options.type === "line" || options.type === "area" ? classes.color : classes.slice)[item.color])} />
+              <span className={cn(classes.swatch, (options.type === "line" || options.type === "area" || options.type === "radar" ? classes.color : classes.slice)[item.color])} />
               {item.label}
               {item.value && <span className={classes.legendValue}>{item.value}</span>}
             </li>

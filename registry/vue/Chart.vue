@@ -44,6 +44,10 @@ const props = withDefaults(
     colors?: ChartColor[];
     stacked?: boolean;
     prefix?: string;
+    /** Line, area and bar: false leaves out the axes and the grid (a sparkline). */
+    axes?: boolean;
+    /** Doughnut: half a ring, as a gauge. */
+    half?: boolean;
     suffix?: string;
     /** In pixels; 260 by default, 200 for a doughnut. */
     height?: number;
@@ -53,9 +57,9 @@ const props = withDefaults(
     centerLabel?: string;
     class?: string;
   }>(),
-  { legend: true },
+  { legend: true, axes: undefined, half: undefined },
 );
-const options = computed(() => ({ type: props.type, labels: props.labels, series: props.series, colors: props.colors, stacked: props.stacked, prefix: props.prefix, suffix: props.suffix }));
+const options = computed(() => ({ type: props.type, labels: props.labels, series: props.series, colors: props.colors, stacked: props.stacked, prefix: props.prefix, suffix: props.suffix, axes: props.axes, half: props.half }));
 const canvas = ref<HTMLCanvasElement>();
 let chart: ReturnType<typeof createChart> | null = null;
 onMounted(() => (chart = createChart(canvas.value!, options.value)));
@@ -76,7 +80,7 @@ const list = computed(() => props.type === "doughnut");
     </div>
     <ul v-if="legend" :class="classes.legend[list ? 'list' : 'row']">
       <li v-for="item in chartLegend(options)" :key="item.label" :class="classes.legendItem">
-        <span :class="cn(classes.swatch, (type === 'line' || type === 'area' ? classes.color : classes.slice)[item.color])" />{{ item.label }}<span v-if="item.value" :class="classes.legendValue">{{ item.value }}</span>
+        <span :class="cn(classes.swatch, (type === 'line' || type === 'area' || type === 'radar' ? classes.color : classes.slice)[item.color])" />{{ item.label }}<span v-if="item.value" :class="classes.legendValue">{{ item.value }}</span>
       </li>
     </ul>
   </div>
