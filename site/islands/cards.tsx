@@ -1,6 +1,6 @@
 // A small live preview of each component for its card on the home page: the real
 // component, cut down to what a card has room for.
-import { lazy, Suspense, type JSX } from "react";
+import { lazy, Suspense, useEffect, useState, type JSX } from "react";
 import { Button } from "../../registry/react/button";
 import { Input, Textarea } from "../../registry/react/input";
 import { Switch } from "../../registry/react/switch";
@@ -33,10 +33,11 @@ import { Combobox } from "../../registry/react/combobox";
 import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
 import { FileIcon } from "../../registry/react/file-icon";
+import { AnimatedNumber } from "../../registry/react/animated-number";
 import { Illustration } from "../../registry/react/illustration";
 import { Timeline } from "../../registry/react/timeline";
 import { FloatingPanel } from "../../registry/react/floating-panel";
-import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES, TIMELINE } from "../../playground/components";
+import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES, TIMELINE, TOTALS, USD } from "../../playground/components";
 
 const ORDERS = [
   { id: "#1304", buyer: "Marcus Hale", total: "$73.90" },
@@ -178,6 +179,7 @@ export const CARDS: Record<string, () => JSX.Element> = {
       <Illustration name="donut" />
     </div>
   ),
+  "animated-number": () => <RollingTotal />,
   "file-icon": () => (
     <div className="flex items-end gap-4">
       <FileIcon name="report.pdf" />
@@ -197,9 +199,26 @@ export const CARDS: Record<string, () => JSX.Element> = {
   ),
 };
 
+/** Animated Number's card: the day's total, rolling on to the next every few seconds. */
+function RollingTotal() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % TOTALS.length), 2400);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <span className="text-xs text-muted-foreground">Sales today</span>
+      <AnimatedNumber value={TOTALS[i]} format={USD} className="text-3xl font-semibold tracking-tight" />
+    </div>
+  );
+}
+
 /** One card's preview. The Toaster rides along with the toast card only. */
 export default function CardPreview({ name }: { name: string }) {
   const Preview = CARDS[name];
+  // A component without a card yet draws nothing here, rather than failing the whole page.
+  if (!Preview) return null;
   return (
     <Suspense fallback={null}>
       <Preview />
