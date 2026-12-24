@@ -1,0 +1,47 @@
+---
+// The blocks gallery's front: every group, a card each with one of its blocks live and how many it
+// has, free and Pro. A group's page (/blocks/category/<group>/) lists its blocks.
+import LiveDemo from "./LiveDemo.astro";
+import LiveThumb from "./LiveThumb.astro";
+import { RAIL_INSET } from "../lib/rail";
+import { blockEntries } from "../lib/catalog";
+import { blockGroups, templateBlocks, totalBlocks } from "../lib/template-blocks";
+
+const groups = blockGroups();
+const free = blockEntries();
+const first = (name: string) => templateBlocks.find((b) => b.group === name);
+---
+<div class={`${RAIL_INSET} pt-1 pb-10`}>
+  <h1 class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Blocks</h1>
+  <p class="mt-2 max-w-2xl text-base text-muted-foreground">
+    {totalBlocks()} pieces of a screen in the Midone look, every one live. The free ones add to your project with one command; the Pro ones are every card of the Midone and Kez templates, in React, Vue, Svelte, HTML and Laravel, and come with all access.
+  </p>
+
+  <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {groups.map((g) => {
+      const pro = first(g.name);
+      const freeOne = free.find((b) => b.group === g.name);
+      return (
+        <div data-gallery-item={g.slug} class="group relative flex flex-col rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm transition-colors hover:border-glass/30 hover:bg-glass/[0.08]">
+          {pro ? (
+            <LiveThumb block={pro} class="h-56 p-5" />
+          ) : (
+            <div aria-hidden="true" class="paper paper-well text-foreground pointer-events-none flex h-56 items-center justify-center overflow-hidden rounded-[0.85rem] border border-glass/[0.12] bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_14%,transparent)_1px,transparent_1px)] bg-(--well) bg-size-[14px_14px] p-5">
+              {freeOne && <LiveDemo demo={freeOne.name} class="flex w-full min-w-0 justify-center [zoom:0.5] [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center" />}
+            </div>
+          )}
+          <div class="flex flex-1 flex-col gap-1.5 px-2.5 pt-3 pb-3">
+            <div class="flex items-center justify-between gap-3">
+              <a href={`/blocks/category/${g.slug}/`} class="min-w-0 truncate text-sm font-medium text-foreground outline-none after:absolute after:inset-0 after:rounded-[1.25rem] focus-visible:after:ring-3 focus-visible:after:ring-ring/40">{g.name}</a>
+              <span class="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
+                {g.free > 0 && <span class="rounded-full bg-emerald-400/15 px-2 py-0.5 font-medium text-emerald-200">{g.free} free</span>}
+                {g.pro > 0 && <span class="rounded-full bg-amber-400/15 px-2 py-0.5 font-medium text-amber-200">{g.pro} Pro</span>}
+              </span>
+            </div>
+            <p class="line-clamp-2 text-sm text-muted-foreground">{g.text}</p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>

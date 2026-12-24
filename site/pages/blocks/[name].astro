@@ -1,27 +1,43 @@
 ---
-// A block's page: the blocks gallery with the block open over it in the slide-over. Its own
-// address, title and structured data, and its whole page in the HTML, for search; from the
-// gallery the slide-over fetches this page and shows its part.
+// A block's page: its group's gallery with the block open over it in the slide-over. Its own
+// address, title and structured data, and its whole page in the HTML, for search; from a gallery
+// the slide-over fetches this page and shows its part. A free block (the registry's) shows its
+// code; a Pro one (a template's card) runs live in a frame of its template's demo.
 import Base from "../../layouts/Base.astro";
-import BlocksView from "../../components/BlocksView.astro";
+import BlockCategoryView from "../../components/BlockCategoryView.astro";
 import BlockDetail from "../../components/BlockDetail.astro";
+import ProBlockDetail from "../../components/ProBlockDetail.astro";
 import ComponentSheet from "../../components/ComponentSheet.astro";
 import ReactReady from "../../islands/ReactReady";
 import { blockEntries, type Block } from "../../lib/catalog";
+import { blockGroups, groupSlug, templateBlocks, type TemplateBlock } from "../../lib/template-blocks";
 import { ORGANIZATION, SITE, breadcrumbs } from "../../lib/seo";
 
-export const getStaticPaths = () => blockEntries().map((block) => ({ params: { name: block.name }, props: { block } }));
-const { block } = Astro.props as { block: Block };
-const ld = [
-  breadcrumbs([["Blocks", "/blocks/"], [block.title, `/blocks/${block.name}/`]]),
-  { "@context": "https://schema.org", "@type": "TechArticle", headline: `${block.title}: a block for React, Vue, Svelte and HTML`, description: block.description, url: `${SITE}/blocks/${block.name}/`, image: `${SITE}/og/midone-ui.jpg`, author: { "@id": ORGANIZATION["@id"] }, publisher: ORGANIZATION },
+export const getStaticPaths = () => [
+  ...blockEntries().map((block) => ({ params: { name: block.name }, props: { free: block } })),
+  ...templateBlocks.map((block) => ({ params: { name: block.slug }, props: { pro: block } })),
 ];
+const { free, pro } = Astro.props as { free?: Block; pro?: TemplateBlock };
+const name = free ? free.name : pro!.slug;
+const title = free ? free.title : pro!.title;
+const groupName = free ? free.group : pro!.group;
+const group = blockGroups().find((g) => g.name === groupName)!;
+const description = free
+  ? `${free.description} A free Midone UI block, made from its components, for React, Vue, Svelte and plain HTML.`
+  : `${pro!.title}, a ${pro!.group.toLowerCase()} block from ${pro!.place} (${pro!.page}), live in the Midone look. A Pro block in React, Vue, Svelte, HTML and Laravel with Tailwind CSS 4.`;
+const ld = [
+  breadcrumbs([["Blocks", "/blocks/"], [group.name, `/blocks/category/${group.slug}/`], [title, `/blocks/${name}/`]]),
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: `${title}: a block for React, Vue, Svelte and HTML`, description, url: `${SITE}/blocks/${name}/`, image: pro ? `${SITE}/blocks/${pro.slug}-light.webp` : `${SITE}/og/midone-ui.jpg`, author: { "@id": ORGANIZATION["@id"] }, publisher: ORGANIZATION },
+];
+const pageTitle = free
+  ? `${title}: a Tailwind block for React, Vue, Svelte and HTML | Midone UI`
+  : `${title}: a ${groupName.toLowerCase().replace(/s$/, "")} block from ${pro!.place} | Midone UI`;
 ---
-<Base title={`${block.title}: a Tailwind block for React, Vue, Svelte and HTML | Midone UI`} description={`${block.description} A free Midone UI block, made from its components, for React, Vue, Svelte and plain HTML.`} current="blocks">
+<Base title={pageTitle} description={description} current="blocks">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <BlocksView />
-  <ComponentSheet open home="/blocks/" homeTitle="Midone UI Blocks: ready-made screens for React, Vue, Svelte and HTML">
-    <BlockDetail block={block} />
+  <BlockCategoryView group={group} />
+  <ComponentSheet open home={`/blocks/category/${groupSlug(groupName)}/`} homeTitle={`${group.name} blocks | Midone UI`}>
+    {free ? <BlockDetail block={free} /> : <ProBlockDetail block={pro!} />}
   </ComponentSheet>
   <ReactReady client:load />
 </Base>

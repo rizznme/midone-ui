@@ -6,7 +6,7 @@
 import Base from "../../layouts/Base.astro";
 import TemplateRow from "../../components/store/TemplateRow.astro";
 import { PAGE } from "../../lib/rail";
-import { FAMILIES, PLANS, STACKS, TEMPLATES } from "../../lib/store";
+import { FAMILIES, NEWEST, PLANS, STACKS, TEMPLATES } from "../../lib/store";
 import { ORGANIZATION, SITE } from "../../lib/seo";
 
 // The filter: everything, a family (Midone, Kez) or a stack (each has one template per family).
@@ -48,7 +48,7 @@ const ld = {
 
   <section id="templates" aria-label="Templates" class:list={[PAGE, "mt-8 scroll-mt-24"]}>
     <div class="border-t border-glass/[0.08]">
-      {TEMPLATES.map((t) => <TemplateRow t={t} />)}
+      {NEWEST.map((t) => <TemplateRow t={t} />)}
     </div>
   </section>
 </Base>

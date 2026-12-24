@@ -2,7 +2,7 @@
 // set, each in its own tone and device. Server-rendered pictures, like the mockups' stages.
 import { ProductCover, type ProductCoverProps } from "./ProductCover";
 import { Laptop, type LaptopFinish } from "./Laptop";
-import { FEATURES, MidoneMark, StackMark } from "./demos";
+import { FEATURES, KEZ_FEATURES, KezMark, MidoneMark, StackMark } from "./demos";
 
 const screen = (name: string) => `/mockups/${name}.webp`;
 
@@ -60,6 +60,64 @@ const COVERS: Record<string, (width: number) => ProductCoverProps> = {
     features: FEATURES,
     footer: { icon: <StackMark stack="laravel" />, label: "Laravel + Blade" },
     screen: screen("desktop-tinker-dark-sales"),
+  }),
+  // Kez: the same set of looks and devices, its own mark, points and screens.
+  "kez-react": (width) => ({
+    width,
+    brand: { name: "Kez React", logo: <KezMark /> },
+    title: ["SaaS", "Dashboards"],
+    badge: "Template",
+    features: KEZ_FEATURES,
+    footer: { icon: <StackMark stack="react" />, label: "React 19 + TypeScript" },
+    screens: { back: screen("kez-billing-light"), front: screen("kez-resources-light") },
+  }),
+  "kez-vue": (width) => ({
+    width,
+    tone: "dark",
+    accent: "#4874f6",
+    finish: "black",
+    brand: { name: "Kez Vue", logo: <KezMark color="#4874f6" /> },
+    title: ["SaaS", "Dashboards"],
+    badge: "Template",
+    features: KEZ_FEATURES,
+    footer: { icon: <StackMark stack="vue" />, label: "Vue 3.5 + TypeScript" },
+    screens: { back: screen("kez-billing-dark"), front: screen("kez-workforce-cosmic") },
+  }),
+  "kez-svelte": (width) => ({
+    width,
+    device: "laptop",
+    tone: "dark",
+    accent: "#4874f6",
+    finish: "space",
+    brand: { name: "Kez Svelte", logo: <KezMark color="#4874f6" /> },
+    title: ["SaaS", "Dashboards", "for Svelte"],
+    titleSize: 104,
+    features: KEZ_FEATURES,
+    footer: { icon: <StackMark stack="svelte" />, label: "SvelteKit 3 + Svelte 5" },
+    screen: screen("desktop-kez-resources-cosmic"),
+  }),
+  "kez-html": (width) => ({
+    width,
+    device: "laptop",
+    brand: { name: "Kez HTML", logo: <KezMark /> },
+    title: ["SaaS", "Dashboards", "in HTML"],
+    titleSize: 104,
+    features: KEZ_FEATURES,
+    footer: { icon: <StackMark stack="vanilla" />, label: "HTML + Alpine.js" },
+    screen: screen("desktop-kez-energy-light"),
+  }),
+  "kez-laravel": (width) => ({
+    width,
+    device: "laptop",
+    tone: "violet",
+    list: "plain",
+    finish: "space",
+    brand: { name: "Kez Laravel", logo: <KezMark color="#7c3aed" /> },
+    title: ["SaaS", "Dashboards", "for Laravel"],
+    titleSize: 104,
+    features: KEZ_FEATURES,
+    footer: { icon: <StackMark stack="laravel" />, label: "Laravel 13 + Blade" },
+    screen: screen("desktop-kez-billing-dark"),
   }),
 };
 

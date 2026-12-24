@@ -1,0 +1,22 @@
+---
+// A template block in the gallery, as GalleryCard draws a free one: the block live (a frame of its
+// template's demo showing that card alone, at its own width, scaled to the card), its name, where
+// it comes from and the Pro mark. The frame loads when the card comes into view and goes when it
+// is far out of it (lib/client.ts, data-live-thumb); until it has drawn, its picture stands in.
+// The card opens the block's page in the slide-over.
+import LiveThumb from "./LiveThumb.astro";
+import type { TemplateBlock } from "../lib/template-blocks";
+
+const { block: b } = Astro.props as { block: TemplateBlock };
+const href = `/blocks/${b.slug}/`;
+---
+<div data-gallery-item={b.slug} class="group relative flex flex-col rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm transition-colors hover:border-glass/30 hover:bg-glass/[0.08]">
+  <LiveThumb block={b} />
+  <div class="flex flex-1 flex-col gap-1.5 px-2.5 pt-3 pb-3">
+    <div class="flex items-center justify-between gap-3">
+      <a href={href} data-sheet-link class="min-w-0 truncate text-sm font-medium text-foreground outline-none after:absolute after:inset-0 after:rounded-[1.25rem] focus-visible:after:ring-3 focus-visible:after:ring-ring/40">{b.title}</a>
+      <span class="shrink-0 rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-200 uppercase">Pro</span>
+    </div>
+    <p class="truncate text-sm text-muted-foreground">{b.place}, {b.page}</p>
+  </div>
+</div>

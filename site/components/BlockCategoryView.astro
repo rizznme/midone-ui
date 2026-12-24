@@ -1,0 +1,53 @@
+---
+// One group of the blocks gallery: its free blocks live (as the gallery always showed them) and
+// its Pro blocks as pictures; any of them opens its page in the slide-over.
+import LiveDemo from "./LiveDemo.astro";
+import GalleryCard from "./GalleryCard.astro";
+import ProBlockCard from "./ProBlockCard.astro";
+import StackSwitch from "./StackSwitch.astro";
+import { RAIL_INSET } from "../lib/rail";
+import { blockEntries } from "../lib/catalog";
+import { templateBlocks, type Group } from "../lib/template-blocks";
+
+const { group } = Astro.props as { group: Group };
+const free = blockEntries().filter((b) => b.group === group.name);
+const pro = templateBlocks.filter((b) => b.group === group.name);
+const count = free.length + pro.length;
+// The first ones show at once; the rest come in as the page is scrolled (lib/client.ts, data-reveal).
+const FIRST = 12;
+const later = (i: number) => i >= FIRST;
+---
+<div class={`${RAIL_INSET} pt-1 pb-10`}>
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-sm text-muted-foreground">
+    <a href="/blocks/" class="hover:text-foreground">Blocks</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-foreground">{group.name}</span>
+  </nav>
+  <h1 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">{group.name}</h1>
+  <p class="mt-2 max-w-2xl text-base text-muted-foreground">{group.text} {pro.length > 0 && "The Pro ones run live in the Midone and Kez demos; their code comes with all access, in React, Vue, Svelte, HTML and Laravel."}</p>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+    {free.length > 0 ? <StackSwitch /> : <span />}
+    <span class="text-xs text-muted-foreground">{count} {count === 1 ? "block" : "blocks"}. Open one to try it live.</span>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" data-reveal>
+    {free.map((b, i) => (
+      <div class="grid" data-reveal-item hidden={later(i)}>
+      <GalleryCard stacks={["react", "vue", "svelte", "vanilla"]} href={`/blocks/${b.name}/`} title={b.title} description={b.description} item={b.name} size="lg">
+        <LiveDemo demo={b.name} class="flex w-full min-w-0 justify-center [zoom:0.62] [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center" />
+      </GalleryCard>
+      </div>
+    ))}
+    {pro.map((b, i) => (
+      <div class="grid" data-reveal-item hidden={later(free.length + i)}>
+        <ProBlockCard block={b} />
+      </div>
+    ))}
+  </div>
+  {count > FIRST && (
+    <div data-reveal-more class="flex justify-center py-10" role="status" aria-label="More blocks are loading">
+      <span aria-hidden="true" class="size-5 animate-spin rounded-full border-2 border-foreground/15 border-t-foreground/70"></span>
+    </div>
+  )}
+</div>

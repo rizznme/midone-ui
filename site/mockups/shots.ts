@@ -7,7 +7,10 @@ import type { ImageMetadata } from "astro";
 import { STAGES } from "./demos";
 import { TEMPLATES } from "../lib/store";
 
-export const SHOT_SLUGS = [...TEMPLATES.map((t) => `cover-${t.id}`), ...TEMPLATES.map((t) => `device-${t.id}`), ...Object.entries(STAGES).flatMap(([name, stages]) => stages.map((_, i) => `${name}-${i}`))];
+// Every template's cover is a mockup (mockups/covers.tsx); the devices alone are the home page's
+// carousel's, which shows the Midone templates.
+const MIDONE = TEMPLATES.filter((t) => t.family === "midone");
+export const SHOT_SLUGS = [...TEMPLATES.map((t) => `cover-${t.id}`), ...MIDONE.map((t) => `device-${t.id}`), ...Object.entries(STAGES).flatMap(([name, stages]) => stages.map((_, i) => `${name}-${i}`))];
 
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/mockup-shots/*.webp", { eager: true });
 

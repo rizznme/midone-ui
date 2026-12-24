@@ -18,7 +18,7 @@ import CardPreview from "../islands/cards";
 import ReactReady from "../islands/ReactReady";
 import { entries } from "../lib/catalog";
 import { PAGE } from "../lib/rail";
-import { TEMPLATES } from "../lib/store";
+import { NEWEST, TEMPLATES } from "../lib/store";
 import { HOME_DESCRIPTION, HOME_TITLE, ORGANIZATION, SITE } from "../lib/seo";
 
 // For search: the site and who makes it.
@@ -30,8 +30,9 @@ const ld = [
 
 const components = entries();
 const byName = Object.fromEntries(components.map((e) => [e.name, e]));
-// The ones people reach for first, as the rail's short list.
-const POPULAR = ["button", "input", "select", "dialog", "tabs", "table", "date-picker", "chart"].map((n) => byName[n]).filter(Boolean);
+// The ones that show the look best at a glance (charts, a map, a timeline, drawn things), not the
+// plainest controls: the gallery has every one.
+const POPULAR = ["chart", "map", "timeline", "illustration", "avatar", "file-icon", "accordion", "radio-group"].map((n) => byName[n]).filter(Boolean);
 const STACKS = ["react", "vue", "svelte", "vanilla"];
 ---
 <Base current="home" title={HOME_TITLE} description={HOME_DESCRIPTION} rail={false}>
@@ -43,7 +44,7 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
 
     <HomeSection title="Templates" count={TEMPLATES.length} text="The Midone admin dashboard and Kez's SaaS apps, in every stack. All access gets all of them, yearly or for good." href="/templates/">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {TEMPLATES.slice(0, 3).map((t) => <TemplateCard template={t} />)}
+        {NEWEST.slice(0, 3).map((t) => <TemplateCard template={t} />)}
       </div>
     </HomeSection>
 

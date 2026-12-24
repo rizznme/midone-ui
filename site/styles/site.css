@@ -114,6 +114,27 @@ html:not(.dark) .paper-well :is(
   --color-foreground: var(--color-slate-700);
   color: var(--color-foreground);
 }
+/* What is drawn straight on the see-through blue reads in light tints, so it stands out from the
+   blue: a chart's lines and fills, a timeline's dots (a softer red and green), and the fine ring
+   around an avatar or a drawing, with no white gap (ring-offset-card would be a white band). */
+html:not(.dark) .paper-well [data-midone="chart"] {
+  --color-primary: #c7d2fe;
+  --color-secondary: #e2e8f0;
+  --color-success: #86efac;
+  --color-pending: #fcd34d;
+  --color-danger: #fda4af;
+}
+html:not(.dark) .paper-well [data-midone="timeline"] {
+  --color-danger: #fda4af;
+  --color-success: #86efac;
+  --color-pending: #fcd34d;
+  --color-border: rgb(255 255 255 / 0.22);
+  --color-muted-foreground: rgb(238 242 255 / 0.72);
+}
+html:not(.dark) .paper-well :is([data-midone="avatar"], [data-midone="illustration"]) {
+  --tw-ring-offset-color: transparent;
+  --tw-ring-color: rgb(255 255 255 / 0.22);
+}
 /* Code on the blue reads in the dark theme's colors. */
 html:not(.dark) main .astro-code,
 html:not(.dark) main .astro-code span {

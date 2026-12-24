@@ -124,27 +124,54 @@ mountDemos(document);
 // buttons narrow the stage to a tablet's or a phone's.
 const showcase = document.querySelector<HTMLElement>("[data-showcase]");
 if (showcase) {
-  type ShowBlock = { name: string; title: string; group: string; description: string };
+  type ShowBlock = { name: string; title: string; group: string; description: string; pro?: { light: string; dark: string; width: number; height: number } };
   const blocks = JSON.parse(showcase.dataset.blocks ?? "[]") as ShowBlock[];
   const stage = showcase.querySelector<HTMLElement>("[data-showcase-stage]")!;
   const frame = showcase.querySelector<HTMLElement>("[data-showcase-frame]")!;
+  const well = showcase.querySelector<HTMLElement>("[data-showcase-well]")!;
   const set = (selector: string, text: string) => showcase.querySelectorAll(selector).forEach((el) => (el.textContent = text));
   let at = 0;
   const pick = (index: number, scroll = false) => {
     at = (index + blocks.length) % blocks.length;
     const block = blocks[at];
     unmountDemos(stage);
-    const demo = document.createElement("div");
-    demo.dataset.liveDemo = block.name;
-    demo.className = "flex w-full min-w-0 justify-center [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center";
-    stage.replaceChildren(demo);
-    mountDemos(stage);
+    if (block.pro) {
+      // A Pro block: its demo shows it alone (site/public/embed/isolate.js), no wider than it is on
+      // its page, in the site's look; its height comes when it has drawn.
+      // Drawn at the block's own width and scaled down until all of it fits the stage, in its middle.
+      const box = document.createElement("div");
+      box.className = "relative shrink-0 opacity-0 transition-opacity duration-300";
+      box.dataset.showcaseBox = "";
+      box.dataset.width = String(block.pro.width);
+      box.dataset.height = String(block.pro.height);
+      const iframe = document.createElement("iframe");
+      iframe.src = html.classList.contains("dark") ? block.pro.dark : block.pro.light;
+      iframe.title = `${block.title}, live`;
+      iframe.dataset.showcaseLive = "";
+      iframe.setAttribute("allowtransparency", "true");
+      iframe.className = "absolute top-0 left-0 origin-top-left border-0 bg-transparent";
+      iframe.style.colorScheme = "normal";
+      box.append(iframe);
+      well.dataset.loading = "";
+      stage.replaceChildren(box);
+      fitShowcase();
+    } else {
+      delete well.dataset.loading;
+      const demo = document.createElement("div");
+      demo.dataset.liveDemo = block.name;
+      demo.className = "flex w-full min-w-0 justify-center [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center";
+      stage.replaceChildren(demo);
+      mountDemos(stage);
+    }
+    for (const el of showcase.querySelectorAll<HTMLElement>("[data-showcase-free]")) el.hidden = !!block.pro;
+    for (const el of showcase.querySelectorAll<HTMLElement>("[data-showcase-pro], [data-showcase-buy]")) el.hidden = !block.pro;
     set("[data-showcase-title]", block.title);
     set("[data-showcase-group]", block.group);
     set("[data-showcase-text]", block.description);
     set("[data-showcase-command-text]", `npx midone-ui add ${block.name}`);
     showcase.querySelector<HTMLElement>("[data-showcase-command]")!.dataset.copy = `npx midone-ui add ${block.name}`;
     showcase.querySelector<HTMLAnchorElement>("[data-showcase-open]")!.href = `/blocks/${block.name}/`;
+    showcase.querySelector<HTMLAnchorElement>("[data-showcase-open]")!.setAttribute("aria-label", block.pro ? "Open" : "Code");
     for (const button of showcase.querySelectorAll<HTMLElement>("[data-showcase-pick]")) {
       const on = Number(button.dataset.showcasePick) === at;
       button.setAttribute("aria-pressed", String(on));
@@ -152,6 +179,41 @@ if (showcase) {
       if (on && scroll) button.parentElement?.parentElement?.scrollTo({ left: button.offsetLeft - 16, behavior: "smooth" });
     }
   };
+  /** The Pro block's frame, scaled to fit the stage inside its padding (and the width picked). */
+  function fitShowcase() {
+    const box = stage.querySelector<HTMLElement>("[data-showcase-box]");
+    const live = box?.querySelector<HTMLIFrameElement>("iframe");
+    if (!box || !live) return;
+    const style = getComputedStyle(frame);
+    const room = {
+      width: frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+      height: well.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom),
+    };
+    // No wider than the room (a tablet's or a phone's width picked: it lays itself out for it), and
+    // scaled down only when it is taller than the stage.
+    const width = Math.min(Number(box.dataset.width), Math.floor(room.width));
+    const height = Number(box.dataset.height);
+    const k = Math.min(1, room.height / height);
+    live.style.width = `${width}px`;
+    live.style.height = `${height}px`;
+    live.style.transform = `scale(${k})`;
+    box.style.width = `${width * k}px`;
+    box.style.height = `${height * k}px`;
+  }
+  addEventListener("resize", fitShowcase);
+  frame.addEventListener("transitionend", fitShowcase);
+  // A Pro block has drawn: its height, and the spinner goes.
+  addEventListener("message", (event) => {
+    if (!DEMO_ORIGINS.includes(event.origin) || event.data?.source !== "midone-block") return;
+    const live = stage.querySelector<HTMLIFrameElement>("[data-showcase-live]");
+    if (!live || live.contentWindow !== event.source) return;
+    const box = live.parentElement as HTMLElement;
+    box.dataset.height = String(Math.max(80, Math.min(4000, Number(event.data.height) || 600)));
+    fitShowcase();
+    box.classList.remove("opacity-0");
+    delete well.dataset.loading;
+  });
+  if (blocks[0]?.pro) queueMicrotask(() => pick(0));
   showcase.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
     const picked = target.closest<HTMLElement>("[data-showcase-pick]");
@@ -273,8 +335,11 @@ const isSheetPath = (path: string) =>
   !!sheet &&
   (home === "/components/"
     ? /^\/docs\/(?!start\/)[a-z0-9-]+\/$/.test(path)
-    : // The home page shows a few of each gallery, and opens any of their pages.
-      home === "/"
+    : // A blocks group (or the blocks' front) opens any block's page, which sits beside the groups.
+      home.startsWith("/blocks/")
+      ? /^\/blocks\/(?!category\/)[a-z0-9-]+\/$/.test(path)
+      : // The home page shows a few of each gallery, and opens any of their pages.
+        home === "/"
       ? /^\/(docs\/|blocks\/|mockups\/)[a-z0-9-]+\/$/.test(path) && !DOC_PAGES.includes(path)
       : opensHere(path));
 
@@ -318,6 +383,7 @@ async function openSheet(path: string, push: boolean) {
   sheetScroll.scrollTop = 0;
   mountDemos(sheetScroll);
   fitIn(sheetScroll);
+  fitFrames(sheetScroll);
   sheet.hidden = false;
   sheet.dataset.state = "open";
   html.style.overflow = "hidden";
@@ -508,3 +574,223 @@ document.addEventListener("click", (event) => {
   const set = target.closest<HTMLElement>("[data-theme-set]");
   if (set) setTheme(set.dataset.themeSet === "dark");
 });
+
+// A Pro block's live frame (ProBlockDetail.astro): the demo draws the block alone at the frame's
+// width (Desktop, Tablet, Phone), scaled down to fit the slide-over, and says how tall it is
+// (site/public/embed/isolate.js posts { source: "midone-block", height }); the look buttons load
+// it again in another look.
+// The demos' origin, or the local pass-through of them (scripts/demo-proxy.mjs) while the site runs locally.
+const DEMO_ORIGINS = ["https://demo.midone-ui.com", "http://localhost:4347"];
+function fitFrame(viewer: HTMLElement) {
+  const box = viewer.querySelector<HTMLElement>("[data-frame-box]");
+  const scale = viewer.querySelector<HTMLElement>("[data-frame-scale]");
+  const frame = viewer.querySelector<HTMLIFrameElement>("[data-block-frame]");
+  if (!box || !scale || !frame) return;
+  const width = Number(viewer.dataset.width ?? 1280);
+  const height = Number(viewer.dataset.height ?? 600);
+  const k = Math.min(1, box.clientWidth / width);
+  scale.style.width = `${width}px`;
+  scale.style.transform = k < 1 ? `scale(${k})` : "";
+  frame.style.height = `${height}px`;
+  box.style.height = `${Math.ceil(height * k)}px`;
+  // Narrower than the box: in its middle.
+  scale.style.marginInline = k < 1 ? "" : "auto";
+}
+function fitFrames(root: ParentNode = document) {
+  for (const viewer of root.querySelectorAll<HTMLElement>("[data-block-viewer]")) {
+    // First shown: in the site's look, as the gallery's cards are.
+    if (!viewer.dataset.started) {
+      viewer.dataset.started = "1";
+      // (After this script has run: the click listener below is in place by then.)
+      if (html.classList.contains("dark")) queueMicrotask(() => viewer.querySelector<HTMLButtonElement>('[data-frame-look="dark"]')?.click());
+    }
+    fitFrame(viewer);
+  }
+}
+fitFrames();
+addEventListener("resize", () => fitFrames());
+addEventListener("message", (event) => {
+  if (!DEMO_ORIGINS.includes(event.origin) || event.data?.source !== "midone-block") return;
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>("[data-block-frame]")) {
+    if (frame.contentWindow !== event.source) continue;
+    const viewer = frame.closest<HTMLElement>("[data-block-viewer]");
+    if (!viewer) continue;
+    viewer.dataset.height = String(Math.max(120, Math.min(4000, Number(event.data.height) || 600)));
+    viewer.dataset.ready = "";
+    fitFrame(viewer);
+  }
+});
+document.addEventListener("click", (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-frame-width], [data-frame-look]");
+  const viewer = button?.closest<HTMLElement>("[data-block-viewer]");
+  if (!button || !viewer) return;
+  const kind = button.dataset.frameWidth ? "width" : "look";
+  for (const b of viewer.querySelectorAll<HTMLButtonElement>(kind === "width" ? "[data-frame-width]" : "[data-frame-look]")) b.setAttribute("aria-pressed", String(b === button));
+  if (kind === "width") {
+    viewer.dataset.width = button.dataset.frameWidth;
+    fitFrame(viewer);
+  } else {
+    const frame = viewer.querySelector<HTMLIFrameElement>("[data-block-frame]");
+    // It loads again in the other look: the spinner shows until it has drawn.
+    if (frame) {
+      delete viewer.dataset.ready;
+      frame.src = `${frame.dataset.srcBase}${button.dataset.frameLook}`;
+    }
+  }
+});
+
+// The gallery's live cards (LiveThumb.astro): a card's block runs in a frame while the card is in
+// or near view, drawn at the block's own width and scaled to the card; its picture shows until the
+// block has drawn, and again once the frame goes. At most LIVE_LOADING start at once (each is a
+// whole demo app starting), and at most LIVE_MAX run at once: the ones out of view go first.
+const LIVE_LOADING = 4;
+const LIVE_MAX = 16;
+const look = () => (html.classList.contains("dark") ? "dark" : "light");
+const liveQueue: HTMLElement[] = [];
+const liveLoading = new Set<HTMLElement>();
+const liveOn = new Set<HTMLElement>();
+const inView = new Set<HTMLElement>();
+
+/** The whole block, scaled down until it fits the picture, in its middle. */
+function thumbScale(thumb: HTMLElement) {
+  const frame = thumb.querySelector<HTMLIFrameElement>("iframe");
+  if (!frame) return;
+  const width = Number(thumb.dataset.width);
+  const height = Number(thumb.dataset.height);
+  const k = Math.min(1, thumb.clientWidth / width, thumb.clientHeight / height);
+  frame.style.width = `${width}px`;
+  frame.style.height = `${height}px`;
+  frame.style.transform = `scale(${k})`;
+  frame.style.left = `${(thumb.clientWidth - width * k) / 2}px`;
+  frame.style.top = `${(thumb.clientHeight - height * k) / 2}px`;
+}
+function startThumb(thumb: HTMLElement) {
+  liveLoading.add(thumb);
+  thumb.dataset.loading = "";
+  const frame = document.createElement("iframe");
+  frame.src = thumb.dataset[look() === "dark" ? "srcDark" : "srcLight"]!;
+  frame.tabIndex = -1;
+  frame.setAttribute("aria-hidden", "true");
+  frame.className = "absolute top-0 left-0 origin-top-left border-0 bg-transparent opacity-0 transition-opacity duration-300";
+  frame.setAttribute("allowtransparency", "true");
+  frame.style.colorScheme = "normal";
+  thumb.append(frame);
+  liveOn.add(thumb);
+  thumbScale(thumb);
+  // A demo that never says it drew: the next one starts anyway after a while.
+  thumb.dataset.timer = String(setTimeout(() => thumbReady(thumb), 8000));
+}
+function thumbReady(thumb: HTMLElement) {
+  clearTimeout(Number(thumb.dataset.timer));
+  delete thumb.dataset.loading;
+  const frame = thumb.querySelector<HTMLIFrameElement>("iframe");
+  if (frame) frame.classList.remove("opacity-0");
+  for (const pic of thumb.querySelectorAll<HTMLElement>("[data-thumb-picture]")) pic.style.opacity = "0";
+  liveLoading.delete(thumb);
+  nextThumb();
+}
+function stopThumb(thumb: HTMLElement) {
+  clearTimeout(Number(thumb.dataset.timer));
+  delete thumb.dataset.loading;
+  thumb.querySelector("iframe")?.remove();
+  for (const pic of thumb.querySelectorAll<HTMLElement>("[data-thumb-picture]")) pic.style.opacity = "";
+  liveOn.delete(thumb);
+  liveLoading.delete(thumb);
+}
+function nextThumb() {
+  while (liveLoading.size < LIVE_LOADING) {
+    while (liveQueue.length && !inView.has(liveQueue[0])) liveQueue.shift();
+    const thumb = liveQueue[0];
+    if (!thumb) return;
+    if (liveOn.size >= LIVE_MAX) {
+      const far = [...liveOn].find((t) => !inView.has(t));
+      if (!far) return;
+      stopThumb(far);
+    }
+    liveQueue.shift();
+    startThumb(thumb);
+  }
+}
+const thumbs = document.querySelectorAll<HTMLElement>("[data-live-thumb]");
+if (thumbs.length && "IntersectionObserver" in window) {
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const thumb = e.target as HTMLElement;
+        if (e.isIntersecting) {
+          inView.add(thumb);
+          if (!liveOn.has(thumb) && !liveQueue.includes(thumb)) liveQueue.push(thumb);
+        } else {
+          inView.delete(thumb);
+        }
+      }
+      nextThumb();
+    },
+    { rootMargin: "200px 0px" },
+  );
+  // Far out of view (a few screens away): its frame goes, so memory stays bounded while scrolling.
+  const far = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (!e.isIntersecting && liveOn.has(e.target as HTMLElement)) stopThumb(e.target as HTMLElement);
+      nextThumb();
+    },
+    { rootMargin: "1600px 0px" },
+  );
+  for (const t of thumbs) {
+    near.observe(t);
+    far.observe(t);
+  }
+  addEventListener("message", (event) => {
+    if (!DEMO_ORIGINS.includes(event.origin) || event.data?.source !== "midone-block") return;
+    for (const t of liveOn) {
+      if (t.querySelector("iframe")?.contentWindow !== event.source) continue;
+      // Its height as drawn now (with isolate.js's room around it), so it fits as it is.
+      if (event.data.height) t.dataset.height = String(Math.max(80, Math.min(4000, Number(event.data.height))));
+      thumbScale(t);
+      thumbReady(t);
+    }
+  });
+  addEventListener("resize", () => liveOn.forEach(thumbScale));
+  // The site's look changed: the running frames draw in the new one.
+  new MutationObserver(() => {
+    for (const t of liveOn) {
+      const frame = t.querySelector<HTMLIFrameElement>("iframe");
+      const src = t.dataset[look() === "dark" ? "srcDark" : "srcLight"]!;
+      if (frame && !frame.src.endsWith(src.slice(src.indexOf("?")))) frame.src = src;
+    }
+  }).observe(html, { attributes: true, attributeFilter: ["class"] });
+}
+
+// A detail frame whose demo never says the block has drawn (it failed to find it, or is slow):
+// shown anyway a few seconds after it loaded, so the spinner never stays for good.
+document.addEventListener(
+  "load",
+  (event) => {
+    const frame = event.target as HTMLElement;
+    if (!(frame instanceof HTMLIFrameElement) || !frame.matches("[data-block-frame]")) return;
+    const viewer = frame.closest<HTMLElement>("[data-block-viewer]");
+    if (viewer) setTimeout(() => (viewer.dataset.ready = ""), 6000);
+  },
+  true,
+);
+
+// A blocks group's cards beyond the first few (BlockCategoryView.astro): they come in a dozen at a
+// time as the page nears its end, so a long group doesn't start everything at once.
+const REVEAL_STEP = 12;
+for (const more of document.querySelectorAll<HTMLElement>("[data-reveal-more]")) {
+  const grid = more.previousElementSibling as HTMLElement | null;
+  if (!grid?.matches("[data-reveal]")) continue;
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      const hidden = [...grid.querySelectorAll<HTMLElement>("[data-reveal-item][hidden]")];
+      for (const item of hidden.slice(0, REVEAL_STEP)) item.hidden = false;
+      if (hidden.length <= REVEAL_STEP) {
+        reveal.disconnect();
+        more.remove();
+      }
+    },
+    { rootMargin: "400px 0px" },
+  );
+  reveal.observe(more);
+}

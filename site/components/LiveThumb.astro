@@ -1,0 +1,31 @@
+---
+// A template block live in a card's picture, on the same dotted, see-through ground as the free
+// blocks' cards (GalleryCard): a frame of its template's demo showing that card alone with no
+// ground of its own (site/public/embed/isolate.js), drawn at the block's own width and scaled down
+// until the whole block fits, in the middle of the picture with the same room on every side.
+// lib/client.ts (data-live-thumb) puts the frame in when the card comes into view, in the site's
+// look, and takes it out when the card is far out of view; until the block has drawn, its picture
+// (site/public/blocks, as see-through) stands in. Not clickable: the card is the link.
+import { frameUrl, pictureOf, type TemplateBlock } from "../lib/template-blocks";
+
+const { block: b, class: cls = "h-80 p-6" } = Astro.props as { block: TemplateBlock; class?: string };
+// The frame: the block alone (__pad=0), its room is the picture's padding.
+const width = Math.max(320, b.width);
+const height = b.height;
+const src = (look: string) => `${frameUrl(b, look)}&__pad=0`;
+const img = "absolute inset-0 m-auto max-h-full max-w-full object-contain transition-opacity duration-300";
+---
+<div
+  aria-hidden="true"
+  class:list={[
+    "paper paper-well text-foreground pointer-events-none flex items-center justify-center overflow-hidden rounded-[0.85rem] border border-glass/[0.12] bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_14%,transparent)_1px,transparent_1px)] bg-(--well) bg-size-[14px_14px]",
+    cls,
+  ]}
+>
+  <div data-live-thumb data-width={width} data-height={height} data-src-light={src("light")} data-src-dark={src("dark")} class="group/thumb relative size-full">
+    <img data-thumb-picture src={pictureOf(b, "light")} alt="" loading="lazy" decoding="async" class={`${img} dark:hidden`} />
+    <img data-thumb-picture src={pictureOf(b, "dark")} alt="" loading="lazy" decoding="async" class={`${img} hidden dark:block`} />
+    <!-- While its frame starts (lib/client.ts sets data-loading on the thumb). -->
+    <span class="absolute inset-0 z-10 hidden items-center justify-center group-data-loading/thumb:flex"><span aria-hidden="true" class="size-5 animate-spin rounded-full border-2 border-foreground/15 border-t-foreground/70"></span></span>
+  </div>
+</div>

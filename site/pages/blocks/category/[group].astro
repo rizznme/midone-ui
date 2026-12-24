@@ -1,0 +1,22 @@
+---
+// One group of blocks: its free blocks live and its Pro blocks as pictures; a block's page opens
+// over it in the slide-over (/blocks/<name>/).
+import Base from "../../../layouts/Base.astro";
+import BlockCategoryView from "../../../components/BlockCategoryView.astro";
+import ComponentSheet from "../../../components/ComponentSheet.astro";
+import ReactReady from "../../../islands/ReactReady";
+import { blockGroups, type Group } from "../../../lib/template-blocks";
+import { breadcrumbs } from "../../../lib/seo";
+
+export const getStaticPaths = () => blockGroups().map((group) => ({ params: { group: group.slug }, props: { group } }));
+const { group } = Astro.props as { group: Group };
+const count = group.free + group.pro;
+const title = `${group.name} blocks for React, Vue, Svelte and HTML | Midone UI`;
+const ld = breadcrumbs([["Blocks", "/blocks/"], [group.name, `/blocks/category/${group.slug}/`]]);
+---
+<Base title={title} description={`${count} ${group.name.toLowerCase()} blocks in the Midone look, live: ${group.text}`} current="blocks">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <BlockCategoryView group={group} />
+  <ComponentSheet home={`/blocks/category/${group.slug}/`} homeTitle={title} />
+  <ReactReady client:load />
+</Base>

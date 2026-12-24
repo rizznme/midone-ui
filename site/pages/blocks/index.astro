@@ -1,8 +1,9 @@
 ---
-// Blocks: pieces of a screen made from Midone UI components, ready to paste, as a gallery; a
-// block's page opens over it in the slide-over.
+// Blocks: pieces of a screen in the Midone look, free ones from the registry and Pro ones from the
+// templates, as a gallery of their groups; a group's page lists its blocks.
 import Base from "../../layouts/Base.astro";
-import BlocksView from "../../components/BlocksView.astro";
+import BlockGroupsView from "../../components/BlockGroupsView.astro";
+import { totalBlocks } from "../../lib/template-blocks";
 import ComponentSheet from "../../components/ComponentSheet.astro";
 import ReactReady from "../../islands/ReactReady";
 
@@ -10,10 +11,10 @@ const BLOCKS_TITLE = "Midone UI Blocks: ready-made screens for React, Vue, Svelt
 ---
 <Base
   title={BLOCKS_TITLE}
-  description="Blocks are pieces of a screen built from Midone UI components, live and in the Midone look: agents at work and more, ready to paste into a React, Vue, Svelte or HTML app."
+  description={`${totalBlocks()} blocks in the Midone look, every one live: stats, charts, tables, forms, settings, calendars, chat, pricing and more, for React, Vue, Svelte, HTML and Laravel. Free ones to paste, Pro ones with the templates.`}
   current="blocks"
 >
-  <BlocksView />
+  <BlockGroupsView />
   <ComponentSheet home="/blocks/" homeTitle={BLOCKS_TITLE} />
   <ReactReady client:load />
 </Base>

@@ -36,6 +36,16 @@ export const MidoneMark = ({ color = "#1e3a8a" }: { color?: string }) => (
     </svg>
   </span>
 );
+/** The Kez symbol (kez/brand) on a tile of its blue, for a brand's logo. */
+export const KezMark = ({ color = "#1e3a8a" }: { color?: string }) => (
+  <span style={{ display: "grid", placeItems: "center", width: "100%", height: "100%", background: color }}>
+    <svg viewBox="36 36 184 184" width="58%" fill="#fff" aria-hidden>
+      <path fillRule="evenodd" d="M99.0 39.0H149.0A12 12 0 0 1 161.0 51.0V95.0A66 66 0 0 1 95.0 161.0H51.0A12 12 0 0 1 39.0 149.0V99.0A60 60 0 0 1 99.0 39.0ZM161.0 95.0H205.0A12 12 0 0 1 217.0 107.0V157.0A60 60 0 0 1 157.0 217.0H107.0A12 12 0 0 1 95.0 205.0V161.0A66 66 0 0 1 161.0 95.0Z" />
+    </svg>
+  </span>
+);
+/** Kez's points, as FEATURES are Midone's: true of every Kez stack. */
+export const KEZ_FEATURES = ["4 SaaS apps, 97 pages", "Light, dark and cosmic looks", "Nine menu layouts", "Ask AI in every app", "Guides for you and your AI"];
 /** A stack's mark in its color, for a footer pill's icon. */
 export const StackMark = ({ stack, size = 42 }: { stack: string; size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill={STACK_LOGOS[stack].hex} aria-hidden>

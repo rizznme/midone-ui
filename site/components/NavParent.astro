@@ -6,7 +6,8 @@
 // (`/components/#button`), which lib/client.ts scrolls to and pings; the card opens it.
 /** A sub-item: `href` is its own page (what marks it current), `gallery` and `key` where its
  *  card is; `badge` is a small pill after its label (the paid templates show "Pro"). */
-export type NavItem = { href: string; label: string; key?: string; gallery?: string; badge?: string };
+/** `count`: how many the entry holds (a blocks group), shown after its name as the parents show theirs. */
+export type NavItem = { href: string; label: string; key?: string; gallery?: string; badge?: string; count?: number };
 type Props = {
   href: string;
   label: string;
@@ -39,7 +40,9 @@ const link = (i: NavItem) => ({
 });
 const all = groups.flatMap((g) => g.items);
 const itemHtml = (i: NavItem) =>
-  i.badge ? `<span class="flex items-center justify-between gap-2"><span class="truncate">${i.label}</span><span class="shrink-0 rounded-full bg-(--rail-on) px-1.5 text-[10px] leading-4 font-semibold tracking-wide text-frame-foreground/80 ring-1 ring-(--chip-edge)">${i.badge}</span></span>` : i.label;
+  i.badge || i.count
+    ? `<span class="flex items-center justify-between gap-2"><span class="truncate">${i.label}</span><span class="flex shrink-0 items-center gap-1.5">${i.count ? `<span class="text-xs text-frame-foreground/55 tabular-nums">${i.count}</span>` : ""}${i.badge ? `<span class="shrink-0 rounded-full bg-(--rail-on) px-1.5 text-[10px] leading-4 font-semibold tracking-wide text-frame-foreground/80 ring-1 ring-(--chip-edge)">${i.badge}</span>` : ""}</span></span>`
+    : i.label;
 ---
 <div data-nav-parent data-open={open ? "" : undefined} class="group/parent">
   <div class="flex items-center rounded-control text-frame-foreground/80 transition-colors hover:bg-frame-foreground/5 hover:text-frame-foreground has-[>a[aria-current=page]]:bg-(--rail-on) has-[>a[aria-current=page]]:ring-1 has-[>a[aria-current=page]]:ring-(--chip-edge) has-[>a[aria-current=page]]:font-medium has-[>a[aria-current=page]]:text-frame-foreground">

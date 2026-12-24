@@ -2,28 +2,31 @@
 // Everything on the site in one list under the showcase: each component, block, mockup and
 // template by name, a tab for each kind (lib/client.ts filters). A component's, block's or
 // mockup's page opens in the slide-over here; a template's opens its own page.
-import { blockEntries, entries } from "../../lib/catalog";
+import { entries } from "../../lib/catalog";
+import { blockGroups, totalBlocks } from "../../lib/template-blocks";
 import { MOCKUPS } from "../../lib/mockups";
 import { TEMPLATES } from "../../lib/store";
 import { PAGE } from "../../lib/rail";
 
-type Item = { kind: string; label: string; href: string; badge?: string };
+type Item = { kind: string; label: string; href: string; badge?: string; count?: number };
 const components: Item[] = entries().map((e) => ({ kind: "components", label: e.label, href: `/docs/${e.name}/` }));
-const blocks: Item[] = blockEntries().map((b) => ({ kind: "blocks", label: b.title, href: `/blocks/${b.name}/` }));
+// Blocks by group: there are hundreds, free and Pro, so each group is one entry with its count.
+const blocks: Item[] = blockGroups().map((g) => ({ kind: "blocks", label: g.name, href: `/blocks/category/${g.slug}/`, count: g.free + g.pro, badge: g.pro ? undefined : "Free" }));
+const blockCount = totalBlocks();
 const mockups: Item[] = MOCKUPS.map((m) => ({ kind: "mockups", label: m.title, href: `/mockups/${m.name}/` }));
 const templates: Item[] = TEMPLATES.map((t) => ({ kind: "templates", label: t.name, href: `/templates/${t.id}/`, badge: "Pro" }));
 const items = [...components, ...blocks, ...mockups, ...templates];
 const TABS = [
-  { id: "all", label: "All", count: items.length },
+  { id: "all", label: "All", count: components.length + blockCount + mockups.length + templates.length },
   { id: "components", label: "Components", count: components.length },
-  { id: "blocks", label: "Blocks", count: blocks.length },
+  { id: "blocks", label: "Blocks", count: blockCount },
   { id: "mockups", label: "Mockups", count: mockups.length },
   { id: "templates", label: "Templates", count: templates.length },
 ];
 ---
 <section data-catalog class:list={[PAGE, "mt-20"]}>
   <p class="mx-auto max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground">
-    <strong class="font-semibold text-foreground">{components.length}</strong> components and <strong class="font-semibold text-foreground">{blocks.length}</strong> blocks in React, Vue, Svelte and HTML, with <strong class="font-semibold text-foreground">{mockups.length}</strong> mockups and <strong class="font-semibold text-foreground">{templates.length}</strong> full templates around them.
+    <strong class="font-semibold text-foreground">{components.length}</strong> components and <strong class="font-semibold text-foreground">{blockCount}</strong> blocks in React, Vue, Svelte and HTML, with <strong class="font-semibold text-foreground">{mockups.length}</strong> mockups and <strong class="font-semibold text-foreground">{templates.length}</strong> full templates around them.
   </p>
   <div class="mt-6 flex justify-center">
     <div role="tablist" aria-label="Kind" class="flex max-w-full gap-1 overflow-x-auto rounded-full border border-glass/[0.12] bg-glass/[0.04] p-1 [scrollbar-width:none]">
@@ -39,7 +42,8 @@ const TABS = [
       <li data-kind={it.kind} class="break-inside-avoid py-1.5">
         <a href={it.href} class="inline-flex items-center gap-1.5 text-sm text-glass/75 transition-colors hover:text-glass">
           {it.label}
-          {it.badge && <span class="rounded bg-amber-400/20 px-1 text-[10px] leading-4 font-semibold tracking-wide text-amber-200 uppercase">{it.badge}</span>}
+          {it.count && <span class="text-xs text-glass/45 tabular-nums">{it.count}</span>}
+          {it.badge && <span class:list={["rounded px-1 text-[10px] leading-4 font-semibold tracking-wide uppercase", it.badge === "Free" ? "bg-emerald-400/15 text-emerald-200" : "bg-amber-400/20 text-amber-200"]}>{it.badge}</span>}
         </a>
       </li>
     ))}

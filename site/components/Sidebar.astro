@@ -6,7 +6,8 @@
 // current: the page's section. The open sub-page is found from the address.
 import Logo from "./Logo.astro";
 import NavParent from "./NavParent.astro";
-import { GROUPS, blockEntries, entries, label } from "../lib/catalog";
+import { GROUPS, entries, label } from "../lib/catalog";
+import { blockGroups, totalBlocks } from "../lib/template-blocks";
 import { TEMPLATES } from "../lib/store";
 import { MOCKUPS } from "../lib/mockups";
 
@@ -22,8 +23,9 @@ const ICONS = {
 };
 
 const componentGroups = GROUPS.map((g) => ({ title: g.title, items: g.names.map((n) => ({ href: `/docs/${n}/`, label: label(n), key: n, gallery: "/components/" })) }));
-const blocks = blockEntries();
-const blockGroups = [...new Set(blocks.map((b) => b.group))].map((group) => ({ title: group, items: blocks.filter((b) => b.group === group).map((b) => ({ href: `/blocks/${b.name}/`, label: b.title, key: b.name, gallery: "/blocks/" })) }));
+// Blocks by group: hundreds of them, so the rail lists the groups (lib/template-blocks.ts).
+const groups = blockGroups();
+const blockNav = [{ items: groups.map((g) => ({ href: `/blocks/category/${g.slug}/`, label: g.name, key: g.slug, gallery: "/blocks/", count: g.free + g.pro, badge: g.pro ? undefined : "Free" })) }];
 const mockupGroups = [{ items: MOCKUPS.map((m) => ({ href: `/mockups/${m.name}/`, label: m.title, key: m.name, gallery: "/mockups/" })) }];
 const templateGroups = [{ items: [...TEMPLATES.map((t) => ({ href: `/templates/${t.id}/`, label: t.name, key: t.id, gallery: "/templates/", badge: "Pro" })), { href: "/templates/license/", label: "License" }] }];
 /** The sub-page open now: the item whose address this page's starts with. */
@@ -31,7 +33,7 @@ const openIn = (groups: { items: { href: string }[] }[]) => groups.flatMap((g) =
 
 // The few each long list shows before "Show all".
 const POPULAR = ["button", "input", "select", "dialog", "tabs", "table", "date-picker", "chart"].map((n) => `/docs/${n}/`);
-const FIRST_BLOCKS = blocks.slice(0, 5).map((b) => `/blocks/${b.name}/`);
+const FIRST_BLOCKS = groups.slice(0, 6).map((g) => `/blocks/category/${g.slug}/`);
 const FIRST_MOCKUPS = MOCKUPS.slice(0, 5).map((m) => `/mockups/${m.name}/`);
 const row = "flex items-center gap-3 rounded-control px-3.5 py-2.5 transition-[background,color] duration-150";
 const on = "bg-(--rail-on) font-medium text-frame-foreground ring-1 ring-(--chip-edge)";
@@ -70,7 +72,7 @@ const off = "text-frame-foreground/80 hover:bg-frame-foreground/5 hover:text-fra
           </a>
           <NavParent place={place} href="/templates/" label="Templates" icon={ICONS.template} active={path === "/templates/"} open groups={templateGroups} current={openIn(templateGroups)} />
           <NavParent place={place} href="/components/" label="Components" icon={ICONS.grid} count={entries().length} active={path === "/components/"} open groups={componentGroups} short={POPULAR} current={openIn(componentGroups)} />
-          <NavParent place={place} href="/blocks/" label="Blocks" icon={ICONS.blocks} badge="New" active={path === "/blocks/"} open groups={blockGroups} short={FIRST_BLOCKS} current={openIn(blockGroups)} />
+          <NavParent place={place} href="/blocks/" label="Blocks" icon={ICONS.blocks} count={totalBlocks()} badge="New" active={path === "/blocks/"} open groups={blockNav} short={FIRST_BLOCKS} current={openIn(blockNav)} />
           <NavParent place={place} href="/mockups/" label="Mockups" icon={ICONS.phone} badge="New" active={path === "/mockups/"} open groups={mockupGroups} short={FIRST_MOCKUPS} current={openIn(mockupGroups)} />
         </nav>
       </div>

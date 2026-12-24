@@ -487,6 +487,11 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
 };
 export const familyOf = (t: Template) => FAMILIES[t.family];
 
+/** The templates newest first (by when each went on sale), for the lists that show what is new. */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const since = (t: Template) => { const [m, y] = t.created.split(" "); return Number(y) * 12 + MONTHS.indexOf(m); };
+export const NEWEST: Template[] = [...TEMPLATES].sort((a, b) => since(b) - since(a));
+
 export const STACKS = [
   {
     id: "vue",

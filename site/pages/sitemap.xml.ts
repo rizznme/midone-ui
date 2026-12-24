@@ -6,6 +6,7 @@ import { blockEntries, entries } from "../lib/catalog";
 import { SITE } from "../lib/seo";
 import { TEMPLATES } from "../lib/store";
 import { MOCKUPS } from "../lib/mockups";
+import { blockGroups, templateBlocks } from "../lib/template-blocks";
 
 export const GET: APIRoute = () => {
   const paths = [
@@ -15,7 +16,9 @@ export const GET: APIRoute = () => {
     "/docs/mcp/",
     ...entries().map((e) => `/docs/${e.name}/`),
     "/blocks/",
+    ...blockGroups().map((g) => `/blocks/category/${g.slug}/`),
     ...blockEntries().map((b) => `/blocks/${b.name}/`),
+    ...templateBlocks.map((b) => `/blocks/${b.slug}/`),
     "/mockups/",
     ...MOCKUPS.map((m) => `/mockups/${m.name}/`),
     "/templates/",

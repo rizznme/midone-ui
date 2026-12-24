@@ -5,15 +5,18 @@
 import { Picture } from "astro:assets";
 import { shotOf } from "../../mockups/shots";
 import PlanPrice from "./PlanPrice.astro";
-import { DOCS_URL, PLANS } from "../../lib/store";
+import { PLANS, TEMPLATES, familyOf } from "../../lib/store";
 
-type Template = { id: string; name: string; title: string };
-const { template: t } = Astro.props as { template: Template };
+const { template: t } = Astro.props as { template: (typeof TEMPLATES)[number] };
 const page = `/templates/${t.id}/`;
+const family = familyOf(t);
+const guide = family.docs(t);
+// Every template's cover is its ProductCover mockup, as a picture (mockups/covers.tsx, mockups/shots.ts).
+const cover = shotOf(`cover-${t.id}`);
 ---
 <article data-template={t.id} data-gallery-item={t.id} class="group relative flex flex-col rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm transition-colors hover:border-glass/30 hover:bg-glass/[0.08]">
   <a href={page} class="block aspect-[1600/1080] overflow-hidden rounded-[0.85rem] outline-none focus-visible:ring-3 focus-visible:ring-ring" aria-label={t.title}>
-    <Picture pictureAttributes={{ class: "contents" }} src={shotOf(`cover-${t.id}`)} alt={`${t.title}: the cover`} formats={["avif", "webp"]} widths={[480, 720, 960, 1280]} sizes="(min-width: 1280px) 30rem, (min-width: 640px) 50vw, 100vw" class="block size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]" />
+    <Picture pictureAttributes={{ class: "contents" }} src={cover} alt={`${t.title}: the cover`} formats={["avif", "webp"]} widths={[480, 720, 960, 1280]} sizes="(min-width: 1280px) 30rem, (min-width: 640px) 50vw, 100vw" class="block size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]" />
   </a>
 
   <!-- Its title and price, then who made it and its guide. The cover and the title open its page. -->
@@ -23,8 +26,8 @@ const page = `/templates/${t.id}/`;
       <p class="shrink-0 font-semibold text-foreground"><PlanPrice plan={PLANS.yearly} /></p>
     </div>
     <div class="mt-1 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-      <p class="truncate">Left4code · Admin templates</p>
-      <a href={`${DOCS_URL}/${t.id}/docs/`} class="shrink-0 hover:text-foreground">Guide</a>
+      <p class="truncate">Left4code · {family.kind} templates</p>
+      <a href={guide ?? page} class="shrink-0 hover:text-foreground">{guide ? "Guide" : "Details"}</a>
     </div>
   </div>
 </article>

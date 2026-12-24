@@ -1,0 +1,87 @@
+---
+// A template block, as the slide-over shows it: live in a frame of its template's demo (the demo
+// shows that one card alone: site/public/embed/isolate.js), at a desktop, tablet or phone width,
+// in each of its template's looks; where it comes from; and its code, which comes with all access.
+// The frame's width, look and height are run by lib/client.ts (data-block-viewer).
+import SheetBar from "./SheetBar.astro";
+import PlanPrice from "./store/PlanPrice.astro";
+import { STAGE } from "../lib/rail";
+import { PLANS } from "../lib/store";
+import { SOURCES, frameUrl, groupSlug, pageUrl, templateBlocks, type TemplateBlock } from "../lib/template-blocks";
+
+const { block: b } = Astro.props as { block: TemplateBlock };
+const inGroup = templateBlocks.filter((x) => x.group === b.group);
+const at = inGroup.findIndex((x) => x.slug === b.slug);
+const [prev, next] = [inGroup[at - 1], inGroup[at + 1]];
+const source = SOURCES[b.source];
+// Its own width on the page first (with isolate.js's 24 px around it), then the usual screens.
+const natural = Math.min(1328, Math.max(420, b.width + 48));
+const WIDTHS = [["original", "Original", natural], ["desktop", "Desktop", 1280], ["tablet", "Tablet", 820], ["phone", "Phone", 390]] as const;
+const LOOKS: Record<string, string> = { light: "Light", dark: "Dark", cosmic: "Cosmic" };
+const segment = "flex rounded-control bg-glass/[0.06] p-1";
+const option = "cursor-pointer rounded-[calc(var(--radius-control)-2px)] px-3 py-1 text-sm text-muted-foreground transition-colors aria-pressed:bg-glass/[0.12] aria-pressed:font-medium aria-pressed:text-foreground";
+const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
+---
+<div data-sheet-content data-sheet-item={`/blocks/${b.slug}/`}>
+  <SheetBar gallery={`/blocks/category/${groupSlug(b.group)}/`} galleryLabel={b.group} group={b.place} prev={prev && { href: `/blocks/${prev.slug}/`, label: prev.title }} next={next && { href: `/blocks/${next.slug}/`, label: next.title }} />
+  <div class="px-6 pt-2 pb-10 sm:px-7">
+    <div class="flex items-center gap-3">
+      <h1 id="component-sheet-title" class="text-2xl font-semibold tracking-[-0.02em] text-foreground">{b.title}</h1>
+      <span class="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-200 uppercase">Pro</span>
+    </div>
+    <p class="mt-2 max-w-2xl text-muted-foreground">
+      A {b.group.toLowerCase().replace(/s$/, "")} block from {b.place}, on its {b.page} page. Live below, on the template's own demo data; it comes in React, Vue, Svelte, HTML and Laravel with {source.name}.
+    </p>
+
+    <div data-block-viewer data-width={natural} data-height={b.height + 48} class="group/viewer mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class={segment} role="group" aria-label="Width">
+            {WIDTHS.map(([id, label, px], i) => <button type="button" class={option} data-frame-width={px} aria-pressed={i === 0 ? "true" : "false"}>{label}</button>)}
+          </div>
+          <div class={segment} role="group" aria-label="Look">
+            {source.looks.map((look, i) => <button type="button" class={option} data-frame-look={look} aria-pressed={i === 0 ? "true" : "false"}>{LOOKS[look]}</button>)}
+          </div>
+        </div>
+        <a href={pageUrl(b)} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+          See it on its page
+          <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+      </div>
+      <!-- On the free blocks' stage, in its middle: the frame drawn at its width and scaled down to
+           fit; its height comes from the block. -->
+      <div class={`${STAGE} mt-3 flex min-h-96 items-center justify-center p-6 sm:p-10`}>
+        <!-- While the demo starts (lib/client.ts marks the viewer data-ready when the block has drawn). -->
+        <div role="status" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm text-muted-foreground transition-opacity duration-300 group-data-ready/viewer:opacity-0">
+          <span aria-hidden="true" class="size-5 animate-spin rounded-full border-2 border-foreground/15 border-t-foreground/70"></span>
+          <span>Starting the live block</span>
+        </div>
+        <div data-frame-box class="relative w-full overflow-hidden opacity-0 transition-opacity duration-300 group-data-ready/viewer:opacity-100">
+        <div data-frame-scale class="origin-top-left" style={`width: ${natural}px`}>
+          <iframe
+            data-block-frame
+            data-src-base={frameUrl(b, "LOOK").replace("__look=LOOK", "__look=")}
+            src={frameUrl(b, "light")}
+            title={`${b.title}, live`}
+            loading="lazy"
+            allowtransparency="true"
+            style={`height: ${b.height + 48}px; color-scheme: normal`}
+            class="block w-full border-0 bg-transparent"
+          ></iframe>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class={h2}>Code</h2>
+    <div class="rounded-[1.25rem] border border-glass/[0.14] bg-glass/[0.04] p-5">
+      <p class="text-[15px] leading-relaxed text-muted-foreground">
+        The code of this block comes with all access: it is part of {source.name} in React, Vue, Svelte, HTML and Laravel, in your private GitHub repository, with the {source.name === "Kez" ? "97" : "45"} pages it sits among and every other template.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="/templates/license/#plans" class="inline-flex h-9 items-center gap-1.5 rounded-control bg-foreground px-3.5 text-sm font-semibold text-background transition-opacity hover:opacity-90">Get all access <span class="font-normal opacity-60"><PlanPrice plan={PLANS.yearly} /></span></a>
+        <a href={source.template} class="inline-flex h-9 items-center rounded-control bg-glass/[0.08] px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-glass/[0.14]">See {source.name}</a>
+      </div>
+    </div>
+  </div>
+</div>
