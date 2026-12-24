@@ -9,7 +9,7 @@ import { DEMO_URL, PORTAL_URL, SUPPORT_EMAIL, TEMPLATES } from "../lib/store";
 
 const NPM = "https://www.npmjs.com/package/midone-ui";
 const COLUMNS: [string, [string, string][]][] = [
-  ["Library", [["Installation", "/docs/start/"], ["Components", "/components/"], ["Blocks", "/blocks/"], ["Mockups", "/mockups/"], ["Changelog", "/changelog/"], ["Compare", "/compare/"], ["Cosmic UI, the sci-fi look", "https://cosmic-ui.com/"]]],
+  ["Library", [["Installation", "/docs/start/"], ["Components", "/components/"], ["Blocks", "/blocks/"], ["Mockups", "/mockups/"], ["Guides", "/guides/"], ["Changelog", "/changelog/"], ["Roadmap", "/roadmap/"], ["Compare", "/compare/"], ["Cosmic UI, the sci-fi look", "https://cosmic-ui.com/"]]],
   ["Templates", [["All templates", "/templates/"], ...TEMPLATES.map((t) => [t.name, `/templates/${t.id}/`] as [string, string]), ["Live demo", DEMO_URL]]],
   ["For coding agents", [["MCP server", "/docs/mcp/"], ["Building with AI", "/docs/start/#ai"], ["Colors, corners and shadows", "/docs/start/#tokens"], ["Plain HTML, Laravel and Django", "/docs/start/#html"], ["Commands", "/docs/start/#commands"]]],
   ["Buyers", [["License", "/templates/license/"], ["Refunds", "/refund/"], ["Get your repository", "/templates/claim/"], ["Manage your purchase", PORTAL_URL], ["Email support", `mailto:${SUPPORT_EMAIL}`]]],

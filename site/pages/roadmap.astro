@@ -1,0 +1,22 @@
+---
+// What is being made now and what comes next: only what is decided. What has come out is the
+// changelog's.
+import ProsePage from "../components/ProsePage.astro";
+import { SUPPORT_EMAIL } from "../lib/store";
+
+const COLUMNS: [string, string[]][] = [
+  ["Now", ["Pro blocks you add one at a time: with your Pro key, npx midone-ui pro add brings a template's page or part, and what it imports, into your project."]],
+  ["Next", ["Team seats: invite your team by email, each on their own account, seats you can hand on.", "More motion components, in every stack.", "More guides, for Laravel and Svelte."]],
+];
+---
+<ProsePage title="Roadmap" lead="What is being made now and what comes next. What has come out is in the changelog." description="What Midone UI is working on now and next: Pro blocks added one at a time, team seats, more motion components and guides.">
+  <div class="grid gap-4 sm:grid-cols-2">
+    {COLUMNS.map(([title, items]) => (
+      <section class="rounded-[1.25rem] border border-glass/[0.12] bg-glass/[0.04] p-5">
+        <h2 class="text-sm font-semibold tracking-wide text-muted-foreground uppercase">{title}</h2>
+        <ul class="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed text-glass/85">{items.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+  <p class="mt-8 text-sm text-muted-foreground">Out already: the <a href="/changelog/" class="text-foreground underline decoration-glass/40 underline-offset-4">changelog</a>. Something you need? <a href={`mailto:${SUPPORT_EMAIL}`} class="text-foreground underline decoration-glass/40 underline-offset-4">Write to us</a>.</p>
+</ProsePage>

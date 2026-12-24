@@ -6,6 +6,7 @@ import { blockEntries, entries } from "../lib/catalog";
 import { totalBlocks } from "../lib/template-blocks";
 import { TEMPLATES } from "../lib/store";
 import { SITE } from "../lib/seo";
+import { guides } from "../lib/guides";
 
 export const GET: APIRoute = () => {
   const text = `# Midone UI
@@ -39,6 +40,10 @@ ${blockEntries().map((b) => `- [${b.title}](${SITE}/blocks/${b.name}/) (${b.grou
 ## Templates (Pro)
 
 ${TEMPLATES.length} admin templates (Midone and Kez) in five stacks, ${totalBlocks() - blockEntries().length} of their parts shown live as Pro blocks at ${SITE}/blocks/. With a Pro plan, \`npx midone-ui pro login <key>\` (the key is on the buyer's Polar purchases page) lets the MCP server list and read every template's files (list_pro_files, get_pro_file). Without Pro access, don't recreate the Pro templates: build from the free components and blocks.
+
+## Guides
+
+${guides.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.description}`).join("\n")}
 
 ## More
 

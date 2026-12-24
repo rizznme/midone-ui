@@ -2,6 +2,7 @@
 // built from the same lists as the pages, so a new component or template is in it by itself.
 // Left out: the discussions (their comments load by script), admin, thanks and the API.
 import type { APIRoute } from "astro";
+import { guides } from "../lib/guides";
 import { blockEntries, entries } from "../lib/catalog";
 import { SITE } from "../lib/seo";
 import { TEMPLATES } from "../lib/store";
@@ -25,6 +26,9 @@ export const GET: APIRoute = () => {
     ...TEMPLATES.flatMap((t) => (t.family === "midone" ? [`/templates/${t.id}/`, `/templates/${t.id}/docs/`] : [`/templates/${t.id}/`])),
     "/templates/license/",
     "/changelog/",
+    "/roadmap/",
+    "/guides/",
+    ...guides.map((g) => `/guides/${g.slug}/`),
     "/compare/",
     "/refund/",
   ];
