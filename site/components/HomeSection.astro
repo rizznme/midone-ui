@@ -3,7 +3,7 @@
 // list on the right; a few of its cards under them (the slot), never all of them.
 const { title, count, text, href, id } = Astro.props as { title: string; count: number; text: string; href: string; id?: string };
 ---
-<section id={id} class="mt-14 scroll-mt-24">
+<section id={id} class="scroll-mt-24">
   <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
     <div class="min-w-0">
       <h2 class="flex items-baseline gap-2 text-2xl font-semibold tracking-tight text-foreground">{title}<span class="text-base font-normal text-muted-foreground">{count}</span></h2>

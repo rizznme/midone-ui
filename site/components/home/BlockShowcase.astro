@@ -54,7 +54,7 @@ const WIDTHS = [
   { id: "390", label: "Phone", icon: '<rect width="12" height="20" x="6" y="2" rx="2"/><path d="M12 18h.01"/>' },
 ];
 ---
-<section data-showcase data-blocks={JSON.stringify(blocks)} class:list={[PAGE, "mt-16"]}>
+<section data-showcase data-blocks={JSON.stringify(blocks)} class={PAGE}>
   <div class="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
     <!-- Every block: a column by group from lg, a row of chips that scrolls sideways below it. -->
     <!-- From lg the list is as tall as the stage beside it and scrolls inside that, fading at its foot.

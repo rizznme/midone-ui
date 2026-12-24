@@ -38,10 +38,12 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
 ---
 <Base current="home" title={HOME_TITLE} description={HOME_DESCRIPTION} rail={false}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <!-- One column, every section the same distance from the next (and the last from the footer). -->
+  <div class="flex flex-col gap-24 pb-4 sm:gap-32 sm:pb-12">
   <HomeHero />
   <BlockShowcase />
   <CatalogIndex />
-  <div class:list={[PAGE, "pt-6 pb-12"]}>
+  <div class:list={[PAGE, "flex flex-col gap-24 sm:gap-32"]}>
 
     <HomeSection title="Templates" count={TEMPLATES.length} text="The Midone admin dashboard and Kez's SaaS apps, in every stack. All access gets all of them, yearly or for good." href="/templates/">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -63,6 +65,7 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
   <HomeReviews />
   <HomePricing />
   <HomeFaq />
+  </div>
   <ComponentSheet home="/" homeTitle={HOME_TITLE} />
   <ReactReady client:load />
 </Base>

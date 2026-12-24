@@ -24,7 +24,7 @@ const TABS = [
   { id: "templates", label: "Templates", count: templates.length },
 ];
 ---
-<section data-catalog class:list={[PAGE, "mt-20"]}>
+<section data-catalog class={PAGE}>
   <p class="mx-auto max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground">
     <strong class="font-semibold text-foreground">{components.length}</strong> components and <strong class="font-semibold text-foreground">{blockCount}</strong> blocks in React, Vue, Svelte and HTML, with <strong class="font-semibold text-foreground">{mockups.length}</strong> mockups and <strong class="font-semibold text-foreground">{templates.length}</strong> full templates around them.
   </p>

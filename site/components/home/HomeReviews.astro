@@ -17,7 +17,7 @@ const stars = (cls: string, n = 5) => {
 const written = REVIEWS.filter((r) => r.text);
 const starsOnly = REVIEWS.filter((r) => !r.text);
 ---
-<section id="reviews" aria-labelledby="reviews-title" class:list={[PAGE, "mt-24 scroll-mt-24"]} data-reviews>
+<section id="reviews" aria-labelledby="reviews-title" class:list={[PAGE, "scroll-mt-24"]} data-reviews>
   <div class="mx-auto max-w-2xl text-center">
     <h2 id="reviews-title" class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-[2.75rem]">What buyers say</h2>
     <p class="mt-4 text-[17px] leading-relaxed text-muted-foreground">Midone has sold on ThemeForest since 2018. Here is every rating of four or five stars its buyers left there, the written ones word for word.</p>
