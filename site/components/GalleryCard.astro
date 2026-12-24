@@ -8,7 +8,7 @@ import { STACK_LOGOS } from "../lib/stack-logos";
 // fit: the picture is drawn at its own size and scaled down (lib/client.ts) until the whole of it
 // fits the thumbnail, with the same room on every side; for pictures of different sizes (mockups).
 // stacks: the frameworks it comes in, shown as small marks beside its name.
-const { href, title, description, item, size = "sm", fit = false, stacks = [] } = Astro.props as { href: string; title: string; description: string; item?: string; size?: "sm" | "lg"; fit?: boolean; stacks?: string[] };
+const { href, title, description, item, size = "sm", fit = false, stacks = [], badge } = Astro.props as { href: string; title: string; description: string; item?: string; size?: "sm" | "lg"; fit?: boolean; stacks?: string[]; badge?: string };
 const NAMES: Record<string, string> = { react: "React", vue: "Vue", svelte: "Svelte", vanilla: "HTML" };
 ---
 <div data-gallery-item={item} class="group relative flex flex-col rounded-[1.25rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm transition-colors hover:border-glass/30 hover:bg-glass/[0.08]">
@@ -32,6 +32,7 @@ const NAMES: Record<string, string> = { react: "React", vue: "Vue", svelte: "Sve
   <div class="flex flex-1 flex-col gap-2 px-2.5 pt-3 pb-3">
     <div class="flex items-center justify-between gap-3">
       <a href={href} data-sheet-link class="min-w-0 truncate text-sm font-medium text-foreground outline-none after:absolute after:inset-0 after:rounded-[1.25rem] focus-visible:after:ring-3 focus-visible:after:ring-ring/40">{title}</a>
+      {badge && <span class="shrink-0 rounded-full bg-primary/15 px-1.5 text-[10px] leading-4 font-semibold tracking-wide text-primary uppercase">{badge}</span>}
       {stacks.length > 0 && (
         <span class="flex shrink-0 items-center gap-1" aria-label={`In ${stacks.map((s) => NAMES[s]).join(", ")}`}>
           {stacks.map((s) => (

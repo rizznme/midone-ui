@@ -6,7 +6,7 @@
 // current: the page's section. The open sub-page is found from the address.
 import Logo from "./Logo.astro";
 import NavParent from "./NavParent.astro";
-import { GROUPS, entries, label } from "../lib/catalog";
+import { GROUPS, NEW, entries, label } from "../lib/catalog";
 import { blockGroups, totalBlocks } from "../lib/template-blocks";
 import { TEMPLATES } from "../lib/store";
 import { MOCKUPS } from "../lib/mockups";
@@ -22,7 +22,7 @@ const ICONS = {
   terminal: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
 };
 
-const componentGroups = GROUPS.map((g) => ({ title: g.title, items: g.names.map((n) => ({ href: `/docs/${n}/`, label: label(n), key: n, gallery: "/components/" })) }));
+const componentGroups = GROUPS.map((g) => ({ title: g.title, items: g.names.map((n) => ({ href: `/docs/${n}/`, label: label(n), key: n, gallery: "/components/", badge: NEW.has(n) ? ("New" as const) : undefined })) }));
 // Blocks by group: hundreds of them, so the rail lists the groups (lib/template-blocks.ts).
 const groups = blockGroups();
 const blockNav = [{ items: groups.map((g) => ({ href: `/blocks/category/${g.slug}/`, label: g.name, key: g.slug, gallery: "/blocks/", count: g.free + g.pro, badge: g.pro ? undefined : "Free" })) }];

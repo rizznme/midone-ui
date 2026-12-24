@@ -52,6 +52,12 @@ document.addEventListener("click", (event) => {
   }
   const copy = target.closest<HTMLElement>("[data-copy]");
   if (copy) copyText(copy);
+  // A component's stage: at a phone's width, or the whole screen.
+  const phone = target.closest<HTMLElement>("[data-stage-phone]");
+  const full = target.closest<HTMLElement>("[data-stage-full]");
+  const stage = (phone ?? full)?.closest("[data-sheet-content], main")?.querySelector<HTMLElement>("[data-stage]");
+  if (phone && stage) phone.setAttribute("aria-pressed", String(stage.toggleAttribute("data-phone")));
+  if (full && stage) stage.requestFullscreen?.();
 });
 
 async function copyText(button: HTMLElement) {

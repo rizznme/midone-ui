@@ -42,7 +42,12 @@ export type Entry = {
 /** A group's anchor on the docs' first page: "Layout and data" is #layout-and-data. */
 export const groupId = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");
 
-export const label = (name: string) => name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+// Title case, the small words kept small after the first ("Hold to Confirm").
+const SMALL = new Set(["to", "of", "and", "or", "in", "on"]);
+export const label = (name: string) => name.split("-").map((w, i) => (i && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
+
+/** Components out in the last weeks, tagged New in the menu and the gallery. */
+export const NEW = new Set(["elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "hold-to-confirm", "animated-number"]);
 const sentence = (s: string) => s[0].toUpperCase() + s.slice(1) + ".";
 
 let cache: Entry[] | null = null;
