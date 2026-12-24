@@ -8,14 +8,14 @@ export const classes = {
   label: "font-medium",
   value: "text-muted-foreground tabular-nums",
   track: "h-1.5 w-full overflow-hidden rounded-full bg-foreground/10",
-  range: "h-full rounded-full bg-primary/70 transition-all duration-500",
+  range: "h-full rounded-full bg-primary/70 transition-all duration-500 ease-out",
   circle: {
     root: "relative inline-flex shrink-0 items-center justify-center",
     size: { sm: "size-10 [&>span]:text-[0.625rem]", md: "size-14", lg: "size-20" },
     svg: "absolute inset-0 size-full -rotate-90",
     // Drawn like the bar: a faint track and a solid fill.
     track: "stroke-foreground/10",
-    range: "stroke-primary/70 transition-all duration-500 [stroke-linecap:round]",
+    range: "stroke-primary/70 transition-all duration-500 ease-out [stroke-linecap:round]",
     value: "text-xs font-medium tabular-nums",
   },
 };

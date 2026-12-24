@@ -1,13 +1,14 @@
 // Checkbox and Radio Group: a small box (or circle) that shows its state.
 export const name = "checkbox";
 
-const box = "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition data-focus-visible:ring-3 data-focus-visible:ring-ring";
+const box = "relative flex shrink-0 items-center justify-center border border-input bg-card shadow-control transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-out active:scale-90 data-focus-visible:ring-3 data-focus-visible:ring-ring";
 
 export const classes = {
   checkbox: {
     root: "inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
     control: `${box} size-4 rounded-[calc(var(--radius-item)-2px)] data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground`,
-    indicator: "flex size-3 [&>svg]:size-3 [&>svg]:stroke-3",
+    // The tick pops in.
+    indicator: "flex size-3 [&>svg]:size-3 [&>svg]:stroke-3 transition-[scale,opacity] duration-200 ease-spring starting:scale-50 starting:opacity-0",
     label: "select-none",
   },
   radio: {
@@ -15,7 +16,7 @@ export const classes = {
     label: "mb-0.5 font-medium",
     // The dot sits on the first line, so an option with a description reads as one block.
     item: "inline-flex items-start gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    control: `${box} mt-0.5 size-4 rounded-full before:size-2 before:rounded-full before:bg-primary before:opacity-0 before:transition data-[state=checked]:border-primary data-[state=checked]:before:opacity-100`,
+    control: `${box} mt-0.5 size-4 rounded-full before:size-2 before:scale-0 before:rounded-full before:bg-primary before:opacity-0 before:transition-[opacity,scale] before:duration-200 before:ease-spring data-[state=checked]:border-primary data-[state=checked]:before:scale-100 data-[state=checked]:before:opacity-100`,
     text: "select-none",
     // An option's line of explanation under its name.
     description: "mt-0.5 block text-xs text-muted-foreground",

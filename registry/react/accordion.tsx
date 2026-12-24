@@ -14,8 +14,8 @@ const classes = {
     boxed: "rounded-box border border-border bg-card bg-linear-to-b from-transparent to-accent shadow-box px-4",
   },
   trigger: "flex w-full cursor-pointer items-center gap-2 rounded-item py-4 text-start font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring hover:underline data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  indicator: "ms-auto flex text-muted-foreground transition [&>svg]:size-4 data-[state=open]:rotate-180",
-  content: "pb-4 text-muted-foreground data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  indicator: "ms-auto flex text-muted-foreground transition-[rotate] duration-200 ease-out [&>svg]:size-4 data-[state=open]:rotate-180",
+  content: "overflow-hidden pb-4 text-muted-foreground [interpolate-size:allow-keywords] transition-[height,opacity,padding-bottom,display] duration-250 ease-out transition-discrete starting:h-0 starting:pb-0 starting:opacity-0 data-[state=closed]:h-0 data-[state=closed]:pb-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-200",
 } as const;
 // @end
 

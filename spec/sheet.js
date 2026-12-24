@@ -1,5 +1,6 @@
 // Sheet: a dialog that slides in from an edge of the screen.
 import { classes as dialog } from "./dialog.js";
+import { holder } from "./_parts.js";
 import { classes as sa } from "./scroll-area.js";
 
 export const name = "sheet";
@@ -8,17 +9,18 @@ export const classes = {
   layer: "contents",
   backdrop: dialog.backdrop,
   positioner: {
-    right: "fixed inset-0 z-70 flex justify-end p-3",
-    left: "fixed inset-0 z-70 flex justify-start p-3",
-    top: "fixed inset-0 z-70 flex flex-col justify-start p-3",
-    bottom: "fixed inset-0 z-70 flex flex-col justify-end p-3",
+    right: `fixed inset-0 z-70 flex justify-end p-3 ${holder} duration-300`,
+    left: `fixed inset-0 z-70 flex justify-start p-3 ${holder} duration-300`,
+    top: `fixed inset-0 z-70 flex flex-col justify-start p-3 ${holder} duration-300`,
+    bottom: `fixed inset-0 z-70 flex flex-col justify-end p-3 ${holder} duration-300`,
   },
-  content: "relative flex flex-col rounded-box border border-border bg-popover text-foreground px-6 pt-6 pb-7 shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300",
+  content: "relative flex flex-col rounded-box border border-border bg-popover text-foreground px-6 pt-6 pb-7 shadow-popup outline-none transition-[opacity,translate,display] duration-300 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-200",
   side: {
-    right: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right",
-    left: "h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-left",
-    top: "w-full data-[state=open]:slide-in-from-top",
-    bottom: "w-full data-[state=open]:slide-in-from-bottom",
+    // Slides in from its edge, past the positioner's padding, and back out to it.
+    right: "h-full w-3/4 max-w-sm starting:translate-x-[calc(100%+0.75rem)] data-[state=closed]:translate-x-[calc(100%+0.75rem)]",
+    left: "h-full w-3/4 max-w-sm starting:-translate-x-[calc(100%+0.75rem)] data-[state=closed]:-translate-x-[calc(100%+0.75rem)]",
+    top: "w-full starting:-translate-y-[calc(100%+0.75rem)] data-[state=closed]:-translate-y-[calc(100%+0.75rem)]",
+    bottom: "w-full starting:translate-y-[calc(100%+0.75rem)] data-[state=closed]:translate-y-[calc(100%+0.75rem)]",
   },
   title: "pe-10 text-lg font-medium",
   description: dialog.description,

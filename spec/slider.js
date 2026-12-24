@@ -9,7 +9,7 @@ export const classes = {
   control: "relative flex h-4 items-center",
   track: "relative h-1 w-full overflow-hidden rounded-full bg-muted",
   range: "absolute h-full rounded-full bg-primary",
-  thumb: "size-3.5 cursor-grab rounded-full border-2 border-primary bg-card shadow-control outline-none data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-ring",
+  thumb: "size-3.5 cursor-grab rounded-full border-2 border-primary bg-card shadow-control outline-none transition-[scale,box-shadow] duration-150 ease-out hover:scale-110 data-dragging:scale-125 data-dragging:cursor-grabbing data-focus-visible:ring-3 data-focus-visible:ring-ring",
 };
 
 export const combinations = () => [];

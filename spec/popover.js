@@ -18,7 +18,7 @@ export const classes = {
   },
   tooltip: {
     positioner: "z-50",
-    content: "max-w-xs rounded-control border border-border bg-popover text-foreground px-3 py-1.5 text-xs shadow-popup data-[state=open]:animate-in data-[state=open]:fade-in-0",
+    content: "max-w-xs rounded-control border border-border bg-popover text-foreground px-3 py-1.5 text-xs shadow-popup origin-(--transform-origin) transition-[opacity,scale,display] duration-100 ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:opacity-0",
     arrow,
     tip,
   },

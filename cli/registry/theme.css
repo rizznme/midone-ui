@@ -249,7 +249,10 @@
   [data-midone]::before,
   [data-midone] *::before,
   [data-midone]::after,
-  [data-midone] *::after {
+  [data-midone] *::after,
+  [data-scope],
+  [data-scope]::before,
+  [data-scope]::after {
     transition-duration: 1ms !important;
     transition-delay: 0ms !important;
     animation-duration: 1ms !important;

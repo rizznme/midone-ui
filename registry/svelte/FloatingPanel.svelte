@@ -8,7 +8,7 @@
   // @midone-classes floating-panel (written by npm run sync from spec/floating-panel.js: change them there)
   const classes = {
     positioner: "z-60",
-    content: "relative flex flex-col overflow-hidden rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 bg-linear-to-b from-accent to-accent data-maximized:rounded-none data-minimized:box-content",
+    content: "relative flex flex-col overflow-hidden rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100 bg-linear-to-b from-accent to-accent data-maximized:rounded-none data-minimized:box-content",
     drag: "shrink-0",
     header: "flex items-center gap-2.5 py-2.5 ps-4 pe-2",
     heading: "grid min-w-0 flex-1 leading-tight",

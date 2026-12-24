@@ -8,9 +8,9 @@ import ScrollArea from "./ScrollArea.vue";
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
   layer: "contents",
-  backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0",
-  positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
-  content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs transition-[opacity,display] duration-200 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150",
+  positioner: "fixed inset-0 z-70 flex items-center justify-center p-4 transition-[display] transition-discrete duration-200",
+  content: "relative w-full max-w-lg px-6 pt-6 pb-7 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-200 starting:translate-y-2 data-[state=closed]:translate-y-1 data-[state=closed]:duration-150",
   title: "pe-10 text-base font-medium",
   description: "mt-1.5 text-muted-foreground",
   body: "-mx-6 mt-5 [&>[data-part=viewport]]:max-h-[calc(100dvh-12rem)]",

@@ -5,7 +5,7 @@
   // @midone-classes native-select (written by npm run sync from spec/native-select.js: change them there)
   const classes = {
     root: "relative flex w-full",
-    select: "flex w-full min-w-0 rounded-control border border-input bg-card shadow-control transition-shadow outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring aria-invalid:border-danger aria-invalid:ring-danger/20 disabled:cursor-not-allowed disabled:opacity-50 file:me-3 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground appearance-none cursor-pointer ps-3 pe-9",
+    select: "flex w-full min-w-0 rounded-control border border-input bg-card shadow-control transition-[box-shadow,border-color] duration-150 ease-out outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring aria-invalid:border-danger aria-invalid:ring-danger/20 disabled:cursor-not-allowed disabled:opacity-50 file:me-3 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground appearance-none cursor-pointer ps-3 pe-9",
     size: {
       sm: "h-8 text-xs",
       md: "h-9 text-sm",

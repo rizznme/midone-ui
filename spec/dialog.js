@@ -1,5 +1,5 @@
 // Dialog: a dimmed backdrop and a centered card, closed by a quiet icon button beside its title.
-import { overlay, popup } from "./_parts.js";
+import { holder, overlay, popupLook, popupMotion } from "./_parts.js";
 import { classes as sa } from "./scroll-area.js";
 
 export const name = "dialog";
@@ -7,8 +7,9 @@ export const name = "dialog";
 export const classes = {
   layer: "contents",
   backdrop: overlay,
-  positioner: "fixed inset-0 z-70 flex items-center justify-center p-4",
-  content: `relative w-full max-w-lg px-6 pt-6 pb-7 ${popup}`,
+  positioner: `fixed inset-0 z-70 flex items-center justify-center p-4 ${holder} duration-200`,
+  // Rises a little as it grows in, a dialog being bigger than a popup.
+  content: `relative w-full max-w-lg px-6 pt-6 pb-7 ${popupLook} ${popupMotion} duration-200 starting:translate-y-2 data-[state=closed]:translate-y-1 data-[state=closed]:duration-150`,
   title: "pe-10 text-base font-medium",
   description: "mt-1.5 text-muted-foreground",
   // The body is a Scroll Area with fading edges: a form taller than the screen scrolls inside the

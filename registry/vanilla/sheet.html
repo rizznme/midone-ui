@@ -5,9 +5,9 @@
 <div data-midone="sheet">
   <button data-midone-part="trigger" type="button">Filters</button>
   <div data-midone-part="layer" class="contents">
-  <div data-midone-part="backdrop" class="fixed inset-0 z-70 bg-overlay backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0"></div>
-  <div data-midone-part="positioner" class="fixed inset-0 z-70 flex justify-end p-3">
-    <div data-midone-part="content" class="relative flex flex-col rounded-box border border-border bg-popover text-foreground px-6 pt-6 pb-7 shadow-popup outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300 h-full w-3/4 max-w-sm data-[state=open]:slide-in-from-right">
+  <div data-midone-part="backdrop" class="fixed inset-0 z-70 bg-overlay backdrop-blur-xs transition-[opacity,display] duration-200 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150"></div>
+  <div data-midone-part="positioner" class="fixed inset-0 z-70 flex justify-end p-3 transition-[display] transition-discrete duration-300">
+    <div data-midone-part="content" class="relative flex flex-col rounded-box border border-border bg-popover text-foreground px-6 pt-6 pb-7 shadow-popup outline-none transition-[opacity,translate,display] duration-300 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-200 h-full w-3/4 max-w-sm starting:translate-x-[calc(100%+0.75rem)] data-[state=closed]:translate-x-[calc(100%+0.75rem)]">
       <h2 data-midone-part="title" class="pe-10 text-lg font-medium">Filters</h2>
       <p data-midone-part="description" class="mt-1.5 text-muted-foreground">Narrow the orders down.</p>
       <div data-midone-part="body" data-midone="scroll-area" class="relative overflow-hidden -mx-[var(--sheet-gutter,1.5rem)] mt-5 min-h-0 flex-1">

@@ -10,7 +10,7 @@ export const classes = {
   trigger: `flex w-full cursor-pointer items-center gap-2 rounded-control border border-input bg-card px-3 text-start shadow-control transition-shadow ${focus} data-placeholder-shown:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50`,
   size: fieldSize,
   valueText: "flex-1 truncate",
-  indicator: "flex shrink-0 text-muted-foreground transition data-[state=open]:rotate-180 [&>svg]:size-4",
+  indicator: "flex shrink-0 text-muted-foreground transition-[rotate] duration-200 ease-out data-[state=open]:rotate-180 [&>svg]:size-4",
   positioner: "z-50",
   content: `max-h-72 min-w-(--reference-width) overflow-y-auto p-1.5 ${popup}`,
   item,

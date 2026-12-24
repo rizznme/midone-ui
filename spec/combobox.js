@@ -11,7 +11,7 @@ export const classes = {
   control: "relative",
   input: `${input.input.base} pe-10`,
   size: input.input.size,
-  trigger: `absolute inset-y-0 end-1.5 my-auto size-7 ${iconButton} [&>svg]:size-4 [&>svg]:transition data-[state=open]:[&>svg]:rotate-180`,
+  trigger: `absolute inset-y-0 end-1.5 my-auto size-7 ${iconButton} [&>svg]:size-4 [&>svg]:transition-[rotate] [&>svg]:duration-200 [&>svg]:ease-out data-[state=open]:[&>svg]:rotate-180`,
   positioner: select.positioner,
   content: select.content,
   item: select.item,
