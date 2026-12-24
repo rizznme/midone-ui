@@ -46,10 +46,11 @@ const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
         let stack = null, rail = null, theme = null;
         try { stack = localStorage.getItem("midone-stack"); rail = localStorage.getItem("midone-rail"); theme = localStorage.getItem("midone-theme"); } catch {}
         if (rail === "collapsed") html.dataset.rail = "collapsed";
-        // Dark unless light was picked (the top bar's button).
-        if (theme === "light") {
+        // The look picked with the top bar's button, or else the system's (light or dark).
+        const light = theme === "light" || (theme !== "dark" && matchMedia("(prefers-color-scheme: light)").matches);
+        if (light) {
           html.classList.remove("dark");
-          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#10205a");
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#f3f4f7");
         }
         html.dataset.stack = ["react", "vue", "svelte", "vanilla"].includes(stack) ? stack : "react";
       })();

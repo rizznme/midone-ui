@@ -562,7 +562,7 @@ function fitIn(root: ParentNode) {
 fitIn(document);
 
 // Light or dark, from the top bar's button or the footer's switch: remembered (Base.astro applies
-// it before paint), with the browser's bar colored to match. The ribbon follows <html>'s class.
+// it before paint; with nothing picked it follows the system's), with the browser's bar colored to match. The ribbon follows <html>'s class.
 function syncThemeButtons() {
   const dark = html.classList.contains("dark");
   document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode"));
@@ -575,10 +575,22 @@ function setTheme(dark: boolean) {
   } catch {
     // Private mode: it lasts for this page.
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#10205a");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#f3f4f7");
   syncThemeButtons();
 }
 syncThemeButtons();
+// Until a look is picked, the site follows the system's as it changes (not remembered, so it
+// keeps following).
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", (event) => {
+  let picked: string | null = null;
+  try {
+    picked = localStorage.getItem("midone-theme");
+  } catch {}
+  if (picked) return;
+  html.classList.toggle("dark", !event.matches);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", event.matches ? "#f3f4f7" : "#000000");
+  syncThemeButtons();
+});
 document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement;
   if (target.closest("[data-theme-toggle]")) setTheme(!html.classList.contains("dark"));
