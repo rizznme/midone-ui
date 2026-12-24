@@ -10,6 +10,8 @@ import CatalogIndex from "../components/home/CatalogIndex.astro";
 import HomeFaq from "../components/home/HomeFaq.astro";
 import HomePricing from "../components/home/HomePricing.astro";
 import HomeReviews from "../components/home/HomeReviews.astro";
+import HomeAgents from "../components/home/HomeAgents.astro";
+import HomeCta from "../components/home/HomeCta.astro";
 import { TOPICS } from "../lib/faq";
 import HomeSection from "../components/HomeSection.astro";
 import GalleryCard from "../components/GalleryCard.astro";
@@ -62,9 +64,11 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
     </HomeSection>
 
   </div>
+  <HomeAgents />
   <HomeReviews />
   <HomePricing />
   <HomeFaq />
+  <HomeCta />
   </div>
   <ComponentSheet home="/" homeTitle={HOME_TITLE} />
   <ReactReady client:load />

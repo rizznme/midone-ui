@@ -1,0 +1,20 @@
+---
+// The home page's last word, before the footer: everything in one line and the two ways on.
+import { PAGE } from "../../lib/rail";
+import PlanPrice from "../store/PlanPrice.astro";
+import { entries } from "../../lib/catalog";
+import { totalBlocks } from "../../lib/template-blocks";
+import { PLANS, STACK_COUNT, TEMPLATES } from "../../lib/store";
+---
+<section aria-labelledby="cta-title" class={PAGE}>
+  <div class="relative overflow-hidden rounded-[1.75rem] border border-primary/30 bg-[radial-gradient(70%_90%_at_50%_120%,color-mix(in_oklab,var(--color-primary)_32%,transparent),transparent_70%),radial-gradient(50%_60%_at_100%_0%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent_70%)] px-6 py-16 text-center sm:py-24">
+    <h2 id="cta-title" class="text-3xl font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-5xl">Build with all of Midone</h2>
+    <p class="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-balance text-muted-foreground">
+      {TEMPLATES.length} templates in {STACK_COUNT} stacks on top of {entries().length} components and {totalBlocks()} blocks, as source you keep.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/#pricing" class="inline-flex h-11 items-center gap-1.5 rounded-control bg-foreground px-6 text-sm font-semibold text-background transition-opacity hover:opacity-90">Get all access <span class="font-normal opacity-70"><PlanPrice plan={PLANS.yearly} /></span></a>
+      <a href="/components/" class="inline-flex h-11 items-center rounded-control border border-glass/[0.18] bg-glass/[0.04] px-6 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Browse components</a>
+    </div>
+  </div>
+</section>
