@@ -13,6 +13,7 @@ import { STACKS, entries, type Entry } from "../lib/catalog";
 import { STAGE } from "../lib/rail";
 import { GUIDANCE } from "../lib/guidance";
 import { apisOf, componentMarkdown } from "../lib/component-md";
+import { notesForAi, related } from "../lib/related";
 
 const { entry } = Astro.props as { entry: Entry };
 const all = entries();
@@ -23,6 +24,9 @@ const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
 const guide = GUIDANCE[entry.name];
 const apis = apisOf(entry);
 const markdown = componentMarkdown(entry);
+const notes = notesForAi(entry);
+const near = related(entry);
+const chip = "rounded-full border border-glass/[0.12] px-3 py-1 text-sm text-glass/80 transition-colors hover:bg-glass/[0.06] hover:text-foreground";
 const table = "w-full min-w-[34rem] border-collapse text-sm";
 const th = "px-3.5 py-2.5 text-start text-xs font-medium text-muted-foreground";
 const td = "px-3.5 py-2.5 align-top";
@@ -138,6 +142,19 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
               {guide.keys.map(([k, d]) => <tr class="border-b border-glass/[0.06] last:border-0"><td class={`${td} whitespace-nowrap font-mono text-foreground`}>{k}</td><td class={`${td} text-glass/80`}>{d}</td></tr>)}
             </tbody>
           </table>
+        </div>
+      </>
+    )}
+
+    <h2 class={h2}>Notes for AI</h2>
+    <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-glass/80 marker:text-glass/30">{notes.map((t) => <li set:html={t.replace(/`([^`]+)`/g, '<code class="font-mono text-foreground">$1</code>')} />)}</ul>
+
+    {(near.components.length > 0 || near.blocks.length > 0) && (
+      <>
+        <h2 class={h2}>Related</h2>
+        <div class="flex flex-wrap gap-2">
+          {near.components.map((r) => <a href={r.href} data-sheet-link class={chip}>{r.label}</a>)}
+          {near.blocks.map((r) => <a href={r.href} class={chip}>{r.label} <span class="text-xs text-muted-foreground">block</span></a>)}
         </div>
       </>
     )}

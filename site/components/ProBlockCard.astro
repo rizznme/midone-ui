@@ -15,6 +15,7 @@ const href = `/blocks/${b.slug}/`;
   <div class="flex flex-1 flex-col gap-1.5 px-2.5 pt-3 pb-3">
     <div class="flex items-center justify-between gap-3">
       <a href={href} data-sheet-link class="min-w-0 truncate text-sm font-medium text-foreground outline-none after:absolute after:inset-0 after:rounded-[1.25rem] focus-visible:after:ring-3 focus-visible:after:ring-ring/40">{b.title}</a>
+      {b.index === "page" && <span class="shrink-0 rounded bg-glass/[0.1] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-glass/80 uppercase" title="A whole screen, not a part of one">Screen</span>}
       <span class="shrink-0 rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-200 uppercase">Pro</span>
     </div>
     <p class="truncate text-sm text-muted-foreground">{b.place}, {b.page}</p>

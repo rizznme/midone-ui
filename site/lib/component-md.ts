@@ -5,6 +5,7 @@ import { STACKS, type Entry } from "./catalog";
 import { GUIDANCE } from "./guidance";
 import { componentApi, type ComponentApi } from "./props";
 import { SITE } from "./seo";
+import { notesForAi, related } from "./related";
 
 /** The props of every component in its React files. */
 export const apisOf = (entry: Entry): ComponentApi[] => entry.files.react.filter((f) => f.path.endsWith(".tsx")).flatMap((f) => componentApi(f.code));
@@ -35,5 +36,8 @@ export function componentMarkdown(entry: Entry): string {
     }
   }
   if (g?.keys?.length) out.push("## Keyboard", "", "| Key | Does |", "| --- | --- |", ...g.keys.map(([k, d]) => `| ${k} | ${d} |`), "");
+  out.push("## Notes for AI", "", ...notesForAi(entry).map((t) => `- ${t}`), "");
+  const near = related(entry);
+  if (near.components.length || near.blocks.length) out.push("## Related", "", ...[...near.components, ...near.blocks].map((r) => `- [${r.label}](${SITE}${r.href})`), "");
   return out.join("\n").trim() + "\n";
 }

@@ -8,8 +8,12 @@ import PlanPrice from "./store/PlanPrice.astro";
 import { STAGE } from "../lib/rail";
 import { PLANS } from "../lib/store";
 import { SOURCES, frameUrl, groupSlug, pageUrl, templateBlocks, type TemplateBlock } from "../lib/template-blocks";
+import { proSource } from "../lib/pro-source";
+import Command from "./Command.astro";
 
 const { block: b } = Astro.props as { block: TemplateBlock };
+// The React page it lives on, for pro add (lib/pro-source.ts); the other stacks have the same page.
+const addPath = proSource(b);
 const inGroup = templateBlocks.filter((x) => x.group === b.group);
 const at = inGroup.findIndex((x) => x.slug === b.slug);
 const [prev, next] = [inGroup[at - 1], inGroup[at + 1]];
@@ -97,6 +101,12 @@ const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
           </>
         )}
       </div>
+      {addPath && (
+        <div class="mt-5 border-t border-glass/[0.08] pt-4">
+          <p class="mb-2 text-sm text-muted-foreground">Have all access? With your Pro key (<a href="/docs/mcp/#pro" data-sheet-link class="underline decoration-glass/40 underline-offset-4 hover:text-foreground">pro login</a>), this adds the page it sits on, and what it imports, to a React project. In Vue, Svelte, HTML or Laravel, your AI agent finds the same page with list_pro_files.</p>
+          <Command command={`npx midone-ui pro add ${addPath}`} />
+        </div>
+      )}
     </div>
   </div>
 </div>
