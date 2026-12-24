@@ -20,6 +20,7 @@ const classes = {
   body: "grid gap-0.5 pb-5 group-last:pb-0",
   title: "font-medium text-foreground",
   description: "text-[13px] text-muted-foreground",
+  extra: "py-2",
   time: "text-xs text-muted-foreground",
 };
 // @end

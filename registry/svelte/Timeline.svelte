@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { cn } from "./cn";
 
   // @midone-classes timeline (written by npm run sync from spec/timeline.js: change them there)
@@ -19,12 +20,14 @@
     body: "grid gap-0.5 pb-5 group-last:pb-0",
     title: "font-medium text-foreground",
     description: "text-[13px] text-muted-foreground",
+    extra: "py-2",
     time: "text-xs text-muted-foreground",
   } as const;
   // @end
 
   type TimelineEvent = { title: string; description?: string; time?: string; variant?: keyof typeof classes.variant };
-  let { items, class: className = "" }: { items: TimelineEvent[]; class?: string } = $props();
+  // extra: what an item carries under its text (files, pictures), drawn for each item.
+  let { items, extra, class: className = "" }: { items: TimelineEvent[]; extra?: Snippet<[TimelineEvent, number]>; class?: string } = $props();
 </script>
 
 <!-- <Timeline items={[{ title: "Payment failed", description: "Card declined", time: "Dec 3", variant: "danger" }, { title: "Subscription started", time: "May 3" }]} /> -->
@@ -38,6 +41,7 @@
       <div class={classes.body}>
         <div class={classes.title}>{it.title}</div>
         {#if it.description}<div class={classes.description}>{it.description}</div>{/if}
+        {#if extra}<div class={classes.extra}>{@render extra(it, i)}</div>{/if}
         {#if it.time}<div class={classes.time}>{it.time}</div>{/if}
       </div>
     </li>

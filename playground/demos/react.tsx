@@ -172,7 +172,7 @@ const demos: Record<string, () => JSX.Element> = {
     </div>
   ),
   timeline: () => (
-    <div className="max-w-sm"><Timeline items={TIMELINE} /></div>
+    <div className="flex max-w-sm flex-col gap-8"><Timeline items={TIMELINE} /><Timeline items={TIMELINE} extra={(_, i) => (i === 1 ? <span className="rounded-item border border-border px-2 py-1 text-xs">receipt-0412.pdf</span> : null)} /></div>
   ),
   box: () => (
     <div className="flex flex-col gap-6 max-w-lg">

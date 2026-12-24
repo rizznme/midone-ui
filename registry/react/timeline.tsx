@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "./cn";
 
 // @midone-classes timeline (written by npm run sync from spec/timeline.js: change them there)
@@ -18,6 +19,7 @@ const classes = {
   body: "grid gap-0.5 pb-5 group-last:pb-0",
   title: "font-medium text-foreground",
   description: "text-[13px] text-muted-foreground",
+  extra: "py-2",
   time: "text-xs text-muted-foreground",
 } as const;
 // @end
@@ -25,7 +27,8 @@ const classes = {
 export type TimelineEvent = { title: string; description?: string; time?: string; variant?: keyof typeof classes.variant };
 
 /** <Timeline items={[{ title: "Payment failed", description: "Card declined", time: "Dec 3", variant: "danger" }, { title: "Subscription started", time: "May 3" }]} /> */
-export function Timeline({ items, className }: { items: TimelineEvent[]; className?: string }) {
+/** extra: what an item carries under its text (files, pictures), drawn for each item. */
+export function Timeline({ items, extra, className }: { items: TimelineEvent[]; extra?: (item: TimelineEvent, index: number) => ReactNode; className?: string }) {
   return (
     <ol data-midone="timeline" className={cn(classes.list, className)}>
       {items.map((it, i) => (
@@ -37,6 +40,7 @@ export function Timeline({ items, className }: { items: TimelineEvent[]; classNa
           <div className={classes.body}>
             <div className={classes.title}>{it.title}</div>
             {it.description && <div className={classes.description}>{it.description}</div>}
+            {extra && <div className={classes.extra}>{extra(it, i)}</div>}
             {it.time && <div className={classes.time}>{it.time}</div>}
           </div>
         </li>

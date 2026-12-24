@@ -3,4 +3,6 @@
   import { TIMELINE } from "../components";
 </script>
 
-<div class="max-w-sm"><Timeline items={TIMELINE} /></div>
+{#snippet receipt(_: unknown, i: number)}{#if i === 1}<span class="rounded-item border border-border px-2 py-1 text-xs">receipt-0412.pdf</span>{/if}{/snippet}
+
+<div class="flex max-w-sm flex-col gap-8"><Timeline items={TIMELINE} /><Timeline items={TIMELINE} extra={receipt} /></div>
