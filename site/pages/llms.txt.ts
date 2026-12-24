@@ -27,6 +27,8 @@ npx midone-ui mcp                        # an MCP server for coding agents
 
 The first run writes MIDONE.md, the rules for building with the components in this project (which to use, where they live, which color, corner and shadow classes to write). Read it before writing pages.
 
+A React project on shadcn can take the same files from Midone UI's shadcn registry instead: first \`npx shadcn@latest add ${SITE}/r/midone-theme.json\` (once: Midone UI's colors, dark mode and color themes in place of shadcn's), then \`npx shadcn@latest add ${SITE}/r/<name>.json\`. Every item is listed at ${SITE}/r/registry.json.
+
 ## Components
 
 Each links to its page as Markdown: when to use it, usage in every stack, its props and its keys.

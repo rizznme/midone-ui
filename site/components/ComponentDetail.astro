@@ -79,7 +79,9 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
     <Command command={`npx midone-ui add ${entry.name}`} />
     <!-- React projects on shadcn can take it from Midone's shadcn registry (lib/shadcn.ts) instead. -->
     <div data-stack-only="react" class="mt-3">
-      <p class="mb-2 text-xs text-muted-foreground">Already on shadcn? The same files from Midone's shadcn registry:</p>
+      <p class="mb-2 text-xs text-muted-foreground">Already on shadcn? The same files from Midone's shadcn registry. Once per project, put Midone's colors, dark mode and color themes in place of shadcn's:</p>
+      <Command command="npx shadcn@latest add https://midone-ui.com/r/midone-theme.json" />
+      <p class="mt-3 mb-2 text-xs text-muted-foreground">Then add the component. It replaces shadcn's own files of the same name, such as button.tsx.</p>
       <Command command={`npx shadcn@latest add https://midone-ui.com/r/${entry.name}.json`} />
     </div>
     {STACKS.map((s) => entry.installs[s.id].length > 0 && <p data-stack-only={s.id} class="mt-3 text-xs text-muted-foreground">Installs {entry.installs[s.id].join(", ")}.</p>)}

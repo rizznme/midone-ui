@@ -1,5 +1,7 @@
 // Midone UI as a shadcn registry (ui.shadcn.com/docs/registry), for React projects that already use
-// the shadcn CLI: every component and free block at /r/<name>.json, the theme at /r/midone-theme.json,
+// the shadcn CLI: every component and free block at /r/<name>.json, the theme at /r/midone-theme.json
+// (added first: as the first thing added, shadcn writes its colors over its own; brought along by a
+// component, it only adds the missing ones),
 // and the whole list at /r/registry.json. Made from the same packed files the midone-ui CLI installs
 // (cli/registry/react), so the two never differ.
 //
@@ -11,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { blocks, components } from "../../registry/manifest.js";
 import { SITE } from "./seo";
+import { shadcnTheme } from "./shadcn-theme";
 
 // The project root, as lib/catalog.ts finds it (the build runs from there; import.meta.url is the bundle).
 const ROOT = process.cwd();
@@ -26,16 +29,17 @@ const all = { ...(components as Record<string, Meta>), ...(blocks as Record<stri
 export const names = () => Object.keys(all);
 const isBlock = (name: string) => name in (blocks as object);
 
-/** The theme: midone.css, the colors, corners and shadows every component reads. */
+/** The theme: Midone UI's colors, corners and shadows, light, dark and the five color themes, as
+ *  cssVars and css the shadcn CLI writes into the project's stylesheet (lib/shadcn-theme.ts). */
 export function themeItem() {
   return {
     $schema: SCHEMA,
     name: "midone-theme",
-    type: "registry:file",
+    type: "registry:theme",
     title: "Midone theme",
-    description: "midone.css: Midone UI's colors, corners and shadows as Tailwind CSS 4 tokens, light and dark and five color themes. Import it after Tailwind in your stylesheet: @import \"./midone.css\";",
+    description: "Midone UI's colors, corners and shadows for Tailwind CSS 4, light and dark and five color themes, written into your stylesheet in place of shadcn's. Add it first, once per project.",
     dependencies: ["tw-animate-css"],
-    files: [{ path: "registry/midone/midone.css", type: "registry:file", target: "midone.css", content: readFileSync(join(ROOT, "cli/registry/theme.css"), "utf8") }],
+    ...shadcnTheme(readFileSync(join(ROOT, "cli/registry/theme.css"), "utf8")),
   };
 }
 
@@ -53,7 +57,7 @@ export function item(name: string) {
     registryDependencies: [url("midone-theme"), ...(meta.uses ?? []).map(url)],
     // Every file in the components folder, next to each other, as their "./" imports expect.
     files: p.files.map((f) => ({ path: `registry/midone/${f.path}`, type: "registry:ui", content: f.content })),
-    docs: `Midone UI: ${SITE}/docs/${name}/ . Make sure midone.css is imported after Tailwind.`,
+    docs: `Midone UI: ${SITE}/docs/${name}/ . For Midone UI's colors in place of shadcn's, add the theme first: npx shadcn@latest add ${url("midone-theme")}`,
   };
 }
 
@@ -63,7 +67,7 @@ export function registry() {
     name: "midone",
     homepage: SITE,
     items: [
-      { name: "midone-theme", type: "registry:file", title: "Midone theme", description: themeItem().description },
+      { name: "midone-theme", type: "registry:theme", title: "Midone theme", description: themeItem().description },
       ...names().map((name) => ({ name, type: isBlock(name) ? "registry:block" : "registry:ui", title: all[name].title ?? title(name), description: sentence(all[name].description) })),
     ],
   };
