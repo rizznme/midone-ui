@@ -30,6 +30,7 @@ import { ElasticSlider } from "../../registry/react/elastic-slider";
 import { RangeHistogram } from "../../registry/react/range-histogram";
 import { ImageCompare } from "../../registry/react/image-compare";
 import { ActivityHeatmap } from "../../registry/react/activity-heatmap";
+import { Calendar } from "../../registry/react/calendar";
 import { HoldToConfirm } from "../../registry/react/hold-to-confirm";
 import { Pagination } from "../../registry/react/pagination";
 import { ScrollArea } from "../../registry/react/scroll-area";
@@ -42,7 +43,7 @@ import { AnimatedNumber } from "../../registry/react/animated-number";
 import { Illustration } from "../../registry/react/illustration";
 import { Timeline } from "../../registry/react/timeline";
 import { FloatingPanel } from "../../registry/react/floating-panel";
-import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES, TIMELINE, TOTALS, USD, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, HEATMAP_DAYS, HEATMAP_END } from "../../playground/components";
+import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES, TIMELINE, TOTALS, USD, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, HEATMAP_DAYS, HEATMAP_END, CALENDAR_EVENTS, CALENDAR_TODAY } from "../../playground/components";
 
 const ORDERS = [
   { id: "#1304", buyer: "Marcus Hale", total: "$73.90" },
@@ -189,6 +190,7 @@ export const CARDS: Record<string, () => JSX.Element> = {
   "range-histogram": () => <RangeHistogram className="w-full" label="Nightly rate" bars={RATE_BARS} min={0} max={300} step={5} prefix="$" value={RATE_RANGE} />,
   "image-compare": () => <ImageCompare className="aspect-[16/10] w-full" before={COMPARE_BEFORE} after={COMPARE_AFTER} />,
   "activity-heatmap": () => <ActivityHeatmap label="Orders" unit="orders" days={HEATMAP_DAYS} end={HEATMAP_END} weeks={16} />,
+  calendar: () => <Calendar label="Events" events={CALENDAR_EVENTS} today={CALENDAR_TODAY} maxEvents={2} />,
   "hold-to-confirm": () => <HoldToConfirm label="Hold to delete" doneLabel="Deleted" />,
   "file-icon": () => (
     <div className="flex items-end gap-4">
