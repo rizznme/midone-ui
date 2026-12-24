@@ -9,6 +9,7 @@ import BlockShowcase from "../components/home/BlockShowcase.astro";
 import CatalogIndex from "../components/home/CatalogIndex.astro";
 import HomeFaq from "../components/home/HomeFaq.astro";
 import HomePricing from "../components/home/HomePricing.astro";
+import HomeReviews from "../components/home/HomeReviews.astro";
 import { TOPICS } from "../lib/faq";
 import HomeSection from "../components/HomeSection.astro";
 import GalleryCard from "../components/GalleryCard.astro";
@@ -59,6 +60,7 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
     </HomeSection>
 
   </div>
+  <HomeReviews />
   <HomePricing />
   <HomeFaq />
   <ComponentSheet home="/" homeTitle={HOME_TITLE} />

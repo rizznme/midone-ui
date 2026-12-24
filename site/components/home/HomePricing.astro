@@ -6,9 +6,12 @@
 import { entries, blockEntries } from "../../lib/catalog";
 import { PAGE } from "../../lib/rail";
 import PlanPrice from "../store/PlanPrice.astro";
-import { PLANS, REGION, STACK_COUNT, TAX_NOTE, TEAM } from "../../lib/store";
+import { MAKER, PLANS, REGION, STACK_COUNT, TAX_NOTE, TEAM } from "../../lib/store";
+import { RATINGS } from "../../lib/reviews";
 
 const LICENSE = "/templates/license/#plans";
+// What a buyer wants to know before paying, under the prices; the answers in full are the FAQ's.
+const QUESTIONS = "/#faq-templates";
 const GITHUB = "https://github.com/rizznme/midone-ui";
 // Lucide paths, drawn the same size everywhere here.
 const ICON = {
@@ -58,7 +61,7 @@ const price = "text-[3.25rem] leading-none font-semibold tracking-[-0.04em] text
         <ul class="mt-6 flex flex-col gap-3 border-t border-glass/[0.08] pt-6 text-glass/85">
           {[...PRO, [ICON.calendar, "New templates while subscribed"]].map(([d, t]) => <li class="flex items-center gap-3"><Fragment set:html={svg(d)} />{t}</li>)}
         </ul>
-        <div class="mt-auto pt-8"><a href={PLANS.yearly.checkout} data-regional-href={PLANS.yearly.regionalCheckout} class="flex h-12 w-full items-center justify-center rounded-control border border-glass/[0.16] bg-glass/[0.04] text-[15px] font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Choose yearly for&nbsp;<PlanPrice plan={PLANS.yearly} unit={false} /></a></div>
+        <div class="mt-auto pt-8"><a href={PLANS.yearly.checkout} data-regional-href={PLANS.yearly.regionalCheckout} class="flex h-12 w-full items-center justify-center rounded-control border border-glass/[0.16] bg-glass/[0.04] text-[15px] font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Choose yearly for&nbsp;<PlanPrice plan={PLANS.yearly} unit={false} /></a><p class="mt-2 text-center text-xs text-muted-foreground">US dollars, {TAX_NOTE}, shown before you pay.</p></div>
       </div>
 
       <div data-plan-panel="free" hidden class="flex flex-1 flex-col">
@@ -81,7 +84,7 @@ const price = "text-[3.25rem] leading-none font-semibold tracking-[-0.04em] text
       <ul class="mt-6 flex flex-col gap-3 border-t border-glass/[0.1] pt-6 text-glass/90">
         {[...PRO, [ICON.forever, "Every template that comes later"]].map(([d, t]) => <li class="flex items-center gap-3"><Fragment set:html={svg(d)} />{t}</li>)}
       </ul>
-      <div class="mt-auto pt-8"><a href={PLANS.lifetime.checkout} data-regional-href={PLANS.lifetime.regionalCheckout} class="flex h-12 w-full items-center justify-center rounded-control bg-primary text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-90">Get lifetime ·&nbsp;<PlanPrice plan={PLANS.lifetime} /></a></div>
+      <div class="mt-auto pt-8"><a href={PLANS.lifetime.checkout} data-regional-href={PLANS.lifetime.regionalCheckout} class="flex h-12 w-full items-center justify-center rounded-control bg-primary text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-90">Get lifetime ·&nbsp;<PlanPrice plan={PLANS.lifetime} /></a><p class="mt-2 text-center text-xs text-glass/70">US dollars, {TAX_NOTE}, shown before you pay.</p></div>
     </div>
   </div>
 
@@ -99,9 +102,23 @@ const price = "text-[3.25rem] leading-none font-semibold tracking-[-0.04em] text
       <Fragment set:html={svg(ICON.arrow, "ms-auto size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5")} />
     </a>
   </div>
-  <p class="mt-4 text-center text-sm text-muted-foreground">US dollars, {TAX_NOTE}.</p>
-  <div class="mt-6 flex justify-center">
+  <ul class="mt-6 grid gap-x-8 gap-y-5 text-sm sm:grid-cols-3">
+    <li>
+      <p class="font-semibold text-foreground">The code right after paying</p>
+      <p class="mt-1 leading-relaxed text-muted-foreground">Polar emails your receipt and a link. Connect GitHub there and you are invited to the private repository.</p>
+    </li>
+    <li>
+      <p class="font-semibold text-foreground">14 days to make it right</p>
+      <p class="mt-1 leading-relaxed text-muted-foreground">If something does not work as described, write within 14 days and it is fixed or refunded.</p>
+    </li>
+    <li>
+      <p class="font-semibold text-foreground">{RATINGS.average} from {RATINGS.count} ratings</p>
+      <p class="mt-1 leading-relaxed text-muted-foreground">{MAKER[0][0]} sales on ThemeForest since 2018. <a href="#reviews" class="underline decoration-glass/30 underline-offset-4 hover:text-foreground">Read the reviews</a></p>
+    </li>
+  </ul>
+  <div class="mt-8 flex flex-wrap justify-center gap-2">
     <a href={LICENSE} class="inline-flex h-10 items-center rounded-control border border-glass/[0.16] bg-glass/[0.04] px-5 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Compare plans and team pricing</a>
+    <a href={QUESTIONS} class="inline-flex h-10 items-center rounded-control border border-glass/[0.16] bg-glass/[0.04] px-5 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Questions about buying</a>
   </div>
 </section>
 

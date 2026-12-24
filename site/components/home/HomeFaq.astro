@@ -49,10 +49,23 @@ import { TOPICS } from "../../lib/faq";
 <script>
   // A topic shows its questions; the others hide.
   const faq = document.querySelector<HTMLElement>("[data-faq]");
-  faq?.addEventListener("click", (event) => {
-    const tab = (event.target as HTMLElement).closest<HTMLElement>("[data-faq-tab]");
-    if (!tab) return;
+  const pick = (tab: HTMLElement) => {
+    if (!faq) return;
     for (const t of faq.querySelectorAll("[data-faq-tab]")) t.setAttribute("aria-selected", String(t === tab));
     for (const panel of faq.querySelectorAll<HTMLElement>("[data-faq-panel]")) panel.hidden = panel.dataset.faqPanel !== tab.dataset.faqTab;
+  };
+  faq?.addEventListener("click", (event) => {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>("[data-faq-tab]");
+    if (tab) pick(tab);
   });
+  // A link to #faq-<topic> (the prices' "Questions about buying") opens that topic, then scrolls there.
+  const fromHash = () => {
+    const id = location.hash.match(/^#faq-(.+)$/)?.[1];
+    const tab = id && faq?.querySelector<HTMLElement>(`[data-faq-tab="${CSS.escape(id)}"]`);
+    if (!tab) return;
+    pick(tab);
+    faq!.scrollIntoView({ block: "start" });
+  };
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 </script>

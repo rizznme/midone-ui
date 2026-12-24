@@ -78,10 +78,11 @@ const ONLY: Record<string, string> = {
         </li>
       ))}
     </ul>
-    <p class="mt-5 text-xs leading-relaxed text-muted-foreground">US dollars, {TAX_NOTE}. <a href="/templates/license/#plans" class="underline underline-offset-2 hover:text-foreground">Compare plans</a></p>
+    <p class="mt-5 text-xs leading-relaxed text-muted-foreground">US dollars, {TAX_NOTE}, shown before you pay. The code is yours right after: connect GitHub and you are invited to the repository. Not working as described? Write within 14 days and it is fixed or refunded. <a href="/templates/license/#plans" class="underline underline-offset-2 hover:text-foreground">Compare plans</a></p>
     <!-- Who makes it: the record on ThemeForest, quietly. -->
     <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-glass/[0.08] pt-4 text-xs text-muted-foreground">
       {MAKER.map(([value, label]) => <span><strong class="font-semibold text-foreground">{value}</strong> {label}</span>)}
+      <a href="/#reviews" class="underline underline-offset-2 hover:text-foreground">Read the reviews</a>
     </p>
   </div>
 
