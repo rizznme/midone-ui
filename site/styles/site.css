@@ -116,6 +116,22 @@ html:not(.dark) :is([class*="bg-glass/[0.03]"], [class*="bg-glass/[0.04]"], [cla
   background-color: #ffffff;
   border-color: rgb(15 23 42 / 0.12);
 }
+/* The slide-over in the light: the page's soft off-white, nearly opaque, with a hairline edge, over
+   a lighter dimming than the night's; the stage inside it white, so it stands out from the panel. */
+html:not(.dark) [data-sheet-panel] {
+  --color-background: #f3f4f7;
+  --color-foreground: #1e293b;
+  --color-card: #ffffff;
+  --color-popover: #ffffff;
+  background-color: rgb(243 244 247 / 0.97);
+  border-color: rgb(15 23 42 / 0.08);
+}
+html:not(.dark) [data-sheet-backdrop] {
+  background-color: rgb(15 23 42 / 0.3);
+}
+html:not(.dark) [data-sheet-panel] .preview-well {
+  background-color: #ffffff;
+}
 /* The picked block in the home showcase's list, from lg: white with a hairline edge, as the
    rail's open page and the cards are. */
 @media (min-width: 64rem) {
