@@ -21,7 +21,7 @@ const check = "M20 6 9 17l-5-5";
 const CHOICES: { id: string; label: string; who: string; plans: Plan[]; extra: string }[] = [
   { id: "yearly", label: "Yearly", who: "For one developer. Renews yearly, cancel any time.", plans: [PLANS.yearly], extra: "New templates while subscribed" },
   { id: "lifetime", label: "Lifetime", who: "For one developer. One payment, yours for good.", plans: [PLANS.lifetime], extra: "Every template that comes later" },
-  { id: "team", label: "Team", who: "For everyone at one company or agency.", plans: [PLANS.teamLifetime, PLANS.teamYearly], extra: "Everyone at your company works with the code" },
+  { id: "team", label: "Team", who: "For up to 10 people at one company or agency.", plans: [PLANS.teamLifetime, PLANS.teamYearly], extra: "Up to 10 people work with the code, a seat each" },
 ];
 // Whole class strings, so Tailwind finds them.
 const ONLY: Record<string, string> = {

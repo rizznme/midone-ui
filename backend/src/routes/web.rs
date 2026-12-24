@@ -1,5 +1,5 @@
 use laravel::auth::Authenticate;
-use laravel::http::middleware::Throttle;
+use laravel::http::middleware::{PreventRequestForgery, Throttle};
 use laravel::prelude::*;
 use laravel::rate_limit::Limit;
 
@@ -37,6 +37,9 @@ pub fn routes(route: &mut Router) {
         // The Pro templates' files for a buyer's CLI and AI agent, opened by their Polar license
         // key. An agent reads many files while it works; thousands a day is a scraper.
         route.prefix("/pro").middleware(Throttle::per_minute(240).bucket("pro").and(Limit::per_day(20000))).group(|route| {
+            // The CLI posts with no session or CSRF token: the license key is what it shows.
+            route.post("/activate", pro::activate).without_middleware::<PreventRequestForgery>();
+            route.post("/deactivate", pro::deactivate).without_middleware::<PreventRequestForgery>();
             route.get("/key", pro::key);
             route.get("/files", pro::files);
             route.get("/file", pro::file);

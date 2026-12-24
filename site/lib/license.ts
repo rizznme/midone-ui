@@ -23,8 +23,8 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
   {
     title: "Who holds the license",
     text: [
-      "A Pro license, yearly or lifetime, belongs to one person: the one who bought it, or the one a company bought it for. Everyone else who works with the template code needs a license of their own.",
-      "A Team license, yearly or lifetime, belongs to one company or organisation, including an agency, and covers everyone there who works with the template code: its employees, and the contractors working on its own projects. It does not cover other companies, such as a client's own developers, or a company it is part of.",
+      "A Pro license, yearly or lifetime, belongs to one person: the one who bought it, or the one a company bought it for. Everyone else who works with the template code needs a license of their own. Its Pro key, for the CLI and AI agents, works on up to 3 of that person's devices.",
+      "A Team license, yearly or lifetime, belongs to one company or organisation, including an agency, and covers up to 10 people there who work with the template code: its employees, and the contractors working on its own projects. Its Team key gives each of them a seat in the CLI and AI agents; a seat given back (pro logout, or on the Polar purchases page) can go to someone else. It does not cover other companies, such as a client's own developers, or a company it is part of.",
       "People who only use what you build, such as your clients, your users or the staff of a store, need no license.",
     ],
   },

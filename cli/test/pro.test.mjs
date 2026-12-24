@@ -13,6 +13,9 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 const CLI = new URL("../src/index.js", import.meta.url).pathname;
 const GOOD = "MIDONE-GOOD";
+/** The key's taken devices: activation to the machine's name. */
+const SEATS = new Map();
+let made = 0;
 // A page that imports a component (relative), data (the @/ alias) and a package; and one it doesn't.
 const FILES = {
   "midone-vue/src/App.vue": "<template>Hi</template>\n",
@@ -27,7 +30,25 @@ const FILES = {
 async function site() {
   const server = createServer((req, res) => {
     const url = new URL(req.url, "http://x");
-    if (req.headers.authorization !== `Bearer ${GOOD}`) return res.writeHead(401).end();
+    // Logging in takes an activation; giving it back frees it. Reads need both.
+    if (url.pathname === "/api/pro/activate" || url.pathname === "/api/pro/deactivate") {
+      let body = "";
+      req.on("data", (d) => (body += d));
+      req.on("end", () => {
+        const input = JSON.parse(body);
+        if (url.pathname === "/api/pro/deactivate") {
+          SEATS.delete(input.activation);
+          return res.end(JSON.stringify({ released: true }));
+        }
+        if (input.key !== GOOD) return res.writeHead(401).end();
+        if (SEATS.size >= 3) return res.writeHead(409).end(JSON.stringify({ error: "full" }));
+        const id = `act-${++made}`;
+        SEATS.set(id, input.label);
+        res.end(JSON.stringify({ activation: id, limit: 3, templates: ["kez-react", "midone-vue"] }));
+      });
+      return;
+    }
+    if (req.headers.authorization !== `Bearer ${GOOD}` || !SEATS.has(req.headers["x-pro-activation"])) return res.writeHead(401).end();
     if (url.pathname === "/api/pro/key") return res.end(JSON.stringify({ ok: true, templates: ["kez-react", "midone-vue"] }));
     if (url.pathname === "/api/pro/files" && url.searchParams.get("template") === "midone-vue") return res.end(JSON.stringify({ files: Object.keys(FILES) }));
     if (url.pathname === "/api/pro/file" && FILES[url.searchParams.get("path")] !== undefined) return res.end(FILES[url.searchParams.get("path")]);
@@ -38,7 +59,7 @@ async function site() {
 }
 
 function env(api, home) {
-  const { MIDONE_PRO_KEY, ...rest } = process.env;
+  const { MIDONE_PRO_KEY, MIDONE_PRO_ACTIVATION, ...rest } = process.env;
   return { ...rest, HOME: home, MIDONE_API: api };
 }
 
@@ -118,6 +139,30 @@ test("pro add writes a page and what it imports, under the project, and names th
     const [plan] = await mcp([["get_pro_add_command", { path: "midone-vue/src/pages/Sales.vue" }]], env(api, home));
     assert.match(plan.content[0].text, /npx midone-ui pro add midone-vue\/src\/pages\/Sales\.vue/);
     assert.match(plan.content[0].text, /- src\/components\/Card\.vue/);
+  } finally {
+    server.close();
+  }
+});
+
+test("a key takes one device per machine, says so when all are taken, and logout gives it back", async () => {
+  SEATS.clear();
+  const { server, api } = await site();
+  try {
+    const homes = [0, 1, 2, 3].map(() => mkdtempSync(join(tmpdir(), "midone-home-")));
+    for (const home of homes.slice(0, 3)) await run("node", [CLI, "pro", "login", GOOD], { env: env(api, home) });
+    assert.equal(SEATS.size, 3);
+    // Logging in again on the same machine keeps its device.
+    await run("node", [CLI, "pro", "login", GOOD], { env: env(api, homes[0]) });
+    assert.equal(SEATS.size, 3);
+    const full = await run("node", [CLI, "pro", "login", GOOD], { env: env(api, homes[3]) }).catch((e) => e);
+    assert.notEqual(full.code, 0);
+    assert.match(full.stderr, /in use/);
+    assert.match(full.stderr, /pro logout/);
+    const out = await run("node", [CLI, "pro", "logout"], { env: env(api, homes[1]) });
+    assert.match(out.stdout, /gave this machine's seat back/);
+    assert.equal(SEATS.size, 2);
+    await run("node", [CLI, "pro", "login", GOOD], { env: env(api, homes[3]) });
+    assert.equal(SEATS.size, 3);
   } finally {
     server.close();
   }

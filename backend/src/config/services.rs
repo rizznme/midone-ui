@@ -66,9 +66,11 @@ pub struct RepoConfig {
 pub struct ProConfig {
     #[env("POLAR_ORGANIZATION_ID", default = "28d087c5-63f9-4cc4-bc59-3c0e59fd87ee")]
     pub organization_id: String,
-    /// "Pro key for the Midone CLI and AI agents". Empty: no key opens anything.
-    #[env("PRO_BENEFIT_ID", default = "24107c6c-63b6-4b4c-a2d6-216f8c6b0593")]
-    pub benefit_id: String,
+    /// The license-key benefits that open the files, comma-separated: "Pro key for the Midone CLI
+    /// and AI agents" (3 devices) and "Team key for the Midone CLI and AI agents" (10 seats). Empty:
+    /// no key opens anything.
+    #[env("PRO_BENEFIT_IDS", default = "24107c6c-63b6-4b4c-a2d6-216f8c6b0593,e5f8b146-5bb7-4050-a34d-7a6b136088ba")]
+    pub benefit_ids: String,
     #[env("PRO_DIR", default = "storage/pro")]
     pub dir: String,
 }

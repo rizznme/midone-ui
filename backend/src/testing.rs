@@ -26,7 +26,7 @@ pub fn configure() -> ApplicationBuilder {
             ("BUYER_REPO_TOKEN", "test-repo-token"),
             // The Pro files: a small copy in tests/fixtures/pro, opened by a faked Polar.
             ("PRO_DIR", concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/pro")),
-            ("PRO_BENEFIT_ID", "test-benefit"),
+            ("PRO_BENEFIT_IDS", "test-benefit,test-team"),
         ])
         .refresh_database()
 }

@@ -7,7 +7,7 @@ export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
 
 /**
  * The plans, set by the owner on 23-12-2026. Every plan covers every template; Pro is for one
- * developer, Team for everyone at one company. Yearly brings new templates and updates while it
+ * developer, Team for up to 10 people at one company. Yearly brings new templates and updates while it
  * runs; lifetime, for good. Each is a Polar product of its own (org left4code-studio, "Midone
  * Templates, <name>"). A visitor in Indonesia (REGION) gets the regional price and checkout of a plan
  * that has one, with the list price struck through: the pages render both, and lib/client.ts swaps
@@ -574,7 +574,7 @@ export const FAQ: Question[] = [
   },
   {
     q: "Can my AI agent read the templates?",
-    a: "Yes. Your purchases page also has a Pro key: run npx midone-ui pro login with it, and the MCP server lets your agent list and read every template's files, to build new pages the way they are built.",
+    a: "Yes. Your purchases page also has a Pro key: run npx midone-ui pro login with it, and the MCP server lets your agent list and read every template's files, and pro add brings a whole page into your project. A Pro key works on 3 of your devices, a Team key gives 10 people a seat each; pro logout, or your Polar purchases page, frees one.",
   },
   {
     q: "Who handles tax and receipts?",

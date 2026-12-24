@@ -84,7 +84,7 @@ const PROMPTS = [
         <Command command="npx midone-ui pro login <your-key>" />
         <p>The CLI checks the key and keeps it in <code>~/.config/midone-ui/pro.json</code>, readable by you alone. From then on <code>list_pro_files</code> and <code>get_pro_file</code> answer, and a whole page comes into your project with what it imports (the command names the npm packages it needs):</p>
         <Command command="npx midone-ui pro add midone-react/src/pages/Sales.tsx" />
-        <p>Add <code>--dry-run</code> to see what it would write first; files already there are left alone unless you add <code>--overwrite</code>. <code>npx midone-ui pro status</code> says what the key opens and <code>pro logout</code> forgets it. A yearly plan's key stops when the plan ends.</p>
+        <p>Add <code>--dry-run</code> to see what it would write first; files already there are left alone unless you add <code>--overwrite</code>. <code>npx midone-ui pro status</code> says what the key opens. Logging in takes one of the key's devices (3 for Pro) or seats (10 for Team), named after the machine; <code>pro logout</code> gives it back, and so does removing it on your Polar purchases page. A yearly plan's key stops when the plan ends.</p>
       </DocCard>
 
       <DocCard step="3" title="Try it" id="try">

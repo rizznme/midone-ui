@@ -1,35 +1,44 @@
 // Midone Pro for a buyer's CLI and AI agent: the license key Polar gives with every plan opens the
-// Pro templates' files on midone-ui.com, so the MCP server can list and read them. The key is kept
-// in ~/.config/midone-ui/pro.json (readable by you alone), or given as MIDONE_PRO_KEY.
+// Pro templates' files on midone-ui.com, so the MCP server can list and read them. Logging in takes
+// one of the key's devices (3 for a personal plan) or seats (10 for Team), named after this machine;
+// logging out gives it back, and so can the buyer on their Polar purchases page. The key and its
+// activation are kept in ~/.config/midone-ui/pro.json (readable by you alone), or given as
+// MIDONE_PRO_KEY and MIDONE_PRO_ACTIVATION (for CI: log in once, then use what it printed).
 import { existsSync } from "node:fs";
 import { chmod, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
+import { homedir, hostname, userInfo } from "node:os";
 import { dirname, join } from "node:path";
 
 const API = (process.env.MIDONE_API ?? "https://midone-ui.com/api").replace(/\/$/, "") + "/pro";
 const FILE = join(homedir(), ".config", "midone-ui", "pro.json");
-export const WHERE_KEY = "Your key is on your purchases page at Polar (the link in your receipt), under \"Pro key for the Midone CLI and AI agents\".";
+export const WHERE_KEY = "Your key is on your purchases page at Polar (the link in your receipt), under \"Pro key for the Midone CLI and AI agents\" (or Team key).";
+const FREE_ONE = "Free one: run npx midone-ui pro logout on a machine you no longer use, or remove it on your Polar purchases page.";
 
 export class ProError extends Error {}
 
-export async function readKey() {
-  if (process.env.MIDONE_PRO_KEY) return process.env.MIDONE_PRO_KEY.trim();
+/** The key and its activation, from the environment or the file; null when not logged in. */
+export async function readCredentials() {
+  if (process.env.MIDONE_PRO_KEY) return { key: process.env.MIDONE_PRO_KEY.trim(), activation: process.env.MIDONE_PRO_ACTIVATION?.trim() ?? "" };
   try {
-    return JSON.parse(await readFile(FILE, "utf8")).key ?? null;
+    const saved = JSON.parse(await readFile(FILE, "utf8"));
+    return saved.key ? { key: saved.key, activation: saved.activation ?? "", label: saved.label } : null;
   } catch {
     return null;
   }
 }
 
-async function call(path, key) {
-  if (!key) throw new ProError(`No Pro key here yet. Run: npx midone-ui pro login <key>\n${WHERE_KEY}`);
-  let response;
+async function send(path, init) {
   try {
-    response = await fetch(`${API}${path}`, { headers: { authorization: `Bearer ${key}`, "user-agent": "midone-ui-cli" } });
+    return await fetch(`${API}${path}`, { ...init, headers: { "user-agent": "midone-ui-cli", ...init?.headers } });
   } catch {
     throw new ProError("Can't reach midone-ui.com. Check the connection and try again.");
   }
-  if (response.status === 401) throw new ProError(`The Pro key isn't valid (or its yearly plan ended).\n${WHERE_KEY}`);
+}
+
+async function call(path, credentials) {
+  if (!credentials) throw new ProError(`No Pro key here yet. Run: npx midone-ui pro login <key>\n${WHERE_KEY}`);
+  const response = await send(path, { headers: { authorization: `Bearer ${credentials.key}`, "x-pro-activation": credentials.activation } });
+  if (response.status === 401) throw new ProError(`The Pro key isn't valid here any more (its yearly plan ended, or this machine was removed from it). Log in again: npx midone-ui pro login <key>\n${WHERE_KEY}`);
   if (response.status === 404) throw new ProError("Not found. list_pro_files shows what there is.");
   if (response.status === 429) throw new ProError("Too many requests for now. Wait a minute and try again.");
   if (!response.ok) throw new ProError(`midone-ui.com answered ${response.status}. Try again in a moment.`);
@@ -37,30 +46,60 @@ async function call(path, key) {
 }
 
 /** The templates the key opens. */
-export async function templates(key = undefined) {
-  return (await (await call("/key", key ?? (await readKey()))).json()).templates;
+export async function templates(credentials = undefined) {
+  return (await (await call("/key", credentials ?? (await readCredentials()))).json()).templates;
 }
 
 export async function files(template) {
-  return (await (await call(`/files?template=${encodeURIComponent(template)}`, await readKey())).json()).files;
+  return (await (await call(`/files?template=${encodeURIComponent(template)}`, await readCredentials())).json()).files;
 }
 
 export async function file(path) {
-  return (await call(`/file?path=${encodeURIComponent(path)}`, await readKey())).text();
+  return (await call(`/file?path=${encodeURIComponent(path)}`, await readCredentials())).text();
 }
 
-/** Checks the key with midone-ui.com, then keeps it. */
+const machine = () => {
+  let user = "";
+  try {
+    user = userInfo().username;
+  } catch {}
+  return `${user ? `${user} on ` : ""}${hostname()}`.slice(0, 80);
+};
+
+/** Takes a device or seat for this machine (or keeps the one it has), then keeps the key. */
 export async function login(key) {
-  const found = await templates(key);
+  const saved = await readCredentials();
+  // Logged in with this key already: keep that seat rather than take another.
+  if (saved?.key === key && saved.activation) {
+    try {
+      return { found: await templates(saved), file: FILE, label: saved.label, reused: true };
+    } catch (e) {
+      if (!(e instanceof ProError)) throw e;
+    }
+  }
+  const response = await send("/activate", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ key, label: machine() }) });
+  if (response.status === 409) throw new ProError(`Every device or seat of this key is in use.\n${FREE_ONE}`);
+  if (response.status === 401 || response.status === 422) throw new ProError(`The Pro key isn't valid.\n${WHERE_KEY}`);
+  if (response.status === 429) throw new ProError("Too many tries for now. Wait a minute and try again.");
+  if (!response.ok) throw new ProError(`midone-ui.com answered ${response.status}. Try again in a moment.`);
+  const { activation, limit, templates: found } = await response.json();
+  const label = machine();
   await mkdir(dirname(FILE), { recursive: true });
-  await writeFile(FILE, JSON.stringify({ key }, null, 2) + "\n", { mode: 0o600 });
+  await writeFile(FILE, JSON.stringify({ key, activation, label }, null, 2) + "\n", { mode: 0o600 });
   await chmod(FILE, 0o600);
-  return { found, file: FILE };
+  return { found, file: FILE, label, limit, activation };
 }
 
+/** Gives this machine's device or seat back, then forgets the key. */
 export async function logout() {
+  const saved = await readCredentials();
+  let released = false;
+  if (saved?.activation) {
+    const response = await send("/deactivate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: saved.key, activation: saved.activation }) }).catch(() => null);
+    released = Boolean(response?.ok && (await response.json()).released);
+  }
   if (existsSync(FILE)) await rm(FILE);
-  return FILE;
+  return { file: FILE, released };
 }
 
 // pro add: one file of a Pro template and everything it imports from the template (relative imports

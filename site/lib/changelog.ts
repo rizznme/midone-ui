@@ -6,6 +6,14 @@ export type Release = { date: string; title: string; items: string[] };
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-24",
+    title: "Team seats",
+    items: [
+      "A Team plan covers up to 10 people, each with a seat for the CLI and AI agents; a Pro key works on 3 of your devices.",
+      "CLI 0.6.0: pro login takes a seat or a device, named after the machine, and pro logout gives it back; the buyer can also free one on their Polar purchases page.",
+    ],
+  },
+  {
+    date: "2026-12-24",
     title: "pro add, a shadcn registry, guides",
     items: [
       "CLI 0.5.0: npx midone-ui pro add <path> brings a Pro page and everything it imports into your project, and names the npm packages to install; get_pro_add_command lets your AI agent do it.",

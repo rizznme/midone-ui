@@ -224,10 +224,14 @@ async function cmdPro([sub, key, ...more]) {
   try {
     if (sub === "login") {
       if (!key) fail("give the key: npx midone-ui pro login <key>", pro.WHERE_KEY);
-      const { found, file } = await pro.login(key.trim());
-      console.log(`${c.green("✔")} Pro key saved in ${file}`);
+      const { found, file, label, limit, reused, activation } = await pro.login(key.trim());
+      // A Team key has seats (10), a personal one devices (3).
+      const unit = limit === 10 ? "seats" : "devices";
+      console.log(`${c.green("✔")} Pro key ${reused ? "already saved" : "saved"} in ${file}`);
+      console.log(reused ? `  This machine (${label}) keeps the one it had.` : `  This machine (${label}) takes one of the key's ${limit ?? ""} ${unit}; npx midone-ui pro logout gives it back.`.replace("  ", " "));
       console.log(`  It opens ${found.length} templates: ${found.join(", ")}`);
       console.log(`  Your AI agent reads them through ${c.bold("npx midone-ui mcp")} (list_pro_files, get_pro_file).`);
+      if (activation) console.log(c.dim(`  For CI: MIDONE_PRO_KEY=<key> MIDONE_PRO_ACTIVATION=${activation}`));
     } else if (sub === "add") {
       if (!key) fail("give the file: npx midone-ui pro add <path>", "list_pro_files in your AI agent, or the path on a Pro block's page, says which.");
       const dryRun = more.includes("--dry-run");
@@ -241,7 +245,8 @@ async function cmdPro([sub, key, ...more]) {
       const found = await pro.templates();
       console.log(`${c.green("✔")} The Pro key works. It opens: ${found.join(", ")}`);
     } else if (sub === "logout") {
-      console.log(`${c.green("✔")} Forgot the key (${await pro.logout()})`);
+      const { file, released } = await pro.logout();
+      console.log(`${c.green("✔")} Forgot the key (${file})${released ? ", and gave this machine's seat back" : ""}`);
     } else fail(`unknown pro command "${sub ?? ""}"`, "Use: npx midone-ui pro login <key> | status | add <path> | logout");
   } catch (e) {
     if (e instanceof pro.ProError) fail(e.message.split("\n")[0], e.message.split("\n").slice(1).join(" "));
