@@ -12,9 +12,7 @@ import ProductSidebar from "../../components/store/ProductSidebar.astro";
 import TemplateHeader from "../../components/store/TemplateHeader.astro";
 import { PAGE } from "../../lib/rail";
 import { pageShots, rowShots, shot } from "../../lib/template-shots";
-import {
-  CREDITS, DEMO_URL, DOCS_URL, FAQ, FEATURES, PAGE_GROUPS, PLANS, TEMPLATES,
-} from "../../lib/store";
+import { FAMILIES, FAQ, PLANS, TEMPLATES, familyOf } from "../../lib/store";
 
 export function getStaticPaths() {
   return TEMPLATES.map((t) => ({ params: { id: t.id }, props: { t } }));
@@ -23,7 +21,9 @@ const { t } = Astro.props as { t: (typeof TEMPLATES)[number] };
 
 const covers = import.meta.glob<{ default: ImageMetadata }>("../../assets/covers/*.webp", { eager: true });
 const cover = covers[`../../assets/covers/${t.id}.webp`]!.default;
-const guide = `${DOCS_URL}/${t.id}/docs/`;
+const family = familyOf(t);
+const guide = family.docs(t);
+const demo = family.demo(t);
 
 // What search engines and shared links read: the cover as the picture, and the item as data.
 const page = new URL(Astro.url.pathname, Astro.site).href;
@@ -37,7 +37,7 @@ const ld = [
     image: og,
     url: page,
     brand: { "@type": "Brand", name: "Midone" },
-    category: "Admin dashboard templates",
+    category: `${family.kind} templates`,
     offers: {
       "@type": "AggregateOffer",
       lowPrice: PLANS.yearly.list.replace("$", ""),
@@ -77,18 +77,21 @@ const md = [
   "[&_pre]:mt-3 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-glass/[0.1] [&_pre]:bg-(--inset) [&_pre]:px-4 [&_pre]:py-3 [&_pre]:text-sm [&_pre]:leading-relaxed",
 ].join(" ");
 const h2 = "text-xl font-semibold tracking-tight text-foreground";
-const others = TEMPLATES.filter((o) => o.id !== t.id).slice(0, 3);
+// The other templates: the same family's first, then the other family's.
+const others = [...TEMPLATES.filter((o) => o.id !== t.id && o.family === t.family), ...TEMPLATES.filter((o) => o.family !== t.family)].slice(0, 3);
 const kindOf = (o: (typeof TEMPLATES)[number]) => o.keyword.replace(/\b\w/g, (c) => c.toUpperCase());
 // Who it suits: the pages are done, so what is left is each buyer's own part.
-const WHO: [string, string][] = [
-  ["Teams building an internal tool or back office.", "The 45 pages are there, so the work left is wiring them to your data."],
-  ["Agencies delivering dashboards to clients.", "One license covers every client project, and the guide gets a new developer started."],
-  ["Founders starting a SaaS or a store admin.", "Sign-in, settings, pricing, invoices and the commerce pages come ready, in light and dark."],
-];
+const WHO = family.who;
+const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind };
+// A screenshot's description: Midone's are a theme with a menu (theme-rubick-side-light), Kez's an app in a look (kez-billing-light).
+const shotAlt = (name: string) =>
+  t.family === "kez"
+    ? `${t.name}, the ${name.split("-")[1]} app in the ${name.split("-")[2]} look`
+    : `${t.name}, the ${name.split("-").slice(1).join(" ").replace(/^(\w+) (side|top)/, "$1 theme, $2 menu,")}`;
 const checkIcon = '<svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-glass/[0.1] text-glass/80";
 ---
-<Base title={`${t.name} - ${t.keyword.replace(/\b\w/g, (c) => c.toUpperCase())} with Tailwind CSS 4`} description={`${t.tagline} Live demo, full docs and updates for life.`} current="templates" image={og} rail={false}>
+<Base title={`${t.name} - ${t.keyword.replace(/\b\w/g, (c) => c.toUpperCase())} with Tailwind CSS 4`} description={`${t.tagline} Live demo, ${guide ? "full docs" : "guides"} and updates for life.`} current="templates" image={og} rail={false}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <TemplateHeader t={t} active="details" />
 
@@ -97,8 +100,8 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
       <!-- Four of its screens: its theme with each menu, light and dark. Each opens the live demo. -->
       <section aria-label={`${t.name} screens`} class="grid gap-3 sm:grid-cols-2">
         {pageShots(t.theme).map((name) => (
-          <a href={`${DEMO_URL}/${t.id}/`} class="group overflow-hidden rounded-xl border border-white/[0.14] bg-glass/[0.04] p-1 transition-colors hover:border-white/25">
-            <Picture pictureAttributes={{ class: "contents" }} src={shot(name)} alt={`${t.name}, the ${name.split("-").slice(1).join(" ").replace(/^(\w+) (side|top)/, "$1 theme, $2 menu,")}`} formats={["avif", "webp"]} widths={[480, 720, 960, 1280]} sizes="(min-width: 1024px) 28rem, (min-width: 640px) 50vw, 100vw" loading="lazy" class="block aspect-[16/10] w-full rounded-lg object-cover object-top" />
+          <a href={demo} class="group overflow-hidden rounded-xl border border-white/[0.14] bg-glass/[0.04] p-1 transition-colors hover:border-white/25">
+            <Picture pictureAttributes={{ class: "contents" }} src={shot(name)} alt={shotAlt(name)} formats={["avif", "webp"]} widths={[480, 720, 960, 1280]} sizes="(min-width: 1024px) 28rem, (min-width: 640px) 50vw, 100vw" loading="lazy" class="block aspect-[16/10] w-full rounded-lg object-cover object-top" />
           </a>
         ))}
       </section>
@@ -106,7 +109,7 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
       <section>
         <h2 class={h2}>What is included</h2>
         <ul class="mt-5 grid gap-x-8 gap-y-3 text-[15px] leading-relaxed sm:grid-cols-2">
-          {FEATURES.map((f) => <li class="flex gap-3 text-glass/80"><span class={tick} set:html={checkIcon} />{f}</li>)}
+          {family.features.map((f) => <li class="flex gap-3 text-glass/80"><span class={tick} set:html={checkIcon} />{f}</li>)}
         </ul>
       </section>
 
@@ -122,10 +125,10 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
         <h2>Overview</h2>
         {t.about.map((p) => <p set:html={inline(p)} />)}
 
-        <h3>45 pages in every theme</h3>
-        <p>The back office of a small café chain, ready to rename and refill with your own data.</p>
+        <h3>{family.pagesTitle}</h3>
+        <p>{family.pagesNote}</p>
         <ul>
-          {PAGE_GROUPS.map(([group, pages]) => <li><strong>{group}:</strong> {pages.join(", ")}</li>)}
+          {family.pageGroups.map(([group, pages]) => <li><strong>{group}:</strong> {pages.join(", ")}</li>)}
         </ul>
 
         <h3>Built with</h3>
@@ -137,24 +140,26 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
         <h3>Get started in minutes</h3>
         <p>Install {t.setup.needs}, open the {t.name.toLowerCase().replace(" ", "-")} folder in a terminal and run:</p>
         <pre><code>{t.setup.commands}</code></pre>
-        <p>Then open <code>{t.setup.opens}</code> and you see the Analytics dashboard. The <a href={guide}>guide</a> walks through every step from zero, then on to themes, colours, your own pages and your own data.</p>
+        {guide
+          ? <p>Then open <code>{t.setup.opens}</code> and you see {family.opens}. The <a href={guide}>guide</a> walks through every step from zero, then on to themes, colours, your own pages and your own data.</p>
+          : <p>Then open <code>{t.setup.opens}</code> and you see {family.opens}. The README in the download says where everything is and how to add your own pages and data.</p>}
 
         <h3>Project structure</h3>
         <p>The folders you work in most; everything else is configuration you rarely touch.</p>
         <pre><code>{t.structure}</code></pre>
 
         <h3>Works with your AI coding tool</h3>
-        <p>{t.name} comes with <code>AGENTS.md</code> and <code>MIDONE.md</code>: they tell Claude Code, Cursor, Codex, GitHub Copilot and other tools where things live, which components to use and which colour tokens to keep to. Ask for a new page and it comes out looking like the other 45.</p>
+        <p set:html={inline(`${t.name} comes with ${family.aiFiles}: they tell Claude Code, Cursor, Codex, GitHub Copilot and other tools where things live, which components to use and which colour tokens to keep to. Ask for a new page and it comes out looking like the other ${family.pages}.`)} />
 
         <h3>Deploy anywhere</h3>
         <p set:html={inline(t.deploy)} />
 
         <h3>License, updates and support</h3>
-        <p>Pro covers {t.name} and the Vue, React, Svelte, HTML and Laravel versions, in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.yearly.list} a year, with updates and new templates while it runs, or {PLANS.lifetime.list} once for good, with every Midone template that comes later; Team ({PLANS.teamLifetime.list} once or {PLANS.teamYearly.list} a year) covers everyone at one company or agency. What you downloaded stays yours to use when a yearly plan ends. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
+        <p>Pro covers {t.name} and every other template in the store, Midone and Kez, each in its Vue, React, Svelte, HTML and Laravel versions, in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.yearly.list} a year, with updates and new templates while it runs, or {PLANS.lifetime.list} once for good, with every template that comes later; Team ({PLANS.teamLifetime.list} once or {PLANS.teamYearly.list} a year) covers everyone at one company or agency. What you downloaded stays yours to use when a yearly plan ends. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
 
         <h3>Credits</h3>
-        <ul>{[...CREDITS, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>
-        <p>The café, its people and its numbers are made up.</p>
+        <ul>{[...family.credits, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>
+        <p>{family.sample}</p>
       </article>
 
       <section>
@@ -189,7 +194,7 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
             <Picture pictureAttributes={{ class: "contents" }} src={shot(rowShots(o.id)[0])} alt="" formats={["avif", "webp"]} widths={[480, 720]} sizes="(min-width: 1024px) 26rem, 100vw" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
           </div>
           <div class="px-2.5 pt-3 pb-2">
-            <p class="text-[11px] font-medium tracking-wider text-glass/50 uppercase">Admin dashboard</p>
+            <p class="text-[11px] font-medium tracking-wider text-glass/50 uppercase">{FAMILIES_KIND[o.family]}</p>
             <p class="mt-1 text-[15px] text-foreground"><strong class="font-semibold">{o.name}</strong> <span class="text-glass/55">- {kindOf(o)}</span></p>
             <p class="mt-3 flex flex-wrap gap-1.5">{o.specs.slice(0, 4).map(([, v]) => <span class="rounded-full border border-glass/[0.12] px-2 py-0.5 text-xs text-glass/65">{v}</span>)}</p>
           </div>

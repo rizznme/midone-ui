@@ -7,8 +7,10 @@ import KezJumbotron from "./KezJumbotron.astro";
 import TemplateSlide from "./TemplateSlide.astro";
 import { TEMPLATES } from "../lib/store";
 
-const SLIDES = ["kez", ...TEMPLATES.map((t) => t.id)];
-const NAMES: Record<string, string> = { kez: "Kez", ...Object.fromEntries(TEMPLATES.map((t) => [t.id, t.name])) };
+// Kez is one slide of its own (KezJumbotron); the Midone templates follow, a slide each.
+const MIDONE = TEMPLATES.filter((t) => t.family === "midone");
+const SLIDES = ["kez", ...MIDONE.map((t) => t.id)];
+const NAMES: Record<string, string> = { kez: "Kez", ...Object.fromEntries(MIDONE.map((t) => [t.id, t.name])) };
 ---
 <div data-hero aria-roledescription="carousel" aria-label="Kez and the Midone templates" class="relative rounded-[2rem] border border-glass/[0.16] bg-glass/[0.05] p-2 backdrop-blur-sm">
   <div class="grid overflow-hidden rounded-[1.5rem]">

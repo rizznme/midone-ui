@@ -18,8 +18,17 @@ const ROW: Record<string, [string, string, string]> = {
   svelte: ["theme-enigma-top-dark", "page-calendar", "page-finance"],
   html: ["theme-icewall-side-light", "page-inbox", "page-products"],
   laravel: ["theme-tinker-side-light", "page-invoice", "page-users"],
+  // Kez (scripts/kez-shots.mjs): its four apps in its three looks, a different mix per stack.
+  "kez-react": ["kez-billing-light", "kez-energy-dark", "kez-resources-cosmic"],
+  "kez-vue": ["kez-workforce-light", "kez-billing-dark", "kez-energy-light"],
+  "kez-svelte": ["kez-resources-cosmic", "kez-workforce-light", "kez-billing-dark"],
+  "kez-html": ["kez-energy-light", "kez-resources-light", "kez-workforce-cosmic"],
+  "kez-laravel": ["kez-billing-dark", "kez-workforce-cosmic", "kez-resources-light"],
 };
 export const rowShots = (id: string) => ROW[id] ?? ROW.vue;
 
-/** A template page's four: its theme with each menu, light and dark. */
-export const pageShots = (theme: string) => [`theme-${theme}-side-light`, `theme-${theme}-side-dark`, `theme-${theme}-top-light`, `theme-${theme}-top-dark`];
+/** A template page's four: its theme with each menu, light and dark; for Kez, an app in each look. */
+export const pageShots = (theme: string) =>
+  theme === "kez"
+    ? ["kez-billing-light", "kez-workforce-cosmic", "kez-energy-dark", "kez-resources-light"]
+    : [`theme-${theme}-side-light`, `theme-${theme}-side-dark`, `theme-${theme}-top-light`, `theme-${theme}-top-dark`];

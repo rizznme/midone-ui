@@ -5,7 +5,7 @@
 // (backend/, /api/claim) in the browser, so the page itself stays static.
 import Base from "../../../layouts/Base.astro";
 import { RAIL_INSET } from "../../../lib/rail";
-import { SUPPORT_EMAIL, TEMPLATES } from "../../../lib/store";
+import { STACK_COUNT, SUPPORT_EMAIL } from "../../../lib/store";
 
 // Laid out as the license and installation pages are: a see-through card per step, numbered (the
 // number turns into a check once the step is done), and beside them what the repository brings.
@@ -22,7 +22,7 @@ const GETS = [
   "A private repository for each template you bought",
   "Each update the day it ships",
   "Clone, pull and branch it like your own code",
-  `${TEMPLATES.length} stacks to pick from: Vue, React, Svelte, HTML and Laravel`,
+  `${STACK_COUNT} stacks to pick from: Vue, React, Svelte, HTML and Laravel`,
 ];
 const check = '<svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 const link = "text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass";

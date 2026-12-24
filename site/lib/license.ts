@@ -1,8 +1,8 @@
 // The Midone Templates license, in plain words: what a purchase on this site allows. One
-// license for all five templates, held by one person (Pro) or one company (Team), yearly or for good. /templates/license/ shows it, and
+// license for every template in the store (Midone and Kez), held by one person (Pro) or one company (Team), yearly or for good. /templates/license/ shows it, and
 // the same text goes into LICENSE.md in the buyers' repository (midone-docs/publish-repo.sh).
 // Copies bought on ThemeForest come under Envato's own license instead.
-export const LICENSE_UPDATED = "December 23, 2026";
+export const LICENSE_UPDATED = "December 24, 2026";
 
 export const LICENSE_SUMMARY = {
   can: [
@@ -31,7 +31,7 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
   {
     title: "What it covers",
     text: [
-      "Midone Vue, Midone React, Midone Svelte, Midone HTML and Midone Laravel, and their updates. A lifetime license also covers every Midone template added later; a yearly one, those added while it runs. The free Midone UI component library stays under its own MIT license. A copy bought on ThemeForest comes under Envato's license, not this one.",
+      "The Midone templates (Midone Vue, Midone React, Midone Svelte, Midone HTML and Midone Laravel) and the Kez templates (Kez React, Kez Vue, Kez Svelte, Kez HTML and Kez Laravel), and their updates. A lifetime license also covers every template added to the store later; a yearly one, those added while it runs. The free Midone UI component library stays under its own MIT license. A copy bought on ThemeForest comes under Envato's license, not this one.",
     ],
   },
   {
@@ -51,7 +51,7 @@ export const LICENSE_SECTIONS: { title: string; text: string[] }[] = [
   {
     title: "Updates and support",
     text: [
-      "Updates, and the Midone templates added later, arrive in the private GitHub repository: for good with a lifetime license, and while a yearly one runs. Help by email, from the people who made the templates, lasts 12 months from the purchase with a lifetime license and as long as a yearly one runs.",
+      "Updates, and the templates added later, arrive in the private GitHub repository: for good with a lifetime license, and while a yearly one runs. Help by email, from the people who made the templates, lasts 12 months from the purchase with a lifetime license and as long as a yearly one runs.",
       "When a yearly license is not renewed, access to the repository stops, and with it new templates, updates and help. Everything you downloaded before then stays yours to use under these terms, in old projects and new ones.",
     ],
   },

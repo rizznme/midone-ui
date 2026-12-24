@@ -40,8 +40,9 @@ export const INCLUDED_SHORT = [
 ];
 
 export const INCLUDED = [
-  "Vue, React, Svelte, HTML and Laravel versions of all 45 pages",
-  "Every Midone template that comes later: for good with lifetime, while it runs with yearly",
+  "The Midone admin dashboard (45 pages) and Kez's four SaaS apps (97 pages)",
+  "Vue, React, Svelte, HTML and Laravel versions of each",
+  "Every template that comes later: for good with lifetime, while it runs with yearly",
   "Unlimited projects, client and commercial work",
   "Updates in a private GitHub repository",
   "Guides for you and for your AI coding tools",
@@ -78,8 +79,13 @@ export const PAGES = [
   ["invoice", "Invoice", "/invoice/detailed"],
 ] as const;
 
+/** The two families the store sells: the Midone admin template and Kez's SaaS apps (FAMILIES). */
+export type Family = "midone" | "kez";
 type Template = {
   id: string;
+  family: Family;
+  /** Its stack, as STACKS names it: two templates (one per family) share each. */
+  stack: "vue" | "react" | "svelte" | "html" | "laravel";
   name: string;
   title: string;
   /** The words people search for it by, used in its page's headings. */
@@ -111,7 +117,7 @@ type Template = {
 /** The templates the store lists, one card and one page each; the cover is site/assets/covers/<id>.webp. */
 export const TEMPLATES: Template[] = [
   {
-    id: "vue", name: "Midone Vue", title: "Midone Vue: Admin Dashboard Template", keyword: "Vue admin dashboard template", theme: "rubick",
+    id: "vue", family: "midone", stack: "vue", name: "Midone Vue", title: "Midone Vue: Admin Dashboard Template", keyword: "Vue admin dashboard template", theme: "rubick",
     tagline: "The Midone admin dashboard in Vue 3 and TypeScript: 45 finished pages, four themes, light and dark.",
     created: "Aug 2020",
     keyFeatures: ["45 Vue 3 pages in TypeScript and Tailwind 4", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
@@ -130,7 +136,7 @@ export const TEMPLATES: Template[] = [
     tags: ["vue", "vue 3", "typescript", "admin dashboard", "tailwind css", "vite"],
   },
   {
-    id: "react", name: "Midone React", title: "Midone React: Admin Dashboard Template", keyword: "React admin dashboard template", theme: "enigma",
+    id: "react", family: "midone", stack: "react", name: "Midone React", title: "Midone React: Admin Dashboard Template", keyword: "React admin dashboard template", theme: "enigma",
     tagline: "The Midone admin dashboard in React 19 and TypeScript: 45 finished pages, four themes, light and dark.",
     created: "Apr 2022",
     keyFeatures: ["45 React 19 pages in TypeScript and Tailwind", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
@@ -149,7 +155,7 @@ export const TEMPLATES: Template[] = [
     tags: ["react", "react 19", "typescript", "admin dashboard", "tailwind css", "vite"],
   },
   {
-    id: "svelte", name: "Midone Svelte", title: "Midone Svelte: Admin Dashboard Template", keyword: "Svelte admin dashboard template", theme: "enigma",
+    id: "svelte", family: "midone", stack: "svelte", name: "Midone Svelte", title: "Midone Svelte: Admin Dashboard Template", keyword: "Svelte admin dashboard template", theme: "enigma",
     tagline: "The Midone admin dashboard in SvelteKit 3 and Svelte 5: 45 finished pages, four themes, light and dark.",
     created: "Jul 2023",
     keyFeatures: ["45 SvelteKit 3 pages in Svelte 5 and Tailwind", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
@@ -168,7 +174,7 @@ export const TEMPLATES: Template[] = [
     tags: ["svelte", "sveltekit", "svelte 5", "typescript", "admin dashboard", "tailwind css"],
   },
   {
-    id: "html", name: "Midone HTML", title: "Midone HTML: Admin Dashboard Template", keyword: "HTML admin dashboard template", theme: "icewall",
+    id: "html", family: "midone", stack: "html", name: "Midone HTML", title: "Midone HTML: Admin Dashboard Template", keyword: "HTML admin dashboard template", theme: "icewall",
     tagline: "The Midone admin dashboard as plain HTML and JavaScript, ready for any backend.",
     created: "Apr 2020",
     keyFeatures: ["45 plain HTML pages that fit any backend", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
@@ -187,7 +193,7 @@ export const TEMPLATES: Template[] = [
     tags: ["html", "javascript", "admin dashboard", "tailwind css", "vite", "any backend"],
   },
   {
-    id: "laravel", name: "Midone Laravel", title: "Midone Laravel: Admin Dashboard Template", keyword: "Laravel admin dashboard template", theme: "tinker",
+    id: "laravel", family: "midone", stack: "laravel", name: "Midone Laravel", title: "Midone Laravel: Admin Dashboard Template", keyword: "Laravel admin dashboard template", theme: "tinker",
     tagline: "The Midone admin dashboard in Laravel 13 and Blade, with no database needed to start.",
     created: "Apr 2020",
     keyFeatures: ["45 Laravel 13 Blade pages, no database needed", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
@@ -204,6 +210,100 @@ export const TEMPLATES: Template[] = [
     deploy: "`npm run build` compiles the styles and scripts into `public/build/`, so the server needs only PHP 8.3 and Composer, no Node.js. Then `composer install`, your `.env` and `php artisan key:generate`, as on any Laravel app.",
     specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "PHP, Blade, JS, CSS"]],
     tags: ["laravel", "blade", "php", "admin dashboard", "tailwind css", "vite"],
+  },  {
+    id: "kez-react", family: "kez", stack: "react", name: "Kez React", title: "Kez React: SaaS Dashboard Template", keyword: "React SaaS dashboard template", theme: "kez",
+    tagline: "Four SaaS apps in React 19 and TypeScript: billing, workforce, energy installs and resource planning, 97 pages in light, dark and cosmic.",
+    created: "Dec 2026",
+    keyFeatures: ["4 SaaS apps and 97 pages in React 19", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    about: [
+      "Kez React is a React SaaS dashboard template built with React 19, React Router 8, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components.",
+      "Four made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory) and Resource planning (bookings, forecast, skills, utilization). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
+      "Pick light, dark or cosmic, one of nine menu layouts, one of six colours, three corner styles and right-to-left, and every page follows. Ask AI answers questions about each app's own data, and a short tour opens each app the first time.",
+    ],
+    files: ["React components (.tsx)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "A kez-ui skill for AI coding tools (.claude/skills)"],
+    credits: [],
+    builtWith: ["React 19, function components and hooks", "React Router 8", "TypeScript 7", "Vite 8", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  presets/<app>/      one app: its menu, data, assistant, tour and pages\n  pages/              the workspace, sign-in and error pages\n  layouts/            the admin shell and its nine menu layouts\n  components/ui/      the Midone UI components\n  components/blocks   page blocks: Panel, StatGroup, FilterTabs...\n  assistant/          the Ask AI panel\n  router.tsx          which page each address opens",
+    deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache. It is a single-page app, so have the host answer every address with `index.html`. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "React 19"], ["Router", "React Router 8"], ["Language", "TypeScript 7"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "TSX, TS, CSS"]],
+    tags: ["react", "react 19", "typescript", "saas dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "kez-vue", family: "kez", stack: "vue", name: "Kez Vue", title: "Kez Vue: SaaS Dashboard Template", keyword: "Vue SaaS dashboard template", theme: "kez",
+    tagline: "Four SaaS apps in Vue 3 and TypeScript: billing, workforce, energy installs and resource planning, 97 pages in light, dark and cosmic.",
+    created: "Dec 2026",
+    keyFeatures: ["4 SaaS apps and 97 pages in Vue 3.5", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    about: [
+      "Kez Vue is a Vue SaaS dashboard template built with Vue 3.5, Vue Router 4, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. Every page and part is a single-file component with script setup.",
+      "Four made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory) and Resource planning (bookings, forecast, skills, utilization). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
+      "Pick light, dark or cosmic, one of nine menu layouts, one of six colours, three corner styles and right-to-left, and every page follows. Ask AI answers questions about each app's own data, and a short tour opens each app the first time.",
+    ],
+    files: ["Vue single-file components (.vue)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "A kez-ui skill for AI coding tools (.claude/skills)"],
+    credits: [],
+    builtWith: ["Vue 3.5 with script setup", "Vue Router 4", "TypeScript 5.9", "Vite 8", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5211" },
+    structure: "src/\n  presets/<id>/       one app: index.ts, data.ts, assistant.ts, pages/\n  pages/              the workspace, sign-in and error pages\n  layouts/            the admin shell and its nine menu layouts\n  components/ui/      the Midone UI components\n  components/blocks/  page blocks: Panel, StatGroup, FilterTabs...\n  assistant/          the Ask AI panel\n  lib/                use-list, store, format, router",
+    deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache. It is a single-page app, so have the host answer every address with `index.html`. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "Vue 3.5"], ["Router", "Vue Router 4"], ["Language", "TypeScript 5.9"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "Vue, TS, CSS"]],
+    tags: ["vue", "vue 3", "typescript", "saas dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "kez-svelte", family: "kez", stack: "svelte", name: "Kez Svelte", title: "Kez Svelte: SaaS Dashboard Template", keyword: "Svelte SaaS dashboard template", theme: "kez",
+    tagline: "Four SaaS apps in SvelteKit 3 and Svelte 5: billing, workforce, energy installs and resource planning, 97 pages in light, dark and cosmic.",
+    created: "Dec 2026",
+    keyFeatures: ["4 SaaS apps and 97 pages in Svelte 5", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    about: [
+      "Kez Svelte is a Svelte SaaS dashboard template built with SvelteKit 3, Svelte 5's runes, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. It builds to static files, so any host can serve it.",
+      "Four made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory) and Resource planning (bookings, forecast, skills, utilization). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
+      "Pick light, dark or cosmic, one of nine menu layouts, one of six colours, three corner styles and right-to-left, and every page follows. Ask AI answers questions about each app's own data, and a short tour opens each app the first time.",
+    ],
+    files: ["Svelte components (.svelte)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "A kez-ui skill for AI coding tools (.claude/skills)"],
+    credits: [],
+    builtWith: ["SvelteKit 3, static build", "Svelte 5 with runes", "TypeScript 6", "Vite 8", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22.17 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5214" },
+    structure: "src/\n  routes/                 a thin +page.svelte per address\n  lib/presets/<id>/       one app: index.ts, data.ts, assistant.ts, pages/\n  lib/pages/              the workspace, sign-in and error pages\n  lib/layouts/            the admin shell and its nine menu layouts\n  lib/components/ui/      the Midone UI components\n  lib/components/blocks/  page blocks: Panel, StatGroup, FilterTabs...\n  lib/assistant/          the Ask AI panel",
+    deploy: "`npm run build` makes a static site in `build/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache, with `index.html` as the answer for every address. The build checks the TypeScript and Svelte files first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "SvelteKit 3"], ["UI", "Svelte 5"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "Svelte, TS, CSS"]],
+    tags: ["svelte", "sveltekit", "svelte 5", "typescript", "saas dashboard", "tailwind css"],
+  },
+  {
+    id: "kez-html", family: "kez", stack: "html", name: "Kez HTML", title: "Kez HTML: SaaS Dashboard Template", keyword: "HTML SaaS dashboard template", theme: "kez",
+    tagline: "Four SaaS apps as plain HTML pages with Alpine.js: billing, workforce, energy installs and resource planning, ready for any backend.",
+    created: "Dec 2026",
+    keyFeatures: ["4 SaaS apps and 97 plain HTML pages", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    about: [
+      "Kez HTML is an HTML SaaS dashboard template: plain HTML pages with Alpine.js for what changes on a page, styled with Tailwind CSS 4 on Midone UI's components. There is no framework to learn, so the pages drop into Django, Rails, Go, PHP or any other backend's templates.",
+      "Four made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory) and Resource planning (bookings, forecast, skills, utilization). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
+      "Pick light, dark or cosmic, one of nine menu layouts, one of six colours, three corner styles and right-to-left, and every page follows. Ask AI answers questions about each app's own data, and a short tour opens each app the first time.",
+    ],
+    files: ["HTML pages (.html)", "Nunjucks parts (.njk)", "JavaScript (.js)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "A kez-ui skill for AI coding tools (.claude/skills)"],
+    credits: [["Nunjucks", "https://mozilla.github.io/nunjucks/", "BSD-2-Clause"], ["Alpine.js", "https://alpinejs.dev", "MIT"]],
+    builtWith: ["Plain HTML pages", "Alpine.js for state", "Nunjucks parts for the shared markup", "Vite 8", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5216" },
+    structure: "src/\n  <address>/index.html  a page: the layout and the page's part\n  _components/lib/      the parts: a macro (.njk) and a script (.js) each\n  _layouts/             the page around them\n  lib/                  the sample data and the shared helpers\n  js/kez/runtime.js     snippets, lists and parts on top of Alpine\nbuild/                  the page plugin and the copies per record",
+    deploy: "`npm run build` writes every page as a plain HTML file in `dist/`, a copy per record and a `404.html`. Upload it to any host that serves files, or copy the pages into your backend's templates. Every page is a real file, so no server rules are needed.",
+    specs: [["Framework", "None"], ["State", "Alpine.js"], ["Templates", "Nunjucks"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "HTML, JS, CSS"]],
+    tags: ["html", "alpine.js", "javascript", "saas dashboard", "tailwind css", "any backend"],
+  },
+  {
+    id: "kez-laravel", family: "kez", stack: "laravel", name: "Kez Laravel", title: "Kez Laravel: SaaS Dashboard Template", keyword: "Laravel SaaS dashboard template", theme: "kez",
+    tagline: "Four SaaS apps in Laravel 13 and Blade with Alpine.js: billing, workforce, energy installs and resource planning, no database needed to start.",
+    created: "Dec 2026",
+    keyFeatures: ["4 SaaS apps and 97 Laravel 13 pages", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    about: [
+      "Kez Laravel is a Laravel SaaS dashboard template built with Laravel 13 and Blade views, Alpine.js for what changes on a page, styled with Tailwind CSS 4 on Midone UI's components and built with Vite 8. Every page has its route, and the sample data runs in the browser, so it starts with no database.",
+      "Four made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory) and Resource planning (bookings, forecast, skills, utilization). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
+      "Pick light, dark or cosmic, one of nine menu layouts, one of six colours, three corner styles and right-to-left, and every page follows. Ask AI answers questions about each app's own data, and a short tour opens each app the first time.",
+    ],
+    files: ["PHP (.php)", "Blade views (.blade.php)", "JavaScript (.js)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration (composer.json, package.json)", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "A kez-ui skill for AI coding tools (.claude/skills)"],
+    credits: [["Laravel", "https://laravel.com", "MIT"], ["Alpine.js", "https://alpinejs.dev", "MIT"]],
+    builtWith: ["Laravel 13", "Blade views", "Alpine.js for state", "PHP 8.3 or newer", "Vite 8", "Tailwind CSS 4", "Midone UI components"],
+    setup: { needs: "PHP 8.3 or newer, Composer and Node.js 22 or newer", commands: "composer install\nnpm install\nnpm run build\nphp artisan serve", opens: "http://localhost:8000" },
+    structure: "resources/views/\n  pages/<address>/   one Blade view per page\n  kez/               the parts, @include-d\n  layouts/base       the page around them\nresources/js/\n  _components/       each part's script (Alpine.data)\n  lib/               the sample data and the shared helpers\nroutes/web.php       every page's address",
+    deploy: "`npm run build` compiles the styles and scripts into `public/build/`, so the server needs only PHP 8.3 and Composer, no Node.js. Then `composer install`, your `.env` and `php artisan key:generate`, as on any Laravel app.",
+    specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["State", "Alpine.js"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "PHP, Blade, JS, CSS"]],
+    tags: ["laravel", "blade", "alpine.js", "php", "saas dashboard", "tailwind css"],
   },
 ];
 
@@ -261,6 +361,132 @@ export const COMMON_SPECS: [string, string][] = [
 ];
 export const LAST_UPDATE = "12 Dec 2026";
 
+/** How many stacks every family comes in (Vue, React, Svelte, HTML, Laravel). */
+export const STACK_COUNT = 5;
+
+/** The 97 pages every Kez template has, in its apps and the workspace they share. */
+export const KEZ_PAGE_GROUPS: [string, string[]][] = [
+  ["Billing", ["Overview", "Customers", "Customer details", "Subscriptions", "Subscription details", "Invoices", "Invoice details", "Payments", "Credits", "Products", "Product details", "Plans", "Price builder", "Usage", "Meter events", "Revenue analytics", "Settings", "Help"]],
+  ["Workforce", ["Overview", "Schedule", "Time tracking", "Timesheets", "Leave", "Payroll", "Reports", "Employees", "Employee details", "Teams and locations", "Availability", "Settings", "Help"]],
+  ["Energy installs", ["Overview", "Planning", "Leads", "Lead details", "Customers", "Customer details", "Quotations", "Quote details", "System design", "Agreements", "Agreement details", "Projects", "Project details", "Work orders", "Installations", "Inventory", "Products and systems", "Service", "Invoices", "Reports", "Settings", "Help"]],
+  ["Resource planning", ["Overview", "Schedule", "Requests", "People", "Person details", "Projects", "Project details", "Skills", "Forecast", "Utilization", "Settings", "Help"]],
+  ["Account", ["Profile", "Overview", "Appearance", "Notifications", "Security", "Security log", "Integrations", "API keys", "Billing", "Plans", "Backup", "Advanced", "Enterprise", "Company"]],
+  ["Team", ["Get started", "Members", "Teams", "Team details", "Roles", "Import"]],
+  ["Profiles", ["People", "Person", "Company", "Projects", "Activity"]],
+  ["Sign in", ["Sign in", "Sign up", "Forgot password", "Reset password", "Two-factor"]],
+  ["Other", ["Not found", "Server error"]],
+];
+
+/**
+ * What a template's page says that depends on its family: Midone's 45 pages in four themes, or
+ * Kez's four apps. Every template page, row and sidebar reads its family from here.
+ */
+export type FamilyInfo = {
+  name: string;
+  /** What one is ("Admin dashboard") and what several are ("Admin dashboards"). */
+  kind: string;
+  kinds: string;
+  pages: number;
+  /** When its templates last changed. */
+  updated: string;
+  pagesTitle: string;
+  pagesNote: string;
+  pageGroups: [string, string[]][];
+  features: string[];
+  includedShort: string[];
+  who: [string, string][];
+  specs: [string, string][];
+  /** The libraries its sidebar's "Built with" adds to the template's own stack. */
+  built: string[];
+  credits: [string, string, string][];
+  /** Where the page opens after `npm run dev`, and the guides for AI tools it comes with. */
+  opens: string;
+  aiFiles: string;
+  sample: string;
+  demo: (t: Template) => string;
+  /** The online guide, or null when the guides are only in the download (README.md, AGENTS.md). */
+  docs: (t: Template) => string | null;
+};
+export const FAMILIES: Record<Family, FamilyInfo> = {
+  midone: {
+    name: "Midone",
+    kind: "Admin dashboard",
+    kinds: "Admin dashboards",
+    pages: 45,
+    updated: LAST_UPDATE,
+    pagesTitle: "45 pages in every theme",
+    pagesNote: "The back office of a small café chain, ready to rename and refill with your own data.",
+    pageGroups: PAGE_GROUPS,
+    features: FEATURES,
+    includedShort: INCLUDED_SHORT,
+    who: [
+      ["Teams building an internal tool or back office.", "The 45 pages are there, so the work left is wiring them to your data."],
+      ["Agencies delivering dashboards to clients.", "One license covers every client project, and the guide gets a new developer started."],
+      ["Founders starting a SaaS or a store admin.", "Sign-in, settings, pricing, invoices and the commerce pages come ready, in light and dark."],
+    ],
+    specs: COMMON_SPECS,
+    built: ["Midone UI", "Zag.js", "Lucide icons", "MapLibre GL"],
+    credits: CREDITS,
+    opens: "the Analytics dashboard",
+    aiFiles: "`AGENTS.md` and `MIDONE.md`",
+    sample: "The café, its people and its numbers are made up.",
+    demo: (t) => `${DEMO_URL}/${t.id}/`,
+    docs: (t) => `${DOCS_URL}/${t.id}/docs/`,
+  },
+  kez: {
+    name: "Kez",
+    kind: "SaaS dashboard",
+    kinds: "SaaS dashboards",
+    pages: 97,
+    updated: "24 Dec 2026",
+    pagesTitle: "97 pages across four apps",
+    pagesNote: "Four made-up companies, each with its own app, sharing one workspace. Rename them and refill them with your own data.",
+    pageGroups: KEZ_PAGE_GROUPS,
+    features: [
+      "97 finished pages you can copy, change or delete",
+      "Billing, Workforce, Energy installs and Resource planning apps",
+      "Light, dark and cosmic looks on every page",
+      "Nine menu layouts, from a side menu to an icon rail",
+      "Six colours, three corner styles and right-to-left",
+      "Ask AI on every page, answering from the app's own data",
+      "A short tour the first time each app opens",
+      "Quick search across every page (Ctrl K)",
+      "Sample data that adds up from page to page",
+      "Laid out for phones, tablets and wide screens",
+      "Midone UI components as files you own",
+      "AGENTS.md and a kez-ui skill for AI coding tools",
+    ],
+    includedShort: [
+      "All five stacks, 97 pages each",
+      "Unlimited projects, client work too",
+      "Updates in a private GitHub repo",
+      "Guides for you and your AI",
+    ],
+    who: [
+      ["Founders starting a SaaS.", "Billing, team, account and sign-in pages come ready, so the work left is your product."],
+      ["Teams building an internal tool.", "Scheduling, planning, inventory and reports are there to rename and wire to your data."],
+      ["Agencies delivering dashboards to clients.", "Four apps to start from, and one license covers every client project."],
+    ],
+    specs: [
+      ["Pages", "97"],
+      ["Apps", "4"],
+      ["Looks", "Light, dark, cosmic"],
+      ["Menus", "9 layouts"],
+      ["Layout", "Responsive"],
+      ["Browsers", "Chrome, Safari, Firefox, Edge"],
+    ],
+    built: ["Midone UI", "Zag.js", "Lucide icons", "Chart.js", "MapLibre GL"],
+    credits: CREDITS,
+    opens: "the Billing overview",
+    aiFiles: "`AGENTS.md`, `MIDONE.md` and a `kez-ui` skill",
+    sample: "The four companies, their people and their numbers are made up.",
+    // One Kez build serves the demo for every stack: the five are the same screens, page for page.
+    demo: () => `${DEMO_URL}/billing`,
+    docs: () => null,
+  },
+};
+export const familyOf = (t: Template) => FAMILIES[t.family];
+
 export const STACKS = [
   {
     id: "vue",
@@ -315,7 +541,7 @@ export type Question = { q: string; a: string };
 export const FAQ: Question[] = [
   {
     q: "What exactly do I get?",
-    a: "The full source of the Midone admin template in five versions: Vue, React, Svelte, plain HTML and Laravel. Each has all 45 pages, the four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js.",
+    a: "The full source of every template in the store, each in five versions: Vue, React, Svelte, plain HTML and Laravel. The Midone admin template has 45 pages, four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js. Kez has four SaaS apps (billing, workforce, energy installs and resource planning) in 97 pages, light, dark and cosmic looks and nine menu layouts.",
   },
   {
     q: "Which plan do I need?",

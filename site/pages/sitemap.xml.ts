@@ -19,7 +19,7 @@ export const GET: APIRoute = () => {
     "/mockups/",
     ...MOCKUPS.map((m) => `/mockups/${m.name}/`),
     "/templates/",
-    ...TEMPLATES.flatMap((t) => [`/templates/${t.id}/`, `/templates/${t.id}/docs/`]),
+    ...TEMPLATES.flatMap((t) => (t.family === "midone" ? [`/templates/${t.id}/`, `/templates/${t.id}/docs/`] : [`/templates/${t.id}/`])),
     "/templates/license/",
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

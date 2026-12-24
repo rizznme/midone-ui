@@ -4,14 +4,15 @@
 // page and on its discussion.
 import { buttonClass } from "../../../registry/vanilla/button.js";
 import PlanPrice from "./PlanPrice.astro";
-import { COMMON_SPECS, DEMO_URL, DOCS_URL, INCLUDED_SHORT, LAST_UPDATE, MAKER, PLANS, TAX_NOTE, TEMPLATES, type Plan } from "../../lib/store";
+import { MAKER, PLANS, TAX_NOTE, TEMPLATES, familyOf, type Plan } from "../../lib/store";
 
 const { t, class: cls = "" } = Astro.props as { t: (typeof TEMPLATES)[number]; class?: string };
-const demo = `${DEMO_URL}/${t.id}/`;
-const guide = `${DOCS_URL}/${t.id}/docs/`;
-const DETAILS: [string, string][] = [...t.specs.filter(([label]) => label !== "Files"), ...COMMON_SPECS, ["Created", t.created], ["Updated", LAST_UPDATE]];
+const family = familyOf(t);
+const demo = family.demo(t);
+const guide = family.docs(t);
+const DETAILS: [string, string][] = [...t.specs.filter(([label]) => label !== "Files"), ...family.specs, ["Created", t.created], ["Updated", family.updated]];
 // What it is built with: its own stack, then the libraries every template credits (lib/store.ts CREDITS).
-const BUILT = [...new Set([...t.specs.filter(([label]) => label !== "Files").map(([, value]) => value), "Midone UI", "Zag.js", "Lucide icons", "MapLibre GL"])];
+const BUILT = [...new Set([...t.specs.filter(([label]) => label !== "Files").map(([, value]) => value), ...family.built])];
 const card = "rounded-[1.25rem] border border-glass/[0.14] bg-glass/[0.05] backdrop-blur-xl";
 const heading = "text-sm font-semibold text-foreground";
 const check = "M20 6 9 17l-5-5";
@@ -19,7 +20,7 @@ const check = "M20 6 9 17l-5-5";
 // shows by CSS alone (:has(:checked)), so it works before any script loads. Lifetime is picked first.
 const CHOICES: { id: string; label: string; who: string; plans: Plan[]; extra: string }[] = [
   { id: "yearly", label: "Yearly", who: "For one developer. Renews yearly, cancel any time.", plans: [PLANS.yearly], extra: "New templates while subscribed" },
-  { id: "lifetime", label: "Lifetime", who: "For one developer. One payment, yours for good.", plans: [PLANS.lifetime], extra: "Every Midone template that comes later" },
+  { id: "lifetime", label: "Lifetime", who: "For one developer. One payment, yours for good.", plans: [PLANS.lifetime], extra: "Every template that comes later" },
   { id: "team", label: "Team", who: "For everyone at one company or agency.", plans: [PLANS.teamLifetime, PLANS.teamYearly], extra: "Everyone at your company works with the code" },
 ];
 // Whole class strings, so Tailwind finds them.
@@ -64,7 +65,7 @@ const ONLY: Record<string, string> = {
       </a>
     </div>
     <ul class="mt-5 flex flex-col gap-2.5 border-t border-glass/[0.08] pt-5 text-sm text-foreground">
-      {INCLUDED_SHORT.map((item) => (
+      {family.includedShort.map((item) => (
         <li class="flex items-center gap-2.5">
           <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
           {item}
@@ -100,7 +101,7 @@ const ONLY: Record<string, string> = {
       </div>
       <div class="flex items-baseline justify-between gap-4 py-1.5">
         <dt class="shrink-0 text-muted-foreground">Documentation</dt>
-        <dd class="text-end"><a href={guide} class="font-medium text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass">Read the guide</a></dd>
+        <dd class="text-end">{guide ? <a href={guide} class="font-medium text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass">Read the guide</a> : <span class="font-medium text-foreground">README and AGENTS.md</span>}</dd>
       </div>
     </dl>
   </div>

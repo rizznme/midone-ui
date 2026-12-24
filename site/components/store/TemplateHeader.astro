@@ -3,7 +3,7 @@
 // its name), its full name and one line, and its two tabs: the overview and the discussion, with
 // the discussion's count (asked of the backend in the browser, so the page stays static).
 import { PAGE } from "../../lib/rail";
-import { TEMPLATES } from "../../lib/store";
+import { TEMPLATES, familyOf } from "../../lib/store";
 
 const { t, active } = Astro.props as { t: (typeof TEMPLATES)[number]; active: "details" | "discussion" };
 const kind = t.keyword.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -14,7 +14,7 @@ const chevron = '<svg viewBox="0 0 24 24" class="size-3.5 text-glass/35" fill="n
   <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm text-glass/55">
     <a href="/templates/" class="hover:text-glass">Templates</a>
     <Fragment set:html={chevron} />
-    <span>Admin dashboards</span>
+    <span>{familyOf(t).kinds}</span>
     <Fragment set:html={chevron} />
     {active === "discussion" ? <a href={`/templates/${t.id}/`} class="hover:text-glass">{t.name}</a> : <span class="text-glass/85">{t.name}</span>}
   </nav>

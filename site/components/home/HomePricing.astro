@@ -6,7 +6,7 @@
 import { entries, blockEntries } from "../../lib/catalog";
 import { PAGE } from "../../lib/rail";
 import PlanPrice from "../store/PlanPrice.astro";
-import { PLANS, REGION, TAX_NOTE, TEAM, TEMPLATES } from "../../lib/store";
+import { PLANS, REGION, STACK_COUNT, TAX_NOTE, TEAM } from "../../lib/store";
 
 const LICENSE = "/templates/license/#plans";
 const GITHUB = "https://github.com/rizznme/midone-ui";
@@ -24,7 +24,7 @@ const ICON = {
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 };
 const PRO: [string, string][] = [
-  [ICON.template, `Every Midone template, in all ${TEMPLATES.length} stacks`],
+  [ICON.template, `Every template, Midone and Kez, in all ${STACK_COUNT} stacks`],
   [ICON.code, "Full source in Vue, React, Svelte, HTML and Laravel"],
   [ICON.briefcase, "Unlimited projects, client work too"],
 ];
@@ -40,7 +40,7 @@ const price = "text-[3.25rem] leading-none font-semibold tracking-[-0.04em] text
 
 <section id="pricing" aria-labelledby="pricing-title" class:list={[PAGE, "mt-24 scroll-mt-24"]} data-pricing>
   <div class="mx-auto max-w-2xl text-center">
-    <h2 id="pricing-title" class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-[2.75rem]">Own every Midone template</h2>
+    <h2 id="pricing-title" class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-[2.75rem]">Own every template</h2>
     <p class="mt-4 text-[17px] leading-relaxed text-muted-foreground">The components and blocks are free and open source. Pro adds the full admin template in every stack, with source you keep.</p>
   </div>
 
@@ -79,7 +79,7 @@ const price = "text-[3.25rem] leading-none font-semibold tracking-[-0.04em] text
       <p class="mt-8"><PlanPrice plan={PLANS.lifetime} big={`${price} sm:text-[4.5rem]`} /></p>
       <p class="mt-4 text-sm text-glass/75"><span data-list>One payment. Yours for good, with every update.</span><span data-regional hidden>Regional price for {REGION.name}. Paid with a card from {REGION.name}.</span></p>
       <ul class="mt-6 flex flex-col gap-3 border-t border-glass/[0.1] pt-6 text-glass/90">
-        {[...PRO, [ICON.forever, "All future Midone templates"]].map(([d, t]) => <li class="flex items-center gap-3"><Fragment set:html={svg(d)} />{t}</li>)}
+        {[...PRO, [ICON.forever, "Every template that comes later"]].map(([d, t]) => <li class="flex items-center gap-3"><Fragment set:html={svg(d)} />{t}</li>)}
       </ul>
       <div class="mt-auto pt-8"><a href={PLANS.lifetime.checkout} data-regional-href={PLANS.lifetime.regionalCheckout} class="flex h-12 w-full items-center justify-center rounded-control bg-primary text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-90">Get lifetime ·&nbsp;<PlanPrice plan={PLANS.lifetime} /></a></div>
     </div>
