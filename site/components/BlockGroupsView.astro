@@ -26,7 +26,7 @@ const first = (name: string) => templateBlocks.find((b) => b.group === name);
           {pro ? (
             <LiveThumb block={pro} class="h-56 p-5" />
           ) : (
-            <div aria-hidden="true" class="paper paper-well text-foreground pointer-events-none flex h-56 items-center justify-center overflow-hidden rounded-[0.85rem] border border-glass/[0.12] bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_14%,transparent)_1px,transparent_1px)] bg-(--well) bg-size-[14px_14px] p-5">
+            <div aria-hidden="true" class="paper paper-well text-foreground pointer-events-none flex h-56 items-center justify-center overflow-hidden rounded-[0.85rem] preview-well p-5">
               {freeOne && <LiveDemo demo={freeOne.name} class="flex w-full min-w-0 justify-center [zoom:0.5] [&>div]:flex [&>div]:w-full [&>div]:min-w-0 [&>div]:justify-center" />}
             </div>
           )}

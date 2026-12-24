@@ -24,7 +24,7 @@ const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
     <div class="mt-6 grid gap-3 sm:grid-cols-2">
       {stages.map((stage, i) => (
         <figure class="flex flex-col gap-2">
-          <div class="flex h-64 items-center justify-center overflow-hidden rounded-[0.85rem] border border-glass/[0.12] bg-(--inset) bg-[radial-gradient(color-mix(in_oklab,var(--color-foreground)_12%,transparent)_1px,transparent_1px)] bg-size-[14px_14px] p-5">
+          <div class="flex h-64 items-center justify-center overflow-hidden rounded-[0.85rem] preview-well p-5">
             <Picture pictureAttributes={{ class: "contents" }} src={shotOf(`${m.name}-${i}`)} alt={`${m.title}, ${stage.label}`} formats={["avif", "webp"]} widths={[480, 720, 960, 1280]} sizes="(min-width: 640px) 26rem, 90vw" class="mx-auto h-full w-auto max-w-full object-contain" />
           </div>
           <figcaption class="px-1 text-xs text-muted-foreground">{stage.label}</figcaption>
