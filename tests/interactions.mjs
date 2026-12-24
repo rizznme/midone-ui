@@ -46,6 +46,23 @@ export const interactions = {
       },
     },
   ],
+  calendar: [
+    { label: "next month", run: async (page, cell) => page.locator(`${cell} button[aria-label="Next month"]`).click(), after: async (page, cell) => page.locator(`${cell} button[aria-label="Previous month"]`).click() },
+    { label: "the list view", run: async (page, cell) => page.locator(`${cell} button`, { hasText: "List" }).click(), after: async (page, cell) => page.locator(`${cell} button`, { hasText: "Month" }).click() },
+    {
+      label: "arrows and Enter open the day's events",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await page.locator(`${cell} [role="grid"]`).focus();
+        await page.keyboard.press("ArrowLeft");
+        await page.keyboard.press("ArrowUp");
+        await page.keyboard.press("ArrowUp");
+        await page.keyboard.press("Enter");
+      },
+      after: async (page) => page.keyboard.press("Escape"),
+    },
+    { label: "+2 more", run: async (page, cell) => page.locator(`${cell} button`, { hasText: "more" }).first().click(), after: async (page) => page.mouse.click(5, 5) },
+  ],
   "hold-to-confirm": [
     {
       label: "held with Space until it is done",

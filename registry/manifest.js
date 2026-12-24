@@ -97,6 +97,16 @@ export const components = {
       vanilla: `Copy from activity-heatmap.html (data-days as JSON), then initActivityHeatmap(el).`,
     },
   },
+  calendar: {
+    description: "a month of events, or the same month as a list: several-day events as one bar, \"+2 more\" when a day is full, drag an event to another day or drop something from outside on one; arrows move the day",
+    files: { react: ["calendar.tsx", "calendar-core.ts"], vue: ["Calendar.vue", "calendar-core.ts"], svelte: ["Calendar.svelte", "calendar-core.ts"], vanilla: ["calendar.js", "calendar-core.js", "calendar.html"] },
+    usage: {
+      react: `<Calendar events={events} editable onEventChange={move} onEventClick={open} />`,
+      vue: `<Calendar v-model:month="month" :events="events" editable @event-change="move" @event-click="open" />`,
+      svelte: `<Calendar bind:month {events} editable onEventChange={move} onEventClick={open} />`,
+      vanilla: `Copy from calendar.html (data-events as JSON), then initCalendar(el, { onEventClick, onEventChange }).`,
+    },
+  },
   "hold-to-confirm": {
     description: "a button that only acts once it has been held until it fills (pointer, Space or Enter), for what can't be undone; let go early and it drains back",
     files: { react: ["hold-to-confirm.tsx", "hold-to-confirm-core.ts"], vue: ["HoldToConfirm.vue", "hold-to-confirm-core.ts"], svelte: ["HoldToConfirm.svelte", "hold-to-confirm-core.ts"], vanilla: ["hold-to-confirm.js", "hold-to-confirm-core.js", "hold-to-confirm.html"] },

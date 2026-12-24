@@ -19,7 +19,7 @@ export const GROUPS = [
   { title: "Forms", names: ["input", "textarea", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "slider", "elastic-slider", "range-histogram", "date-picker"] },
   { title: "Overlays", names: ["dialog", "sheet", "popover", "tooltip", "toast", "command", "floating-panel"] },
   { title: "Layout and data", names: ["box", "separator", "tabs", "accordion", "table", "avatar", "badge", "alert", "progress", "animated-number", "timeline", "image-compare", "scroll-area", "carousel", "file-icon", "illustration"] },
-  { title: "Charts and maps", names: ["chart", "activity-heatmap", "map"] },
+  { title: "Charts and maps", names: ["chart", "activity-heatmap", "calendar", "map"] },
 ];
 
 /** Components shown by another one's demo, which has them both. */

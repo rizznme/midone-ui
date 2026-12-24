@@ -92,6 +92,16 @@
       }
     },
     {
+      "name": "calendar",
+      "description": "a month of events, or the same month as a list: several-day events as one bar, \"+2 more\" when a day is full, drag an event to another day or drop something from outside on one; arrows move the day",
+      "usage": {
+        "react": "<Calendar events={events} editable onEventChange={move} onEventClick={open} />",
+        "vue": "<Calendar v-model:month=\"month\" :events=\"events\" editable @event-change=\"move\" @event-click=\"open\" />",
+        "svelte": "<Calendar bind:month {events} editable onEventChange={move} onEventClick={open} />",
+        "vanilla": "Copy from calendar.html (data-events as JSON), then initCalendar(el, { onEventClick, onEventChange })."
+      }
+    },
+    {
       "name": "hold-to-confirm",
       "description": "a button that only acts once it has been held until it fills (pointer, Space or Enter), for what can't be undone; let go early and it drains back",
       "usage": {

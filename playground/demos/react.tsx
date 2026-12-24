@@ -39,9 +39,10 @@ import { RangeHistogram } from "../../registry/react/range-histogram";
 import { ImageCompare } from "../../registry/react/image-compare";
 import { ActivityHeatmap } from "../../registry/react/activity-heatmap";
 import { HoldToConfirm } from "../../registry/react/hold-to-confirm";
+import { Calendar } from "../../registry/react/calendar";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, CALENDAR_EVENTS, CALENDAR_TODAY } from "../components";
 
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -305,6 +306,7 @@ const demos: Record<string, () => JSX.Element> = {
   },
   "image-compare": () => <ImageCompare className={COMPARE_CLASS} before={COMPARE_BEFORE} after={COMPARE_AFTER} />,
   "activity-heatmap": () => <ActivityHeatmap label="Orders" unit="orders" days={HEATMAP_DAYS} end={HEATMAP_END} />,
+  calendar: () => <Calendar label="Events" events={CALENDAR_EVENTS} today={CALENDAR_TODAY} />,
   "hold-to-confirm": () => <HoldToConfirm label="Hold to delete" doneLabel="Deleted" />,
   "animated-number": () => {
     const [count, setCount] = useState(COUNT_START);

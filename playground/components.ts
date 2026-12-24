@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "hold-to-confirm", "command", "timeline", "floating-panel"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "calendar", "hold-to-confirm", "command", "timeline", "floating-panel"] as const;
 export const TIMELINE = [
   { title: "Payment failed", description: "Card declined, retrying in 3 days", time: "Dec 3, 2026", variant: "danger" as const },
   { title: "Invoice paid", description: "$214.92", time: "Nov 3, 2026", variant: "success" as const },
@@ -89,3 +89,15 @@ export const HEATMAP_DAYS = (() => {
     return { date: new Date(t).toISOString().slice(0, 10), count };
   }).reverse();
 })();
+
+export const CALENDAR_TODAY = "2026-12-24";
+export const CALENDAR_EVENTS = [
+  { id: "webinar", title: "Webinar: Pricing", start: "2026-12-01", end: "2026-12-02" },
+  { id: "mixer", title: "Supplier mixer", start: "2026-12-08", variant: "success" as const },
+  { id: "stock", title: "Stock take", start: "2026-12-08", variant: "warning" as const },
+  { id: "promo", title: "Year-end promo", start: "2026-12-08", end: "2026-12-12", variant: "danger" as const },
+  { id: "review", title: "Quarterly review", start: "2026-12-08", variant: "secondary" as const },
+  { id: "workshop", title: "Customer workshop", start: "2026-12-11", end: "2026-12-14", variant: "pending" as const },
+  { id: "party", title: "Holiday party", start: "2026-12-23", end: "2026-12-24", variant: "success" as const },
+  { id: "plan", title: "Year-end planning", start: "2026-12-29", end: "2027-01-02" },
+];

@@ -36,9 +36,10 @@ import { classes as rh, initRangeHistogram } from "../../registry/vanilla/range-
 import { classes as ic, initImageCompare } from "../../registry/vanilla/image-compare.js";
 import { classes as ah, initActivityHeatmap } from "../../registry/vanilla/activity-heatmap.js";
 import { classes as hc, initHoldToConfirm } from "../../registry/vanilla/hold-to-confirm.js";
+import { classes as cal, initCalendar } from "../../registry/vanilla/calendar.js";
 import { classes as il, initIllustration } from "../../registry/vanilla/illustration.js";
 import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, CALENDAR_EVENTS, CALENDAR_TODAY } from "../components";
 
 /** A sheet's or a dialog's body: a Scroll Area with fading edges, holding the content. */
 const scrollBody = (body: string, inner: string, html: string) => `<div data-midone-part="body" data-midone="scroll-area" class="${sa.root} ${body}"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="${inner}">${html}</div></div></div><div data-midone-part="fade" class="${sa.fadeTop}"></div><div data-midone-part="fade" class="${sa.fadeBottom}"></div><div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="corner" class="${sa.corner}"></div></div>`;
@@ -268,6 +269,7 @@ const demos: Record<string, () => string | Promise<string>> = {
     `<div data-midone="image-compare" data-before="${COMPARE_BEFORE.src}" data-before-alt="${COMPARE_BEFORE.alt}" data-after="${COMPARE_AFTER.src}" data-after-alt="${COMPARE_AFTER.alt}" class="${ic.root} ${COMPARE_CLASS}"></div>`,
   "activity-heatmap": () =>
     `<div data-midone="activity-heatmap" data-label="Orders" data-unit="orders" data-end="${HEATMAP_END}" data-days='${JSON.stringify(HEATMAP_DAYS)}' class="${ah.root}"></div>`,
+  calendar: () => `<div data-midone="calendar" data-label="Events" data-today="${CALENDAR_TODAY}" data-events='${JSON.stringify(CALENDAR_EVENTS)}' class="${cal.root}"></div>`,
   "hold-to-confirm": () => `<button type="button" data-midone="hold-to-confirm" data-label="Hold to delete" data-done-label="Deleted" class="${hc.root}"></button>`,
   "animated-number": () =>
     `<div class="flex flex-col gap-6"><div class="flex items-center gap-3">${button(buttonClass({ look: "outline", size: "sm" }), "−").replace("<button", '<button data-step="-1" aria-label="One less"')}<span data-midone="animated-number" data-value="${COUNT_START}" data-count class="${an.root} ${COUNT_CLASS}"></span>${button(buttonClass({ look: "outline", size: "sm" }), "+").replace("<button", '<button data-step="1" aria-label="One more"')}</div>` +
@@ -293,6 +295,7 @@ const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
   "elastic-slider": (root) => void initElasticSlider(root.querySelector<HTMLElement>('[data-midone="elastic-slider"]')!),
   "range-histogram": (root) => void initRangeHistogram(root.querySelector<HTMLElement>('[data-midone="range-histogram"]')!),
   "image-compare": (root) => void initImageCompare(root.querySelector<HTMLElement>('[data-midone="image-compare"]')!),
+  calendar: (root) => void initCalendar(root.querySelector<HTMLElement>('[data-midone="calendar"]')!),
   "activity-heatmap": (root) => void initActivityHeatmap(root.querySelector<HTMLElement>('[data-midone="activity-heatmap"]')!),
   "hold-to-confirm": (root) => void initHoldToConfirm(root.querySelector<HTMLElement>('[data-midone="hold-to-confirm"]')!),
   "animated-number": (root) => {
