@@ -6,6 +6,15 @@ export type Release = { date: string; title: string; items: string[] };
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-24",
+    title: "Five motion components, and Pro for your AI agent",
+    items: [
+      "New: Elastic Slider (stretches past its ends and springs back), Range Histogram (a range over how the values spread), Image Compare (before and after), Activity Heatmap (a square a day) and Hold to Confirm (fills while held), in React, Vue, Svelte and HTML.",
+      "CLI 0.4.0: npx midone-ui pro login with the key on your Polar purchase lets the MCP server list and read every Pro template's files.",
+      "Docs: when to use each component, its props read from the source, its keys, and the whole page as Markdown.",
+    ],
+  },
+  {
+    date: "2026-12-24",
     title: "Motion, Kez in the store, every template block live",
     items: [
       "Motion across the components: a press on Button, a spring on Switch, and a new Animated Number that rolls to its value.",

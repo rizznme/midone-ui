@@ -34,9 +34,14 @@ import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
 import { FileIcon } from "../../registry/react/file-icon";
 import { AnimatedNumber } from "../../registry/react/animated-number";
+import { ElasticSlider } from "../../registry/react/elastic-slider";
+import { RangeHistogram } from "../../registry/react/range-histogram";
+import { ImageCompare } from "../../registry/react/image-compare";
+import { ActivityHeatmap } from "../../registry/react/activity-heatmap";
+import { HoldToConfirm } from "../../registry/react/hold-to-confirm";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END } from "../components";
 
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -290,6 +295,17 @@ const demos: Record<string, () => JSX.Element> = {
       </div>
     </div>
   ),
+  "elastic-slider": () => {
+    const [volume, setVolume] = useState(VOLUME);
+    return <ElasticSlider label="Volume" value={volume} onValueChange={setVolume} suffix="%" />;
+  },
+  "range-histogram": () => {
+    const [range, setRange] = useState(RATE_RANGE);
+    return <RangeHistogram label="Nightly rate" bars={RATE_BARS} min={0} max={300} step={5} prefix="$" value={range} onValueChange={setRange} />;
+  },
+  "image-compare": () => <ImageCompare className={COMPARE_CLASS} before={COMPARE_BEFORE} after={COMPARE_AFTER} />,
+  "activity-heatmap": () => <ActivityHeatmap label="Orders" unit="orders" days={HEATMAP_DAYS} end={HEATMAP_END} />,
+  "hold-to-confirm": () => <HoldToConfirm label="Hold to delete" doneLabel="Deleted" />,
   "animated-number": () => {
     const [count, setCount] = useState(COUNT_START);
     const [i, setI] = useState(0);

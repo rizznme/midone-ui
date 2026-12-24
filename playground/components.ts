@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "command", "timeline", "floating-panel"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "hold-to-confirm", "command", "timeline", "floating-panel"] as const;
 export const TIMELINE = [
   { title: "Payment failed", description: "Card declined, retrying in 3 days", time: "Dec 3, 2026", variant: "danger" as const },
   { title: "Invoice paid", description: "$214.92", time: "Nov 3, 2026", variant: "success" as const },
@@ -47,3 +47,45 @@ export const USD = { style: "currency", currency: "USD" } as const;
 export const COUNT_CLASS = "min-w-16 text-center text-4xl font-semibold tracking-tight";
 export const TOTAL_CLASS = "text-2xl font-semibold tracking-tight";
 export const FILES = ["Q3 report.pdf", "Contract.docx", "Orders.xlsx", "Pitch.pptx", "Photos.zip", "notes.txt"];
+
+// The motion components' demos: a volume, a nightly rate over how the rates spread, a dashboard
+// from wireframe to finished, half a year of orders, and a delete that has to be held.
+export const VOLUME = 64;
+export const RATE_BARS = [2, 3, 5, 8, 12, 18, 22, 26, 24, 20, 17, 15, 18, 21, 16, 12, 9, 7, 5, 4, 3, 2, 2, 1];
+export const RATE_RANGE: [number, number] = [60, 240];
+const svgUri = (svg: string) => "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+const frame = (inner: string, bg: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="${bg}"/>${inner}</svg>`;
+export const COMPARE_BEFORE = {
+  src: svgUri(frame(
+    '<g fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-dasharray="4 3"><rect x="10" y="10" width="60" height="180" rx="6"/><rect x="80" y="10" width="230" height="24" rx="5"/>' +
+    '<rect x="80" y="44" width="70" height="44" rx="6"/><rect x="160" y="44" width="70" height="44" rx="6"/><rect x="240" y="44" width="70" height="44" rx="6"/><rect x="80" y="98" width="230" height="92" rx="6"/>' +
+    '<path d="M80 98 310 190M310 98 80 190"/></g><g fill="#d4d4d8"><rect x="20" y="26" width="40" height="5" rx="2.5"/><rect x="20" y="40" width="32" height="5" rx="2.5"/><rect x="20" y="54" width="36" height="5" rx="2.5"/></g>',
+    "#f4f4f5",
+  )),
+  alt: "A dashboard as a wireframe",
+};
+export const COMPARE_AFTER = {
+  src: svgUri(frame(
+    '<rect x="10" y="10" width="60" height="180" rx="6" fill="#1e3a8a"/><g fill="#bfdbfe"><rect x="20" y="26" width="40" height="5" rx="2.5"/><rect x="20" y="40" width="32" height="5" rx="2.5" opacity=".6"/><rect x="20" y="54" width="36" height="5" rx="2.5" opacity=".6"/></g>' +
+    '<rect x="80" y="10" width="230" height="24" rx="5" fill="#fff"/><g fill="#fff"><rect x="80" y="44" width="70" height="44" rx="6"/><rect x="160" y="44" width="70" height="44" rx="6"/><rect x="240" y="44" width="70" height="44" rx="6"/><rect x="80" y="98" width="230" height="92" rx="6"/></g>' +
+    '<g fill="#2563eb"><rect x="90" y="56" width="34" height="8" rx="2"/><rect x="170" y="56" width="28" height="8" rx="2"/><rect x="250" y="56" width="38" height="8" rx="2"/></g><g fill="#cbd5e1"><rect x="90" y="70" width="22" height="5" rx="2"/><rect x="170" y="70" width="30" height="5" rx="2"/><rect x="250" y="70" width="20" height="5" rx="2"/></g>' +
+    '<path d="M92 176 C120 150 140 168 170 140 S220 150 245 124 S285 132 298 112 V180 H92Z" fill="#bfdbfe"/><path d="M92 176 C120 150 140 168 170 140 S220 150 245 124 S285 132 298 112" fill="none" stroke="#2563eb" stroke-width="2.5"/>',
+    "#f1f5f9",
+  )),
+  alt: "The same dashboard finished",
+};
+export const COMPARE_CLASS = "aspect-[16/10] max-w-md";
+// Half a year of orders, the same every time: busier on weekdays, quieter some weeks, a few empty days.
+export const HEATMAP_END = "2026-12-24";
+export const HEATMAP_DAYS = (() => {
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const end = Date.parse(`${HEATMAP_END}T00:00:00Z`);
+  return Array.from({ length: 182 }, (_, i) => {
+    const t = end - i * 86_400_000;
+    const weekday = new Date(t).getUTCDay();
+    const base = weekday === 0 || weekday === 6 ? 2 : 6;
+    const count = rand() < 0.12 ? 0 : Math.round(base * (0.4 + rand() * 1.6) * (1 + Math.sin(i / 9) * 0.35));
+    return { date: new Date(t).toISOString().slice(0, 10), count };
+  }).reverse();
+})();

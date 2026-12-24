@@ -57,6 +57,56 @@ export const components = {
       vanilla: `Copy from animated-number.html, then const n = initAnimatedNumber(el); n.update(42).`,
     },
   },
+  "elastic-slider": {
+    description: "one value on a track that stretches like rubber past its ends and springs back, with a tag over the thumb that sways as it is dragged; keys and screen readers as a slider",
+    files: { react: ["elastic-slider.tsx", "elastic-slider-core.ts"], vue: ["ElasticSlider.vue", "elastic-slider-core.ts"], svelte: ["ElasticSlider.svelte", "elastic-slider-core.ts"], vanilla: ["elastic-slider.js", "elastic-slider-core.js", "elastic-slider.html"] },
+    usage: {
+      react: `<ElasticSlider label="Volume" value={volume} onValueChange={setVolume} suffix="%" />`,
+      vue: `<ElasticSlider v-model="volume" label="Volume" suffix="%" />`,
+      svelte: `<ElasticSlider bind:value={volume} label="Volume" suffix="%" />`,
+      vanilla: `Copy from elastic-slider.html, then initElasticSlider(el, { onValueChange }).`,
+    },
+  },
+  "image-compare": {
+    description: "two pictures of the same thing, before and after, one over the other, with a handle that slides the line between them; leans once to say it moves",
+    files: { react: ["image-compare.tsx", "image-compare-core.ts"], vue: ["ImageCompare.vue", "image-compare-core.ts"], svelte: ["ImageCompare.svelte", "image-compare-core.ts"], vanilla: ["image-compare.js", "image-compare-core.js", "image-compare.html"] },
+    usage: {
+      react: `<ImageCompare className="aspect-[4/3]" before={{ src: before, alt: "The kitchen before" }} after={{ src: after, alt: "The kitchen after" }} />`,
+      vue: `<ImageCompare class="aspect-[4/3]" :before="{ src: before, alt: 'The kitchen before' }" :after="{ src: after, alt: 'The kitchen after' }" />`,
+      svelte: `<ImageCompare class="aspect-[4/3]" before={{ src: before, alt: "The kitchen before" }} after={{ src: after, alt: "The kitchen after" }} />`,
+      vanilla: `Copy from image-compare.html (data-before, data-after and their -alt), then initImageCompare(el).`,
+    },
+  },
+  "range-histogram": {
+    description: "a range picked with two thumbs over a histogram of how the values spread, the bars inside the range lit; the bars grow in the first time it shows",
+    files: { react: ["range-histogram.tsx", "range-histogram-core.ts"], vue: ["RangeHistogram.vue", "range-histogram-core.ts"], svelte: ["RangeHistogram.svelte", "range-histogram-core.ts"], vanilla: ["range-histogram.js", "range-histogram-core.js", "range-histogram.html"] },
+    usage: {
+      react: `<RangeHistogram label="Nightly rate" bars={counts} min={0} max={300} step={5} prefix="$" value={range} onValueChange={setRange} />`,
+      vue: `<RangeHistogram v-model="range" label="Nightly rate" :bars="counts" :min="0" :max="300" :step="5" prefix="$" />`,
+      svelte: `<RangeHistogram bind:value={range} label="Nightly rate" bars={counts} min={0} max={300} step={5} prefix="$" />`,
+      vanilla: `Copy from range-histogram.html (data-bars as JSON), then initRangeHistogram(el, { onValueChange }).`,
+    },
+  },
+  "activity-heatmap": {
+    description: "a square a day and a column a week, darker the busier the day, with the count on hover or with the arrow keys; the columns come in from the left",
+    files: { react: ["activity-heatmap.tsx", "activity-heatmap-core.ts"], vue: ["ActivityHeatmap.vue", "activity-heatmap-core.ts"], svelte: ["ActivityHeatmap.svelte", "activity-heatmap-core.ts"], vanilla: ["activity-heatmap.js", "activity-heatmap-core.js", "activity-heatmap.html"] },
+    usage: {
+      react: `<ActivityHeatmap label="Orders" unit="orders" days={days} />`,
+      vue: `<ActivityHeatmap label="Orders" unit="orders" :days="days" />`,
+      svelte: `<ActivityHeatmap label="Orders" unit="orders" {days} />`,
+      vanilla: `Copy from activity-heatmap.html (data-days as JSON), then initActivityHeatmap(el).`,
+    },
+  },
+  "hold-to-confirm": {
+    description: "a button that only acts once it has been held until it fills (pointer, Space or Enter), for what can't be undone; let go early and it drains back",
+    files: { react: ["hold-to-confirm.tsx", "hold-to-confirm-core.ts"], vue: ["HoldToConfirm.vue", "hold-to-confirm-core.ts"], svelte: ["HoldToConfirm.svelte", "hold-to-confirm-core.ts"], vanilla: ["hold-to-confirm.js", "hold-to-confirm-core.js", "hold-to-confirm.html"] },
+    usage: {
+      react: `<HoldToConfirm label="Hold to delete" doneLabel="Deleted" onConfirm={deleteProject} />`,
+      vue: `<HoldToConfirm label="Hold to delete" done-label="Deleted" @confirm="deleteProject" />`,
+      svelte: `<HoldToConfirm label="Hold to delete" doneLabel="Deleted" onConfirm={deleteProject} />`,
+      vanilla: `Copy from hold-to-confirm.html, then initHoldToConfirm(el, { onConfirm }).`,
+    },
+  },
   command: {
     description: "a search pill that opens a palette (also with ⌘K): type to find pages or actions in groups, pick with the arrow keys and Enter",
     files: { react: ["command.tsx", "command-core.ts"], vue: ["Command.vue", "command-core.ts"], svelte: ["Command.svelte", "command-core.ts"], vanilla: ["command.js", "command-core.js", "command.html"] },

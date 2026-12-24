@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "components": [
     {
       "name": "chart",
@@ -49,6 +49,56 @@
         "vue": "<AnimatedNumber :value=\"orders\" />   <AnimatedNumber :value=\"total\" :format=\"{ style: 'currency', currency: 'USD' }\" />",
         "svelte": "<AnimatedNumber value={orders} />   <AnimatedNumber value={total} format={{ style: \"currency\", currency: \"USD\" }} />",
         "vanilla": "Copy from animated-number.html, then const n = initAnimatedNumber(el); n.update(42)."
+      }
+    },
+    {
+      "name": "elastic-slider",
+      "description": "one value on a track that stretches like rubber past its ends and springs back, with a tag over the thumb that sways as it is dragged; keys and screen readers as a slider",
+      "usage": {
+        "react": "<ElasticSlider label=\"Volume\" value={volume} onValueChange={setVolume} suffix=\"%\" />",
+        "vue": "<ElasticSlider v-model=\"volume\" label=\"Volume\" suffix=\"%\" />",
+        "svelte": "<ElasticSlider bind:value={volume} label=\"Volume\" suffix=\"%\" />",
+        "vanilla": "Copy from elastic-slider.html, then initElasticSlider(el, { onValueChange })."
+      }
+    },
+    {
+      "name": "image-compare",
+      "description": "two pictures of the same thing, before and after, one over the other, with a handle that slides the line between them; leans once to say it moves",
+      "usage": {
+        "react": "<ImageCompare className=\"aspect-[4/3]\" before={{ src: before, alt: \"The kitchen before\" }} after={{ src: after, alt: \"The kitchen after\" }} />",
+        "vue": "<ImageCompare class=\"aspect-[4/3]\" :before=\"{ src: before, alt: 'The kitchen before' }\" :after=\"{ src: after, alt: 'The kitchen after' }\" />",
+        "svelte": "<ImageCompare class=\"aspect-[4/3]\" before={{ src: before, alt: \"The kitchen before\" }} after={{ src: after, alt: \"The kitchen after\" }} />",
+        "vanilla": "Copy from image-compare.html (data-before, data-after and their -alt), then initImageCompare(el)."
+      }
+    },
+    {
+      "name": "range-histogram",
+      "description": "a range picked with two thumbs over a histogram of how the values spread, the bars inside the range lit; the bars grow in the first time it shows",
+      "usage": {
+        "react": "<RangeHistogram label=\"Nightly rate\" bars={counts} min={0} max={300} step={5} prefix=\"$\" value={range} onValueChange={setRange} />",
+        "vue": "<RangeHistogram v-model=\"range\" label=\"Nightly rate\" :bars=\"counts\" :min=\"0\" :max=\"300\" :step=\"5\" prefix=\"$\" />",
+        "svelte": "<RangeHistogram bind:value={range} label=\"Nightly rate\" bars={counts} min={0} max={300} step={5} prefix=\"$\" />",
+        "vanilla": "Copy from range-histogram.html (data-bars as JSON), then initRangeHistogram(el, { onValueChange })."
+      }
+    },
+    {
+      "name": "activity-heatmap",
+      "description": "a square a day and a column a week, darker the busier the day, with the count on hover or with the arrow keys; the columns come in from the left",
+      "usage": {
+        "react": "<ActivityHeatmap label=\"Orders\" unit=\"orders\" days={days} />",
+        "vue": "<ActivityHeatmap label=\"Orders\" unit=\"orders\" :days=\"days\" />",
+        "svelte": "<ActivityHeatmap label=\"Orders\" unit=\"orders\" {days} />",
+        "vanilla": "Copy from activity-heatmap.html (data-days as JSON), then initActivityHeatmap(el)."
+      }
+    },
+    {
+      "name": "hold-to-confirm",
+      "description": "a button that only acts once it has been held until it fills (pointer, Space or Enter), for what can't be undone; let go early and it drains back",
+      "usage": {
+        "react": "<HoldToConfirm label=\"Hold to delete\" doneLabel=\"Deleted\" onConfirm={deleteProject} />",
+        "vue": "<HoldToConfirm label=\"Hold to delete\" done-label=\"Deleted\" @confirm=\"deleteProject\" />",
+        "svelte": "<HoldToConfirm label=\"Hold to delete\" doneLabel=\"Deleted\" onConfirm={deleteProject} />",
+        "vanilla": "Copy from hold-to-confirm.html, then initHoldToConfirm(el, { onConfirm })."
       }
     },
     {

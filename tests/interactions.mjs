@@ -14,6 +14,50 @@ export const interactions = {
     { label: "large picked", run: (page, cell) => nth(page, cell, '[data-scope="radio-group"][data-part="item"]', 5).click() },
   ],
   // Each waits out the roll (and a column closing) before the stacks are compared.
+  "elastic-slider": [
+    {
+      label: "three steps right with the keys",
+      run: async (page, cell) => {
+        await page.locator(`${cell} [role="slider"]`).focus();
+        for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
+        await page.locator(`${cell} [role="slider"]`).blur();
+        await page.waitForTimeout(250);
+      },
+    },
+  ],
+  "range-histogram": [
+    {
+      label: "the low thumb to the high one's limit, End",
+      run: async (page, cell) => {
+        await page.locator(`${cell} [role="slider"]`).first().focus();
+        await page.keyboard.press("End");
+        await page.waitForTimeout(300);
+      },
+    },
+  ],
+  "image-compare": [
+    {
+      label: "the line to the left edge, Home",
+      run: async (page, cell) => {
+        await page.waitForTimeout(1300);
+        await page.locator(`${cell} [role="slider"]`).focus();
+        await page.keyboard.press("Home");
+        await page.waitForTimeout(250);
+      },
+    },
+  ],
+  "hold-to-confirm": [
+    {
+      label: "held with Space until it is done",
+      run: async (page, cell) => {
+        await page.locator(`${cell} button`).focus();
+        await page.keyboard.down(" ");
+        await page.waitForTimeout(1500);
+        await page.keyboard.up(" ");
+        await page.waitForTimeout(350);
+      },
+    },
+  ],
   "animated-number": [
     {
       label: "two more: 98 to 100, a place added",

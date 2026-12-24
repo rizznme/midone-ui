@@ -29,6 +29,11 @@ import CarouselDemo from "./CarouselDemo.vue";
 import DatePickerDemo from "./DatePickerDemo.vue";
 import FileIconDemo from "./FileIconDemo.vue";
 import AnimatedNumberDemo from "./AnimatedNumberDemo.vue";
+import ElasticSliderDemo from "./ElasticSliderDemo.vue";
+import RangeHistogramDemo from "./RangeHistogramDemo.vue";
+import ImageCompareDemo from "./ImageCompareDemo.vue";
+import ActivityHeatmapDemo from "./ActivityHeatmapDemo.vue";
+import HoldToConfirmDemo from "./HoldToConfirmDemo.vue";
 import IllustrationDemo from "./IllustrationDemo.vue";
 import CommandDemo from "./CommandDemo.vue";
 
@@ -63,7 +68,7 @@ const BLOCKS: Record<string, Component> = {
   "review-queue": defineAsyncComponent(() => import("../../registry/vue/blocks/ReviewQueue.vue")),
 };
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, "animated-number": AnimatedNumberDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo, "floating-panel": FloatingPanelDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, "animated-number": AnimatedNumberDemo, "elastic-slider": ElasticSliderDemo, "range-histogram": RangeHistogramDemo, "image-compare": ImageCompareDemo, "activity-heatmap": ActivityHeatmapDemo, "hold-to-confirm": HoldToConfirmDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo, "floating-panel": FloatingPanelDemo };
 let mounted = 0;
 /** One demo into `el`; returns what takes it out again. */
 export function mountVueDemo(name: string, el: HTMLElement) {
