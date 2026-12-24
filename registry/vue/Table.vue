@@ -49,13 +49,14 @@ const props = withDefaults(
 );
 </script>
 
+<!-- A heading other than its label: <template #head-select><Checkbox ... /></template> -->
 <!-- <Table :columns="[{ key: 'id', label: 'Order' }, { key: 'total', label: 'Total', align: 'end' }]" :rows="orders"><template #cell-total="{ row }">{{ money(row.total) }}</template></Table> -->
 <template>
   <div data-midone="table" :class="cn(classes.wrap, props.class)">
     <table :class="cn(classes.table[variant], variant === 'boxed' ? classes.spacing[raised] : '')">
       <thead>
         <tr :class="classes.headRow[variant]">
-          <th v-for="c in columns" :key="c.key" :class="cn(classes.head, classes.align[c.align ?? 'start'])">{{ c.label }}</th>
+          <th v-for="c in columns" :key="c.key" :class="cn(classes.head, classes.align[c.align ?? 'start'])"><slot :name="`head-${c.key}`" :column="c">{{ c.label }}</slot></th>
         </tr>
       </thead>
       <tbody>

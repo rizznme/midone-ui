@@ -48,9 +48,11 @@
     raised?: keyof typeof classes.raised;
     /** How a cell shows, when not as text: {#snippet cell(row, key)}...{/snippet} */
     cell?: Snippet<[Row, string]>;
+    /** A heading other than its label: {#snippet head(key, label)}...{/snippet} */
+    head?: Snippet<[string, string]>;
     class?: string;
   };
-  let { columns, rows, variant = "default", raised = "none", cell, class: className = "" }: Props = $props();
+  let { columns, rows, variant = "default", raised = "none", cell, head, class: className = "" }: Props = $props();
 </script>
 
 <!-- <Table columns={[{ key: "id", label: "Order" }, { key: "total", label: "Total", align: "end" }]} rows={orders} /> -->
@@ -58,7 +60,7 @@
   <table class={cn(classes.table[variant], variant === "boxed" ? classes.spacing[raised] : "")}>
     <thead>
       <tr class={classes.headRow[variant]}>
-        {#each columns as c (c.key)}<th class={cn(classes.head, classes.align[c.align ?? "start"])}>{c.label}</th>{/each}
+        {#each columns as c (c.key)}<th class={cn(classes.head, classes.align[c.align ?? "start"])}>{#if head}{@render head(c.key, c.label)}{:else}{c.label}{/if}</th>{/each}
       </tr>
     </thead>
     <tbody>

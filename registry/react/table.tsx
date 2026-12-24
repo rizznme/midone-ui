@@ -39,7 +39,14 @@ const classes = {
 } as const;
 // @end
 
-export type TableColumn<Row> = { key: string; label: string; align?: keyof typeof classes.align; render?: (row: Row) => ReactNode };
+export type TableColumn<Row> = {
+  key: string;
+  label: string;
+  align?: keyof typeof classes.align;
+  render?: (row: Row) => ReactNode;
+  /** The column's heading, when not its label as text (a select-all checkbox). */
+  head?: () => ReactNode;
+};
 export type TableProps<Row> = {
   columns: TableColumn<Row>[];
   rows: Row[];
@@ -60,7 +67,7 @@ export function Table<Row extends Record<string, unknown>>({ columns, rows, vari
       <table className={cn(classes.table[variant], spacing)}>
         <thead>
           <tr className={classes.headRow[variant]}>
-            {columns.map((c) => <th key={c.key} className={cn(classes.head, classes.align[c.align ?? "start"])}>{c.label}</th>)}
+            {columns.map((c) => <th key={c.key} className={cn(classes.head, classes.align[c.align ?? "start"])}>{c.head ? c.head() : c.label}</th>)}
           </tr>
         </thead>
         <tbody>
