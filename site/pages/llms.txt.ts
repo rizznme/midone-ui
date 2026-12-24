@@ -41,7 +41,7 @@ ${blockEntries().map((b) => `- [${b.title}](${SITE}/blocks/${b.name}/) (${b.grou
 
 ## Templates (Pro)
 
-${TEMPLATES.length} admin templates (Midone and Kez) across seven stacks, ${totalBlocks() - blockEntries().length} of their parts shown live as Pro blocks at ${SITE}/blocks/. With a Pro plan, \`npx midone-ui pro login <key>\` (the key is on the buyer's Polar purchases page) lets the MCP server list and read every template's files (list_pro_files, get_pro_file). Without Pro access, don't recreate the Pro templates: build from the free components and blocks.
+${TEMPLATES.length} admin templates (Midone, Kez and Rocketman) across seven stacks, ${totalBlocks() - blockEntries().length} of their parts shown live as Pro blocks at ${SITE}/blocks/. With a Pro plan, \`npx midone-ui pro login <key>\` (the key is on the buyer's Polar purchases page) lets the MCP server list and read every template's files (list_pro_files, get_pro_file). Without Pro access, don't recreate the Pro templates: build from the free components and blocks.
 
 ## Guides
 

@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
     "/mockups/",
     ...MOCKUPS.map((m) => `/mockups/${m.name}/`),
     "/templates/",
-    ...TEMPLATES.flatMap((t) => (t.family === "midone" ? [`/templates/${t.id}/`, `/templates/${t.id}/docs/`] : [`/templates/${t.id}/`])),
+    ...TEMPLATES.flatMap((t) => (t.family !== "kez" ? [`/templates/${t.id}/`, `/templates/${t.id}/docs/`] : [`/templates/${t.id}/`])),
     "/templates/license/",
     "/changelog/",
     "/roadmap/",

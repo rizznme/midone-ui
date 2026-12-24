@@ -82,12 +82,15 @@ const others = [...TEMPLATES.filter((o) => o.id !== t.id && o.family === t.famil
 const kindOf = (o: (typeof TEMPLATES)[number]) => o.keyword.replace(/\b\w/g, (c) => c.toUpperCase());
 // Who it suits: the pages are done, so what is left is each buyer's own part.
 const WHO = family.who;
-const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind };
-// A screenshot's description: Midone's are a theme with a menu (theme-rubick-side-light), Kez's an app in a look (kez-billing-light).
+const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind, rocketman: FAMILIES.rocketman.kind };
+// A screenshot's description: Midone's are a theme with a menu (theme-rubick-side-light), Kez's an app in a look (kez-billing-light),
+// Rocketman's a theme or a page, light or dark (rocketman-lucent-dark, rocketman-chat-light).
 const shotAlt = (name: string) =>
   t.family === "kez"
     ? `${t.name}, the ${name.split("-")[1]} app in the ${name.split("-")[2]} look`
-    : `${t.name}, the ${name.split("-").slice(1).join(" ").replace(/^(\w+) (side|top)/, "$1 theme, $2 menu,")}`;
+    : t.family === "rocketman"
+      ? `${t.name}, ${["lucent", "waveform"].includes(name.split("-")[1]) ? `the ${name.split("-")[1][0].toUpperCase()}${name.split("-")[1].slice(1)} theme` : `the ${name.split("-")[1]} page`} in ${name.split("-")[2]} mode`
+      : `${t.name}, the ${name.split("-").slice(1).join(" ").replace(/^(\w+) (side|top)/, "$1 theme, $2 menu,")}`;
 const checkIcon = '<svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-glass/[0.1] text-glass/80";
 ---
@@ -155,7 +158,7 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
         <p set:html={inline(t.deploy)} />
 
         <h3>License, updates and support</h3>
-        <p>Pro covers {t.name} and every other template in the store, Midone and Kez, each in its Vue, React, Svelte, HTML and Laravel versions, in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.yearly.list} a year, with updates and new templates while it runs, or {PLANS.lifetime.list} once for good, with every template that comes later; Team ({PLANS.teamLifetime.list} once or {PLANS.teamYearly.list} a year) covers everyone at one company or agency. What you downloaded stays yours to use when a yearly plan ends. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
+        <p>Pro covers {t.name} and every other template in the store, Midone, Kez and Rocketman, each in all its versions (Vue, React, Svelte, HTML and Laravel), in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.yearly.list} a year, with updates and new templates while it runs, or {PLANS.lifetime.list} once for good, with every template that comes later; Team ({PLANS.teamLifetime.list} once or {PLANS.teamYearly.list} a year) covers everyone at one company or agency. What you downloaded stays yours to use when a yearly plan ends. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
 
         <h3>Credits</h3>
         <ul>{[...family.credits, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>

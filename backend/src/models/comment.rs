@@ -14,8 +14,9 @@ pub struct Comment {
     pub updated_at: Timestamp,
 }
 
-/// The templates that have a discussion: the store's ids (site/lib/store.ts TEMPLATES), Midone's
-/// and Kez's.
-pub const TEMPLATES: [&str; 10] = [
+/// The templates that have a discussion: the store's ids (site/lib/store.ts TEMPLATES), Midone's,
+/// Kez's and Rocketman's.
+pub const TEMPLATES: [&str; 14] = [
     "vue", "react", "svelte", "html", "laravel", "kez-react", "kez-vue", "kez-svelte", "kez-html", "kez-laravel",
+    "rocketman-vue", "rocketman-react", "rocketman-html", "rocketman-laravel",
 ];

@@ -79,12 +79,12 @@ export const PAGES = [
   ["invoice", "Invoice", "/invoice/detailed"],
 ] as const;
 
-/** The two families the store sells: the Midone admin template and Kez's SaaS apps (FAMILIES). */
-export type Family = "midone" | "kez";
+/** The families the store sells: the Midone admin template, Kez's SaaS apps and the Rocketman admin template (FAMILIES). */
+export type Family = "midone" | "kez" | "rocketman";
 type Template = {
   id: string;
   family: Family;
-  /** Its stack, as STACKS names it: two templates (one per family) share each. */
+  /** Its stack, as STACKS names it: one template per family shares each (Rocketman has no Svelte). */
   stack: "vue" | "react" | "svelte" | "html" | "laravel";
   name: string;
   title: string;
@@ -344,6 +344,83 @@ export const TEMPLATES: Template[] = [
     specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["State", "Alpine.js"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "PHP, Blade, JS, CSS"]],
     tags: ["laravel", "blade", "alpine.js", "php", "saas dashboard", "tailwind css"],
   },
+
+  {
+    id: "rocketman-vue", family: "rocketman", stack: "vue", name: "Rocketman Vue", title: "Rocketman Vue: Admin Dashboard Template", keyword: "Vue admin dashboard template", theme: "rocketman",
+    tagline: "The Rocketman admin dashboard in Vue 3 and TypeScript: 25 pages of a shop's back office, two themes, light and dark.",
+    created: "Mar 2022",
+    keyFeatures: ["25 Vue 3 pages in TypeScript and Tailwind 4", "Lucent and Waveform themes, 18 colour schemes", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Rocketman Vue is a Vue admin dashboard template built with Vue 3.5, Vue Router 5, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. Every page is a single-file component with script setup, and each one loads only when it is opened.",
+      "It is the back office of an online shop in 25 pages: two dashboards worked out from one sales ledger, a calendar, a chat, an email inbox, products and orders with their details, a file manager, a profile, pricing, an invoice, an FAQ, a timeline, customers, three wizards and the sign-in pages.",
+      "Pick Lucent (one glass panel over the sea) or Waveform (the menu on a wave, the page a sheet that rises from the bottom), one of 18 colour schemes, light or dark, and a menu that folds to icons, and every page follows. Every control does what it says: lists filter, sort and page, forms check what was typed, wizards move between their steps.",
+    ],
+    files: ["Vue single-file components (.vue)", "TypeScript (.ts)", "JavaScript data (.js)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["Vue 3.5 with script setup", "Vue Router 5, each page loaded on demand", "TypeScript 6", "Vite 8", "Tailwind CSS 4", "Chart.js 4", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  pages/<address>/     one folder per page (orders/Orders.vue, ...)\n  layouts/             the two themes, the menu, the top bar, Customize\n  components/ui/       the Midone UI components\n  components/rocket/   the card and the template's pieces\n  data/                the shop's sample data\n  menu.js              the menu: groups, entries, icons\n  router.ts            which page each address opens",
+    deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache. It is a single-page app, so have the host answer every address with `index.html`. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "Vue 3.5"], ["Router", "Vue Router 5"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "Vue, TS, CSS"]],
+    tags: ["vue", "vue 3", "typescript", "admin dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "rocketman-react", family: "rocketman", stack: "react", name: "Rocketman React", title: "Rocketman React: Admin Dashboard Template", keyword: "React admin dashboard template", theme: "rocketman",
+    tagline: "The Rocketman admin dashboard in React 19 and TypeScript: 25 pages of a shop's back office, two themes, light and dark.",
+    created: "Mar 2022",
+    keyFeatures: ["25 React 19 pages in TypeScript and Tailwind", "Lucent and Waveform themes, 18 colour schemes", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Rocketman React is a React admin dashboard template built with React 19, React Router 8, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. Pages are plain function components and hooks, and each one loads only when it is opened.",
+      "It is the back office of an online shop in 25 pages: two dashboards worked out from one sales ledger, a calendar, a chat, an email inbox, products and orders with their details, a file manager, a profile, pricing, an invoice, an FAQ, a timeline, customers, three wizards and the sign-in pages.",
+      "Pick Lucent (one glass panel over the sea) or Waveform (the menu on a wave, the page a sheet that rises from the bottom), one of 18 colour schemes, light or dark, and a menu that folds to icons, and every page follows. Every control does what it says: lists filter, sort and page, forms check what was typed, wizards move between their steps.",
+    ],
+    files: ["React components (.tsx)", "TypeScript (.ts)", "JavaScript data (.js)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["React 19, function components and hooks", "React Router 8, each page loaded on demand", "TypeScript 6", "Vite 8", "Tailwind CSS 4", "Chart.js 4", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  pages/<address>/     one folder per page (orders/Orders.tsx, ...)\n  layouts/             the two themes, the menu, the top bar, Customize\n  components/ui/       the Midone UI components\n  components/rocket/   the card and the template's pieces\n  data/                the shop's sample data\n  menu.js              the menu: groups, entries, icons\n  router.tsx           which page each address opens",
+    deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache. It is a single-page app, so have the host answer every address with `index.html`. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "React 19"], ["Router", "React Router 8"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "TSX, TS, CSS"]],
+    tags: ["react", "react 19", "typescript", "admin dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "rocketman-html", family: "rocketman", stack: "html", name: "Rocketman HTML", title: "Rocketman HTML: Admin Dashboard Template", keyword: "HTML admin dashboard template", theme: "rocketman",
+    tagline: "The Rocketman admin dashboard as plain HTML and JavaScript, ready for any backend: 25 pages, two themes, light and dark.",
+    created: "Feb 2024",
+    keyFeatures: ["25 plain HTML pages that fit any backend", "Lucent and Waveform themes, 18 colour schemes", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Rocketman HTML is an HTML admin dashboard template: 25 pages of plain HTML and JavaScript, styled with Tailwind CSS 4 on Midone UI's components. There is no framework to learn, so the pages drop into Django, Rails, Go, PHP or any other backend's templates as they are.",
+      "It is the back office of an online shop in 25 pages: two dashboards worked out from one sales ledger, a calendar, a chat, an email inbox, products and orders with their details, a file manager, a profile, pricing, an invoice, an FAQ, a timeline, customers, three wizards and the sign-in pages. While you work, the pages are Nunjucks templates that share one layout and one menu; Vite 8 builds every page as a real HTML file.",
+      "Pick Lucent (one glass panel over the sea) or Waveform (the menu on a wave, the page a sheet that rises from the bottom), one of 18 colour schemes, light or dark, and a menu that folds to icons, and every page follows. Every control does what it says: lists filter, sort and page, forms check what was typed, wizards move between their steps.",
+    ],
+    files: ["HTML pages (.html)", "Nunjucks layouts and partials (.njk)", "JavaScript (.js)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [["Nunjucks", "https://mozilla.github.io/nunjucks/", "BSD-2-Clause"]],
+    builtWith: ["Plain HTML pages and JavaScript", "Nunjucks templates for the shared layout", "Vite 8", "Tailwind CSS 4", "Chart.js 4", "Midone UI's plain JavaScript components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  index.html          Overview 1\n  orders/index.html   every page in a folder named like its address\n  _layouts/           the frame: Lucent, Waveform and sign-in\n  _partials/          the card, the menu and the components as macros\n  js/pages/           each page's own script\n  data/               the shop's sample data\n  menu.js             the menu: groups, entries, icons",
+    deploy: "`npm run build` writes every page as a plain HTML file in `dist/`, with its styles and scripts and a `404.html`. Upload it to any host that serves files, or copy the pages into your backend's templates. Every page is a real file, so no server rules are needed.",
+    specs: [["Framework", "None"], ["Templates", "Nunjucks"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "HTML, JS, CSS"]],
+    tags: ["html", "javascript", "admin dashboard", "tailwind css", "vite", "any backend"],
+  },
+  {
+    id: "rocketman-laravel", family: "rocketman", stack: "laravel", name: "Rocketman Laravel", title: "Rocketman Laravel: Admin Dashboard Template", keyword: "Laravel admin dashboard template", theme: "rocketman",
+    tagline: "The Rocketman admin dashboard in Laravel 13 and Blade: 25 pages of a shop's back office, with no database needed to start.",
+    created: "Mar 2022",
+    keyFeatures: ["25 Laravel 13 Blade pages, no database needed", "Lucent and Waveform themes, 18 colour schemes", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Rocketman Laravel is a Laravel admin dashboard template built with Laravel 13 and Blade components, styled with Tailwind CSS 4 on Midone UI's components and built with Vite 8. Every page is a Blade view with its route, and the demo data is plain PHP classes, so it runs with no database: swap them for your Eloquent models when you are ready.",
+      "It is the back office of an online shop in 25 pages: two dashboards worked out from one sales ledger, a calendar, a chat, an email inbox, products and orders with their details, a file manager, a profile, pricing, an invoice, an FAQ, a timeline, customers, three wizards and the sign-in pages.",
+      "Pick Lucent (one glass panel over the sea) or Waveform (the menu on a wave, the page a sheet that rises from the bottom), one of 18 colour schemes, light or dark, and a menu that folds to icons, and every page follows. Every control does what it says: lists filter, sort and page, forms check what was typed, wizards move between their steps.",
+    ],
+    files: ["PHP (.php)", "Blade views (.blade.php)", "JavaScript (.js)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "JSON configuration (composer.json, package.json)", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [["Laravel", "https://laravel.com", "MIT"], ["TailwindMerge for PHP", "https://github.com/gehrisandro/tailwind-merge-php", "MIT"]],
+    builtWith: ["Laravel 13", "Blade views and Blade components", "PHP 8.3 or newer", "Vite 8", "Tailwind CSS 4", "Chart.js 4", "Midone UI components"],
+    setup: { needs: "PHP 8.3 or newer, Composer and Node.js 22 or newer", commands: "composer install\ncp .env.example .env\nphp artisan key:generate\nnpm install\ncomposer run dev", opens: "http://127.0.0.1:8000" },
+    structure: "app/\n  Demo/                each page's demo data: swap for your models\nconfig/rocketman.php   the theme, the menu, the quick search and the bell\nroutes/web.php         every page's address, view and data\nresources/views/\n  pages/               one Blade view per page\n  components/ui/       the Midone UI components: <x-ui.button>, ...\n  components/rocket/   the card and the template's pieces",
+    deploy: "`npm run build` compiles the styles and scripts into `public/build/`, so the server needs only PHP 8.3 and Composer, no Node.js. Then `composer install`, your `.env` and `php artisan key:generate`, as on any Laravel app.",
+    specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "PHP, Blade, JS, CSS"]],
+    tags: ["laravel", "blade", "php", "admin dashboard", "tailwind css", "vite"],
+  },
 ];
 
 /** The 45 pages every template has, in the groups its menu shows them in. */
@@ -414,6 +491,19 @@ export const KEZ_PAGE_GROUPS: [string, string[]][] = [
   ["Profiles", ["People", "Person", "Company", "Projects", "Activity"]],
   ["Sign in", ["Sign in", "Sign up", "Forgot password", "Reset password", "Two-factor"]],
   ["Other", ["Not found", "Server error"]],
+];
+
+/** The 25 pages every Rocketman template has, in the groups its menu shows them in. */
+export const ROCKETMAN_PAGE_GROUPS: [string, string[]][] = [
+  ["Dashboards", ["Overview 1", "Overview 2"]],
+  ["Apps", ["Calendar", "Chat", "File manager"]],
+  ["Email", ["Inbox", "Email detail", "Compose"]],
+  ["E-commerce", ["Products", "Product detail", "Orders", "Order detail"]],
+  ["Customers", ["Customer list", "Add customer"]],
+  ["Pages", ["Profile", "Pricing", "Invoice", "FAQ", "Timeline"]],
+  ["Wizards", ["Steps in a line", "Steps down the side", "Progress bar"]],
+  ["Sign in", ["Login", "Register"]],
+  ["Other", ["Not found"]],
 ];
 
 /**
@@ -522,6 +612,56 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     // One Kez build serves the demo for every stack: the five are the same screens, page for page.
     demo: () => `${DEMO_URL}/billing`,
     docs: () => null,
+  },
+  rocketman: {
+    name: "Rocketman",
+    kind: "Admin dashboard",
+    kinds: "Admin dashboards",
+    pages: 25,
+    updated: "25 Dec 2026",
+    pagesTitle: "25 pages in both themes",
+    pagesNote: "The back office of an online shop, ready to rename and refill with your own data.",
+    pageGroups: ROCKETMAN_PAGE_GROUPS,
+    features: [
+      "25 finished pages you can copy, change or delete",
+      "Two themes: Lucent and Waveform",
+      "18 colour schemes, set in one place",
+      "Light and dark mode on every page",
+      "A menu that folds to icons, and slides in on phones",
+      "Lists that filter, sort and page; forms that check what was typed",
+      "Dashboards worked out from one sales ledger, so totals agree",
+      "Quick search across every page (Ctrl K)",
+      "Laid out for phones, tablets and wide screens",
+      "Midone UI components as files you own",
+      "AGENTS.md and MIDONE.md for AI coding tools",
+      "A step-by-step guide, from installing to deploying",
+    ],
+    includedShort: [
+      "All four stacks, 25 pages each",
+      "Unlimited projects, client work too",
+      "Updates in a private GitHub repo",
+      "Guides for you and your AI",
+    ],
+    who: [
+      ["Shops and marketplaces building their back office.", "Products, orders, customers and an inbox are there, so the work left is wiring them to your data."],
+      ["Agencies delivering dashboards to clients.", "One license covers every client project, and the guide gets a new developer started."],
+      ["Founders who want a calm, finished look.", "Two themes and 18 schemes, light and dark, so it fits your brand without a designer."],
+    ],
+    specs: [
+      ["Pages", "25"],
+      ["Themes", "2, light and dark"],
+      ["Color schemes", "18"],
+      ["Layout", "Responsive"],
+      ["Browsers", "Chrome, Safari, Firefox, Edge"],
+    ],
+    built: ["Midone UI", "Zag.js", "Lucide icons", "Chart.js"],
+    credits: CREDITS.filter(([name]) => !name.startsWith("MapLibre")),
+    opens: "the Overview 1 dashboard",
+    aiFiles: "`AGENTS.md` and `MIDONE.md`",
+    sample: "The shop, its people and its numbers are made up.",
+    // Each edition's own demo; the HTML one opens in Lucent.
+    demo: (t) => `${DEMO_URL}/rocketman/${t.stack === "html" ? "lucent" : t.stack}/`,
+    docs: (t) => `${DOCS_URL}/${t.id}/docs/`,
   },
 };
 export const familyOf = (t: Template) => FAMILIES[t.family];

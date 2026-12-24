@@ -24,12 +24,11 @@ export const templateBlocks = data.blocks as TemplateBlock[];
 export const groupSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** The templates each source's blocks come from, and where its demo runs. `stacks` is what its
- *  code comes in, `pages` how many pages it has; a template sold elsewhere (Rocketman, on
- *  ThemeForest) has `market`, where to buy it, instead of being part of all access. */
+ *  code comes in, `pages` how many pages it has. All three come with all access. */
 export const SOURCES = {
   midone: { name: "Midone", template: "/templates/react/", demo: `${DEMO_URL}/react`, looks: ["light", "dark"], stacks: "React, Vue, Svelte, HTML and Laravel", pages: 45 },
   kez: { name: "Kez", template: "/templates/kez-react/", demo: DEMO_URL, looks: ["light", "dark", "cosmic"], stacks: "React, Vue, Svelte, HTML and Laravel", pages: 97 },
-  rocketman: { name: "Rocketman", template: "https://themeforest.net/item/rocketman-html-admin-dashboard-template/51057350", demo: `${DEMO_URL}/rocketman/lucent`, looks: ["light", "dark"], stacks: "HTML (Vite, Tailwind CSS 4, Nunjucks)", pages: 25, market: "ThemeForest" },
+  rocketman: { name: "Rocketman", template: "/templates/rocketman-react/", demo: `${DEMO_URL}/rocketman/lucent`, looks: ["light", "dark"], stacks: "React, Vue, HTML and Laravel", pages: 25 },
 } as const;
 
 /** Where the frames load the demos from: the live demos, or, while the site runs locally, the

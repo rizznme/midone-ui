@@ -14,7 +14,7 @@ const fileOf = (base: string) => [".tsx", ".ts", "/index.tsx", "/index.ts"].map(
 const dir = (rel: string) => rel.split("/").slice(0, -1).join("/");
 
 type Route = { pattern: string; file: string };
-let routes: { midone: Route[]; kez: Route[] } | null = null;
+let routes: { midone: Route[]; kez: Route[]; rocketman: Route[] } | null = null;
 
 /** Routes of one file: `{ path: "x", element: <Page /> }` and `{ index: true, element: <Page /> }`, each Page's file from its import. */
 function fromRoutes(rel: string, base: string): Route[] {
@@ -51,7 +51,13 @@ function load() {
     const base = name?.startsWith('"') ? name.slice(1, -1) : new RegExp(`const ${name} = "([^"]+)"`).exec(src)?.[1];
     if (base) kez.push(...fromRoutes(rel, base));
   }
-  routes = { midone, kez };
+  // Rocketman's router maps each address to its page the same way: "/orders": () => import("./pages/orders/Orders").
+  const rocketman: Route[] = [];
+  for (const m of read("rocketman-react/src/router.tsx").matchAll(/"(\/[^"]*)":\s*\(\)\s*=>\s*import\("\.\/pages\/([^"]+)"\)/g)) {
+    const file = fileOf(`rocketman-react/src/pages/${m[2]}`);
+    if (file) rocketman.push({ pattern: m[1], file });
+  }
+  routes = { midone, kez, rocketman };
   return routes;
 }
 

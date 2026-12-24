@@ -5,6 +5,14 @@ export type Release = { date: string; title: string; items: string[] };
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-25",
+    title: "Rocketman in the store",
+    items: [
+      "Rocketman joins the store as four items (Vue, React, HTML, Laravel), in every plan: 25 pages of a shop's back office, Lucent and Waveform themes, 18 colour schemes, light and dark.",
+      "Each has its live demo and its guide, and its 50 cards are Pro blocks that come with all access.",
+    ],
+  },
+  {
     date: "2026-12-24",
     title: "Team seats",
     items: [
