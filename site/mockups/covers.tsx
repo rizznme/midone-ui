@@ -61,6 +61,32 @@ const COVERS: Record<string, (width: number) => ProductCoverProps> = {
     footer: { icon: <StackMark stack="laravel" />, label: "Laravel + Blade" },
     screen: screen("desktop-tinker-dark-sales"),
   }),
+  "laravel-react": (width) => ({
+    width,
+    device: "laptop",
+    tone: "dark",
+    accent: "#4874f6",
+    finish: "midnight",
+    brand: { name: "Midone Laravel React", logo: <MidoneMark color="#4874f6" /> },
+    title: ["Admin", "Dashboard", "for Laravel"],
+    features: FEATURES,
+    footer: { icon: <StackMark stack="react" />, label: "Laravel + Inertia + React 19" },
+    screen: screen("desktop-rubick-dark"),
+  }),
+  "laravel-alpine": (width) => ({
+    width,
+    device: "laptop",
+    tone: "violet",
+    list: "plain",
+    finish: "silver",
+    brand: { name: "Midone Laravel Alpine", logo: <MidoneMark color="#7c3aed" /> },
+    title: ["Admin", "Dashboard", "for Laravel"],
+    features: FEATURES,
+    footer: { icon: <StackMark stack="laravel" />, label: "Laravel + Blade + Alpine.js" },
+    screen: screen("desktop-icewall-light-products"),
+    // A smaller laptop: the longest name of the covers needs the room above it.
+    laptop: { width: 820 },
+  }),
   // Kez: the same set of looks and devices, its own mark, points and screens.
   "kez-react": (width) => ({
     width,
@@ -137,6 +163,8 @@ const SLIDE_LAPTOPS: Record<string, { screen: string; finish: LaptopFinish }> = 
   svelte: { screen: screen("desktop-enigma-dark"), finish: "space" },
   html: { screen: screen("desktop-icewall-light-sales"), finish: "midnight" },
   laravel: { screen: screen("desktop-tinker-dark-sales"), finish: "space" },
+  "laravel-react": { screen: screen("desktop-rubick-dark"), finish: "midnight" },
+  "laravel-alpine": { screen: screen("desktop-icewall-light-products"), finish: "silver" },
 };
 
 export function TemplateDevice({ id }: { id: string }) {

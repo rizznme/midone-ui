@@ -33,7 +33,7 @@ export const DOCS_URL = "https://midone-ui.com/templates";
 
 /** INCLUDED, short enough for one line each in a template page's price card. */
 export const INCLUDED_SHORT = [
-  "All five stacks, 45 pages each",
+  "All seven versions, 45 pages each",
   "Unlimited projects, client work too",
   "Updates in a private GitHub repo",
   "Guides for you and your AI",
@@ -210,7 +210,46 @@ export const TEMPLATES: Template[] = [
     deploy: "`npm run build` compiles the styles and scripts into `public/build/`, so the server needs only PHP 8.3 and Composer, no Node.js. Then `composer install`, your `.env` and `php artisan key:generate`, as on any Laravel app.",
     specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "PHP, Blade, JS, CSS"]],
     tags: ["laravel", "blade", "php", "admin dashboard", "tailwind css", "vite"],
-  },  {
+  },
+  {
+    id: "laravel-react", family: "midone", stack: "laravel", name: "Midone Laravel React", title: "Midone Laravel React: Admin Dashboard Template", keyword: "Laravel React admin dashboard template", theme: "enigma",
+    tagline: "The Midone admin dashboard as a Laravel 13 app with React 19 pages through Inertia, plus the HTML version.",
+    created: "Dec 2023",
+    keyFeatures: ["45 React pages on Laravel 13 and Inertia", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Midone Laravel React is a Laravel admin dashboard template built with Laravel 13, Inertia 3, React 19 and TypeScript, styled with Tailwind CSS 4 and built with Vite 8. It gives you the whole back office of a business, ready to make your own: 45 pages, from analytics and sales dashboards to orders, a point of sale, an inbox, a chat and a calendar.",
+      "Laravel answers every address and hands each page its props; Inertia turns the app into a single-page app, so moving between pages loads only the page and the menu keeps its state. Your controllers and Eloquent models stay in Laravel, the pages in React, with no API to write in between.",
+      "Pick one of four themes, a side or a top menu, light or dark mode and one of six colours, and every page, chart and map follows. The plain HTML version comes with it.",
+    ],
+    files: ["React components (.tsx)", "TypeScript (.ts)", "PHP (.php) and a Blade root view", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration (composer.json, package.json)", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)", "The HTML version (midone-html)"],
+    credits: [["Laravel", "https://laravel.com", "MIT"], ["Inertia", "https://inertiajs.com", "MIT"]],
+    builtWith: ["Laravel 13", "Inertia 3", "React 19 and TypeScript", "PHP 8.3 or newer", "Vite 8", "Tailwind CSS 4", "Chart.js 4", "Midone UI components"],
+    setup: { needs: "PHP 8.3 or newer, Composer and Node.js 22 or newer", commands: "composer install\ncp .env.example .env\nphp artisan key:generate\nnpm install\ncomposer run dev", opens: "http://127.0.0.1:8000" },
+    structure: "routes/pages.php       every page: its address, page component and title\napp/Http/Controllers/  PageController renders a page with Inertia\nresources/js/\n  pages/               one React component per page\n  layouts/             the side menu, top menu and header\n  components/ui/       the Midone UI components\n  lib/router.tsx       Link and useNavigate on Inertia\n  menu.ts              the menu: groups, entries, icons",
+    deploy: "`npm run build` compiles the pages into `public/build/`, so the server needs only PHP 8.3 and Composer, no Node.js. Then `composer install`, your `.env` and `php artisan key:generate`, as on any Laravel app.",
+    specs: [["Framework", "Laravel 13, Inertia 3"], ["Pages", "React 19"], ["Language", "PHP 8.3+, TypeScript"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "PHP, TSX, TS, CSS"]],
+    tags: ["laravel", "react", "inertia", "typescript", "admin dashboard", "tailwind css"],
+  },
+  {
+    id: "laravel-alpine", family: "midone", stack: "laravel", name: "Midone Laravel Alpine", title: "Midone Laravel Alpine: Admin Dashboard Template", keyword: "Laravel Alpine.js admin dashboard template", theme: "icewall",
+    tagline: "The Midone admin dashboard in Laravel 13, Blade and Alpine.js, with no database needed to start.",
+    created: "Jun 2025",
+    keyFeatures: ["45 Blade pages with Alpine.js on Laravel 13", "4 themes in light and dark, side or top menu", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Midone Laravel Alpine is a Laravel admin dashboard template built with Laravel 13, Blade and Alpine.js, styled with Tailwind CSS 4 and built with Vite 8. It gives you the whole back office of a business, ready to make your own: 45 pages, from analytics and sales dashboards to orders, a point of sale, an inbox, a chat and a calendar.",
+      "Every page is a Blade view with its route; Alpine.js makes it interactive, with no build of a JavaScript framework to learn. The Midone UI components are Blade parts you include with their props, and the demo data sits in plain modules, so it runs with no database: hand the pages your own data from Laravel when you are ready.",
+      "Pick one of four themes, a side or a top menu, light or dark mode and one of six colours, and every page, chart and map follows.",
+    ],
+    files: ["Blade views (.blade.php)", "JavaScript (.js) with Alpine.js", "PHP (.php)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration (composer.json, package.json)", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [["Laravel", "https://laravel.com", "MIT"], ["Alpine.js", "https://alpinejs.dev", "MIT"]],
+    builtWith: ["Laravel 13", "Blade views", "Alpine.js 3", "PHP 8.3 or newer", "Vite 8", "Tailwind CSS 4", "Chart.js 4", "Midone UI components"],
+    setup: { needs: "PHP 8.3 or newer, Composer and Node.js 22 or newer", commands: "composer install\ncp .env.example .env\nphp artisan key:generate\nnpm install\ncomposer run dev", opens: "http://127.0.0.1:8000" },
+    structure: "routes/web.php         every page's address and view\nresources/views/\n  pages/<route>/       each page around its part\n  midone/routes/       what each page shows\n  midone/lib/components/ui/  the Midone UI components\nresources/js/\n  pages/               each page's script: its parts, then Alpine\n  lib/menu.js          the menu: groups, entries, icons",
+    deploy: "`npm run build` compiles the styles and scripts into `public/build/`, so the server needs only PHP 8.3 and Composer, no Node.js. Then `composer install`, your `.env` and `php artisan key:generate`, as on any Laravel app.",
+    specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["Interactivity", "Alpine.js 3"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "PHP, Blade, JS, CSS"]],
+    tags: ["laravel", "alpine.js", "blade", "php", "admin dashboard", "tailwind css"],
+  },
+  {
     id: "kez-react", family: "kez", stack: "react", name: "Kez React", title: "Kez React: SaaS Dashboard Template", keyword: "React SaaS dashboard template", theme: "kez",
     tagline: "Four SaaS apps in React 19 and TypeScript: billing, workforce, energy installs and resource planning, 97 pages in light, dark and cosmic.",
     created: "Dec 2026",
@@ -546,7 +585,7 @@ export type Question = { q: string; a: string };
 export const FAQ: Question[] = [
   {
     q: "What exactly do I get?",
-    a: "The full source of every template in the store, each in five versions: Vue, React, Svelte, plain HTML and Laravel. The Midone admin template has 45 pages, four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js. Kez has four SaaS apps (billing, workforce, energy installs and resource planning) in 97 pages, light, dark and cosmic looks and nine menu layouts.",
+    a: "The full source of every template in the store, in every version it comes in: Midone in seven (Vue, React, Svelte, plain HTML, Laravel, Laravel with React through Inertia, and Laravel with Alpine.js), Kez in five. The Midone admin template has 45 pages, four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js. Kez has four SaaS apps (billing, workforce, energy installs and resource planning) in 97 pages, light, dark and cosmic looks and nine menu layouts.",
   },
   {
     q: "Which plan do I need?",
@@ -558,7 +597,7 @@ export const FAQ: Question[] = [
   },
   {
     q: "Is it the same as Midone on ThemeForest?",
-    a: "It is the new Midone, rebuilt from scratch in 2026 on Tailwind CSS 4 and Midone UI. Here you get all five versions for one price, products you sell included, and every Midone template made after it.",
+    a: "It is the new Midone, rebuilt from scratch in 2026 on Tailwind CSS 4 and Midone UI. Here you get all seven versions for one price, the Laravel React and Laravel Alpine ones included, products you sell included, and every Midone template made after it.",
   },
   {
     q: "Which AI tools does it work with?",
