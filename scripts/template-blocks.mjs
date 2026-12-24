@@ -1,12 +1,13 @@
-// The templates' blocks for the blocks gallery: every card of every page of the Midone template
-// and of Kez, as the live demos draw them (demo.midone-ui.com, with site/public/embed/isolate.js,
+// The templates' blocks for the blocks gallery: every card of every page of the Midone template,
+// of Kez and of Rocketman, as the live demos draw them (demo.midone-ui.com, with site/public/embed/isolate.js,
 // which also shows one block alone in the gallery's frames).
 //
-//   node scripts/template-blocks.mjs list    every page's cards, with what is in each, into
-//                                            scripts/.template-blocks-raw.json
-//   node scripts/template-blocks.mjs shots   a picture of each block in site/lib/template-blocks.json
-//                                            (light and dark, at its width on the page) into
-//                                            site/public/blocks/
+//   node scripts/template-blocks.mjs list [source]    every page's cards, with what is in each,
+//                                            into scripts/.template-blocks-raw.json (one source:
+//                                            only its pages are listed again)
+//   node scripts/template-blocks.mjs shots [slug|source]   a picture of each block in
+//                                            site/lib/template-blocks.json (light and dark, at
+//                                            its width on the page) into site/public/blocks/
 //
 // Between the two, site/lib/template-blocks.json is written from the raw list by
 // scripts/template-blocks-catalog.mjs (names, groups, what is left out).
@@ -29,6 +30,11 @@ export const SOURCES = {
     base: `${DEMO}/react`,
     pages: ["/", "/dashboards/sales", "/dashboards/finance", "/dashboards/projects", "/products", "/products/grid", "/products/new", "/categories", "/orders", "/orders/detail", "/sellers", "/sellers/profile", "/reviews", "/pos", "/inbox", "/chat", "/calendar", "/files", "/users/cards", "/users/grid", "/users/list", "/profile", "/profile/projects", "/profile/activity", "/account/settings", "/account/password", "/blog/grid", "/blog/list", "/blog/article", "/posts/new", "/pricing/plans", "/pricing/comparison", "/invoice/classic", "/invoice/detailed", "/faq/accordion", "/faq/search", "/faq/topics", "/wizard/steps", "/wizard/split", "/wizard/compact", "/records", "/records/form", "/login", "/register", "/404"],
   },
+  // Rocketman (ThemeForest, HTML): its Lucent theme; Waveform has the same cards.
+  rocketman: {
+    base: `${DEMO}/rocketman/lucent`,
+    pages: ["/", "/dashboards/overview-2", "/calendar", "/chat", "/inbox", "/inbox/detail", "/inbox/compose", "/products", "/products/detail", "/orders", "/orders/detail", "/files", "/profile", "/pricing", "/invoice", "/faq", "/timeline", "/crud", "/crud/form", "/wizards/layout-1", "/wizards/layout-2", "/wizards/layout-3", "/login", "/register", "/404"],
+  },
   kez: {
     base: DEMO,
     pages: ["/billing", "/billing/customers", "/billing/customers/cus_1001", "/billing/subscriptions", "/billing/subscriptions/sub_2001", "/billing/invoices", "/billing/invoices/in_5160", "/billing/payments", "/billing/credits", "/billing/products", "/billing/products/prod_api", "/billing/pricing/plans", "/billing/usage", "/billing/usage/events", "/billing/analytics", "/billing/pricing/builder", "/billing/settings", "/billing/help", "/workforce", "/workforce/schedule", "/workforce/time", "/workforce/timesheets", "/workforce/leave", "/workforce/payroll", "/workforce/reports", "/workforce/employees", "/workforce/employees/emp_114", "/workforce/teams", "/workforce/availability", "/workforce/settings", "/workforce/help", "/energy", "/energy/leads", "/energy/leads/led_127", "/energy/customers", "/energy/customers/cus_302", "/energy/quotes", "/energy/quotes/qt_1027", "/energy/design", "/energy/agreements", "/energy/agreements/agr_528", "/energy/projects", "/energy/projects/prj_212", "/energy/planning", "/energy/work-orders", "/energy/installations", "/energy/inventory", "/energy/products", "/energy/service", "/energy/invoices", "/energy/reports", "/energy/settings", "/energy/help", "/resources", "/resources/schedule", "/resources/people", "/resources/people/elena", "/resources/projects", "/resources/projects/atlas", "/resources/requests", "/resources/forecast", "/resources/skills", "/resources/utilization", "/resources/settings", "/resources/help", "/profile", "/account", "/account/appearance", "/account/notifications", "/account/security", "/account/security/log", "/account/integrations", "/account/api", "/account/billing", "/account/plans", "/account/backup", "/account/advanced", "/account/enterprise", "/account/company", "/team/members", "/team/teams", "/team/teams/finance", "/team/roles", "/team/import", "/team/start", "/people", "/people/alex-morgan", "/company", "/projects", "/activity", "/login", "/register", "/forgot-password", "/reset-password", "/two-factor", "/404", "/500"],
@@ -42,6 +48,7 @@ function lookScript(look) {
       for (const a of ["billing", "workforce", "energy", "resources"]) localStorage.setItem("kez.tour." + a, "1");
       localStorage.setItem("kez-theme", ${JSON.stringify(look)});
       localStorage.setItem("midone-dark", ${JSON.stringify(look === "dark" ? "1" : "0")});
+      localStorage.setItem("rocketman-dark", ${JSON.stringify(look === "dark" ? "1" : "0")});
     } catch {}
   })()`;
 }
@@ -88,8 +95,11 @@ async function steady(page) {
 
 async function list() {
   const browser = await chromium.launch();
-  const out = [];
+  // One source: the others' pages stay as they were listed.
+  const one = process.argv[3];
+  const out = one ? JSON.parse(readFileSync(RAW, "utf8")).filter((p) => p.source !== one) : [];
   for (const [source, { base, pages }] of Object.entries(SOURCES)) {
+    if (one && source !== one) continue;
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await context.addInitScript(lookScript("light"));
     const page = await context.newPage();
@@ -97,7 +107,8 @@ async function list() {
       await page.goto(`${base}${path}`, { waitUntil: "networkidle" }).catch(() => {});
       await page.addScriptTag({ content: ISOLATE });
       await steady(page);
-      const pageTitle = await page.evaluate(() => (document.querySelector("h1")?.textContent ?? document.title).trim().replace(/\s+/g, " "));
+      // Rocketman's cards carry the <h1>s; its page's name is in its <title> ("Orders - Rocketman Lucent").
+      const pageTitle = await page.evaluate((s) => (s === "rocketman" ? document.title.replace(/ - Rocketman.*$/, "") : document.querySelector("h1")?.textContent ?? document.title).trim().replace(/\s+/g, " "), source);
       const blocks = await page.evaluate(features);
       out.push({ source, path, pageTitle, blocks });
       console.log(source, path, blocks.length);
@@ -113,7 +124,7 @@ async function shots() {
   const only = process.argv[3];
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
-  const jobs = catalog.blocks.filter((b) => !only || b.slug === only).flatMap((b) => ["light", "dark"].map((look) => [b, look]));
+  const jobs = catalog.blocks.filter((b) => !only || b.slug === only || b.source === only).flatMap((b) => ["light", "dark"].map((look) => [b, look]));
   let next = 0;
   async function worker() {
     for (;;) {

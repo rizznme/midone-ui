@@ -51,6 +51,9 @@
   if (kez) {
     if (look) writes["kez-theme"] = look;
     ["billing", "workforce", "energy", "resources"].forEach(function (app) { writes["kez.tour." + app] = "1"; });
+  } else if (/^\/rocketman\//.test(location.pathname)) {
+    // Rocketman keeps its own key (src/js/appearance.js).
+    if (look) writes["rocketman-dark"] = look === "dark" ? "1" : "0";
   } else if (look) {
     writes["midone-dark"] = look === "dark" ? "1" : "0";
   }

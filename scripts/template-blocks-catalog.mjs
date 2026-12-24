@@ -54,6 +54,7 @@ export const GROUPS = [
 const KEZ_APP = { billing: "Billing", workforce: "Workforce", energy: "Energy installs", resources: "Resource planning" };
 const placeOf = (source, path) => {
   if (source === "midone") return "Midone";
+  if (source === "rocketman") return "Rocketman";
   const app = KEZ_APP[path.split("/")[1]];
   return app ? `Kez ${app}` : "Kez";
 };
@@ -136,6 +137,46 @@ const OVERRIDES = {
   "kez:/resources:2": { group: "Charts" },
   "kez:/energy:2": { group: "Charts" },
   "kez:/billing/help:0": { title: "Help topic" },
+  // Rocketman: Overview 2 repeats Overview 1's side cards; crumb titles read as one word.
+  "rocketman:/:0": { group: "Stats" },
+  "rocketman:/:1": { group: "Charts" },
+  "rocketman:/:3": { group: "Stats" },
+  "rocketman:/:5": { group: "Charts" },
+  "rocketman:/dashboards/overview-2:0": { title: "Net sales report", group: "Stats" },
+  "rocketman:/dashboards/overview-2:1": { skip: true },
+  "rocketman:/dashboards/overview-2:2": { group: "Charts" },
+  "rocketman:/dashboards/overview-2:3": { title: "Sales by category", group: "Charts" },
+  "rocketman:/dashboards/overview-2:4": { skip: true },
+  "rocketman:/dashboards/overview-2:5": { skip: true },
+  "rocketman:/dashboards/overview-2:6": { skip: true },
+  "rocketman:/faq:0": { title: "FAQ", group: "Help" },
+  "rocketman:/dashboards/overview-2:7": { skip: true },
+  "rocketman:/dashboards/overview-2:8": { skip: true },
+  "rocketman:/calendar:0": { title: "Upcoming events" },
+  "rocketman:/calendar:1": { title: "Calendar" },
+  "rocketman:/timeline:0": { title: "Activity timeline", group: "Lists" },
+  "rocketman:/inbox:0": { title: "Inbox" },
+  "rocketman:/inbox/detail:0": { title: "Email message", group: "Messaging" },
+  "rocketman:/inbox/compose:0": { title: "New email", group: "Messaging" },
+  "rocketman:/products/detail:0": { title: "Product", group: "Commerce" },
+  "rocketman:/products/detail:1": { title: "Product, last 30 days", group: "Stats" },
+  "rocketman:/products/detail:3": { title: "Stock by place", group: "Commerce" },
+  "rocketman:/orders/detail:0": { title: "Order", group: "Commerce" },
+  "rocketman:/orders/detail:1": { title: "Order history", group: "Commerce" },
+  "rocketman:/orders/detail:2": { title: "Order details", group: "Commerce" },
+  "rocketman:/invoice:0": { title: "Invoice", group: "Billing and invoices" },
+  "rocketman:/files:0": { group: "Files" },
+  "rocketman:/pricing:0": { skip: true },
+  "rocketman:/pricing:1": { title: "Plan card, most popular", group: "Pricing" },
+  "rocketman:/pricing:2": { skip: true },
+  "rocketman:/pricing:3": { title: "Pricing questions", group: "Help" },
+  "rocketman:/crud/form:0": { title: "New customer", group: "Forms" },
+  "rocketman:/wizards/layout-1:0": { title: "Setup wizard, stepper", group: "Onboarding" },
+  "rocketman:/wizards/layout-2:0": { title: "Setup wizard, side steps", group: "Onboarding" },
+  "rocketman:/wizards/layout-3:0": { title: "Setup wizard, progress bar", group: "Onboarding" },
+  "rocketman:/login:page": { title: "Sign in" },
+  "rocketman:/register:page": { title: "Sign up" },
+  "rocketman:/404:page": { title: "Not found" },
 };
 
 /** The first rule a block meets names its group. */
