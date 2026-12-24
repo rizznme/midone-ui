@@ -47,6 +47,16 @@ export const components = {
       vanilla: `Copy from illustration.html, set data-name, then initIllustration(el).`,
     },
   },
+  "animated-number": {
+    description: "a number whose digits roll to their new value when it changes, the lowest place first, formatted by Intl.NumberFormat (currency, percent, compact); still for screen readers and with reduced motion",
+    files: { react: ["animated-number.tsx", "animated-number-core.ts"], vue: ["AnimatedNumber.vue", "animated-number-core.ts"], svelte: ["AnimatedNumber.svelte", "animated-number-core.ts"], vanilla: ["animated-number.js", "animated-number-core.js", "animated-number.html"] },
+    usage: {
+      react: `<AnimatedNumber value={orders} />   <AnimatedNumber value={total} format={{ style: "currency", currency: "USD" }} />`,
+      vue: `<AnimatedNumber :value="orders" />   <AnimatedNumber :value="total" :format="{ style: 'currency', currency: 'USD' }" />`,
+      svelte: `<AnimatedNumber value={orders} />   <AnimatedNumber value={total} format={{ style: "currency", currency: "USD" }} />`,
+      vanilla: `Copy from animated-number.html, then const n = initAnimatedNumber(el); n.update(42).`,
+    },
+  },
   command: {
     description: "a search pill that opens a palette (also with ⌘K): type to find pages or actions in groups, pick with the arrow keys and Enter",
     files: { react: ["command.tsx", "command-core.ts"], vue: ["Command.vue", "command-core.ts"], svelte: ["Command.svelte", "command-core.ts"], vanilla: ["command.js", "command-core.js", "command.html"] },

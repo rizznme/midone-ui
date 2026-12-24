@@ -30,9 +30,10 @@ import { classes as cbx, initCombobox } from "../../registry/vanilla/combobox.js
 import { classes as car, initCarousel } from "../../registry/vanilla/carousel.js";
 import { classes as dp, initDatePicker } from "../../registry/vanilla/date-picker.js";
 import { classes as fi, initFileIcon } from "../../registry/vanilla/file-icon.js";
+import { classes as an, initAnimatedNumber } from "../../registry/vanilla/animated-number.js";
 import { classes as il, initIllustration } from "../../registry/vanilla/illustration.js";
 import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS } from "../components";
 
 /** A sheet's or a dialog's body: a Scroll Area with fading edges, holding the content. */
 const scrollBody = (body: string, inner: string, html: string) => `<div data-midone-part="body" data-midone="scroll-area" class="${sa.root} ${body}"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="${inner}">${html}</div></div></div><div data-midone-part="fade" class="${sa.fadeTop}"></div><div data-midone-part="fade" class="${sa.fadeBottom}"></div><div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="corner" class="${sa.corner}"></div></div>`;
@@ -255,6 +256,9 @@ const demos: Record<string, () => string | Promise<string>> = {
     const tile = (name: string, size = "md") => `<div data-midone="illustration" data-name="${name}" class="${il.root} ${il.size[size as "md"]}"></div>`;
     return `<div class="flex flex-col gap-6"><div class="flex flex-wrap gap-3">${DISHES.map((d) => tile(d)).join("")}</div><div class="flex items-end gap-4">${["sm", "md", "lg", "xl"].map((s) => tile("burger", s)).join("")}</div></div>`;
   },
+  "animated-number": () =>
+    `<div class="flex flex-col gap-6"><div class="flex items-center gap-3">${button(buttonClass({ look: "outline", size: "sm" }), "−").replace("<button", '<button data-step="-1" aria-label="One less"')}<span data-midone="animated-number" data-value="${COUNT_START}" data-count class="${an.root} ${COUNT_CLASS}"></span>${button(buttonClass({ look: "outline", size: "sm" }), "+").replace("<button", '<button data-step="1" aria-label="One more"')}</div>` +
+    `<div class="flex items-center gap-3"><span data-midone="animated-number" data-value="${TOTALS[0]}" data-format='${JSON.stringify(USD)}' data-total class="${an.root} ${TOTAL_CLASS}"></span>${button(buttonClass({ look: "flat", size: "sm" }), "Next total").replace("<button", "<button data-next")}</div></div>`,
   "file-icon": () => {
     const file = (name: string, size = "md") => `<div data-midone="file-icon" data-name="${name}" data-size="${size}" class="${fi.root} ${fi.size[size as "md"]}"><div data-midone-part="sheet" class="${fi.sheet}"><svg viewBox="0 0 40 50" class="${fi.page}"><path class="${fi.pageBody}" stroke-width="1.5" d="M6 1h20l13 13v30a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z"/><path class="${fi.pageFold}" stroke-width="1.5" stroke-linejoin="round" d="M26 1v8a5 5 0 0 0 5 5h8"/></svg></div><span data-midone-part="tag"></span></div>`;
     const folder = (size = "md") => `<div data-midone="file-icon" class="${fi.root} ${fi.size[size as "md"]}"><svg viewBox="0 0 40 32" class="${fi.folder}"><path class="${fi.folderBack}" stroke-width="1.5" d="M0 5a3 3 0 0 1 3-3h10l4 4h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/><path class="${fi.folderFront}" stroke-width="1.5" d="M0 11a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/></svg></div>`;
@@ -273,6 +277,14 @@ const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
   },
   command: (root) => root.querySelectorAll<HTMLElement>('[data-midone="command"]').forEach((el) => initCommand(el, { portal: false, limit: 2 })),
   illustration: (root) => root.querySelectorAll<HTMLElement>('[data-midone="illustration"]').forEach((el) => initIllustration(el)),
+  "animated-number": (root) => {
+    const count = initAnimatedNumber(root.querySelector<HTMLElement>("[data-count]")!);
+    const total = initAnimatedNumber(root.querySelector<HTMLElement>("[data-total]")!);
+    let n = COUNT_START;
+    let i = 0;
+    root.querySelectorAll<HTMLElement>("[data-step]").forEach((b) => b.addEventListener("click", () => count.update((n += Number(b.dataset.step)))));
+    root.querySelector("[data-next]")!.addEventListener("click", () => total.update(TOTALS[(i = (i + 1) % TOTALS.length)]));
+  },
   "file-icon": (root) => root.querySelectorAll<HTMLElement>('[data-midone="file-icon"][data-name]').forEach((el) => initFileIcon(el)),
   "date-picker": (root) => root.querySelectorAll<HTMLElement>('[data-midone="date-picker"]').forEach((el) => initDatePicker(el)),
   combobox: (root) => root.querySelectorAll<HTMLElement>('[data-midone="combobox"]').forEach((el) => initCombobox(el)),

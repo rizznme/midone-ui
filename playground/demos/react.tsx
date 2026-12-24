@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "../../registry/react/button";
 import { Input, Textarea } from "../../registry/react/input";
@@ -33,9 +33,10 @@ import { Combobox } from "../../registry/react/combobox";
 import { Carousel } from "../../registry/react/carousel";
 import { DatePicker } from "../../registry/react/date-picker";
 import { FileIcon } from "../../registry/react/file-icon";
+import { AnimatedNumber } from "../../registry/react/animated-number";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS } from "../components";
 
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -289,6 +290,23 @@ const demos: Record<string, () => JSX.Element> = {
       </div>
     </div>
   ),
+  "animated-number": () => {
+    const [count, setCount] = useState(COUNT_START);
+    const [i, setI] = useState(0);
+    return (
+      <div className="flex flex-col gap-6">
+        <div className="flex items-center gap-3">
+          <Button look="outline" size="sm" aria-label="One less" onClick={() => setCount((c) => c - 1)}>−</Button>
+          <AnimatedNumber value={count} className={COUNT_CLASS} />
+          <Button look="outline" size="sm" aria-label="One more" onClick={() => setCount((c) => c + 1)}>+</Button>
+        </div>
+        <div className="flex items-center gap-3">
+          <AnimatedNumber value={TOTALS[i]} format={USD} className={TOTAL_CLASS} />
+          <Button look="flat" size="sm" onClick={() => setI((n) => (n + 1) % TOTALS.length)}>Next total</Button>
+        </div>
+      </div>
+    );
+  },
   "file-icon": () => (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end gap-5">

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.3",
+  "version": "0.3.0",
   "components": [
     {
       "name": "chart",
@@ -39,6 +39,16 @@
         "vue": "<Illustration name=\"burger\" />   <Illustration name=\"latte\" size=\"xl\" />",
         "svelte": "<Illustration name=\"burger\" />   <Illustration name=\"latte\" size=\"xl\" />",
         "vanilla": "Copy from illustration.html, set data-name, then initIllustration(el)."
+      }
+    },
+    {
+      "name": "animated-number",
+      "description": "a number whose digits roll to their new value when it changes, the lowest place first, formatted by Intl.NumberFormat (currency, percent, compact); still for screen readers and with reduced motion",
+      "usage": {
+        "react": "<AnimatedNumber value={orders} />   <AnimatedNumber value={total} format={{ style: \"currency\", currency: \"USD\" }} />",
+        "vue": "<AnimatedNumber :value=\"orders\" />   <AnimatedNumber :value=\"total\" :format=\"{ style: 'currency', currency: 'USD' }\" />",
+        "svelte": "<AnimatedNumber value={orders} />   <AnimatedNumber value={total} format={{ style: \"currency\", currency: \"USD\" }} />",
+        "vanilla": "Copy from animated-number.html, then const n = initAnimatedNumber(el); n.update(42)."
       }
     },
     {

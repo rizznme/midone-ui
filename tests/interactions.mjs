@@ -13,6 +13,25 @@ export const interactions = {
     { label: "yearly picked", run: (page, cell) => nth(page, cell, '[data-scope="radio-group"][data-part="item"]', 1).click() },
     { label: "large picked", run: (page, cell) => nth(page, cell, '[data-scope="radio-group"][data-part="item"]', 5).click() },
   ],
+  // Each waits out the roll (and a column closing) before the stacks are compared.
+  "animated-number": [
+    {
+      label: "two more: 98 to 100, a place added",
+      run: async (page, cell) => {
+        await page.locator(`${cell} [aria-label="One more"]`).click();
+        await page.locator(`${cell} [aria-label="One more"]`).click();
+        await page.waitForTimeout(1100);
+      },
+    },
+    {
+      label: "next total twice: $1,310.25 to $998.40, a place and a comma gone",
+      run: async (page, cell) => {
+        await page.locator(`${cell} button`, { hasText: "Next total" }).click();
+        await page.locator(`${cell} button`, { hasText: "Next total" }).click();
+        await page.waitForTimeout(1100);
+      },
+    },
+  ],
   "floating-panel": [
     {
       label: "open",

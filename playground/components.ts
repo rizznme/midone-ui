@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "command", "timeline", "floating-panel"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "command", "timeline", "floating-panel"] as const;
 export const TIMELINE = [
   { title: "Payment failed", description: "Card declined, retrying in 3 days", time: "Dec 3, 2026", variant: "danger" as const },
   { title: "Invoice paid", description: "$214.92", time: "Nov 3, 2026", variant: "success" as const },
@@ -40,4 +40,10 @@ export const SHARE = { labels: ["Paid", "Waiting", "Refunded"], series: [{ label
 export const STORES = [{ lng: 106.8227, lat: -6.1944, title: "Jakarta store", description: "Open 9 to 21" }, { lng: 106.8456, lat: -6.2297, title: "Warehouse", description: "Ships by 15:00" }, { lng: 106.7942, lat: -6.2615, title: "Pickup point" }];
 // The illustrations shown in the demo, every one of them.
 export const DISHES = ["burger", "latte", "fries", "pasta", "donut", "milkshake", "sandwich", "curry", "wings", "hotdog", "cupcake", "lemonade", "coldbrew", "noodles", "salad", "tea"] as const;
+// Animated Number's demo: a count to step past 99 and 100, and totals to go through.
+export const COUNT_START = 98;
+export const TOTALS = [1284.5, 1310.25, 998.4, 12040, 87.9];
+export const USD = { style: "currency", currency: "USD" } as const;
+export const COUNT_CLASS = "min-w-16 text-center text-4xl font-semibold tracking-tight";
+export const TOTAL_CLASS = "text-2xl font-semibold tracking-tight";
 export const FILES = ["Q3 report.pdf", "Contract.docx", "Orders.xlsx", "Pitch.pptx", "Photos.zip", "notes.txt"];
