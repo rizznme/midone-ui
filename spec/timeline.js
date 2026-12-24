@@ -22,7 +22,7 @@ export const classes = {
   title: "font-medium text-foreground",
   description: "text-[13px] text-muted-foreground",
   // What an item carries under its text: files, pictures, a quote.
-  extra: "py-2",
+  extra: "py-2 empty:hidden",
   time: "text-xs text-muted-foreground",
 };
 
