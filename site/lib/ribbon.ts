@@ -14,8 +14,11 @@ precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec3 uEdge, uBody, uWarm;
+uniform float uRainbow;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+// A hue (0..1) at full saturation, for the rainbow.
+vec3 hue(float h) { return clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); }
 
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
@@ -44,6 +47,12 @@ void main() {
   // by the time it turns over on the right.
   vec3 body = mix(uBody, uWarm, smoothstep(0.3, 0.95, u) * 0.6);
   body = mix(body, vec3(1.0, 0.55, 0.4), 0.12);
+  // A rainbow along its length when --ribbon-rainbow asks for one (the light look): blue on the
+  // left through cyan, green and yellow to orange where it turns, drifting slowly; its edge a
+  // paler copy of the same hues.
+  float h = 0.62 - 0.55 * u + 0.04 * s + 0.01 * sin(t * 0.1);
+  body = mix(body, mix(vec3(1.0), hue(h), 0.8), uRainbow);
+  edge = mix(edge, mix(vec3(1.0), hue(h + 0.06), 0.5), uRainbow * 0.6);
   float core = exp(-s * s * 1.5);
   float rim = exp(-pow((s - side * 0.85) / 0.3, 2.0)) * smoothstep(0.05, 0.4, abs(twist));
   float hot = pow(1.0 - abs(twist), 5.0) * exp(-s * s * 2.5);
@@ -102,11 +111,14 @@ export function initRibbon() {
   const uEdge = gl.getUniformLocation(prog, "uEdge");
   const uBody = gl.getUniformLocation(prog, "uBody");
   const uWarm = gl.getUniformLocation(prog, "uWarm");
+  const uRainbow = gl.getUniformLocation(prog, "uRainbow");
   const colors = () => {
     const css = getComputedStyle(document.documentElement);
     gl.uniform3f(uEdge, ...rgb(css.getPropertyValue("--ribbon-edge"), "#14a0e6"));
     gl.uniform3f(uBody, ...rgb(css.getPropertyValue("--ribbon-body"), "#ca4122"));
     gl.uniform3f(uWarm, ...rgb(css.getPropertyValue("--ribbon-warm"), "#f43f5e"));
+    // How much of a rainbow its body takes (0 to 1): --ribbon-rainbow, none unless the look sets it.
+    gl.uniform1f(uRainbow, Math.min(1, Math.max(0, parseFloat(css.getPropertyValue("--ribbon-rainbow")) || 0)));
   };
   colors();
   const uRes = gl.getUniformLocation(prog, "uRes");
