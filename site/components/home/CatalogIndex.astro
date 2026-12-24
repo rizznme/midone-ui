@@ -37,9 +37,12 @@ const TABS = [
       ))}
     </div>
   </div>
-  <ul class="mt-9 columns-2 gap-x-8 sm:columns-3 lg:columns-5">
+  <!-- Down each column, then across; the columns spread over the whole width, the first at its
+       start and the last at its end (as justified text). lib/client.ts sets --rows from how many
+       show and how many columns fit (--cols). -->
+  <ul data-catalog-list style={`--rows: ${Math.ceil(items.length / 5)}`} class="mt-9 grid grid-flow-col grid-rows-[repeat(var(--rows),auto)] justify-between gap-x-8 [--cols:2] sm:[--cols:3] lg:[--cols:5]">
     {items.map((it) => (
-      <li data-kind={it.kind} class="break-inside-avoid py-1.5">
+      <li data-kind={it.kind} class="py-1.5">
         <a href={it.href} class="inline-flex items-center gap-1.5 text-sm text-glass/75 transition-colors hover:text-glass">
           {it.label}
           {it.count && <span class="text-xs text-glass/45 tabular-nums">{it.count}</span>}

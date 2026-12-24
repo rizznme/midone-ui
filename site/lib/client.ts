@@ -233,12 +233,23 @@ if (showcase) {
 
 // The home page's list of everything (home/CatalogIndex.astro): a tab shows one kind.
 const catalog = document.querySelector<HTMLElement>("[data-catalog]");
+/** As many rows as the shown entries need over the columns that fit (the list's --cols). */
+function catalogRows() {
+  const list = catalog?.querySelector<HTMLElement>("[data-catalog-list]");
+  if (!list) return;
+  const cols = Number(getComputedStyle(list).getPropertyValue("--cols")) || 5;
+  const shown = list.querySelectorAll("[data-kind]:not([hidden])").length;
+  list.style.setProperty("--rows", String(Math.max(1, Math.ceil(shown / cols))));
+}
+catalogRows();
+addEventListener("resize", catalogRows);
 catalog?.addEventListener("click", (event) => {
   const tab = (event.target as HTMLElement).closest<HTMLElement>("[data-catalog-tab]");
   if (!tab) return;
   const kind = tab.dataset.catalogTab!;
   for (const t of catalog.querySelectorAll("[data-catalog-tab]")) t.setAttribute("aria-selected", String(t === tab));
   for (const li of catalog.querySelectorAll<HTMLElement>("[data-kind]")) li.hidden = kind !== "all" && li.dataset.kind !== kind;
+  catalogRows();
 });
 
 // The top bar's search (⌘K): picking an entry opens its page.
