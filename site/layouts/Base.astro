@@ -16,7 +16,7 @@ import FrameBackground from "../components/FrameBackground.astro";
 // rail: false leaves the rail off and gives the page the whole width (the home page).
 const { title, description, current, image, noindex = false, bare = false, rail = true } = Astro.props as { title: string; description: string; current?: string; image?: string; noindex?: boolean; bare?: boolean; rail?: boolean };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const card = image ?? new URL("/og/midone-ui.jpg", Astro.site).href;
+const card = image ?? new URL("/og/midone-ui-v2.jpg", Astro.site).href;
 ---
 <!doctype html>
 <html lang="en" class="dark">

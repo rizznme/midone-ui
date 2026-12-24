@@ -12,7 +12,7 @@ export const getStaticPaths = () => MOCKUPS.map((mockup) => ({ params: { name: m
 const { mockup: m } = Astro.props as { mockup: Mockup };
 const ld = [
   breadcrumbs([["Mockups", "/mockups/"], [m.title, `/mockups/${m.name}/`]]),
-  { "@context": "https://schema.org", "@type": "TechArticle", headline: `${m.title}: a React mockup`, description: m.description, url: `${SITE}/mockups/${m.name}/`, image: `${SITE}/og/midone-ui.jpg`, author: { "@id": ORGANIZATION["@id"] }, publisher: ORGANIZATION },
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: `${m.title}: a React mockup`, description: m.description, url: `${SITE}/mockups/${m.name}/`, image: `${SITE}/og/midone-ui-v2.jpg`, author: { "@id": ORGANIZATION["@id"] }, publisher: ORGANIZATION },
 ];
 ---
 <Base title={`${m.title} mockup for React | Midone UI`} description={`${m.description} A free React component from Midone UI.`} current="mockups">

@@ -27,7 +27,7 @@ const description = free
   : `${pro!.title}, a ${pro!.group.toLowerCase()} block from ${pro!.place} (${pro!.page}), live in the Midone look. A Pro block in React, Vue, Svelte, HTML and Laravel with Tailwind CSS 4.`;
 const ld = [
   breadcrumbs([["Blocks", "/blocks/"], [group.name, `/blocks/category/${group.slug}/`], [title, `/blocks/${name}/`]]),
-  { "@context": "https://schema.org", "@type": "TechArticle", headline: `${title}: a block for React, Vue, Svelte and HTML`, description, url: `${SITE}/blocks/${name}/`, image: pro ? `${SITE}/blocks/${pro.slug}-light.webp` : `${SITE}/og/midone-ui.jpg`, author: { "@id": ORGANIZATION["@id"] }, publisher: ORGANIZATION },
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: `${title}: a block for React, Vue, Svelte and HTML`, description, url: `${SITE}/blocks/${name}/`, image: pro ? `${SITE}/blocks/${pro.slug}-light.webp` : `${SITE}/og/midone-ui-v2.jpg`, author: { "@id": ORGANIZATION["@id"] }, publisher: ORGANIZATION },
 ];
 const pageTitle = free
   ? `${title}: a Tailwind block for React, Vue, Svelte and HTML | Midone UI`
