@@ -49,39 +49,37 @@ html {
   --ping-a: 0.9;
   --ping-w: 3px;
 }
-/* Light: the frame turns Midone blue, a gradient from top to foot, and everything on it (the
-   rail, the top bar and the page) takes white words and see-through white cards, as the night
-   does. Only the live components keep the light theme they ship with: each one stands on a
-   "paper" island (.paper, below) with the theme's own light colors. Base.astro sets .dark, or
-   not, before paint; the top bar's button and the footer's switch change it. */
+/* Light: the frame turns a soft off-white (not pure white), the page on it ink: dark words and
+   see-through ink for the cards' fills and edges, as the night has white. The live components
+   keep the light theme they ship with, on their "paper" (.paper, below). Base.astro sets .dark,
+   or not, before paint; the top bar's button and the footer's switch change it. */
 html:not(.dark) {
-  /* The ribbon on the blue: a pale sky edge along a soft violet, so it reads as light, not more blue. */
-  --ribbon-edge: #e0f2fe;
-  --ribbon-body: #a78bfa;
-  --ribbon-warm: #fb7185;
-  --color-frame: #10205a;
-  --color-frame-foreground: #eef2ff;
-  --color-glass: #ffffff;
-  --well: rgb(255 255 255 / 0.16);
-  --inset: rgb(10 20 60 / 0.22);
-  /* The frame's round controls and the rail's open page: white, see-through, on the blue. */
-  --chip: rgb(255 255 255 / 0.14);
-  --chip-hover: rgb(255 255 255 / 0.22);
-  --chip-edge: rgb(255 255 255 / 0.1);
-  --rail-on: rgb(255 255 255 / 0.16);
-  --ping: 255 255 255;
-  --ping-a: 0.8;
+  /* The ribbon on the light: pale blues and a soft violet, faint, so it reads as light. */
+  --ribbon-edge: #bae6fd;
+  --ribbon-body: #a5b4fc;
+  --ribbon-warm: #fda4af;
+  --color-frame: #f3f4f7;
+  --color-frame-foreground: #1e293b;
+  --color-glass: #0f172a;
+  --well: rgb(15 23 42 / 0.035);
+  --inset: rgb(15 23 42 / 0.05);
+  /* The frame's round controls and the rail's open page: ink, see-through, on the off-white. */
+  --chip: rgb(15 23 42 / 0.06);
+  --chip-hover: rgb(15 23 42 / 0.1);
+  --chip-edge: rgb(15 23 42 / 0.06);
+  --rail-on: rgb(15 23 42 / 0.07);
+  --ping: 72 116 246;
+  --ping-a: 0.9;
   --ping-w: 2px;
 }
-/* The page's own words and panels on the blue: the theme's text color turned white (so the quiet
-   colors made from it follow), its panels a deeper blue. */
+/* The page's own words and panels on the off-white: the theme's light colors. */
 html:not(.dark) main[data-sheet] {
-  --color-foreground: #eef2ff;
-  --color-background: #0e1c4f;
-  --color-card: rgb(255 255 255 / 0.14);
-  --color-popover: #10205a;
+  --color-foreground: #1e293b;
+  --color-background: #f3f4f7;
+  --color-card: #ffffff;
+  --color-popover: #ffffff;
 }
-/* A live component's ground in the light: the theme's light colors back, dark words on light. */
+/* A live component's ground in the light: the theme's light colors, dark words on light. */
 html:not(.dark) .paper {
   --color-foreground: var(--color-slate-700);
   --color-background: var(--color-slate-50);
@@ -89,64 +87,24 @@ html:not(.dark) .paper {
   --color-popover: #ffffff;
   --color-glass: #111827;
 }
-/* The blue runs from a brighter top to a deeper foot, the window's height, so every copy of the
-   frame (FrameFill: behind, under the top bar, in the drawer) lines up. */
+/* The off-white runs from a lighter top to a slightly deeper foot, the window's height, so every
+   copy of the frame (FrameFill: behind, under the top bar, in the drawer) lines up. */
 html:not(.dark) [data-frame-fill] {
-  background-image: linear-gradient(180deg, #283d83 0%, #10205a 50%, #08122f 100%);
+  background-image: linear-gradient(180deg, #f7f8fa 0%, #f3f4f7 50%, #eceef3 100%);
 }
-/* A gallery thumbnail in the light: the component keeps its light look (white cards, fields and
-   popups with dark words), but what stands straight on the see-through blue (a field's label, a
-   timeline, a checkbox's words) takes white, as everything else on the blue does. */
-html:not(.dark) .paper-well {
-  --color-foreground: #eef2ff;
-}
-/* Only what is filled by the theme's light surfaces: the bare utility (bg-card, bg-card/60), a
-   mix made from it, or a variant of it while that state is on (the current page, the chosen tab). */
-html:not(.dark) .paper-well :is(
-  [class~="bg-card"], [class*=" bg-card/"], [class^="bg-card/"],
-  [class~="bg-popover"], [class~="bg-background"],
-  [class*="var(--color-card)"],
-  :is([aria-current="page"], [aria-selected="true"], [aria-pressed="true"], [data-selected], [data-state="active"], [data-state="on"])[class*="bg-card"],
-  /* A tab's raised card is a separate indicator under it, so the chosen tab is named here. */
-  [data-scope="tabs"][data-part="trigger"][data-selected],
-  input, textarea, select
-) {
-  --color-foreground: var(--color-slate-700);
-  color: var(--color-foreground);
-}
-/* What is drawn straight on the see-through blue reads in light tints, so it stands out from the
-   blue: a chart's lines and fills, a timeline's dots (a softer red and green), and the fine ring
-   around an avatar or a drawing, with no white gap (ring-offset-card would be a white band). */
-html:not(.dark) .paper-well [data-midone="chart"] {
-  --color-primary: #c7d2fe;
-  --color-secondary: #e2e8f0;
-  --color-success: #86efac;
-  --color-pending: #fcd34d;
-  --color-danger: #fda4af;
-}
-html:not(.dark) .paper-well [data-midone="timeline"] {
-  --color-danger: #fda4af;
-  --color-success: #86efac;
-  --color-pending: #fcd34d;
-  --color-border: rgb(255 255 255 / 0.22);
-  --color-muted-foreground: rgb(238 242 255 / 0.72);
-}
-html:not(.dark) .paper-well :is([data-midone="avatar"], [data-midone="illustration"]) {
-  --tw-ring-offset-color: transparent;
-  --tw-ring-color: rgb(255 255 255 / 0.22);
-}
-/* Code on the blue reads in the dark theme's colors. */
-html:not(.dark) main .astro-code,
-html:not(.dark) main .astro-code span {
-  color: var(--shiki-dark) !important;
-}
+/* What was white on the night reads in ink, or in a deeper tint, on the off-white: the marks (Pro,
+   Free) and the few edges drawn in white. */
+html:not(.dark) .text-amber-200 { color: #a16207; }
+html:not(.dark) .text-emerald-200 { color: #047857; }
+html:not(.dark) :is([class*="border-white/"]) { border-color: rgb(15 23 42 / 0.1); }
+html:not(.dark) :is([class*="ring-white/"]) { --tw-ring-color: rgb(15 23 42 / 0.12); }
 /* The ribbon on the blue frame: a little softer than on the night. */
 /* The ribbon a little see-through, so it sits back behind the page: more so on the blue. */
 canvas[data-ribbon] {
   opacity: 0.8;
 }
 html:not(.dark) canvas[data-ribbon] {
-  opacity: 0.65;
+  opacity: 0.45;
 }
 :root {
   /* The ribbon in Midone's own blues: a pale sky edge along the bright blue of its dark theme. */
