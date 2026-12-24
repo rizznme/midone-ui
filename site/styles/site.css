@@ -144,6 +144,12 @@ html:not(.dark) [data-sheet-panel] .preview-well {
    Free) and the few edges drawn in white. */
 html:not(.dark) .text-amber-200 { color: #a16207; }
 html:not(.dark) .text-emerald-200 { color: #047857; }
+html:not(.dark) .text-sky-200 { color: #0369a1; }
+/* The Products menu's All access row: in the light look a white chip, like a picked item, not
+   the dark look's blue wash (which turns a dull slate on the off-white). */
+html:not(.dark) [data-menu-cta] { background: #ffffff; border-color: transparent; box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.07); }
+html:not(.dark) [data-menu-cta]:hover { background: #ffffff; box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.14); }
+html:not(.dark) [data-menu-cta-tile] { background: rgb(15 23 42 / 0.05); border-color: rgb(15 23 42 / 0.1); }
 html:not(.dark) :is([class*="border-white/"]) { border-color: rgb(15 23 42 / 0.1); }
 html:not(.dark) :is([class*="ring-white/"]) { --tw-ring-color: rgb(15 23 42 / 0.12); }
 /* The ribbon on the blue frame: a little softer than on the night. */
