@@ -134,9 +134,18 @@ html:not(.dark) :is([class*="ring-white/"]) { --tw-ring-color: rgb(15 23 42 / 0.
 /* The ribbon a little see-through, so it sits back behind the page: more so on the blue. */
 canvas[data-ribbon] {
   opacity: 0.8;
+  transition: opacity 0.6s ease;
 }
 html:not(.dark) canvas[data-ribbon] {
   opacity: 0.6;
+}
+/* Past the hero (lib/client.ts sets data-past-hero on <html>), the ribbon steps back behind the
+   content it now sits under. */
+html[data-past-hero] canvas[data-ribbon] {
+  opacity: 0.5;
+}
+html:not(.dark)[data-past-hero] canvas[data-ribbon] {
+  opacity: 0.3;
 }
 :root {
   /* The ribbon in Midone's own blues: a pale sky edge along the bright blue of its dark theme. */

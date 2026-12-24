@@ -805,3 +805,16 @@ for (const more of document.querySelectorAll<HTMLElement>("[data-reveal-more]"))
   );
   reveal.observe(more);
 }
+
+// The ribbon steps back once the page is scrolled past its hero (the home page's [data-hero], or
+// 60% of the window on a page without one): site.css dims it under html[data-past-hero].
+{
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  const past = () => {
+    const end = hero ? hero.getBoundingClientRect().bottom + scrollY : innerHeight * 0.6;
+    html.toggleAttribute("data-past-hero", scrollY > end);
+  };
+  past();
+  addEventListener("scroll", past, { passive: true });
+  addEventListener("resize", past);
+}

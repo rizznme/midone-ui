@@ -8,7 +8,7 @@ import { PLANS } from "../../lib/store";
 const chat = blockEntries().filter((b) => b.group === "AI chat").length;
 const count = entries().length;
 ---
-<section class="flex flex-col items-center px-4 pt-14 text-center sm:pt-20">
+<section data-hero class="flex flex-col items-center px-4 pt-14 text-center sm:pt-20">
   <a href="/blocks/" class="group inline-flex h-8 max-w-full items-center gap-2 rounded-full border border-glass/[0.14] bg-glass/[0.06] ps-3 pe-1 text-[13px] text-foreground transition-colors hover:bg-glass/[0.1]">
     <svg viewBox="0 0 24 24" class="size-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5 14 9l5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9L9 9z"/></svg>
     <span class="truncate">New: {chat} AI chat blocks, live in every stack</span>
