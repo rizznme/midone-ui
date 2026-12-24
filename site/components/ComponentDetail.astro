@@ -14,6 +14,7 @@ import { STAGE } from "../lib/rail";
 import { GUIDANCE } from "../lib/guidance";
 import { apisOf, componentMarkdown } from "../lib/component-md";
 import { notesForAi, related } from "../lib/related";
+import { RESPONSIVE } from "../lib/responsive";
 
 const { entry } = Astro.props as { entry: Entry };
 const all = entries();
@@ -26,6 +27,7 @@ const apis = apisOf(entry);
 const markdown = componentMarkdown(entry);
 const notes = notesForAi(entry);
 const near = related(entry);
+const responsive = RESPONSIVE[entry.name] ?? [];
 const chip = "rounded-full border border-glass/[0.12] px-3 py-1 text-sm text-glass/80 transition-colors hover:bg-glass/[0.06] hover:text-foreground";
 const table = "w-full min-w-[34rem] border-collapse text-sm";
 const th = "px-3.5 py-2.5 text-start text-xs font-medium text-muted-foreground";
@@ -147,6 +149,13 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
             </tbody>
           </table>
         </div>
+      </>
+    )}
+
+    {responsive.length > 0 && (
+      <>
+        <h2 class={h2}>Responsive behavior</h2>
+        <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-glass/80 marker:text-glass/30">{responsive.map((t) => <li>{t}</li>)}</ul>
       </>
     )}
 

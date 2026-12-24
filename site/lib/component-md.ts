@@ -6,6 +6,7 @@ import { GUIDANCE } from "./guidance";
 import { componentApi, type ComponentApi } from "./props";
 import { SITE } from "./seo";
 import { notesForAi, related } from "./related";
+import { RESPONSIVE } from "./responsive";
 
 /** The props of every component in its React files. */
 export const apisOf = (entry: Entry): ComponentApi[] => entry.files.react.filter((f) => f.path.endsWith(".tsx")).flatMap((f) => componentApi(f.code));
@@ -36,6 +37,7 @@ export function componentMarkdown(entry: Entry): string {
     }
   }
   if (g?.keys?.length) out.push("## Keyboard", "", "| Key | Does |", "| --- | --- |", ...g.keys.map(([k, d]) => `| ${k} | ${d} |`), "");
+  if (RESPONSIVE[entry.name]?.length) out.push("## Responsive behavior", "", ...RESPONSIVE[entry.name].map((t) => `- ${t}`), "");
   out.push("## Notes for AI", "", ...notesForAi(entry).map((t) => `- ${t}`), "");
   const near = related(entry);
   if (near.components.length || near.blocks.length) out.push("## Related", "", ...[...near.components, ...near.blocks].map((r) => `- [${r.label}](${SITE}${r.href})`), "");
