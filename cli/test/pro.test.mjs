@@ -13,6 +13,15 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 const CLI = new URL("../src/index.js", import.meta.url).pathname;
 const GOOD = "MIDONE-GOOD";
+// A page that imports a component (relative), data (the @/ alias) and a package; and one it doesn't.
+const FILES = {
+  "midone-vue/src/App.vue": "<template>Hi</template>\n",
+  "midone-vue/src/pages/Sales.vue": '<script setup>\nimport Card from "../components/Card.vue";\nimport { rows } from "@/lib/data";\nimport { Chart } from "chart.js";\n</script>\n',
+  "midone-vue/src/components/Card.vue": "<template><div>card</div></template>\n",
+  "midone-vue/src/lib/data.ts": "export const rows = [];\n",
+  "midone-vue/src/pages/Other.vue": "<template>other</template>\n",
+  "midone-vue/package.json": JSON.stringify({ dependencies: { "chart.js": "^4.4.0", vue: "^3.5.0" } }),
+};
 
 /** midone-ui.com's /api/pro, with one good key and two files. */
 async function site() {
@@ -20,8 +29,8 @@ async function site() {
     const url = new URL(req.url, "http://x");
     if (req.headers.authorization !== `Bearer ${GOOD}`) return res.writeHead(401).end();
     if (url.pathname === "/api/pro/key") return res.end(JSON.stringify({ ok: true, templates: ["kez-react", "midone-vue"] }));
-    if (url.pathname === "/api/pro/files" && url.searchParams.get("template") === "midone-vue") return res.end(JSON.stringify({ files: ["midone-vue/src/App.vue"] }));
-    if (url.pathname === "/api/pro/file" && url.searchParams.get("path") === "midone-vue/src/App.vue") return res.end("<template>Hi</template>\n");
+    if (url.pathname === "/api/pro/files" && url.searchParams.get("template") === "midone-vue") return res.end(JSON.stringify({ files: Object.keys(FILES) }));
+    if (url.pathname === "/api/pro/file" && FILES[url.searchParams.get("path")] !== undefined) return res.end(FILES[url.searchParams.get("path")]);
     res.writeHead(404).end();
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
@@ -77,6 +86,38 @@ test("without a key the agent hears how to get one, and not to make the template
     assert.equal(answer.isError, true);
     assert.match(answer.content[0].text, /npx midone-ui pro login/);
     assert.match(answer.content[0].text, /don't recreate the Pro templates/);
+  } finally {
+    server.close();
+  }
+});
+
+test("pro add writes a page and what it imports, under the project, and names the packages to install", async () => {
+  const { server, api } = await site();
+  const home = mkdtempSync(join(tmpdir(), "midone-home-"));
+  const project = mkdtempSync(join(tmpdir(), "midone-project-"));
+  try {
+    await run("node", [CLI, "pro", "login", GOOD], { env: env(api, home) });
+    const { writeFileSync } = await import("node:fs");
+    writeFileSync(join(project, "package.json"), JSON.stringify({ dependencies: { vue: "^3.5.0" } }));
+    const dry = await run("node", [CLI, "pro", "add", "midone-vue/src/pages/Sales.vue", "--dry-run"], { env: env(api, home), cwd: project });
+    assert.match(dry.stdout, /Would add 3 files/);
+    assert.equal(existsSync(join(project, "src/pages/Sales.vue")), false);
+
+    const { stdout } = await run("node", [CLI, "pro", "add", "midone-vue/src/pages/Sales.vue"], { env: env(api, home), cwd: project });
+    assert.match(stdout, /Added 3 files/);
+    assert.match(stdout, /npm install chart\.js@\^4\.4\.0/);
+    assert.doesNotMatch(stdout, /vue@/);
+    for (const f of ["src/pages/Sales.vue", "src/components/Card.vue", "src/lib/data.ts"]) assert.equal(existsSync(join(project, f)), true, f);
+    assert.equal(existsSync(join(project, "src/pages/Other.vue")), false);
+
+    // Again: what is there is left alone.
+    const again = await run("node", [CLI, "pro", "add", "midone-vue/src/pages/Sales.vue"], { env: env(api, home), cwd: project });
+    assert.match(again.stdout, /Added 0 files/);
+    assert.match(again.stdout, /Left alone/);
+
+    const [plan] = await mcp([["get_pro_add_command", { path: "midone-vue/src/pages/Sales.vue" }]], env(api, home));
+    assert.match(plan.content[0].text, /npx midone-ui pro add midone-vue\/src\/pages\/Sales\.vue/);
+    assert.match(plan.content[0].text, /- src\/components\/Card\.vue/);
   } finally {
     server.close();
   }

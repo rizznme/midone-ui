@@ -5,11 +5,11 @@ import ProsePage from "../components/ProsePage.astro";
 import { SUPPORT_EMAIL } from "../lib/store";
 
 const COLUMNS: [string, string[]][] = [
-  ["Now", ["Pro blocks you add one at a time: with your Pro key, npx midone-ui pro add brings a template's page or part, and what it imports, into your project."]],
-  ["Next", ["Team seats: invite your team by email, each on their own account, seats you can hand on.", "More motion components, in every stack.", "More guides, for Laravel and Svelte."]],
+  ["Now", ["More motion components, in every stack.", "More guides, for Laravel and Svelte."]],
+  ["Next", ["Team seats: invite your team by email, each on their own account, seats you can hand on.", "A Pro block's page with the command that adds it, in every stack."]],
 ];
 ---
-<ProsePage title="Roadmap" lead="What is being made now and what comes next. What has come out is in the changelog." description="What Midone UI is working on now and next: Pro blocks added one at a time, team seats, more motion components and guides.">
+<ProsePage title="Roadmap" lead="What is being made now and what comes next. What has come out is in the changelog." description="What Midone UI is working on now and next: more motion components and guides, team seats, and Pro blocks added from their own page.">
   <div class="grid gap-4 sm:grid-cols-2">
     {COLUMNS.map(([title, items]) => (
       <section class="rounded-[1.25rem] border border-glass/[0.12] bg-glass/[0.04] p-5">

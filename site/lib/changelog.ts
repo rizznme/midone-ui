@@ -6,6 +6,15 @@ export type Release = { date: string; title: string; items: string[] };
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-24",
+    title: "pro add, a shadcn registry, guides",
+    items: [
+      "CLI 0.5.0: npx midone-ui pro add <path> brings a Pro page and everything it imports into your project, and names the npm packages to install; get_pro_add_command lets your AI agent do it.",
+      "A shadcn registry: every React component and free block at midone-ui.com/r/<name>.json, for npx shadcn add.",
+      "Guides, a roadmap, llms.txt, New tags, and a component's demo at a phone's width or full screen.",
+    ],
+  },
+  {
+    date: "2026-12-24",
     title: "Five motion components, and Pro for your AI agent",
     items: [
       "New: Elastic Slider (stretches past its ends and springs back), Range Histogram (a range over how the values spread), Image Compare (before and after), Activity Heatmap (a square a day) and Hold to Confirm (fills while held), in React, Vue, Svelte and HTML.",

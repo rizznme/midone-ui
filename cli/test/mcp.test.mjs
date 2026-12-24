@@ -32,7 +32,7 @@ test("starts, lists its tools, answers in order and leaves notifications unanswe
   assert.deepEqual(answers.map((a) => a.id), [1, 3, 4]);
   assert.equal(answers[0].result.protocolVersion, "2025-06-18");
   assert.equal(answers[0].result.serverInfo.name, "midone-ui");
-  assert.deepEqual(answers[1].result.tools.map((t) => t.name), ["list_items", "search_items", "get_item", "get_add_command", "get_project_rules", "list_pro_files", "get_pro_file", "get_theme"]);
+  assert.deepEqual(answers[1].result.tools.map((t) => t.name), ["list_items", "search_items", "get_item", "get_add_command", "get_project_rules", "list_pro_files", "get_pro_file", "get_pro_add_command", "get_theme"]);
 });
 
 test("an unknown protocol version gets the newest; an unknown method an error", () => {

@@ -62,3 +62,83 @@ export async function logout() {
   if (existsSync(FILE)) await rm(FILE);
   return FILE;
 }
+
+// pro add: one file of a Pro template and everything it imports from the template (relative imports
+// and the template's "@/" alias), written into the project at the same place under src/, with the npm
+// packages they need that the project doesn't have yet.
+const EXTS = ["", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".vue", ".svelte", "/index.ts", "/index.tsx", "/index.js"];
+const IMPORT = /(?:import|export)\s[^'"`;]*?from\s*["']([^"']+)["']|import\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g;
+const MAX_FILES = 300;
+
+const joinPath = (from, spec) => {
+  const parts = from.split("/").slice(0, -1);
+  for (const seg of spec.split("/")) {
+    if (seg === "..") parts.pop();
+    else if (seg !== ".") parts.push(seg);
+  }
+  return parts.join("/");
+};
+const packageOf = (spec) => (spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]);
+
+/** What `pro add <path>` would bring: the files (path to text) and the packages, without writing. */
+export async function plan(entry) {
+  const template = entry.split("/")[0];
+  const all = new Set(await files(template));
+  if (!all.has(entry)) throw new ProError(`There is no ${entry}. list_pro_files ${template} shows what there is.`);
+  const found = (base) => EXTS.map((e) => base + e).find((p) => all.has(p));
+  const got = new Map();
+  const packages = new Set();
+  const queue = [entry];
+  while (queue.length && got.size < MAX_FILES) {
+    const path = queue.shift();
+    if (got.has(path)) continue;
+    const text = await file(path);
+    got.set(path, text);
+    for (const m of text.matchAll(IMPORT)) {
+      const spec = m[1] ?? m[2] ?? m[3];
+      if (!spec || spec.startsWith("node:") || spec.startsWith("http")) continue;
+      const local = spec.startsWith(".") ? found(joinPath(path, spec)) : spec.startsWith("@/") ? found(`${template}/src/${spec.slice(2)}`) : undefined;
+      if (local) queue.push(local);
+      else if (!spec.startsWith(".") && !spec.startsWith("@/") && !spec.startsWith("~") && !spec.startsWith("$") && !spec.startsWith("#")) packages.add(packageOf(spec));
+    }
+  }
+  // Versions from the template's own package.json, when it has one.
+  let versions = {};
+  if (all.has(`${template}/package.json`)) {
+    try {
+      const pkg = JSON.parse(await file(`${template}/package.json`));
+      versions = { ...pkg.devDependencies, ...pkg.dependencies };
+    } catch {}
+  }
+  return { template, files: got, packages: [...packages].sort().map((name) => ({ name, version: versions[name] })) };
+}
+
+/** Writes what plan() found into `dir`, the template's folder name taken off each path. */
+export async function add(entry, { dir = process.cwd(), overwrite = false, dryRun = false } = {}) {
+  const { join: joinFs, dirname: dirOf } = await import("node:path");
+  const { existsSync: exists, readFileSync } = await import("node:fs");
+  const { template, files: got, packages } = await plan(entry);
+  const written = [];
+  const kept = [];
+  for (const [path, text] of got) {
+    const to = joinFs(dir, path.slice(template.length + 1));
+    // Never outside the project, whatever a path says.
+    if (!to.startsWith(joinFs(dir, "/"))) throw new ProError(`Refused a path outside the project: ${path}`);
+    if (exists(to) && !overwrite) {
+      kept.push(path);
+      continue;
+    }
+    if (!dryRun) {
+      await mkdir(dirOf(to), { recursive: true });
+      await writeFile(to, text);
+    }
+    written.push(path);
+  }
+  let have = {};
+  try {
+    const pkg = JSON.parse(readFileSync(joinFs(dir, "package.json"), "utf8"));
+    have = { ...pkg.devDependencies, ...pkg.dependencies };
+  } catch {}
+  const missing = packages.filter((p) => !have[p.name]);
+  return { template, written, kept, missing };
+}

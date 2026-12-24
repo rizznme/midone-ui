@@ -69,6 +69,11 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { path: { type: "string", description: "The file's path, as list_pro_files gives it." } }, required: ["path"] },
   },
   {
+    name: "get_pro_add_command",
+    description: "Midone Pro (needs a Pro key): the command that brings one Pro file and everything it imports from its template into the project, with the files it would write and the npm packages to install. Use it to add a whole Pro page or part rather than copying files one by one.",
+    inputSchema: { type: "object", properties: { path: { type: "string", description: "The file's path, as list_pro_files gives it (e.g. midone-react/src/pages/Dashboard.tsx)." } }, required: ["path"] },
+  },
+  {
     name: "get_theme",
     description: "midone.css: the theme's colors, corners and shadows as CSS variables and Tailwind tokens, in light, dark and each color theme.",
     inputSchema: { type: "object", properties: {} },
@@ -157,8 +162,13 @@ async function callTool(name, args, cwd) {
     return guide({ stack, kind: here.kind ?? stack, dir, lib: await libAlias(cwd), installed, index: idx }) + note;
   }
 
-  if (name === "list_pro_files" || name === "get_pro_file") {
+  if (name === "list_pro_files" || name === "get_pro_file" || name === "get_pro_add_command") {
     try {
+      if (name === "get_pro_add_command") {
+        const { template, files, packages } = await pro.plan(String(args.path ?? ""));
+        const paths = [...files.keys()].map((p) => p.slice(template.length + 1));
+        return `\`\`\`bash\nnpx midone-ui pro add ${args.path}\n\`\`\`\n\nRun it in the project's folder. It writes ${paths.length} files (files already there are left alone; --overwrite replaces them):\n${paths.map((p) => `- ${p}`).join("\n")}${packages.length ? `\n\nThey import: ${packages.map((p) => p.name).join(", ")}. The command says which the project doesn't have yet.` : ""}`;
+      }
       if (name === "get_pro_file") return await pro.file(String(args.path ?? ""));
       if (!args.template) return `Midone Pro templates:\n${(await pro.templates()).map((t) => `- ${t}`).join("\n")}\n\nList one's files with list_pro_files { template }.`;
       const list = await pro.files(String(args.template));

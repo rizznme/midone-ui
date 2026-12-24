@@ -219,7 +219,7 @@ async function cmdGuide(cwd) {
   await writeGuide(cwd, await readJson(join(cwd, CONFIG)), await index());
 }
 
-async function cmdPro([sub, key]) {
+async function cmdPro([sub, key, ...more]) {
   const pro = await import("./pro.js");
   try {
     if (sub === "login") {
@@ -228,12 +228,21 @@ async function cmdPro([sub, key]) {
       console.log(`${c.green("✔")} Pro key saved in ${file}`);
       console.log(`  It opens ${found.length} templates: ${found.join(", ")}`);
       console.log(`  Your AI agent reads them through ${c.bold("npx midone-ui mcp")} (list_pro_files, get_pro_file).`);
+    } else if (sub === "add") {
+      if (!key) fail("give the file: npx midone-ui pro add <path>", "list_pro_files in your AI agent, or the path on a Pro block's page, says which.");
+      const dryRun = more.includes("--dry-run");
+      const result = await pro.add(key, { overwrite: more.includes("--overwrite"), dryRun });
+      const cut = (p) => p.slice(result.template.length + 1);
+      console.log(`${c.green("✔")} ${dryRun ? "Would add" : "Added"} ${result.written.length} files from ${result.template}:`);
+      for (const p of result.written) console.log(`  ${cut(p)}`);
+      if (result.kept.length) console.log(`  Left alone, already there (--overwrite replaces them): ${result.kept.map(cut).join(", ")}`);
+      if (result.missing.length) console.log(`  Install what they need: npm install ${result.missing.map((p) => (p.version ? `${p.name}@${p.version}` : p.name)).join(" ")}`);
     } else if (sub === "status") {
       const found = await pro.templates();
       console.log(`${c.green("✔")} The Pro key works. It opens: ${found.join(", ")}`);
     } else if (sub === "logout") {
       console.log(`${c.green("✔")} Forgot the key (${await pro.logout()})`);
-    } else fail(`unknown pro command "${sub ?? ""}"`, "Use: npx midone-ui pro login <key> | status | logout");
+    } else fail(`unknown pro command "${sub ?? ""}"`, "Use: npx midone-ui pro login <key> | status | add <path> | logout");
   } catch (e) {
     if (e instanceof pro.ProError) fail(e.message.split("\n")[0], e.message.split("\n").slice(1).join(" "));
     throw e;
@@ -250,6 +259,7 @@ const HELP = `${c.bold("midone-ui")} adds Midone UI components to React, Vue, Sv
   npx midone-ui mcp               an MCP server, for Claude Code, Cursor, VS Code, Codex...
   npx midone-ui pro login <key>   let the MCP server read the Pro templates (key from your Polar purchase)
   npx midone-ui pro status        which templates the key opens
+  npx midone-ui pro add <path>    a Pro file and what it imports, into this project (--dry-run, --overwrite)
   npx midone-ui pro logout        forget the key
 
   --framework <react|vue|svelte|vanilla>   instead of what it finds
@@ -259,7 +269,8 @@ const HELP = `${c.bold("midone-ui")} adds Midone UI components to React, Vue, Sv
   --no-install       print the install command instead of running it`;
 
 const [command, ...rest] = process.argv.slice(2);
-const flags = parse(rest);
+// pro has its own words (add <path> --dry-run); the others share the options above.
+const flags = command === "pro" ? {} : parse(rest);
 const cwd = process.cwd();
 if (!command || flags.help || command === "help" || command === "--help" || command === "-h") console.log(HELP);
 else if (command === "add") await cmdAdd(cwd, flags);
