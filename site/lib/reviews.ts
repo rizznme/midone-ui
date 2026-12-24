@@ -1,7 +1,7 @@
 // Ratings of Left4code's templates on ThemeForest, from the author's ratings exported on
 // 24-12-2026: every one of four or five stars, written ones word for word (spelling and all), best
-// first, then the ones that are stars alone. Under four stars they are left out, and so is one that
-// is about something else. The figures above them are of every rating, the low ones included, so
+// first, then the ones that are stars alone. Under four stars they are left out, and so are one
+// that is about something else and one mostly about unanswered email. The figures above them are of every rating, the low ones included, so
 // the average is the real one (4.746). Each links to itself on ThemeForest.
 
 export const RATINGS = {
@@ -468,14 +468,6 @@ export const REVIEWS: Review[] = [
     "about": "Design Quality",
     "link": "https://themeforest.net/ratings/3578172",
     "text": "Nice theme"
-  },
-  {
-    "user": "mrjoni",
-    "product": "Midone Laravel",
-    "stars": 4,
-    "about": "Other",
-    "link": "https://themeforest.net/ratings/3365021",
-    "text": "The admin panel is beautiful and wonderful, but the documentation is very empty and a little older than the updates. In the laravel version I imagined that the blade components would come that didn't. But the support via the Envato page is super fast. They never responded by email."
   },
   {
     "user": "steven381",
