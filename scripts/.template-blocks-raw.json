@@ -11224,9 +11224,9 @@
    },
    {
     "index": 1,
-    "title": "December 2026",
+    "title": "Calendar",
     "width": 839,
-    "height": 703,
+    "height": 733,
     "table": 0,
     "rows": 0,
     "chart": 0,
@@ -11235,12 +11235,12 @@
     "checks": 0,
     "avatars": 0,
     "images": 0,
-    "buttons": 8,
+    "buttons": 11,
     "progress": 0,
-    "listItems": 7,
-    "tabs": 4,
+    "listItems": 0,
+    "tabs": 0,
     "svgs": 0,
-    "text": "December 2026 Month Week Day List Today Event reportCalendar settings SundaySunMondayMonTuesdayTueWednesdayWedThursdayThuFridayFriSaturdaySatNovember 29, 202629November 30, 202630December 1, 20261December 2, 20262December 3, 20263December 4, 20264December 5, 20265December 6, 20266December 7, 20267De"
+    "text": "Calendar Drag an event to move it Event reportCalendar settings TodayDecember 2026MonthListSunMonTueWedThuFriSat29301234567891011121314151617181920212223242526Vue Vixens DayVueJs Amsterdam272829303112VueJs AmsterdamVueConf USVue Fes Japan"
    }
   ]
  },
