@@ -67,6 +67,11 @@ const SNUG = new Set(["button", "menu", "pagination", "breadcrumb", "dialog", "s
 
     <h2 class={h2}>Install</h2>
     <Command command={`npx midone-ui add ${entry.name}`} />
+    <!-- React projects on shadcn can take it from Midone's shadcn registry (lib/shadcn.ts) instead. -->
+    <div data-stack-only="react" class="mt-3">
+      <p class="mb-2 text-xs text-muted-foreground">Already on shadcn? The same files from Midone's shadcn registry:</p>
+      <Command command={`npx shadcn@latest add https://midone-ui.com/r/${entry.name}.json`} />
+    </div>
     {STACKS.map((s) => entry.installs[s.id].length > 0 && <p data-stack-only={s.id} class="mt-3 text-xs text-muted-foreground">Installs {entry.installs[s.id].join(", ")}.</p>)}
 
     <h2 class={h2}>Usage</h2>
