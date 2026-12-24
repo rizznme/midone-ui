@@ -12,7 +12,8 @@ import { join } from "node:path";
 import { blocks, components } from "../../registry/manifest.js";
 import { SITE } from "./seo";
 
-const ROOT = new URL("../..", import.meta.url).pathname;
+// The project root, as lib/catalog.ts finds it (the build runs from there; import.meta.url is the bundle).
+const ROOT = process.cwd();
 const packed = (name: string) =>
   JSON.parse(readFileSync(join(ROOT, "cli/registry/react", `${name}.json`), "utf8")) as { files: { path: string; content: string }[]; dependencies: Record<string, string> };
 const title = (name: string) => name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
