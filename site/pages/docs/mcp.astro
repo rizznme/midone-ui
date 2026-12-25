@@ -26,7 +26,7 @@ const TOOLS = [
   ["get_item", "One component or block in full: what it is, how to use it, the command that adds it and its whole source, in the project's stack."],
   ["get_add_command", "The one command that adds what it picked, with what blocks are built from."],
   ["get_theme", "midone.css: the theme's colors, corners and shadows."],
-  ["list_pro_files", "With a Pro key: the Midone, Kez and Rocketman templates in every stack, and the files in one."],
+  ["list_pro_files", "With a Pro key: the Midone, Kez, Rocketman and Tailwise templates in every stack, and the files in one."],
   ["get_pro_file", "With a Pro key: one file of a Pro template, to see how a whole page is built."],
   ["get_pro_add_command", "With a Pro key: the command that adds a Pro page and everything it imports, and what it would write."],
 ];
@@ -80,7 +80,7 @@ const PROMPTS = [
       </DocCard>
 
       <DocCard title="Pro templates" id="pro">
-        <p>With a Pro plan, your agent can also read the full Midone, Kez and Rocketman templates, in every stack, and build pages the way they do. Every plan comes with a key: it is on your purchases page at Polar (the link in your receipt), as "Pro key for the Midone CLI and AI agents". In your project's folder, run:</p>
+        <p>With a Pro plan, your agent can also read the full Midone, Kez, Rocketman and Tailwise templates, in every stack, and build pages the way they do. Every plan comes with a key: it is on your purchases page at Polar (the link in your receipt), as "Pro key for the Midone CLI and AI agents". In your project's folder, run:</p>
         <Command command="npx midone-ui pro login <your-key>" />
         <p>The CLI checks the key and keeps it in <code>~/.config/midone-ui/pro.json</code>, readable by you alone. From then on <code>list_pro_files</code> and <code>get_pro_file</code> answer, and a whole page comes into your project with what it imports (the command names the npm packages it needs):</p>
         <Command command="npx midone-ui pro add midone-react/src/pages/Sales.tsx" />

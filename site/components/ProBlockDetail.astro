@@ -79,22 +79,6 @@ const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
 
     <h2 class={h2}>Code</h2>
     <div class="rounded-[1.25rem] border border-glass/[0.14] bg-glass/[0.04] p-5">
-      {"themeforest" in source && source.themeforest ? (
-        <>
-          <p class="text-[15px] leading-relaxed text-muted-foreground">
-            The code of this block comes with {source.name}, the admin template on ThemeForest: it is part of its {source.pages} pages, in {source.stacks}.
-          </p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a href={source.template} target="_blank" rel="noopener" class="inline-flex h-9 items-center rounded-control bg-foreground px-3.5 text-sm font-semibold text-background transition-opacity hover:opacity-90">Get {source.name} on ThemeForest</a>
-            <a href={`${source.demo}/`} target="_blank" rel="noopener" class="inline-flex h-9 items-center rounded-control bg-glass/[0.08] px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-glass/[0.14]">Open the demo</a>
-        <button type="button" data-save={`/blocks/${b.slug}/`} data-save-title={b.title} aria-pressed="false" class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control bg-glass/[0.08] px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-glass/[0.14] aria-pressed:bg-glass/[0.18]">
-          <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-          <span data-save-label>Save</span>
-        </button>
-          </div>
-        </>
-      ) : (
-      <>
       <p class="text-[15px] leading-relaxed text-muted-foreground">
         The code of this block comes with all access: it is part of {source.name} in {source.stacks}, in your private GitHub repository, with the {source.pages} pages it sits among and every other template.
       </p>
@@ -106,8 +90,6 @@ const h2 = "mt-9 mb-3 text-base font-semibold text-foreground";
           <span data-save-label>Save</span>
         </button>
       </div>
-      </>
-      )}
       {addPath && (
         <div class="mt-5 border-t border-glass/[0.08] pt-4">
           <p class="mb-2 text-sm text-muted-foreground">Have all access? With your Pro key (<a href="/docs/mcp/#pro" data-sheet-link class="underline decoration-glass/40 underline-offset-4 hover:text-foreground">pro login</a>), this adds the page it sits on, and what it imports, to a React project. In Vue, Svelte, HTML or Laravel, your AI agent finds the same page with list_pro_files.</p>

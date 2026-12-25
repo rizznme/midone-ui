@@ -1,5 +1,5 @@
 ---
-// The store: the Midone admin template, Kez's SaaS apps and the Rocketman admin template, each in
+// The store: the Midone admin template, Kez's SaaS apps and the Rocketman and Tailwise admin templates, each in
 // its stacks (Vue, React, Svelte, HTML, Laravel), for one price; a page without the rail. Its heading and a filter by family or stack,
 // then a row per template (what it is,
 // the ways on, three of its screens). What it says comes from lib/store.ts.
@@ -9,7 +9,7 @@ import { PAGE } from "../../lib/rail";
 import { FAMILIES, NEWEST, PLANS, STACKS, TEMPLATES } from "../../lib/store";
 import { ORGANIZATION, SITE } from "../../lib/seo";
 
-// The filter: everything, a family (Midone, Kez, Rocketman) or a stack (one template per family).
+// The filter: everything, a family (Midone, Kez, Rocketman, Tailwise) or a stack (one template per family).
 const FILTERS: [string, string, number][] = [
   ["all", "All", TEMPLATES.length],
   ...(Object.keys(FAMILIES) as (keyof typeof FAMILIES)[]).map((f): [string, string, number] => [`family:${f}`, FAMILIES[f].name, TEMPLATES.filter((t) => t.family === f).length]),
@@ -19,7 +19,7 @@ const FILTERS: [string, string, number][] = [
 const ld = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Midone, Kez and Rocketman dashboard templates",
+  name: "Midone, Kez, Rocketman and Tailwise dashboard templates",
   url: `${SITE}/templates/`,
   publisher: ORGANIZATION,
   mainEntity: { "@type": "ItemList", itemListElement: TEMPLATES.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/templates/${t.id}/`, name: t.title })) },
@@ -27,7 +27,7 @@ const ld = {
 ---
 <Base
   title="Admin and SaaS Dashboard Templates: Vue, React, Svelte, HTML, Laravel"
-  description={`The Midone admin dashboard (45 pages, four themes), Kez's four SaaS apps (97 pages) and the Rocketman admin dashboard (25 pages, two themes), in Vue, React, Svelte, HTML and Laravel. All access yearly from ${PLANS.yearly.list} or for good from ${PLANS.lifetime.list}.`}
+  description={`The Midone admin dashboard (45 pages, four themes), Kez's four SaaS apps (97 pages) the Rocketman admin dashboard (25 pages, two themes) and the Tailwise admin dashboard (48 pages, eleven themes), in Vue, React, Svelte, HTML and Laravel. All access yearly from ${PLANS.yearly.list} or for good from ${PLANS.lifetime.list}.`}
   current="templates"
   image={`${SITE}/og/midone-templates-v2.jpg`}
   rail={false}
@@ -36,7 +36,7 @@ const ld = {
   <div class:list={[PAGE, "pt-12 sm:pt-16"]}>
     <p class="text-xs font-medium tracking-[0.2em] text-glass/50 uppercase">Templates</p>
     <h1 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Dashboard templates</h1>
-    <p class="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">The Midone admin dashboard (45 pages), Kez's four SaaS apps (97 pages) and the Rocketman admin dashboard (25 pages), in Vue, React, Svelte, HTML and Laravel, all built from the same Midone UI components. All access gets all {TEMPLATES.length}: yearly, or once for good with every template that comes next. See the <a href="/#pricing" class="text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass">plans</a>.</p>
+    <p class="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">The Midone admin dashboard (45 pages), Kez's four SaaS apps (97 pages) the Rocketman admin dashboard (25 pages) and the Tailwise admin dashboard (48 pages), in Vue, React, Svelte, HTML and Laravel, all built from the same Midone UI components. All access gets all {TEMPLATES.length}: yearly, or once for good with every template that comes next. See the <a href="/#pricing" class="text-foreground underline decoration-glass/40 underline-offset-4 hover:decoration-glass">plans</a>.</p>
     <div class="mt-7 flex max-w-full gap-1 overflow-x-auto rounded-full border border-glass/[0.12] bg-glass/[0.04] p-1 [scrollbar-width:none] sm:inline-flex" role="group" aria-label="Show" data-template-filter>
       {FILTERS.map(([id, label, count], i) => (
         <button type="button" data-show={id} aria-pressed={i === 0 ? "true" : "false"} class="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] whitespace-nowrap text-glass/65 transition-colors hover:text-glass aria-pressed:bg-glass aria-pressed:text-frame">

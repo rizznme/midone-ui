@@ -29,14 +29,21 @@ const ROW: Record<string, [string, string, string]> = {
   "rocketman-react": ["rocketman-waveform-light", "rocketman-lucent-dark", "rocketman-product-dark"],
   "rocketman-html": ["rocketman-waveform-dark", "rocketman-lucent-light", "rocketman-chat-light"],
   "rocketman-laravel": ["rocketman-product-dark", "rocketman-waveform-light", "rocketman-lucent-dark"],
+  // Tailwise (scripts/tailwise-shots.mjs): a side-menu and a top-menu theme each, light and dark, a different mix per stack.
+  "tailwise-vue": ["tailwise-echo-light", "tailwise-razor-dark", "tailwise-chat-light"],
+  "tailwise-react": ["tailwise-hurricane-light", "tailwise-havoc-dark", "tailwise-product-dark"],
+  "tailwise-html": ["tailwise-havoc-dark", "tailwise-echo-light", "tailwise-chat-light"],
+  "tailwise-laravel": ["tailwise-product-dark", "tailwise-hurricane-light", "tailwise-razor-dark"],
 };
 export const rowShots = (id: string) => ROW[id] ?? ROW.vue;
 
 /** A template page's four: its theme with each menu, light and dark; for Kez, an app in each look;
- *  for Rocketman, each theme light and dark. */
+ *  for Rocketman, each theme light and dark; for Tailwise, two side-menu and two top-menu themes. */
 export const pageShots = (theme: string) =>
   theme === "kez"
     ? ["kez-billing-light", "kez-workforce-cosmic", "kez-energy-dark", "kez-resources-light"]
     : theme === "rocketman"
       ? ["rocketman-lucent-light", "rocketman-lucent-dark", "rocketman-waveform-light", "rocketman-waveform-dark"]
+      : theme === "tailwise"
+      ? ["tailwise-echo-light", "tailwise-razor-dark", "tailwise-hurricane-light", "tailwise-havoc-dark"]
       : [`theme-${theme}-side-light`, `theme-${theme}-side-dark`, `theme-${theme}-top-light`, `theme-${theme}-top-dark`];

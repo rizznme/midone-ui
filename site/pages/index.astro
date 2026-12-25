@@ -47,7 +47,7 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
   <CatalogIndex />
   <div class:list={[PAGE, "flex flex-col gap-24 sm:gap-32"]}>
 
-    <HomeSection title="Templates" count={TEMPLATES.length} text="The Midone and Rocketman admin dashboards and Kez's SaaS apps, in every stack. All access gets all of them, yearly or for good." href="/templates/">
+    <HomeSection title="Templates" count={TEMPLATES.length} text="The Midone, Rocketman and Tailwise admin dashboards and Kez's SaaS apps, in every stack. All access gets all of them, yearly or for good." href="/templates/">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {NEWEST.slice(0, 3).map((t) => <TemplateCard template={t} />)}
       </div>

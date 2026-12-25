@@ -14,7 +14,7 @@ const fileOf = (base: string) => [".tsx", ".ts", "/index.tsx", "/index.ts"].map(
 const dir = (rel: string) => rel.split("/").slice(0, -1).join("/");
 
 type Route = { pattern: string; file: string };
-let routes: { midone: Route[]; kez: Route[]; rocketman: Route[] } | null = null;
+let routes: { midone: Route[]; kez: Route[]; rocketman: Route[]; tailwise: Route[] } | null = null;
 
 /** Routes of one file: `{ path: "x", element: <Page /> }` and `{ index: true, element: <Page /> }`, each Page's file from its import. */
 function fromRoutes(rel: string, base: string): Route[] {
@@ -57,7 +57,13 @@ function load() {
     const file = fileOf(`rocketman-react/src/pages/${m[2]}`);
     if (file) rocketman.push({ pattern: m[1], file });
   }
-  routes = { midone, kez, rocketman };
+  // Tailwise's router maps each address to its page the same way: "/crm": () => import("./pages/dashboards/Crm").
+  const tailwise: Route[] = [];
+  for (const m of read("tailwise-react/src/router.tsx").matchAll(/"(\/[^"]*)":\s*\(\)\s*=>\s*import\("\.\/pages\/([^"]+)"\)/g)) {
+    const file = fileOf(`tailwise-react/src/pages/${m[2]}`);
+    if (file) tailwise.push({ pattern: m[1], file });
+  }
+  routes = { midone, kez, rocketman, tailwise };
   return routes;
 }
 

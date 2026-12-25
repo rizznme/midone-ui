@@ -15,8 +15,9 @@ pub struct Comment {
 }
 
 /// The templates that have a discussion: the store's ids (site/lib/store.ts TEMPLATES), Midone's,
-/// Kez's and Rocketman's.
-pub const TEMPLATES: [&str; 14] = [
+/// Kez's, Rocketman's and Tailwise's.
+pub const TEMPLATES: [&str; 18] = [
     "vue", "react", "svelte", "html", "laravel", "kez-react", "kez-vue", "kez-svelte", "kez-html", "kez-laravel",
     "rocketman-vue", "rocketman-react", "rocketman-html", "rocketman-laravel",
+    "tailwise-vue", "tailwise-react", "tailwise-html", "tailwise-laravel",
 ];

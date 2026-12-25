@@ -24,13 +24,12 @@ export const templateBlocks = data.blocks as TemplateBlock[];
 export const groupSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** The templates each source's blocks come from, and where its demo runs. `stacks` is what its
- *  code comes in, `pages` how many pages it has. Midone, Kez and Rocketman come with all access;
- *  Tailwise is sold on ThemeForest (`themeforest`), so its blocks' code comes from there. */
+ *  code comes in, `pages` how many pages it has. All four come with all access. */
 export const SOURCES = {
   midone: { name: "Midone", template: "/templates/react/", demo: `${DEMO_URL}/react`, looks: ["light", "dark"], stacks: "React, Vue, Svelte, HTML and Laravel", pages: 45 },
   kez: { name: "Kez", template: "/templates/kez-react/", demo: DEMO_URL, looks: ["light", "dark", "cosmic"], stacks: "React, Vue, Svelte, HTML and Laravel", pages: 97 },
   rocketman: { name: "Rocketman", template: "/templates/rocketman-react/", demo: `${DEMO_URL}/rocketman/lucent`, looks: ["light", "dark"], stacks: "React, Vue, HTML and Laravel", pages: 25 },
-  tailwise: { name: "Tailwise", template: "https://themeforest.net/item/tailwise-intuitive-tailwind-dashboard-kit/48659596", themeforest: true, demo: `${DEMO_URL}/tailwise/vue`, looks: ["light", "dark"], stacks: "Vue, React, HTML and Laravel", pages: 48 },
+  tailwise: { name: "Tailwise", template: "/templates/tailwise-react/", demo: `${DEMO_URL}/tailwise/vue`, looks: ["light", "dark"], stacks: "Vue, React, HTML and Laravel", pages: 48 },
 } as const;
 
 /** Where the frames load the demos from: the live demos, or, while the site runs locally, the

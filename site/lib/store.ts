@@ -79,12 +79,12 @@ export const PAGES = [
   ["invoice", "Invoice", "/invoice/detailed"],
 ] as const;
 
-/** The families the store sells: the Midone admin template, Kez's SaaS apps and the Rocketman admin template (FAMILIES). */
-export type Family = "midone" | "kez" | "rocketman";
+/** The families the store sells: the Midone admin template, Kez's SaaS apps and the Rocketman and Tailwise admin templates (FAMILIES). */
+export type Family = "midone" | "kez" | "rocketman" | "tailwise";
 type Template = {
   id: string;
   family: Family;
-  /** Its stack, as STACKS names it: one template per family shares each (Rocketman has no Svelte). */
+  /** Its stack, as STACKS names it: one template per family shares each (Rocketman and Tailwise have no Svelte). */
   stack: "vue" | "react" | "svelte" | "html" | "laravel";
   name: string;
   title: string;
@@ -421,6 +421,82 @@ export const TEMPLATES: Template[] = [
     specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "PHP, Blade, JS, CSS"]],
     tags: ["laravel", "blade", "php", "admin dashboard", "tailwind css", "vite"],
   },
+  {
+    id: "tailwise-vue", family: "tailwise", stack: "vue", name: "Tailwise Vue", title: "Tailwise Vue: Admin Dashboard Template", keyword: "Vue admin dashboard template", theme: "tailwise",
+    tagline: "The Tailwise admin dashboard in Vue 3 and TypeScript: 48 pages, eight dashboards, eleven themes, light and dark.",
+    created: "Jan 2024",
+    keyFeatures: ["48 Vue 3 pages in TypeScript and Tailwind 4", "11 themes and 18 colour schemes, light and dark", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Tailwise Vue is a Vue admin dashboard template built with Vue 3.5, Vue Router 5, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. Every page is a single-file component with script setup, and each one loads only when it is opened.",
+      "It is the back office of a business in 48 pages: eight dashboards (e-commerce, CRM, hospital, factory, banking, cafe, crypto and hotel), an inbox, a file manager, a point of sale, a chat and a calendar, three pages of widgets, users and departments, a profile, ten settings pages, billing and an invoice, a shop's categories, products, transactions, sellers and reviews, and the sign-in pages.",
+      "Pick one of eleven themes (six with the menu down the side, five with it across the top), one of 18 colour schemes and light or dark, and every page, chart and map follows. Every control does what it says: lists filter, sort and page, forms check what was typed, dialogs open and close.",
+    ],
+    files: ["Vue single-file components (.vue)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["Vue 3.5 with script setup", "Vue Router 5, each page loaded on demand", "TypeScript 6", "Vite 8", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  pages/           every page, grouped like the menu\n  layouts/         the side and top frames, each theme's classes\n  components/ui/   the Midone UI components\n  components/      the card and the template's pieces\n  data/            the sample data\n  menu.ts          the menu: groups, entries, icons\n  router.ts        which page each address opens",
+    deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache, at a domain's root or in a folder. It is a single-page app, so have the host answer every address with `index.html`. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "Vue 3.5"], ["Router", "Vue Router 5"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "Vue, TS, CSS"]],
+    tags: ["vue", "vue 3", "typescript", "admin dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "tailwise-react", family: "tailwise", stack: "react", name: "Tailwise React", title: "Tailwise React: Admin Dashboard Template", keyword: "React admin dashboard template", theme: "tailwise",
+    tagline: "The Tailwise admin dashboard in React 19 and TypeScript: 48 pages, eight dashboards, eleven themes, light and dark.",
+    created: "Oct 2023",
+    keyFeatures: ["48 React 19 pages in TypeScript and Tailwind", "11 themes and 18 colour schemes, light and dark", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Tailwise React is a React admin dashboard template built with React 19, React Router 8, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. Pages are plain function components and hooks, and each one loads only when it is opened.",
+      "It is the back office of a business in 48 pages: eight dashboards (e-commerce, CRM, hospital, factory, banking, cafe, crypto and hotel), an inbox, a file manager, a point of sale, a chat and a calendar, three pages of widgets, users and departments, a profile, ten settings pages, billing and an invoice, a shop's categories, products, transactions, sellers and reviews, and the sign-in pages.",
+      "Pick one of eleven themes (six with the menu down the side, five with it across the top), one of 18 colour schemes and light or dark, and every page, chart and map follows. Every control does what it says: lists filter, sort and page, forms check what was typed, dialogs open and close.",
+    ],
+    files: ["React components (.tsx)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["React 19, function components and hooks", "React Router 8, each page loaded on demand", "TypeScript 6", "Vite 8", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  pages/           every page, grouped like the menu\n  layouts/         the side and top frames, each theme's classes\n  components/ui/   the Midone UI components\n  components/      the card and the template's pieces\n  data/            the sample data\n  menu.ts          the menu: groups, entries, icons\n  router.tsx       which page each address opens",
+    deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache, at a domain's root or in a folder. It is a single-page app, so have the host answer every address with `index.html`. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "React 19"], ["Router", "React Router 8"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "TSX, TS, CSS"]],
+    tags: ["react", "react 19", "typescript", "admin dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "tailwise-html", family: "tailwise", stack: "html", name: "Tailwise HTML", title: "Tailwise HTML: Admin Dashboard Template", keyword: "HTML admin dashboard template", theme: "tailwise",
+    tagline: "The Tailwise admin dashboard as HTML pages with Alpine.js, ready for any backend: 48 pages, eleven themes, light and dark.",
+    created: "Dec 2023",
+    keyFeatures: ["48 HTML pages with Alpine.js, any backend", "11 themes and 18 colour schemes, light and dark", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Tailwise HTML is an HTML admin dashboard template: 48 pages built as Nunjucks templates into plain HTML files, with Alpine.js for what changes on the page, styled with Tailwind CSS 4 on Midone UI's components. There is no app framework to learn, so the pages fit Django, Rails, Go, PHP or any other backend.",
+      "It is the back office of a business in 48 pages: eight dashboards (e-commerce, CRM, hospital, factory, banking, cafe, crypto and hotel), an inbox, a file manager, a point of sale, a chat and a calendar, three pages of widgets, users and departments, a profile, ten settings pages, billing and an invoice, a shop's categories, products, transactions, sellers and reviews, and the sign-in pages.",
+      "Pick one of eleven themes (six with the menu down the side, five with it across the top), one of 18 colour schemes and light or dark, and every page, chart and map follows. Every control does what it says: lists filter, sort and page, forms check what was typed, dialogs open and close.",
+    ],
+    files: ["HTML pages (.html)", "Nunjucks templates (.njk)", "JavaScript with Alpine.js (.js)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "Markdown guides: README.md and AGENTS.md", "HTML documentation (documentation/index.html)"],
+    credits: [["Nunjucks", "https://mozilla.github.io/nunjucks/", "BSD-2-Clause"], ["Alpine.js", "https://alpinejs.dev", "MIT"]],
+    builtWith: ["HTML pages, each a real file", "Nunjucks templates for the shared frame", "Alpine.js 3", "Vite 8", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  index.html          the E-Commerce dashboard\n  crm/index.html      every page in a folder named like its address\n  _components/lib/\n    pages/            each page's markup (.njk) and state (.js)\n    layouts/          the side and top frames, each theme's classes\n    components/ui/    the Midone UI components\n    menu.js           the menu: groups, entries, icons\n  lib/data/           the sample data",
+    deploy: "`npm run build` writes every page as a plain HTML file in `dist/`, with its styles and scripts and a `404.html`. Upload it to any host that serves files, at a domain's root or in a folder (`npm run build -- --base=/admin/`). Every page is a real file, so no server rules are needed.",
+    specs: [["Framework", "Alpine.js 3"], ["Templates", "Nunjucks"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Charts", "Chart.js 4"], ["Files", "HTML, JS, CSS"]],
+    tags: ["html", "alpine.js", "javascript", "admin dashboard", "tailwind css", "any backend"],
+  },
+  {
+    id: "tailwise-laravel", family: "tailwise", stack: "laravel", name: "Tailwise Laravel", title: "Tailwise Laravel: Admin Dashboard Template", keyword: "Laravel admin dashboard template", theme: "tailwise",
+    tagline: "The Tailwise admin dashboard in Laravel 13, Blade and Alpine.js: 48 pages, eleven themes, with no database needed to start.",
+    created: "Oct 2023",
+    keyFeatures: ["48 Laravel 13 Blade pages, no database needed", "11 themes and 18 colour schemes, light and dark", "AGENTS.md guides for Claude Code and Cursor"],
+    about: [
+      "Tailwise Laravel is a Laravel admin dashboard template built with Laravel 13, Blade views and Alpine.js, styled with Tailwind CSS 4 on Midone UI's components and built with Vite 8. Every page is a Blade view with its route, and it runs with no database: pass your own data to a page from its route when you are ready.",
+      "It is the back office of a business in 48 pages: eight dashboards (e-commerce, CRM, hospital, factory, banking, cafe, crypto and hotel), an inbox, a file manager, a point of sale, a chat and a calendar, three pages of widgets, users and departments, a profile, ten settings pages, billing and an invoice, a shop's categories, products, transactions, sellers and reviews, and the sign-in pages.",
+      "Pick one of eleven themes (six with the menu down the side, five with it across the top), one of 18 colour schemes and light or dark, and every page, chart and map follows. Every control does what it says: lists filter, sort and page, forms check what was typed, dialogs open and close.",
+    ],
+    files: ["PHP (.php)", "Blade views (.blade.php)", "JavaScript with Alpine.js (.js)", "CSS (Tailwind CSS 4)", "SVG and WebP images", "JSON configuration (composer.json, package.json)", "Markdown guides: README.md and AGENTS.md", "HTML documentation (documentation/index.html)"],
+    credits: [["Laravel", "https://laravel.com", "MIT"], ["Alpine.js", "https://alpinejs.dev", "MIT"]],
+    builtWith: ["Laravel 13", "Blade views", "Alpine.js 3", "PHP 8.3 or newer", "Vite 8", "Tailwind CSS 4", "Midone UI components"],
+    setup: { needs: "PHP 8.3 or newer, Composer and Node.js 22 or newer", commands: "composer install\ncp .env.example .env\nphp artisan key:generate\nnpm install\ncomposer run dev", opens: "http://127.0.0.1:8000" },
+    structure: "routes/web.php        every page's address and view\nresources/views/\n  pages/              one Blade view per page\n  parts/lib/pages/    each page's markup\n  parts/lib/layouts/  the side and top frames\nresources/js/\n  _components/lib/    each part's state, the menu, the themes\n  lib/data/           the sample data",
+    deploy: "`npm run build` compiles the styles and scripts into `public/build/`, so the server needs only PHP 8.3 and Composer, no Node.js. Then `composer install`, your `.env` and `php artisan key:generate`, as on any Laravel app. It needs no database to run.",
+    specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["Interactivity", "Alpine.js 3"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "PHP, Blade, JS, CSS"]],
+    tags: ["laravel", "blade", "alpine.js", "php", "admin dashboard", "tailwind css"],
+  },
 ];
 
 /** The 45 pages every template has, in the groups its menu shows them in. */
@@ -504,6 +580,19 @@ export const ROCKETMAN_PAGE_GROUPS: [string, string[]][] = [
   ["Wizards", ["Steps in a line", "Steps down the side", "Progress bar"]],
   ["Sign in", ["Login", "Register"]],
   ["Other", ["Not found"]],
+];
+
+/** The 48 pages every Tailwise template has, in the groups its menu shows them in. */
+export const TAILWISE_PAGE_GROUPS: [string, string[]][] = [
+  ["Dashboards", ["E-Commerce", "CRM", "Hospital", "Factory", "Banking", "Cafe", "Crypto", "Hotel"]],
+  ["Apps", ["Inbox", "File manager list", "File manager grid", "Point of sale", "Chat", "Calendar"]],
+  ["Widgets", ["Creative", "Dynamic", "Interactive"]],
+  ["Users", ["Users", "Departments", "Add user"]],
+  ["Profile", ["Overview", "Events", "Achievements", "Contacts", "Default"]],
+  ["Settings", ["Profile info", "Email", "Security", "Preferences", "Two-factor", "Devices", "Notifications", "Connected services", "Social links", "Deactivation"]],
+  ["Account", ["Billing", "Invoice"]],
+  ["E-commerce", ["Categories", "Add product", "Product list", "Product grid", "Transactions", "Transaction detail", "Sellers", "Seller detail", "Reviews"]],
+  ["Sign in", ["Login", "Register"]],
 ];
 
 /**
@@ -661,6 +750,56 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     sample: "The shop, its people and its numbers are made up.",
     // Each edition's own demo; the HTML one opens in Lucent.
     demo: (t) => `${DEMO_URL}/rocketman/${t.stack === "html" ? "lucent" : t.stack}/`,
+    docs: (t) => `${DOCS_URL}/${t.id}/docs/`,
+  },
+  tailwise: {
+    name: "Tailwise",
+    kind: "Admin dashboard",
+    kinds: "Admin dashboards",
+    pages: 48,
+    updated: "25 Dec 2026",
+    pagesTitle: "48 pages in every theme",
+    pagesNote: "Eight businesses' dashboards and the apps and pages around them, ready to rename and refill with your own data.",
+    pageGroups: TAILWISE_PAGE_GROUPS,
+    features: [
+      "48 finished pages you can copy, change or delete",
+      "Eight dashboards: e-commerce, CRM, hospital, factory, banking, cafe, crypto and hotel",
+      "Eleven themes, six with a side menu and five with a top menu",
+      "18 colour schemes, set in one place",
+      "Light and dark mode on every page",
+      "Lists that filter, sort and page; forms that check what was typed",
+      "Quick search across every page (Ctrl K)",
+      "Charts and a map that follow the theme's colours",
+      "Laid out for phones, tablets and wide screens",
+      "Midone UI components as files you own",
+      "AGENTS.md for AI coding tools",
+      "A step-by-step guide, from installing to deploying",
+    ],
+    includedShort: [
+      "All four stacks, 48 pages each",
+      "Unlimited projects, client work too",
+      "Updates in a private GitHub repo",
+      "Guides for you and your AI",
+    ],
+    who: [
+      ["Teams building an internal tool or back office.", "Eight dashboards and the apps around them are there, so the work left is wiring them to your data."],
+      ["Agencies delivering dashboards to clients.", "Eleven themes give each client their own look, and one license covers every client project."],
+      ["Founders starting a SaaS or a store admin.", "Users, settings, billing, invoices and the commerce pages come ready, in light and dark."],
+    ],
+    specs: [
+      ["Pages", "48"],
+      ["Themes", "11, light and dark"],
+      ["Menus", "Side and top"],
+      ["Color schemes", "18"],
+      ["Layout", "Responsive"],
+      ["Browsers", "Chrome, Safari, Firefox, Edge"],
+    ],
+    built: ["Midone UI", "Zag.js", "Lucide icons", "Chart.js", "MapLibre GL"],
+    credits: CREDITS,
+    opens: "the E-Commerce dashboard",
+    aiFiles: "`AGENTS.md`",
+    sample: "The businesses, their people and their numbers are made up.",
+    demo: (t) => `${DEMO_URL}/tailwise/${t.stack}/`,
     docs: (t) => `${DOCS_URL}/${t.id}/docs/`,
   },
 };
