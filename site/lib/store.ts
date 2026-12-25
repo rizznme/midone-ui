@@ -11,7 +11,7 @@ export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
  * runs; lifetime, for good. Each is a Polar product of its own (org left4code-studio, "Midone
  * Templates, <name>"). A visitor in Indonesia (REGION) gets the regional price and checkout of a plan
  * that has one, with the list price struck through: the pages render both, and lib/client.ts swaps
- * [data-list] for [data-regional] and an href for its data-regional-href.
+ * [data-list-price] for [data-regional] and an href for its data-regional-href.
  */
 export type Plan = { name: string; list: string; regional?: string; unit: string; short: string; checkout: string; regionalCheckout?: string };
 export const PLANS = {

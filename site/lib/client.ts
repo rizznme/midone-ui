@@ -31,7 +31,7 @@ try {
   // No time zone to go by: the list price.
 }
 if ((REGION.zones as readonly string[]).includes(zone)) {
-  for (const el of document.querySelectorAll<HTMLElement>("[data-list]")) el.hidden = true;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-list-price]")) el.hidden = true;
   for (const el of document.querySelectorAll<HTMLElement>("[data-regional]")) el.hidden = false;
   for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-regional-href]")) a.href = a.dataset.regionalHref!;
 }

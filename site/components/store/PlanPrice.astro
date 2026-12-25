@@ -6,7 +6,7 @@ import type { Plan } from "../../lib/store";
 
 const { plan, big, unit = true } = Astro.props as { plan: Plan; big?: string; unit?: boolean };
 // Only a plan with a regional price marks its list price for swapping; the rest always show it.
-const list = plan.regional ? { "data-list": "" } : {};
+const list = plan.regional ? { "data-list-price": "" } : {};
 ---
 {
   big ? (
