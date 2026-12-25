@@ -54,6 +54,9 @@
   } else if (/^\/rocketman\//.test(location.pathname)) {
     // Rocketman keeps its own key (src/js/appearance.js).
     if (look) writes["rocketman-dark"] = look === "dark" ? "1" : "0";
+  } else if (/^\/tailwise\//.test(location.pathname)) {
+    // Tailwise keeps its own key (its appearance module).
+    if (look) writes["tailwise-dark"] = look === "dark" ? "1" : "0";
   } else if (look) {
     writes["midone-dark"] = look === "dark" ? "1" : "0";
   }
@@ -83,6 +86,8 @@
     "[data-block-hide] { display: none !important; }",
     // The ThemeForest buyers' corner card (claim.js) is the demo's, not the block's.
     "midone-claim { display: none !important; }",
+    // Tailwise's round theme button is the demo's, not the block's.
+    '[aria-label="Customize the theme"] { display: none !important; }',
     "[data-block-chain] { display: block !important; position: static !important; transform: none !important; translate: none !important; margin: 0 !important; padding: 0 !important; width: auto !important; max-width: none !important; min-width: 0 !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; outline: 0 !important; contain: none !important; }",
     "[data-block-chain]::before, [data-block-chain]::after { display: none !important; }",
     "[data-block-target] { margin: 0 !important; width: auto !important; max-width: none !important; min-width: 0 !important; position: relative !important; transform: none !important; inset: auto !important; }",

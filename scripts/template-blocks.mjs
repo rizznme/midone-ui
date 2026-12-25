@@ -1,5 +1,5 @@
 // The templates' blocks for the blocks gallery: every card of every page of the Midone template,
-// of Kez and of Rocketman, as the live demos draw them (demo.midone-ui.com, with site/public/embed/isolate.js,
+// of Kez, of Rocketman and of Tailwise, as the live demos draw them (demo.midone-ui.com, with site/public/embed/isolate.js,
 // which also shows one block alone in the gallery's frames).
 //
 //   node scripts/template-blocks.mjs list [source]    every page's cards, with what is in each,
@@ -35,6 +35,11 @@ export const SOURCES = {
     base: `${DEMO}/rocketman/lucent`,
     pages: ["/", "/dashboards/overview-2", "/calendar", "/chat", "/inbox", "/inbox/detail", "/inbox/compose", "/products", "/products/detail", "/orders", "/orders/detail", "/files", "/profile", "/pricing", "/invoice", "/faq", "/timeline", "/crud", "/crud/form", "/wizards/layout-1", "/wizards/layout-2", "/wizards/layout-3", "/login", "/register", "/404"],
   },
+  // Tailwise (ThemeForest): its Vue demo in the Echo theme; every theme draws the same cards.
+  tailwise: {
+    base: `${DEMO}/tailwise/vue`,
+    pages: ["/", "/crm", "/hospital", "/factory", "/banking", "/cafe", "/crypto", "/hotel", "/inbox", "/file-manager", "/file-manager/grid", "/point-of-sale", "/chat", "/calendar", "/widgets/creative", "/widgets/dynamic", "/widgets/interactive", "/users", "/departments", "/users/new", "/profile", "/profile/events", "/profile/achievements", "/profile/contacts", "/profile/default", "/settings", "/settings/email", "/settings/security", "/settings/preferences", "/settings/two-factor", "/settings/devices", "/settings/notifications", "/settings/connected-services", "/settings/social-links", "/settings/deactivate", "/billing", "/invoice", "/categories", "/products/new", "/products", "/products/grid", "/transactions", "/transactions/detail", "/sellers", "/sellers/detail", "/reviews", "/login", "/register"],
+  },
   kez: {
     base: DEMO,
     pages: ["/billing", "/billing/customers", "/billing/customers/cus_1001", "/billing/subscriptions", "/billing/subscriptions/sub_2001", "/billing/invoices", "/billing/invoices/in_5160", "/billing/payments", "/billing/credits", "/billing/products", "/billing/products/prod_api", "/billing/pricing/plans", "/billing/usage", "/billing/usage/events", "/billing/analytics", "/billing/pricing/builder", "/billing/settings", "/billing/help", "/workforce", "/workforce/schedule", "/workforce/time", "/workforce/timesheets", "/workforce/leave", "/workforce/payroll", "/workforce/reports", "/workforce/employees", "/workforce/employees/emp_114", "/workforce/teams", "/workforce/availability", "/workforce/settings", "/workforce/help", "/energy", "/energy/leads", "/energy/leads/led_127", "/energy/customers", "/energy/customers/cus_302", "/energy/quotes", "/energy/quotes/qt_1027", "/energy/design", "/energy/agreements", "/energy/agreements/agr_528", "/energy/projects", "/energy/projects/prj_212", "/energy/planning", "/energy/work-orders", "/energy/installations", "/energy/inventory", "/energy/products", "/energy/service", "/energy/invoices", "/energy/reports", "/energy/settings", "/energy/help", "/resources", "/resources/schedule", "/resources/people", "/resources/people/elena", "/resources/projects", "/resources/projects/atlas", "/resources/requests", "/resources/forecast", "/resources/skills", "/resources/utilization", "/resources/settings", "/resources/help", "/profile", "/account", "/account/appearance", "/account/notifications", "/account/security", "/account/security/log", "/account/integrations", "/account/api", "/account/billing", "/account/plans", "/account/backup", "/account/advanced", "/account/enterprise", "/account/company", "/team/members", "/team/teams", "/team/teams/finance", "/team/roles", "/team/import", "/team/start", "/people", "/people/alex-morgan", "/company", "/projects", "/activity", "/login", "/register", "/forgot-password", "/reset-password", "/two-factor", "/404", "/500"],
@@ -49,6 +54,9 @@ function lookScript(look) {
       localStorage.setItem("kez-theme", ${JSON.stringify(look)});
       localStorage.setItem("midone-dark", ${JSON.stringify(look === "dark" ? "1" : "0")});
       localStorage.setItem("rocketman-dark", ${JSON.stringify(look === "dark" ? "1" : "0")});
+      localStorage.setItem("tailwise-dark", ${JSON.stringify(look === "dark" ? "1" : "0")});
+      localStorage.setItem("tailwise-theme", "echo");
+      localStorage.setItem("tailwise-scheme", "default");
     } catch {}
   })()`;
 }
@@ -108,7 +116,7 @@ async function list() {
       await page.addScriptTag({ content: ISOLATE });
       await steady(page);
       // Rocketman's cards carry the <h1>s; its page's name is in its <title> ("Orders - Rocketman Lucent").
-      const pageTitle = await page.evaluate((s) => (s === "rocketman" ? document.title.replace(/ - Rocketman.*$/, "") : document.querySelector("h1")?.textContent ?? document.title).trim().replace(/\s+/g, " "), source);
+      const pageTitle = await page.evaluate((s) => (s === "rocketman" ? document.title.replace(/ - Rocketman.*$/, "") : s === "tailwise" ? document.title.replace(/ - Tailwise.*$/, "") : document.querySelector("h1")?.textContent ?? document.title).trim().replace(/\s+/g, " "), source);
       const blocks = await page.evaluate(features);
       out.push({ source, path, pageTitle, blocks });
       console.log(source, path, blocks.length);
