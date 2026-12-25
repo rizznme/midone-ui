@@ -7,6 +7,7 @@
 //
 //   node marketing/banners/rocketman-cover.mjs                  every cover
 //   node marketing/banners/rocketman-cover.mjs rocketman-vue    one
+//   node marketing/banners/rocketman-cover.mjs rocketman        the ThemeForest item with all four
 //
 // Writes to marketing/banners/out/: <id>-cover.png (3200 x 2000), <id>-cover.jpg (1600 x 1000),
 // <id>-themeforest-590x300.jpg.
@@ -69,6 +70,18 @@ const COVERS = [
       { at: [1000, 50], to: [1060, 300], value: "Blade", label: "A view and a route per page" },
       { at: [540, 890], to: [820, 860], value: "No database", label: "Demo data in PHP classes" },
       { at: [1220, 895], to: [1300, 850], value: "composer run dev", label: "Running in a minute" },
+    ],
+  },
+  {
+    // The ThemeForest item with all four editions in one download.
+    id: "rocketman", name: "Rocketman", logos: ["vue", "react", "vanilla", "laravel"], pill: "Vue, React, HTML, Laravel", shot: "rocketman-lucent-light", phone: "rocketman-waveform-dark",
+    laptop: { left: 880, top: 110, width: 740, turn: "rotateX(42deg) rotateZ(-26deg)" },
+    phoneAt: { left: 1330, top: 600, width: 190, turn: "rotateX(42deg) rotateZ(-26deg)" },
+    tf: { move: [110, 10], scale: 0.8, phone: [-30, -50], at: [[1330, 40], [820, 745], [1380, 745]] },
+    callouts: [
+      { at: [1110, 34], to: [1300, 260], value: "4 editions", label: "The same 25 pages in each" },
+      { at: [560, 800], to: [1040, 770], value: "AGENTS.md", label: "Your AI follows the rules" },
+      { at: [960, 890], to: [1250, 840], value: "Vite 8", label: "Fast dev server and builds" },
     ],
   },
 ];
@@ -157,6 +170,8 @@ function html(c, kind) {
   .callout b { display: block; font-size: ${tf ? 38 : 28}px; font-weight: 650; letter-spacing: -0.015em; }
   .callout span { display: block; margin-top: 3px; font-size: ${tf ? 28 : 19}px; color: rgb(255 255 255 / .7); }
   .leaders { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .tiles { display: inline-flex; }
+  .tiles .tile + .tile { margin-left: -12px; box-shadow: 0 0 0 3px #1e3a8a; }
   .tile { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: #fff; }
 
   /* The laptop: a lid standing on a deck, both outlines, turned as one in 3D. */
@@ -188,7 +203,7 @@ function html(c, kind) {
     <img class="brand" src="${LOGO}">
     <h1>${c.name}<span>Admin Dashboard</span></h1>
     <ul>${POINTS.map((p) => `<li>${check}${p}</li>`).join("")}</ul>
-    <div class="pill">${tile(c.logo, tf ? 58 : 46)}${c.pill}</div>
+    <div class="pill"><span class="tiles">${(c.logos ?? [c.logo]).map((l) => tile(l, tf ? 58 : 46)).join("")}</span>${c.pill}</div>
   </div>
   ${(T.callouts ?? []).map((k, i) => `<div class="callout" data-to="${k.to.join(",")}" style="left:${k.at[0]}px;top:${k.at[1]}px"><b>${k.value}</b><span>${k.label}</span></div>`).join("")}
   <svg class="leaders" width="${W}" height="${H}"></svg>
