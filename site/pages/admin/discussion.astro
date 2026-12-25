@@ -10,11 +10,12 @@ import { RAIL_INSET } from "../../lib/rail";
 const small = buttonClass({ size: "sm", look: "outline", variant: "ghost" });
 const approve = buttonClass({ size: "sm" });
 const STATUSES = [["pending", "Waiting"], ["visible", "Visible"], ["hidden", "Hidden"], ["all", "All"]];
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 ---
 <Base title="Discussions - Midone UI admin" description="Moderating the templates' discussions." current="templates">
   <meta slot="head" name="robots" content="noindex" />
   <FrameOutline tone="sheet" class={`${RAIL_INSET} py-12 lg:py-14`}>
-    <section data-moderation data-small={small} data-approve={approve} class="mx-auto max-w-4xl">
+    <section data-moderation data-small={small} data-approve={approve} data-site-key={siteKey} class="mx-auto max-w-4xl">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 class="text-3xl font-semibold tracking-tight text-foreground">Discussions</h1>
@@ -34,6 +35,8 @@ const STATUSES = [["pending", "Waiting"], ["visible", "Visible"], ["hidden", "Hi
   </FrameOutline>
 </Base>
 
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+
 <script>
   type Item = { id: number; parent_id: number | null; template: string; body: string; status: string; created_at: string;
     user: { id: number; name: string; nickname: string; avatar: string | null; author: boolean; banned: boolean; trusted: boolean } | null };
@@ -44,6 +47,7 @@ const STATUSES = [["pending", "Waiting"], ["visible", "Visible"], ["hidden", "Hi
   const who = root.querySelector<HTMLElement>("[data-who]")!;
   const small = root.dataset.small!;
   const approve = root.dataset.approve!;
+  const siteKey = root.dataset.siteKey ?? "";
   let status = "pending";
 
   const xsrf = () => decodeURIComponent(document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)?.[1] ?? "");
@@ -54,7 +58,7 @@ const STATUSES = [["pending", "Waiting"], ["visible", "Visible"], ["hidden", "Hi
   function row(item: Item) {
     const user = item.user;
     const tone = item.status === "pending" ? "bg-warning/15 text-warning" : item.status === "hidden" ? "bg-muted text-muted-foreground" : "bg-success/12 text-success";
-    return `<li data-id="${item.id}" data-user="${user?.id ?? ""}" class="rounded-box border border-border bg-card p-5 shadow-box">
+    return `<li data-id="${item.id}" data-user="${user?.id ?? ""}" data-template="${escape(item.template)}" data-comment-status="${item.status}" class="rounded-box border border-border bg-card p-5 shadow-box">
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
         <a href="/templates/${item.template}/discussion/" class="font-medium text-foreground hover:underline">${escape(item.template)}</a>
         <span class="text-muted-foreground">·</span>
@@ -68,11 +72,62 @@ const STATUSES = [["pending", "Waiting"], ["visible", "Visible"], ["hidden", "Hi
       <p class="mt-2 whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]">${escape(item.body)}</p>
       <div class="mt-3 flex flex-wrap gap-2">
         ${item.status !== "visible" ? `<button type="button" data-set="visible" class="${approve}">Approve</button>` : ""}
+        ${!item.parent_id && item.status !== "hidden" ? `<button type="button" data-reply class="${small}">Reply</button>` : ""}
         ${item.status !== "hidden" ? `<button type="button" data-set="hidden" class="${small}">Hide</button>` : ""}
         <button type="button" data-delete class="${small}">Delete</button>
         ${user && !user.author ? `<button type="button" data-ban="${user.banned ? "false" : "true"}" class="${small}">${user.banned ? "Unban" : "Ban"} @${escape(user.nickname)}</button>` : ""}
       </div>
+      <div data-reply-slot></div>
     </li>`;
+  }
+
+  /** A reply under a comment, posted as the author. Only a visible comment takes replies,
+   * so answering one that waits approves it first. */
+  function replyForm(item: HTMLElement, template: string, pending: boolean): HTMLFormElement {
+    const form = document.createElement("form");
+    form.className = "mt-4 flex flex-col gap-3 border-t border-border pt-4";
+    form.innerHTML = `
+      <textarea name="body" required maxlength="3000" rows="3" placeholder="Write a reply" class="w-full resize-y rounded-control border border-input bg-background px-3.5 py-2.5 text-[0.9375rem] text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring"></textarea>
+      <div data-turnstile></div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p data-note class="text-sm text-muted-foreground">${pending ? "Replying approves the comment too." : "Shows right away, as the author."}</p>
+        <div class="flex gap-2">
+          <button type="button" data-cancel class="${small}">Cancel</button>
+          <button type="submit" class="${approve}">${pending ? "Approve and reply" : "Reply"}</button>
+        </div>
+      </div>`;
+    let token = "";
+    const turnstile = (window as unknown as { turnstile?: { render: (el: HTMLElement, o: object) => void } }).turnstile;
+    if (siteKey && turnstile) turnstile.render(form.querySelector<HTMLElement>("[data-turnstile]")!, { sitekey: siteKey, callback: (t: string) => (token = t) });
+    form.querySelector("[data-cancel]")!.addEventListener("click", () => form.remove());
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const textarea = form.querySelector("textarea")!;
+      const note = form.querySelector<HTMLElement>("[data-note]")!;
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      const fail = (text: string) => {
+        note.textContent = text;
+        note.className = "text-sm text-danger";
+        button.disabled = false;
+      };
+      button.disabled = true;
+      if (pending) {
+        const approved = await api(`admin/comments/${item.dataset.id}`, { method: "PATCH", body: JSON.stringify({ status: "visible" }) }).catch(() => null);
+        if (!approved?.ok) return fail("Couldn't approve the comment. Please try again.");
+        pending = false;
+      }
+      const response = await api(`templates/${template}/comments`, {
+        method: "POST",
+        body: JSON.stringify({ body: textarea.value, parent_id: Number(item.dataset.id), turnstile: token }),
+      }).catch(() => null);
+      if (!response?.ok) {
+        const data = response ? await response.json().catch(() => ({})) : {};
+        const first = data.errors ? (Object.values(data.errors)[0] as string[])[0] : null;
+        return fail(first ?? "Couldn't post the reply. Please try again.");
+      }
+      load();
+    });
+    return form;
   }
 
   async function load() {
@@ -104,6 +159,12 @@ const STATUSES = [["pending", "Waiting"], ["visible", "Visible"], ["hidden", "Hi
     const target = event.target as HTMLElement;
     const item = target.closest<HTMLElement>("li[data-id]");
     if (!item) return;
+    if (target.closest("[data-reply]")) {
+      const slot = item.querySelector<HTMLElement>("[data-reply-slot]")!;
+      if (!slot.firstChild) slot.append(replyForm(item, item.dataset.template!, item.dataset.commentStatus === "pending"));
+      slot.querySelector("textarea")?.focus();
+      return;
+    }
     const set = target.closest<HTMLElement>("[data-set]")?.dataset.set;
     const ban = target.closest<HTMLElement>("[data-ban]")?.dataset.ban;
     if (set) await api(`admin/comments/${item.dataset.id}`, { method: "PATCH", body: JSON.stringify({ status: set }) });
