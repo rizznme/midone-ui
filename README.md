@@ -138,10 +138,8 @@ npm run site    # the website, at http://localhost:4330 (light and dark: the top
 ### The site's pictures
 
 - Mockups in the galleries and on the template pages are pictures, so phones do not run
-  out of graphics memory: after changing a mockup, run `node scripts/mockup-shots.mjs`
-  with the site running.
-- The screenshots in this README come from `node marketing/readme/shots.mjs`, also with
-  the site running; `cli.webp` and `stacks.webp` from `marketing/readme/render.mjs`.
+  out of graphics memory. They and the README's screenshots are made by the maintainer's
+  shot scripts, which live outside this repository.
 
 ## License
 

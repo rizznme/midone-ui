@@ -1,4 +1,4 @@
-// The template screenshots (site/assets/shots, written by scripts/shots.mjs from the live
+// The template screenshots (site/assets/shots, written by ops/scripts/shots.mjs from the live
 // demo), by name: shot("theme-rubick-side-light"), shot("page-pos").
 import type { ImageMetadata } from "astro";
 
@@ -7,6 +7,6 @@ const byName = Object.fromEntries(Object.entries(files).map(([path, mod]) => [pa
 
 export function shot(name: string): ImageMetadata {
   const image = byName[name];
-  if (!image) throw new Error(`No screenshot "${name}" in site/assets/shots: run node scripts/shots.mjs`);
+  if (!image) throw new Error(`No screenshot "${name}" in site/assets/shots: run node ops/scripts/shots.mjs`);
   return image;
 }

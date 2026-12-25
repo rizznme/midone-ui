@@ -673,7 +673,7 @@ document.addEventListener("click", (event) => {
 // width (Desktop, Tablet, Phone), scaled down to fit the slide-over, and says how tall it is
 // (site/public/embed/isolate.js posts { source: "midone-block", height }); the look buttons load
 // it again in another look.
-// The demos' origin, or the local pass-through of them (scripts/demo-proxy.mjs) while the site runs locally.
+// The demos' origin, or the local pass-through of them (ops/scripts/demo-proxy.mjs) while the site runs locally.
 const DEMO_ORIGINS = ["https://demo.midone-ui.com", "http://localhost:4347"];
 function fitFrame(viewer: HTMLElement) {
   const box = viewer.querySelector<HTMLElement>("[data-frame-box]");

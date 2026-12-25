@@ -1,6 +1,6 @@
 // The blocks gallery's groups: the free blocks (lib/catalog.ts blockEntries, the registry's) and
 // the templates' blocks (template-blocks.json, every card of the Midone template and of Kez, from
-// scripts/template-blocks.mjs and scripts/template-blocks-catalog.mjs). A template block is Pro:
+// ops/scripts/template-blocks.mjs and ops/scripts/template-blocks-catalog.mjs). A template block is Pro:
 // its picture and its live frame are for everyone, its code comes with the templates.
 import data from "./template-blocks.json";
 import { blockEntries } from "./catalog";
@@ -33,7 +33,7 @@ export const SOURCES = {
 } as const;
 
 /** Where the frames load the demos from: the live demos, or, while the site runs locally, the
- *  demos passed through with this checkout's isolate.js (scripts/demo-proxy.mjs). */
+ *  demos passed through with this checkout's isolate.js (ops/scripts/demo-proxy.mjs). */
 export const FRAME_BASE = import.meta.env.DEV ? "http://localhost:4347" : DEMO_URL;
 const frameBase = (b: TemplateBlock) => (b.source === "midone" ? `${FRAME_BASE}/react` : b.source === "rocketman" ? `${FRAME_BASE}/rocketman/lucent` : b.source === "tailwise" ? `${FRAME_BASE}/tailwise/vue` : FRAME_BASE);
 /** A block alone, live, in the demo (site/public/embed/isolate.js). */

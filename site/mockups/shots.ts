@@ -1,4 +1,4 @@
-// The mockups as pictures: scripts/mockup-shots.mjs photographs each stage and template cover
+// The mockups as pictures: ops/scripts/mockup-shots.mjs photographs each stage and template cover
 // (site/pages/shot) into site/assets/mockup-shots/<slug>.webp, and the galleries, the store's
 // cards and the template pages show those. Dozens of live CSS-3D mockups on one page run a
 // phone's graphics memory out (Chrome on Android drops whole layers: grounds go black, phones
@@ -17,6 +17,6 @@ const files = import.meta.glob<{ default: ImageMetadata }>("../assets/mockup-sho
 /** A stage's picture ("laptop-0"), a template's cover ("cover-vue") or its device alone ("device-vue"). */
 export function shotOf(slug: string): ImageMetadata {
   const image = files[`../assets/mockup-shots/${slug}.webp`]?.default;
-  if (!image) throw new Error(`No picture for "${slug}": run node scripts/mockup-shots.mjs ${slug} (with npm run site going)`);
+  if (!image) throw new Error(`No picture for "${slug}": run node ops/scripts/mockup-shots.mjs ${slug} (with npm run site going)`);
   return image;
 }

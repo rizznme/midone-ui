@@ -18,18 +18,18 @@ const ROW: Record<string, [string, string, string]> = {
   svelte: ["theme-enigma-top-dark", "page-calendar", "page-finance"],
   html: ["theme-icewall-side-light", "page-inbox", "page-products"],
   laravel: ["theme-tinker-side-light", "page-invoice", "page-users"],
-  // Kez (scripts/kez-shots.mjs): its four apps in its three looks, a different mix per stack.
+  // Kez (ops/scripts/kez-shots.mjs): its four apps in its three looks, a different mix per stack.
   "kez-react": ["kez-billing-light", "kez-energy-dark", "kez-resources-cosmic"],
   "kez-vue": ["kez-workforce-light", "kez-billing-dark", "kez-energy-light"],
   "kez-svelte": ["kez-resources-cosmic", "kez-workforce-light", "kez-billing-dark"],
   "kez-html": ["kez-energy-light", "kez-resources-light", "kez-workforce-cosmic"],
   "kez-laravel": ["kez-billing-dark", "kez-workforce-cosmic", "kez-resources-light"],
-  // Rocketman (scripts/rocketman-shots.mjs): its two themes, light and dark, a different mix per stack.
+  // Rocketman (ops/scripts/rocketman-shots.mjs): its two themes, light and dark, a different mix per stack.
   "rocketman-vue": ["rocketman-lucent-light", "rocketman-waveform-dark", "rocketman-chat-light"],
   "rocketman-react": ["rocketman-waveform-light", "rocketman-lucent-dark", "rocketman-product-dark"],
   "rocketman-html": ["rocketman-waveform-dark", "rocketman-lucent-light", "rocketman-chat-light"],
   "rocketman-laravel": ["rocketman-product-dark", "rocketman-waveform-light", "rocketman-lucent-dark"],
-  // Tailwise (scripts/tailwise-shots.mjs): a side-menu and a top-menu theme each, light and dark, a different mix per stack.
+  // Tailwise (ops/scripts/tailwise-shots.mjs): a side-menu and a top-menu theme each, light and dark, a different mix per stack.
   "tailwise-vue": ["tailwise-echo-light", "tailwise-razor-dark", "tailwise-chat-light"],
   "tailwise-react": ["tailwise-hurricane-light", "tailwise-havoc-dark", "tailwise-product-dark"],
   "tailwise-html": ["tailwise-havoc-dark", "tailwise-echo-light", "tailwise-chat-light"],
