@@ -664,7 +664,7 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     kind: "SaaS dashboard",
     kinds: "SaaS dashboards",
     pages: 171,
-    updated: "24 Dec 2026",
+    updated: "27 Dec 2026",
     pagesTitle: "171 pages across twelve apps",
     pagesNote: "Twelve made-up companies, each with its own app, sharing one workspace. Rename them and refill them with your own data.",
     pageGroups: KEZ_PAGE_GROUPS,
