@@ -63,9 +63,11 @@ const WIDTHS = [
          box), and stops short of the stage on the right. -->
     <nav aria-label="Blocks" class="min-w-0 lg:relative">
       <div class="lg:absolute lg:inset-0 lg:flex lg:flex-col">
-      <!-- The heading owns every group under it: more room below it than between the groups. -->
-      <p class="mb-7 hidden shrink-0 items-baseline gap-2 text-[15px] font-semibold text-glass lg:flex">Blocks <span class="font-normal text-glass/50">{totalBlocks()}</span><a href="/blocks/" class="ms-auto text-xs font-normal text-glass/60 hover:text-glass">See all</a></p>
-      <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:-ms-3 lg:me-0 lg:min-h-0 lg:flex-1 lg:flex-col lg:gap-6 lg:overflow-x-hidden lg:overflow-y-auto lg:ps-3 lg:pe-0 lg:pb-8 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-3rem),transparent)]">
+      <!-- The heading owns every group under it: more room below it (4 px here and the list's 24 px
+           top padding) than between the groups. The list fades at its top within that padding, so
+           a scrolled row slips away under the heading instead of being cut. -->
+      <p class="mb-1 hidden shrink-0 items-baseline gap-2 text-[15px] font-semibold text-glass lg:flex">Blocks <span class="font-normal text-glass/50">{totalBlocks()}</span><a href="/blocks/" class="ms-auto text-xs font-normal text-glass/60 hover:text-glass">See all</a></p>
+      <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:-ms-3 lg:me-0 lg:min-h-0 lg:flex-1 lg:flex-col lg:gap-6 lg:overflow-x-hidden lg:overflow-y-auto lg:ps-3 lg:pe-0 lg:pt-6 lg:pb-8 lg:[mask-image:linear-gradient(to_bottom,transparent,#000_1.5rem,#000_calc(100%-3rem),transparent)]">
         {numbered.map((g) => (
           <div class="flex shrink-0 gap-2 lg:flex-col lg:gap-0.5">
             <p class="mb-1.5 hidden text-[11px] font-medium tracking-wider text-glass/45 uppercase lg:block">{g.group}</p>
