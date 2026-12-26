@@ -47,10 +47,10 @@
 
   // The look, where each template keeps it; Kez's first-visit tours stay closed in a frame.
   var writes = {};
-  var kez = /^\/(billing|workforce|energy|resources|account|team|people|company|projects|activity|profile|login|register|forgot-password|reset-password|two-factor|404|500)(\/|$)/.test(location.pathname);
+  var kez = /^\/(billing|workforce|energy|resources|crm|inventory|mail|calendar|chat|todo|retail|realestate|account|team|people|company|projects|activity|profile|login|register|forgot-password|reset-password|two-factor|404|500)(\/|$)/.test(location.pathname);
   if (kez) {
     if (look) writes["kez-theme"] = look;
-    ["billing", "workforce", "energy", "resources"].forEach(function (app) { writes["kez.tour." + app] = "1"; });
+    ["billing", "workforce", "energy", "resources", "crm", "inventory", "mail", "calendar", "chat", "todo", "retail", "realestate"].forEach(function (app) { writes["kez.tour." + app] = "1"; });
   } else if (/^\/rocketman\//.test(location.pathname)) {
     // Rocketman keeps its own key (src/js/appearance.js).
     if (look) writes["rocketman-dark"] = look === "dark" ? "1" : "0";
