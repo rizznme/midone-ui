@@ -225,7 +225,7 @@ async function cmdPro([sub, key, ...more]) {
     if (sub === "login") {
       if (!key) fail("give the key: npx midone-ui pro login <key>", pro.WHERE_KEY);
       const { found, file, label, limit, reused, activation } = await pro.login(key.trim());
-      // A Team key has seats (10), a personal one devices (3).
+      // A Team key has seats (15), a personal one devices (3).
       const unit = limit === 10 ? "seats" : "devices";
       console.log(`${c.green("✔")} Pro key ${reused ? "already saved" : "saved"} in ${file}`);
       console.log(reused ? `  This machine (${label}) keeps the one it had.` : `  This machine (${label}) takes one of the key's ${limit ?? ""} ${unit}; npx midone-ui pro logout gives it back.`.replace("  ", " "));

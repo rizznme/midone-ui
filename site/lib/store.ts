@@ -6,22 +6,21 @@
 export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
 
 /**
- * The plans, set by the owner on 23-12-2026. Every plan covers every template; Pro is for one
- * developer, Team for up to 10 people at one company. Yearly brings new templates and updates while it
- * runs; lifetime, for good. Each is a Polar product of its own (org left4code-studio, "Midone
- * Templates, <name>"). A visitor in Indonesia (REGION) gets the regional price and checkout of a plan
- * that has one, with the list price struck through: the pages render both, and lib/client.ts swaps
- * [data-list-price] for [data-regional] and an href for its data-regional-href.
+ * The plans, set by the owner on 27-12-2026 (they replace the yearly, lifetime and team plans of
+ * 23-12, whose yearly ones are gone). Both are one payment, for good, and cover every template, the
+ * ones that come later too; Pro is for one developer, Team for up to TEAM_SEATS people at one company.
+ * Each is a Polar product of its own (org left4code-studio: Pro is "Midone Templates, Lifetime", Team
+ * "Midone Templates, Team, lifetime"). A visitor in Indonesia (REGION) gets the regional price and
+ * checkout of a plan that has one, with the list price struck through: the pages render both, and
+ * lib/client.ts swaps [data-list-price] for [data-regional] and an href for its data-regional-href.
  */
 export type Plan = { name: string; list: string; regional?: string; unit: string; short: string; checkout: string; regionalCheckout?: string };
 export const PLANS = {
-  yearly: { name: "Pro yearly", list: "$149", regional: "$75", unit: "per year", short: "/yr", checkout: "https://buy.polar.sh/polar_cl_tk9v6PzGEOvz8k9Mz6rbcMYlG1yoNZpefvNoq1AdJKz", regionalCheckout: "https://buy.polar.sh/polar_cl_Hd2orQSxgSsOBR59P7QP2jUhG1BXcIT8o3vJm0Dcfvg" },
-  lifetime: { name: "Pro lifetime", list: "$249", regional: "$125", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJEN7Kq7dAQEKT8y5Co1oAaAv", regionalCheckout: "https://buy.polar.sh/polar_cl_bM5DSEwOLpFYzUsZcR6GJaeNxv35voybRh5ug28Fq8p" },
-  teamYearly: { name: "Team yearly", list: "$449", unit: "per year", short: "/yr", checkout: "https://buy.polar.sh/polar_cl_p01mTCytqOR68VMfE36bscOEjBvDXrFihFS5u0N8ful" },
-  teamLifetime: { name: "Team lifetime", list: "$799", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD" },
+  pro: { name: "Pro", list: "$149", regional: "$75", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJEN7Kq7dAQEKT8y5Co1oAaAv", regionalCheckout: "https://buy.polar.sh/polar_cl_bM5DSEwOLpFYzUsZcR6GJaeNxv35voybRh5ug28Fq8p" },
+  team: { name: "Team", list: "$449", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD" },
 } satisfies Record<string, Plan>;
-/** Team's two prices in one line. */
-export const TEAM = `${PLANS.teamLifetime.list} once or ${PLANS.teamYearly.list}/yr`;
+/** How many people a Team license covers: its Team key's seats (the Polar benefit's activation limit). */
+export const TEAM_SEATS = 15;
 /** Where the regional prices apply, told apart by the browser's time zone (no request needed). */
 export const REGION = { name: "Indonesia", zones: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"] } as const;
 
@@ -42,7 +41,7 @@ export const INCLUDED_SHORT = [
 export const INCLUDED = [
   "The Midone admin dashboard (45 pages) and Kez's twelve SaaS apps (172 pages)",
   "Vue, React, Svelte, HTML and Laravel versions of each",
-  "Every template that comes later: for good with lifetime, while it runs with yearly",
+  "Every template that comes later, for good",
   "Unlimited projects, client and commercial work",
   "Updates in a private GitHub repository",
   "Guides for you and for your AI coding tools",
@@ -901,11 +900,7 @@ export const FAQ: Question[] = [
   },
   {
     q: "Which plan do I need?",
-    a: "Pro if you work on the code alone, Team if several people at your company or agency do. Every plan covers every template and as many projects as you like, client work and products you sell (SaaS included). Yearly brings new templates and updates while it runs; lifetime is one payment, with every template that comes later.",
-  },
-  {
-    q: "What happens when a yearly plan ends?",
-    a: "Everything you downloaded stays yours to use, in old projects and new ones. What stops is access to the private repository, so you no longer get updates or the templates that come out after it.",
+    a: `Pro if you work on the code alone, Team if several people at your company or agency do (up to ${TEAM_SEATS}). Both are one payment, yours for good, and cover every template, the ones that come later too, in as many projects as you like: client work and products you sell (SaaS included).`,
   },
   {
     q: "Is it the same as Midone on ThemeForest?",
@@ -925,7 +920,7 @@ export const FAQ: Question[] = [
   },
   {
     q: "Can my AI agent read the templates?",
-    a: "Yes. Your purchases page also has a Pro key: run npx midone-ui pro login with it, and the MCP server lets your agent list and read every template's files, and pro add brings a whole page into your project. A Pro key works on 3 of your devices, a Team key gives 10 people a seat each; pro logout, or your Polar purchases page, frees one.",
+    a: `Yes. Your purchases page also has a Pro key: run npx midone-ui pro login with it, and the MCP server lets your agent list and read every template's files, and pro add brings a whole page into your project. A Pro key works on 3 of your devices, a Team key gives ${TEAM_SEATS} people a seat each; pro logout, or your Polar purchases page, frees one.`,
   },
   {
     q: "Who handles tax and receipts?",

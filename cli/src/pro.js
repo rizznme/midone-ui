@@ -1,6 +1,6 @@
 // Midone Pro for a buyer's CLI and AI agent: the license key Polar gives with every plan opens the
 // Pro templates' files on midone-ui.com, so the MCP server can list and read them. Logging in takes
-// one of the key's devices (3 for a personal plan) or seats (10 for Team), named after this machine;
+// one of the key's devices (3 for a personal plan) or seats (15 for Team), named after this machine;
 // logging out gives it back, and so can the buyer on their Polar purchases page. The key and its
 // activation are kept in ~/.config/midone-ui/pro.json (readable by you alone), or given as
 // MIDONE_PRO_KEY and MIDONE_PRO_ACTIVATION (for CI: log in once, then use what it printed).
@@ -38,7 +38,7 @@ async function send(path, init) {
 async function call(path, credentials) {
   if (!credentials) throw new ProError(`No Pro key here yet. Run: npx midone-ui pro login <key>\n${WHERE_KEY}`);
   const response = await send(path, { headers: { authorization: `Bearer ${credentials.key}`, "x-pro-activation": credentials.activation } });
-  if (response.status === 401) throw new ProError(`The Pro key isn't valid here any more (its yearly plan ended, or this machine was removed from it). Log in again: npx midone-ui pro login <key>\n${WHERE_KEY}`);
+  if (response.status === 401) throw new ProError(`The Pro key isn't valid here any more (its purchase was refunded, or this machine was removed from it). Log in again: npx midone-ui pro login <key>\n${WHERE_KEY}`);
   if (response.status === 404) throw new ProError("Not found. list_pro_files shows what there is.");
   if (response.status === 429) throw new ProError("Too many requests for now. Wait a minute and try again.");
   if (!response.ok) throw new ProError(`midone-ui.com answered ${response.status}. Try again in a moment.`);

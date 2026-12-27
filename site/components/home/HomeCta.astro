@@ -13,7 +13,7 @@ import { PLANS, STACK_COUNT, TEMPLATES } from "../../lib/store";
       {TEMPLATES.length} templates in {STACK_COUNT} stacks on top of {entries().length} components and {totalBlocks()} blocks, as source you keep.
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/#pricing" class="inline-flex h-11 items-center gap-1.5 rounded-control bg-foreground px-6 text-sm font-semibold text-background transition-opacity hover:opacity-90">Get all access <span class="font-normal opacity-70"><PlanPrice plan={PLANS.yearly} /></span></a>
+      <a href="/#pricing" class="inline-flex h-11 items-center gap-1.5 rounded-control bg-foreground px-6 text-sm font-semibold text-background transition-opacity hover:opacity-90">Get all access <span class="font-normal opacity-70"><PlanPrice plan={PLANS.pro} unit={false} /></span></a>
       <a href="/components/" class="inline-flex h-11 items-center rounded-control border border-glass/[0.18] bg-glass/[0.04] px-6 text-sm font-semibold text-foreground transition-colors hover:bg-glass/[0.1]">Browse components</a>
     </div>
   </div>

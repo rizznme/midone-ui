@@ -6,6 +6,14 @@ export type Release = { date: string; title: string; items: string[] };
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-27",
+    title: "Two plans, one payment each",
+    items: [
+      "Pro is $149 once for one developer, Team $449 once for up to 15 people at one company. Both are for good: every template, the ones that come later too, and their updates.",
+      "The yearly plans are gone, and a Team key now has 15 seats.",
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: "Eight form and progress components",
     items: [
       "New: Pin Input (a code a box), Rating (stars, half stars, read only), Tags Input, Number Input (minus and plus, formatted), File Upload (drop or pick, each file checked), Toggle Group, Steps and Hover Card, in React, Vue, Svelte and HTML.",

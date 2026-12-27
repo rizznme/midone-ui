@@ -1,6 +1,5 @@
 ---
-// The refund policy in full: the FAQ's answer (lib/store.ts), and how to ask, what happens after,
-// and yearly plans. Linked from the prices, the footer and the license.
+// The refund policy in full: the FAQ's answer (lib/store.ts), and how to ask and what happens after. Linked from the prices, the footer and the license.
 import ProsePage from "../components/ProsePage.astro";
 import { PORTAL_URL, SUPPORT_EMAIL } from "../lib/store";
 
@@ -22,6 +21,4 @@ const link = "text-foreground underline decoration-glass/40 underline-offset-4 h
   <h2 class={h2}>After a refund</h2>
   <p class={p}>A refunded purchase ends the license, as the <a href="/templates/license/" class={link}>license</a> says: access to the private repository stops, and the templates may not be used in new work.</p>
 
-  <h2 class={h2}>Yearly plans</h2>
-  <p class={p}>Cancel any time from Polar's portal: the plan runs to the end of the year you paid for and doesn't renew. What you downloaded stays yours to use.</p>
 </ProsePage>

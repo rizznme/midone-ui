@@ -1,7 +1,7 @@
 ---
 // A plan's price: the list price, and the regional one beside it for lib/client.ts to swap in for a
 // visitor in the region (lib/store.ts REGION), with the list price then struck through. `big` sets
-// the number's own classes; without it the price runs inline, as in a button ("$149/yr").
+// the number's own classes; without it the price runs inline, as in a button ("$149 once").
 import type { Plan } from "../../lib/store";
 
 const { plan, big, unit = true } = Astro.props as { plan: Plan; big?: string; unit?: boolean };

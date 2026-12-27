@@ -4,7 +4,7 @@
 // page and on its discussion.
 import { buttonClass } from "../../../registry/vanilla/button.js";
 import PlanPrice from "./PlanPrice.astro";
-import { MAKER, PLANS, TAX_NOTE, TEMPLATES, familyOf, type Plan } from "../../lib/store";
+import { MAKER, PLANS, TAX_NOTE, TEAM_SEATS, TEMPLATES, familyOf, type Plan } from "../../lib/store";
 import { RATINGS } from "../../lib/reviews";
 
 const { t, class: cls = "" } = Astro.props as { t: (typeof TEMPLATES)[number]; class?: string };
@@ -17,17 +17,15 @@ const BUILT = [...new Set([...t.specs.filter(([label]) => label !== "Files").map
 const card = "rounded-[1.25rem] border border-glass/[0.14] bg-glass/[0.05] backdrop-blur-xl";
 const heading = "text-sm font-semibold text-foreground";
 const check = "M20 6 9 17l-5-5";
-// The plan switch is three radio buttons; what follows the pick (price, who it is for, checkout)
-// shows by CSS alone (:has(:checked)), so it works before any script loads. Lifetime is picked first.
+// The plan switch is two radio buttons; what follows the pick (price, who it is for, checkout)
+// shows by CSS alone (:has(:checked)), so it works before any script loads. Pro is picked first.
 const CHOICES: { id: string; label: string; who: string; plans: Plan[]; extra: string }[] = [
-  { id: "yearly", label: "Yearly", who: "For one developer. Renews yearly, cancel any time.", plans: [PLANS.yearly], extra: "New templates while subscribed" },
-  { id: "lifetime", label: "Lifetime", who: "For one developer. One payment, yours for good.", plans: [PLANS.lifetime], extra: "Every template that comes later" },
-  { id: "team", label: "Team", who: "For up to 10 people at one company or agency.", plans: [PLANS.teamLifetime, PLANS.teamYearly], extra: "Up to 10 people work with the code, a seat each" },
+  { id: "pro", label: "Pro", who: "For one developer. One payment, yours for good.", plans: [PLANS.pro], extra: "Every template that comes later" },
+  { id: "team", label: "Team", who: `For up to ${TEAM_SEATS} people at one company or agency. One payment, for good.`, plans: [PLANS.team], extra: `Up to ${TEAM_SEATS} people work with the code, a seat each` },
 ];
 // Whole class strings, so Tailwind finds them.
 const ONLY: Record<string, string> = {
-  yearly: "hidden group-has-[#plan-yearly:checked]/plan:flex",
-  lifetime: "hidden group-has-[#plan-lifetime:checked]/plan:flex",
+  pro: "hidden group-has-[#plan-pro:checked]/plan:flex",
   team: "hidden group-has-[#plan-team:checked]/plan:flex",
 };
 ---
@@ -38,7 +36,7 @@ const ONLY: Record<string, string> = {
       <div class="flex rounded-control bg-glass/[0.06] p-1">
         {CHOICES.map((c) => (
           <label class="flex-1 cursor-pointer rounded-[calc(var(--radius-control)-2px)] px-3 py-1.5 text-center text-sm text-muted-foreground transition-colors has-checked:bg-glass/[0.12] has-checked:font-medium has-checked:text-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring">
-            <input type="radio" name="plan" id={`plan-${c.id}`} value={c.id} checked={c.id === "lifetime"} class="sr-only" />
+            <input type="radio" name="plan" id={`plan-${c.id}`} value={c.id} checked={c.id === "pro"} class="sr-only" />
             {c.label}
           </label>
         ))}
@@ -56,7 +54,7 @@ const ONLY: Record<string, string> = {
         <div class={`${ONLY[c.id]} flex-col gap-2`}>
           {c.plans.map((p, i) => (
             <a href={p.checkout} data-regional-href={p.regionalCheckout} class={i === 0 ? `${buttonClass({ size: "lg" })} w-full` : "flex h-10 w-full items-center justify-center rounded-control border border-glass/[0.14] text-sm font-medium text-foreground transition-colors hover:bg-glass/[0.08]"}>
-              {c.plans.length > 1 ? <span>Get {p.name} · <PlanPrice plan={p} /></span> : `Get ${c.label.toLowerCase()}`}
+              {c.plans.length > 1 ? <span>Get {p.name} · <PlanPrice plan={p} /></span> : `Get ${c.label}`}
             </a>
           ))}
         </div>
