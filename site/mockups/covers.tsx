@@ -101,7 +101,7 @@ const COVERS: Record<string, (width: number) => ProductCoverProps> = {
     width,
     tone: "dark",
     accent: "#4874f6",
-    finish: "space",
+    finish: "black",
     brand: { name: "Kez Next.js", logo: <KezMark color="#4874f6" /> },
     title: ["SaaS", "Dashboards"],
     badge: "Template",
