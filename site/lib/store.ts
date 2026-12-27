@@ -572,8 +572,8 @@ export const COMMON_SPECS: [string, string][] = [
 ];
 export const LAST_UPDATE = "12 Dec 2026";
 
-/** How many stacks every family comes in (Vue, React, Svelte, HTML, Laravel). */
-export const STACK_COUNT = 5;
+/** How many stacks the templates come in (STACKS: Vue, React, Next.js, Svelte, HTML, Laravel); Next.js is Kez's only. */
+export const STACK_COUNT = 6;
 
 /** The 171 pages every Kez template has, in its apps and the workspace they share. */
 export const KEZ_PAGE_GROUPS: [string, string[]][] = [

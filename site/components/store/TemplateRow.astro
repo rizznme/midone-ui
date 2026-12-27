@@ -10,7 +10,7 @@ import { PLANS, TEMPLATES, familyOf } from "../../lib/store";
 const { t } = Astro.props as { t: (typeof TEMPLATES)[number] };
 const page = `/templates/${t.id}/`;
 const family = familyOf(t);
-const kind = t.keyword.replace(/\b\w/g, (c) => c.toUpperCase());
+const kind = t.keyword.replace(/(?<![\w.])\w/g, (c) => c.toUpperCase());
 const chip = "rounded-full border border-glass/[0.12] px-2.5 py-0.5 text-xs text-glass/65";
 ---
 <article data-template={t.id} data-family={t.family} data-stack={t.stack} class="grid gap-6 border-b border-glass/[0.08] py-8 first:pt-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-10">

@@ -6,7 +6,7 @@ import { PAGE } from "../../lib/rail";
 import { TEMPLATES, familyOf } from "../../lib/store";
 
 const { t, active } = Astro.props as { t: (typeof TEMPLATES)[number]; active: "details" | "discussion" };
-const kind = t.keyword.replace(/\b\w/g, (c) => c.toUpperCase());
+const kind = t.keyword.replace(/(?<![\w.])\w/g, (c) => c.toUpperCase());
 const tab = "inline-flex h-10 items-center gap-2 border-b-2 border-transparent px-1 text-sm text-glass/60 transition-colors hover:text-glass aria-[current=page]:border-glass aria-[current=page]:font-medium aria-[current=page]:text-glass";
 const chevron = '<svg viewBox="0 0 24 24" class="size-3.5 text-glass/35" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>';
 ---

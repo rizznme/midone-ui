@@ -79,7 +79,7 @@ const md = [
 const h2 = "text-xl font-semibold tracking-tight text-foreground";
 // The other templates: the same family's first, then the other family's.
 const others = [...TEMPLATES.filter((o) => o.id !== t.id && o.family === t.family), ...TEMPLATES.filter((o) => o.family !== t.family)].slice(0, 3);
-const kindOf = (o: (typeof TEMPLATES)[number]) => o.keyword.replace(/\b\w/g, (c) => c.toUpperCase());
+const kindOf = (o: (typeof TEMPLATES)[number]) => o.keyword.replace(/(?<![\w.])\w/g, (c) => c.toUpperCase());
 // Who it suits: the pages are done, so what is left is each buyer's own part.
 const WHO = family.who;
 const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind, rocketman: FAMILIES.rocketman.kind, tailwise: FAMILIES.tailwise.kind };
@@ -96,7 +96,7 @@ const shotAlt = (name: string) =>
 const checkIcon = '<svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-glass/[0.1] text-glass/80";
 ---
-<Base title={`${t.name} - ${t.keyword.replace(/\b\w/g, (c) => c.toUpperCase())} with Tailwind CSS 4`} description={`${t.tagline} Live demo, ${guide ? "full docs" : "guides"} and updates for life.`} current="templates" image={og} rail={false}>
+<Base title={`${t.name} - ${t.keyword.replace(/(?<![\w.])\w/g, (c) => c.toUpperCase())} with Tailwind CSS 4`} description={`${t.tagline} Live demo, ${guide ? "full docs" : "guides"} and updates for life.`} current="templates" image={og} rail={false}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <TemplateHeader t={t} active="details" />
 
@@ -160,7 +160,7 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
         <p set:html={inline(t.deploy)} />
 
         <h3>License, updates and support</h3>
-        <p>Pro covers {t.name} and every other template in the store, Midone, Kez, Rocketman and Tailwise, each in all its versions (Vue, React, Svelte, HTML and Laravel), in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.yearly.list} a year, with updates and new templates while it runs, or {PLANS.lifetime.list} once for good, with every template that comes later; Team ({PLANS.teamLifetime.list} once or {PLANS.teamYearly.list} a year) covers everyone at one company or agency. What you downloaded stays yours to use when a yearly plan ends. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
+        <p>Pro covers {t.name} and every other template in the store, Midone, Kez, Rocketman and Tailwise, each in all its versions (Vue, React, Next.js, Svelte, HTML and Laravel), in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.yearly.list} a year, with updates and new templates while it runs, or {PLANS.lifetime.list} once for good, with every template that comes later; Team ({PLANS.teamLifetime.list} once or {PLANS.teamYearly.list} a year) covers everyone at one company or agency. What you downloaded stays yours to use when a yearly plan ends. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
 
         <h3>Credits</h3>
         <ul>{[...family.credits, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>
