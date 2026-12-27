@@ -45,7 +45,7 @@ export const KezMark = ({ color = "#1e3a8a" }: { color?: string }) => (
   </span>
 );
 /** Kez's points, as FEATURES are Midone's: true of every Kez stack. */
-export const KEZ_FEATURES = ["12 SaaS apps, 171 pages", "Light, dark and cosmic looks", "Nine menu layouts", "Ask AI in every app", "Guides for you and your AI"];
+export const KEZ_FEATURES = ["12 SaaS apps, 172 pages", "Light, dark and cosmic looks", "Nine menu layouts", "Ask AI in every app", "Guides for you and your AI"];
 /** A stack's mark in its color, for a footer pill's icon; `color` for a mark with none of its own (Next.js's is black). */
 export const StackMark = ({ stack, size = 42, color }: { stack: string; size?: number; color?: string }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill={color ?? STACK_LOGOS[stack].hex} aria-hidden>

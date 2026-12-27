@@ -40,7 +40,7 @@ export const INCLUDED_SHORT = [
 ];
 
 export const INCLUDED = [
-  "The Midone admin dashboard (45 pages) and Kez's twelve SaaS apps (171 pages)",
+  "The Midone admin dashboard (45 pages) and Kez's twelve SaaS apps (172 pages)",
   "Vue, React, Svelte, HTML and Laravel versions of each",
   "Every template that comes later: for good with lifetime, while it runs with yearly",
   "Unlimited projects, client and commercial work",
@@ -251,9 +251,9 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "kez-react", family: "kez", stack: "react", name: "Kez React", title: "Kez React: SaaS Dashboard Template", keyword: "React SaaS dashboard template", theme: "kez",
-    tagline: "Twelve SaaS apps in React 19 and TypeScript: billing, CRM, inventory, retail, real estate and seven more, 171 pages in light, dark and cosmic.",
+    tagline: "Twelve SaaS apps in React 19 and TypeScript: billing, CRM, inventory, retail, real estate and seven more, 172 pages in light, dark and cosmic.",
     created: "Dec 2026",
-    keyFeatures: ["12 SaaS apps and 171 pages in React 19", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    keyFeatures: ["12 SaaS apps and 172 pages in React 19", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
     about: [
       "Kez React is a React SaaS dashboard template built with React 19, React Router 8, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components.",
       "Twelve made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory), Resource planning (bookings, forecast, skills, utilization), CRM (a pipeline board, deals, quotes, a forecast), Inventory (stock per warehouse, reorders, purchase orders, counts), Mail (folders, labels, rules), Calendar (month, week, day, agenda and a booking link), AI Chat (cited answers, prompts, knowledge, usage), Todo (your tasks, a board, projects), Retail (a register for the counter, online orders, stock per shelf, promotions) and Real estate (listings on a map, viewings, offers, clients). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
@@ -270,9 +270,9 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "kez-next", family: "kez", stack: "next", name: "Kez Next.js", title: "Kez Next.js: SaaS Dashboard Template", keyword: "Next.js SaaS dashboard template", theme: "kez",
-    tagline: "Twelve SaaS apps on the Next.js 16 App Router: billing, CRM, inventory, retail, real estate and seven more, 171 pages in light, dark and cosmic.",
+    tagline: "Twelve SaaS apps on the Next.js 16 App Router: billing, CRM, inventory, retail, real estate and seven more, 172 pages in light, dark and cosmic.",
     created: "Dec 2026",
-    keyFeatures: ["12 SaaS apps and 171 pages in Next.js 16", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    keyFeatures: ["12 SaaS apps and 172 pages in Next.js 16", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
     about: [
       "Kez Next.js is a Next.js SaaS dashboard template on the App Router, built with Next.js 16, React 19 and TypeScript, styled with Tailwind CSS 4 on Midone UI's components. Every address is a folder in src/app, and the server is there for your route handlers, server actions and server components.",
       "Twelve made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory), Resource planning (bookings, forecast, skills, utilization), CRM (a pipeline board, deals, quotes, a forecast), Inventory (stock per warehouse, reorders, purchase orders, counts), Mail (folders, labels, rules), Calendar (month, week, day, agenda and a booking link), AI Chat (cited answers, prompts, knowledge, usage), Todo (your tasks, a board, projects), Retail (a register for the counter, online orders, stock per shelf, promotions) and Real estate (listings on a map, viewings, offers, clients). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
@@ -289,9 +289,9 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "kez-vue", family: "kez", stack: "vue", name: "Kez Vue", title: "Kez Vue: SaaS Dashboard Template", keyword: "Vue SaaS dashboard template", theme: "kez",
-    tagline: "Twelve SaaS apps in Vue 3 and TypeScript: billing, CRM, inventory, retail, real estate and seven more, 171 pages in light, dark and cosmic.",
+    tagline: "Twelve SaaS apps in Vue 3 and TypeScript: billing, CRM, inventory, retail, real estate and seven more, 172 pages in light, dark and cosmic.",
     created: "Dec 2026",
-    keyFeatures: ["12 SaaS apps and 171 pages in Vue 3.5", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    keyFeatures: ["12 SaaS apps and 172 pages in Vue 3.5", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
     about: [
       "Kez Vue is a Vue SaaS dashboard template built with Vue 3.5, Vue Router 4, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. Every page and part is a single-file component with script setup.",
       "Twelve made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory), Resource planning (bookings, forecast, skills, utilization), CRM (a pipeline board, deals, quotes, a forecast), Inventory (stock per warehouse, reorders, purchase orders, counts), Mail (folders, labels, rules), Calendar (month, week, day, agenda and a booking link), AI Chat (cited answers, prompts, knowledge, usage), Todo (your tasks, a board, projects), Retail (a register for the counter, online orders, stock per shelf, promotions) and Real estate (listings on a map, viewings, offers, clients). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
@@ -308,9 +308,9 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "kez-svelte", family: "kez", stack: "svelte", name: "Kez Svelte", title: "Kez Svelte: SaaS Dashboard Template", keyword: "Svelte SaaS dashboard template", theme: "kez",
-    tagline: "Twelve SaaS apps in SvelteKit 3 and Svelte 5: billing, CRM, inventory, retail, real estate and seven more, 171 pages in light, dark and cosmic.",
+    tagline: "Twelve SaaS apps in SvelteKit 3 and Svelte 5: billing, CRM, inventory, retail, real estate and seven more, 172 pages in light, dark and cosmic.",
     created: "Dec 2026",
-    keyFeatures: ["12 SaaS apps and 171 pages in Svelte 5", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    keyFeatures: ["12 SaaS apps and 172 pages in Svelte 5", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
     about: [
       "Kez Svelte is a Svelte SaaS dashboard template built with SvelteKit 3, Svelte 5's runes, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. It builds to static files, so any host can serve it.",
       "Twelve made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory), Resource planning (bookings, forecast, skills, utilization), CRM (a pipeline board, deals, quotes, a forecast), Inventory (stock per warehouse, reorders, purchase orders, counts), Mail (folders, labels, rules), Calendar (month, week, day, agenda and a booking link), AI Chat (cited answers, prompts, knowledge, usage), Todo (your tasks, a board, projects), Retail (a register for the counter, online orders, stock per shelf, promotions) and Real estate (listings on a map, viewings, offers, clients). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
@@ -329,7 +329,7 @@ export const TEMPLATES: Template[] = [
     id: "kez-html", family: "kez", stack: "html", name: "Kez HTML", title: "Kez HTML: SaaS Dashboard Template", keyword: "HTML SaaS dashboard template", theme: "kez",
     tagline: "Twelve SaaS apps as plain HTML pages with Alpine.js: billing, CRM, inventory, retail, real estate and seven more, ready for any backend.",
     created: "Dec 2026",
-    keyFeatures: ["12 SaaS apps and 171 plain HTML pages", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    keyFeatures: ["12 SaaS apps and 172 plain HTML pages", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
     about: [
       "Kez HTML is an HTML SaaS dashboard template: plain HTML pages with Alpine.js for what changes on a page, styled with Tailwind CSS 4 on Midone UI's components. There is no framework to learn, so the pages drop into Django, Rails, Go, PHP or any other backend's templates.",
       "Twelve made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory), Resource planning (bookings, forecast, skills, utilization), CRM (a pipeline board, deals, quotes, a forecast), Inventory (stock per warehouse, reorders, purchase orders, counts), Mail (folders, labels, rules), Calendar (month, week, day, agenda and a booking link), AI Chat (cited answers, prompts, knowledge, usage), Todo (your tasks, a board, projects), Retail (a register for the counter, online orders, stock per shelf, promotions) and Real estate (listings on a map, viewings, offers, clients). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
@@ -348,7 +348,7 @@ export const TEMPLATES: Template[] = [
     id: "kez-laravel", family: "kez", stack: "laravel", name: "Kez Laravel", title: "Kez Laravel: SaaS Dashboard Template", keyword: "Laravel SaaS dashboard template", theme: "kez",
     tagline: "Twelve SaaS apps in Laravel 13 and Blade with Alpine.js: billing, CRM, inventory, retail, real estate and seven more, no database needed to start.",
     created: "Dec 2026",
-    keyFeatures: ["12 SaaS apps and 171 Laravel 13 pages", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    keyFeatures: ["12 SaaS apps and 172 Laravel 13 pages", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
     about: [
       "Kez Laravel is a Laravel SaaS dashboard template built with Laravel 13 and Blade views, Alpine.js for what changes on a page, styled with Tailwind CSS 4 on Midone UI's components and built with Vite 8. Every page has its route, and the sample data runs in the browser, so it starts with no database.",
       "Twelve made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory), Resource planning (bookings, forecast, skills, utilization), CRM (a pipeline board, deals, quotes, a forecast), Inventory (stock per warehouse, reorders, purchase orders, counts), Mail (folders, labels, rules), Calendar (month, week, day, agenda and a booking link), AI Chat (cited answers, prompts, knowledge, usage), Todo (your tasks, a board, projects), Retail (a register for the counter, online orders, stock per shelf, promotions) and Real estate (listings on a map, viewings, offers, clients). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
@@ -575,7 +575,7 @@ export const LAST_UPDATE = "12 Dec 2026";
 /** How many stacks the templates come in (STACKS: Vue, React, Next.js, Svelte, HTML, Laravel); Next.js is Kez's only. */
 export const STACK_COUNT = 6;
 
-/** The 171 pages every Kez template has, in its apps and the workspace they share. */
+/** The 172 pages every Kez template has, in its apps and the workspace they share. */
 export const KEZ_PAGE_GROUPS: [string, string[]][] = [
   ["Billing", ["Overview", "Customers", "Customer details", "Subscriptions", "Subscription details", "Invoices", "Invoice details", "Payments", "Credits", "Products", "Product details", "Plans", "Price builder", "Usage", "Meter events", "Revenue analytics", "Settings", "Help"]],
   ["Workforce", ["Overview", "Schedule", "Time tracking", "Timesheets", "Leave", "Payroll", "Reports", "Employees", "Employee details", "Teams and locations", "Availability", "Settings", "Help"]],
@@ -593,7 +593,7 @@ export const KEZ_PAGE_GROUPS: [string, string[]][] = [
   ["Team", ["Get started", "Members", "Teams", "Team details", "Roles", "Import"]],
   ["Profiles", ["People", "Person", "Company", "Projects", "Activity"]],
   ["Sign in", ["Sign in", "Sign up", "Forgot password", "Reset password", "Two-factor"]],
-  ["Other", ["Not found", "Server error"]],
+  ["Other", ["Blocks", "Not found", "Server error"]],
 ];
 
 /** The 25 pages every Rocketman template has, in the groups its menu shows them in. */
@@ -682,13 +682,13 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     name: "Kez",
     kind: "SaaS dashboard",
     kinds: "SaaS dashboards",
-    pages: 171,
+    pages: 172,
     updated: "27 Dec 2026",
-    pagesTitle: "171 pages across twelve apps",
+    pagesTitle: "172 pages across twelve apps",
     pagesNote: "Twelve made-up companies, each with its own app, sharing one workspace. Rename them and refill them with your own data.",
     pageGroups: KEZ_PAGE_GROUPS,
     features: [
-      "171 finished pages you can copy, change or delete",
+      "172 finished pages you can copy, change or delete",
       "Twelve apps, from billing and CRM to retail and real estate",
       "Light, dark and cosmic looks on every page",
       "Nine menu layouts, from a side menu to an icon rail",
@@ -696,13 +696,13 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
       "Ask AI on every page, answering from the app's own data",
       "A short tour the first time each app opens",
       "Quick search across every page (Ctrl K)",
-      "Sample data that adds up from page to page",
+      "A Blocks page: all 380 cards, live, by kind and app",
       "Laid out for phones, tablets and wide screens",
       "Midone UI components as files you own",
       "AGENTS.md and a kez-ui skill for AI coding tools",
     ],
     includedShort: [
-      "All six stacks, 171 pages each",
+      "All six stacks, 172 pages each",
       "Unlimited projects, client work too",
       "Updates in a private GitHub repo",
       "Guides for you and your AI",
@@ -713,7 +713,7 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
       ["Agencies delivering dashboards to clients.", "Twelve apps to start from, and one license covers every client project."],
     ],
     specs: [
-      ["Pages", "171"],
+      ["Pages", "172"],
       ["Apps", "12"],
       ["Looks", "Light, dark, cosmic"],
       ["Menus", "9 layouts"],
@@ -897,7 +897,7 @@ export type Question = { q: string; a: string };
 export const FAQ: Question[] = [
   {
     q: "What exactly do I get?",
-    a: "The full source of every template in the store, in every version it comes in: Midone in seven (Vue, React, Svelte, plain HTML, Laravel, Laravel with React through Inertia, and Laravel with Alpine.js), Kez in six (React, Next.js, Vue, Svelte, HTML and Laravel). The Midone admin template has 45 pages, four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js. Kez has twelve SaaS apps (billing, CRM, inventory, retail, real estate and seven more) in 171 pages, light, dark and cosmic looks and nine menu layouts.",
+    a: "The full source of every template in the store, in every version it comes in: Midone in seven (Vue, React, Svelte, plain HTML, Laravel, Laravel with React through Inertia, and Laravel with Alpine.js), Kez in six (React, Next.js, Vue, Svelte, HTML and Laravel). The Midone admin template has 45 pages, four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js. Kez has twelve SaaS apps (billing, CRM, inventory, retail, real estate and seven more) in 172 pages, light, dark and cosmic looks and nine menu layouts.",
   },
   {
     q: "Which plan do I need?",
