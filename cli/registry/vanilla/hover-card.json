@@ -1,0 +1,18 @@
+{
+  "name": "hover-card",
+  "stack": "vanilla",
+  "files": [
+    {
+      "path": "hover-card.js",
+      "content": "// Hover Card for plain HTML, Laravel Blade and Django. Copy the markup from hover-card.html (the\n// link, then the card), then start each one on the page:\n//\n//   import { initHoverCard } from \"./hover-card.js\";\n//   document.querySelectorAll('[data-midone=\"hover-card\"]').forEach((el) => initHoverCard(el));\n//\n// data-placement (\"bottom\", \"top\", \"left\", \"right\") and data-open-delay (ms) on the root.\nimport * as zag from \"@zag-js/hover-card\";\nimport { VanillaMachine, normalizeProps, spreadProps } from \"@zag-js/vanilla\";\n\n// @midone-classes hover-card (written by npm run sync from spec/hover-card.js: change them there)\nconst classes = {\n  positioner: \"z-50\",\n  content: \"w-72 p-4 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100\",\n  arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-popover)]\",\n  tip: \"border-s border-t border-border\",\n};\n// @end\nexport { classes };\n\nlet count = 0;\n\n/** Starts the hover card in `root`. Returns a function that stops it. */\nexport function initHoverCard(root) {\n  const part = (name) => root.querySelector(`[data-midone-part=\"${name}\"]`);\n  const content = part(\"content\");\n  root.removeAttribute(\"data-midone\");\n  content.setAttribute(\"data-midone\", \"hover-card\");\n  const service = new VanillaMachine(zag.machine, {\n    id: root.id || `midone-hover-card-${++count}`,\n    openDelay: Number(root.dataset.openDelay ?? 500),\n    closeDelay: 200,\n    positioning: { placement: root.dataset.placement || \"bottom\", strategy: \"fixed\" },\n  });\n  const render = () => {\n    const api = zag.connect(service.service, normalizeProps);\n    spreadProps(part(\"trigger\"), api.getTriggerProps());\n    spreadProps(part(\"positioner\"), api.getPositionerProps());\n    spreadProps(content, api.getContentProps());\n    if (part(\"arrow\")) spreadProps(part(\"arrow\"), api.getArrowProps());\n    if (part(\"arrow-tip\")) spreadProps(part(\"arrow-tip\"), api.getArrowTipProps());\n  };\n  render();\n  service.subscribe(render);\n  service.start();\n  return () => service.stop();\n}\n"
+    },
+    {
+      "path": "hover-card.html",
+      "content": "<!-- hover-card: copy what you need. Written by npm run sync from spec/hover-card.js. -->\n<div data-midone=\"hover-card\">\n  <a data-midone-part=\"trigger\" href=\"/people/amara\">Amara Nwosu</a>\n  <div data-midone-part=\"positioner\" class=\"z-50\">\n    <div data-midone-part=\"content\" class=\"w-72 p-4 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100\">\n      <div data-midone-part=\"arrow\" class=\"[--arrow-size:10px] [--arrow-background:var(--color-popover)]\"><div data-midone-part=\"arrow-tip\" class=\"border-s border-t border-border\"></div></div>\n      <p class=\"text-sm font-medium\">Amara Nwosu</p>\n      <p class=\"mt-1 text-[13px] text-muted-foreground\">Head of finance, Lagos. Approves refunds over $500.</p>\n    </div>\n  </div>\n</div>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/hover-card": "^1.49.2",
+    "@zag-js/vanilla": "^1.49.2"
+  }
+}

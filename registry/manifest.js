@@ -446,6 +446,86 @@ export const components = {
       vanilla: `Copy from select.html (one item per option, with data-value; name on the hidden <select>), then initSelect(el).`,
     },
   },
+  "pin-input": {
+    description: "a code typed a character a box (a sign-in code, a PIN): the focus moves along, a pasted code fills every box, and it can offer the code a phone receives by text",
+    files: { react: ["pin-input.tsx"], vue: ["PinInput.vue"], svelte: ["PinInput.svelte"], vanilla: ["pin-input.js", "pin-input.html"] },
+    usage: {
+      react: `<PinInput label="Sign-in code" length={6} otp onComplete={(code) => verify(code)} />`,
+      vue: `<PinInput v-model="code" label="Sign-in code" otp @complete="verify" />`,
+      svelte: `<PinInput bind:value={code} label="Sign-in code" otp onComplete={verify} />`,
+      vanilla: `Copy from pin-input.html (an input a box), then initPinInput(el, { onComplete }).`,
+    },
+  },
+  rating: {
+    description: "stars to give a score with (hovered ones light up, arrow keys move) or to show one read only, half stars included",
+    files: { react: ["rating.tsx"], vue: ["Rating.vue"], svelte: ["Rating.svelte"], vanilla: ["rating.js", "rating.html"] },
+    usage: {
+      react: `<Rating label="How was it?" defaultValue={4} onValueChange={save} />   <Rating value={4.5} allowHalf readOnly size="sm" />`,
+      vue: `<Rating v-model="score" label="How was it?" />   <Rating :model-value="4.5" allow-half read-only size="sm" />`,
+      svelte: `<Rating bind:value={score} label="How was it?" />   <Rating value={4.5} allowHalf readOnly size="sm" />`,
+      vanilla: `Copy from rating.html, then initRating(el, { onValueChange }); data-value, data-allow-half, data-read-only.`,
+    },
+  },
+  "tags-input": {
+    description: "words kept as tags in one field (labels, emails, skills): Enter or a comma adds one, a pasted list adds them all, Backspace takes the last off, a double click edits one",
+    files: { react: ["tags-input.tsx"], vue: ["TagsInput.vue"], svelte: ["TagsInput.svelte"], vanilla: ["tags-input.js", "tags-input.html"] },
+    usage: {
+      react: `<TagsInput label="Labels" defaultValue={["Design"]} placeholder="Add a label" onValueChange={setLabels} />`,
+      vue: `<TagsInput v-model="labels" label="Labels" placeholder="Add a label" />`,
+      svelte: `<TagsInput bind:value={labels} label="Labels" placeholder="Add a label" />`,
+      vanilla: `Copy from tags-input.html (its <template> draws a tag), then initTagsInput(el, { onValueChange }); data-value holds the first tags as JSON.`,
+    },
+  },
+  "number-input": {
+    description: "a number typed or stepped with a minus and a plus, kept between a min and a max, stepping on held presses and the arrow keys, formatted for the locale (currency, percent)",
+    files: { react: ["number-input.tsx"], vue: ["NumberInput.vue"], svelte: ["NumberInput.svelte"], vanilla: ["number-input.js", "number-input.html"] },
+    usage: {
+      react: `<NumberInput label="Seats" defaultValue={5} min={1} max={20} onValueChange={setSeats} />`,
+      vue: `<NumberInput v-model="seats" label="Seats" :min="1" :max="20" />`,
+      svelte: `<NumberInput bind:value={seats} label="Seats" min={1} max={20} />`,
+      vanilla: `Copy from number-input.html, then initNumberInput(el, { onValueChange }); data-min, data-max, data-step.`,
+    },
+  },
+  "file-upload": {
+    description: "a place to drop files or pick them, and the list of what was picked: each file's kind, size and count checked, and why one was turned down said in words",
+    files: { react: ["file-upload.tsx"], vue: ["FileUpload.vue"], svelte: ["FileUpload.svelte"], vanilla: ["file-upload.js", "file-upload.html"] },
+    usage: {
+      react: `<FileUpload label="Receipts" accept={["image/*", "application/pdf"]} maxFiles={5} hint="Pictures or PDFs, up to 5" onFilesChange={setFiles} />`,
+      vue: `<FileUpload label="Receipts" :accept="['image/*']" :max-files="5" @files-change="(f) => (files = f)" />`,
+      svelte: `<FileUpload label="Receipts" accept={["image/*"]} maxFiles={5} onFilesChange={(f) => (files = f)} />`,
+      vanilla: `Copy from file-upload.html (its <template> lists a file), then initFileUpload(el, { onFilesChange }); data-accept, data-max-files, data-max-file-size.`,
+    },
+  },
+  "toggle-group": {
+    description: "a row of buttons where one stays pressed (a view: list, board, calendar) or several do (text styles); the arrow keys move between them",
+    files: { react: ["toggle-group.tsx"], vue: ["ToggleGroup.vue"], svelte: ["ToggleGroup.svelte"], vanilla: ["toggle-group.js", "toggle-group.html"] },
+    usage: {
+      react: `<ToggleGroup aria-label="View" items={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} defaultValue={["list"]} onValueChange={([v]) => setView(v)} />`,
+      vue: `<ToggleGroup v-model="view" aria-label="View" :items="[{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }]" />`,
+      svelte: `<ToggleGroup bind:value={view} aria-label="View" items={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />`,
+      vanilla: `Copy from toggle-group.html, then initToggleGroup(el, { onValueChange }); data-value, data-multiple.`,
+    },
+  },
+  steps: {
+    description: "where someone is in a task done in steps: each step's number (a check once done) and name, joined by a line that fills in; a done step can be clicked to go back",
+    files: { react: ["steps.tsx"], vue: ["Steps.vue"], svelte: ["Steps.svelte"], vanilla: ["steps.js", "steps.html"] },
+    usage: {
+      react: `<Steps steps={[{ title: "Your business" }, { title: "Payments" }, { title: "Go live" }]} step={step} onStepChange={setStep} />`,
+      vue: `<Steps v-model:step="step" :steps="[{ title: 'Your business' }, { title: 'Payments' }]" />`,
+      svelte: `<Steps bind:step steps={[{ title: "Your business" }, { title: "Payments" }]} />`,
+      vanilla: `Copy from steps.html, then const s = initSteps(el, { onStepChange }); s.next(), s.prev(), s.go(i).`,
+    },
+  },
+  "hover-card": {
+    description: "more about a name or a link on hovering or focusing it (a person's card, a page's preview); opens after a moment and stays while the pointer moves into it",
+    files: { react: ["hover-card.tsx"], vue: ["HoverCard.vue"], svelte: ["HoverCard.svelte"], vanilla: ["hover-card.js", "hover-card.html"] },
+    usage: {
+      react: `<HoverCard trigger={(props) => <a {...props} href="/people/amara">Amara</a>}>...</HoverCard>`,
+      vue: `<HoverCard><template #trigger="{ props }"><a v-bind="props" href="/people/amara">Amara</a></template>...</HoverCard>`,
+      svelte: `<HoverCard>{#snippet trigger(props)}<a {...props} href="/people/amara">Amara</a>{/snippet}...</HoverCard>`,
+      vanilla: `Copy from hover-card.html, then initHoverCard(el); data-placement, data-open-delay.`,
+    },
+  },
 };
 
 /**

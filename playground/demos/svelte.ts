@@ -1,6 +1,14 @@
 import { mount, unmount, type Component } from "svelte";
 import ButtonDemo from "./ButtonDemo.svelte";
 import InputDemo from "./InputDemo.svelte";
+import PinInputDemo from "./PinInputDemo.svelte";
+import RatingDemo from "./RatingDemo.svelte";
+import TagsInputDemo from "./TagsInputDemo.svelte";
+import NumberInputDemo from "./NumberInputDemo.svelte";
+import FileUploadDemo from "./FileUploadDemo.svelte";
+import ToggleGroupDemo from "./ToggleGroupDemo.svelte";
+import StepsDemo from "./StepsDemo.svelte";
+import HoverCardDemo from "./HoverCardDemo.svelte";
 import SwitchDemo from "./SwitchDemo.svelte";
 import CheckboxDemo from "./CheckboxDemo.svelte";
 import TabsDemo from "./TabsDemo.svelte";
@@ -38,7 +46,7 @@ import HoldToConfirmDemo from "./HoldToConfirmDemo.svelte";
 import IllustrationDemo from "./IllustrationDemo.svelte";
 import CommandDemo from "./CommandDemo.svelte";
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, "file-icon": FileIconDemo, "animated-number": AnimatedNumberDemo, "elastic-slider": ElasticSliderDemo, "range-histogram": RangeHistogramDemo, "image-compare": ImageCompareDemo, "activity-heatmap": ActivityHeatmapDemo, calendar: CalendarDemo, "hold-to-confirm": HoldToConfirmDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo, "floating-panel": FloatingPanelDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, "file-icon": FileIconDemo, "animated-number": AnimatedNumberDemo, "elastic-slider": ElasticSliderDemo, "range-histogram": RangeHistogramDemo, "image-compare": ImageCompareDemo, "activity-heatmap": ActivityHeatmapDemo, calendar: CalendarDemo, "hold-to-confirm": HoldToConfirmDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo, "floating-panel": FloatingPanelDemo, "pin-input": PinInputDemo, "rating": RatingDemo, "tags-input": TagsInputDemo, "number-input": NumberInputDemo, "file-upload": FileUploadDemo, "toggle-group": ToggleGroupDemo, "steps": StepsDemo, "hover-card": HoverCardDemo };
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
 const LAZY: Record<string, () => Promise<{ default: Component }>> = { chart: () => import("./ChartDemo.svelte"), map: () => import("./MapDemo.svelte") };

@@ -1,6 +1,14 @@
 import { createApp, defineAsyncComponent, type Component } from "vue";
 import ButtonDemo from "./ButtonDemo.vue";
 import InputDemo from "./InputDemo.vue";
+import PinInputDemo from "./PinInputDemo.vue";
+import RatingDemo from "./RatingDemo.vue";
+import TagsInputDemo from "./TagsInputDemo.vue";
+import NumberInputDemo from "./NumberInputDemo.vue";
+import FileUploadDemo from "./FileUploadDemo.vue";
+import ToggleGroupDemo from "./ToggleGroupDemo.vue";
+import StepsDemo from "./StepsDemo.vue";
+import HoverCardDemo from "./HoverCardDemo.vue";
 import SwitchDemo from "./SwitchDemo.vue";
 import CheckboxDemo from "./CheckboxDemo.vue";
 import TabsDemo from "./TabsDemo.vue";
@@ -69,7 +77,7 @@ const BLOCKS: Record<string, Component> = {
   "review-queue": defineAsyncComponent(() => import("../../registry/vue/blocks/ReviewQueue.vue")),
 };
 
-const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, "animated-number": AnimatedNumberDemo, "elastic-slider": ElasticSliderDemo, "range-histogram": RangeHistogramDemo, "image-compare": ImageCompareDemo, "activity-heatmap": ActivityHeatmapDemo, calendar: CalendarDemo, "hold-to-confirm": HoldToConfirmDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo, "floating-panel": FloatingPanelDemo };
+const demos: Record<string, Component> = { button: ButtonDemo, input: InputDemo, switch: SwitchDemo, checkbox: CheckboxDemo, tabs: TabsDemo, dialog: DialogDemo, menu: MenuDemo, select: SelectDemo, badge: BadgeDemo, alert: AlertDemo, box: BoxDemo, breadcrumb: BreadcrumbDemo, avatar: AvatarDemo, field: FieldDemo, progress: ProgressDemo, table: TableDemo, accordion: AccordionDemo, popover: PopoverDemo, sheet: SheetDemo, slider: SliderDemo, pagination: PaginationDemo, "scroll-area": ScrollAreaDemo, toast: ToastDemo, combobox: ComboboxDemo, carousel: CarouselDemo, "date-picker": DatePickerDemo, chart: ChartDemo, map: MapDemo, "file-icon": FileIconDemo, "animated-number": AnimatedNumberDemo, "elastic-slider": ElasticSliderDemo, "range-histogram": RangeHistogramDemo, "image-compare": ImageCompareDemo, "activity-heatmap": ActivityHeatmapDemo, calendar: CalendarDemo, "hold-to-confirm": HoldToConfirmDemo, illustration: IllustrationDemo, command: CommandDemo, timeline: TimelineDemo, "floating-panel": FloatingPanelDemo, "pin-input": PinInputDemo, "rating": RatingDemo, "tags-input": TagsInputDemo, "number-input": NumberInputDemo, "file-upload": FileUploadDemo, "toggle-group": ToggleGroupDemo, "steps": StepsDemo, "hover-card": HoverCardDemo };
 let mounted = 0;
 /** One demo into `el`; returns what takes it out again. */
 export function mountVueDemo(name: string, el: HTMLElement) {

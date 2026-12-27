@@ -1,0 +1,19 @@
+{
+  "name": "pin-input",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "pin-input.tsx",
+      "content": "import * as zag from \"@zag-js/pin-input\";\nimport { normalizeProps, useMachine } from \"@zag-js/react\";\nimport { useId } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes pin-input (written by npm run sync from spec/pin-input.js: change them there)\nconst classes = {\n  root: \"grid gap-1.5\",\n  label: \"text-sm font-medium\",\n  control: \"flex items-center gap-2\",\n  input: \"rounded-control border border-input bg-card text-center font-medium tabular-nums shadow-control transition-[box-shadow,border-color] duration-150 ease-out outline-none placeholder:text-muted-foreground/60 focus-visible:ring-3 focus-visible:ring-ring data-complete:border-primary/60 data-invalid:border-danger disabled:cursor-not-allowed disabled:opacity-50\",\n  size: {\n    sm: \"size-8 text-sm\",\n    md: \"size-9 text-base\",\n    lg: \"size-11 text-lg\",\n  },\n} as const;\n// @end\n\nexport type PinInputProps = {\n  label?: string;\n  /** How many boxes. */\n  length?: number;\n  size?: keyof typeof classes.size;\n  value?: string;\n  defaultValue?: string;\n  /** \"numeric\" (the default) takes digits only. */\n  type?: \"numeric\" | \"alphanumeric\" | \"alphabetic\";\n  /** Dots in place of what was typed, as a password field. */\n  mask?: boolean;\n  /** Offers the code a phone receives by text (autocomplete=\"one-time-code\"). */\n  otp?: boolean;\n  disabled?: boolean;\n  invalid?: boolean;\n  name?: string;\n  onValueChange?: (value: string) => void;\n  /** Every box filled: the whole code. */\n  onComplete?: (value: string) => void;\n  className?: string;\n};\n\nconst split = (s?: string) => (s === undefined ? undefined : s.split(\"\").slice(0, 32));\n\n/** <PinInput label=\"Sign-in code\" length={6} otp onComplete={(code) => verify(code)} /> */\nexport function PinInput({ label, length = 6, size = \"md\", value, defaultValue, type = \"numeric\", mask, otp, disabled, invalid, name, onValueChange, onComplete, className }: PinInputProps) {\n  const service = useMachine(zag.machine, {\n    id: useId(),\n    count: length,\n    value: split(value),\n    defaultValue: split(defaultValue),\n    type,\n    mask,\n    otp,\n    disabled,\n    invalid,\n    name,\n    placeholder: \"\",\n    onValueChange: (d) => onValueChange?.(d.valueAsString),\n    onValueComplete: (d) => onComplete?.(d.valueAsString),\n  });\n  const api = zag.connect(service, normalizeProps);\n  return (\n    <div {...api.getRootProps()} data-midone=\"pin-input\" className={cn(classes.root, className)}>\n      {label && <label {...api.getLabelProps()} className={classes.label}>{label}</label>}\n      <div {...api.getControlProps()} className={classes.control}>\n        {api.items.map((index) => (\n          <input key={index} {...api.getInputProps({ index })} className={cn(classes.input, classes.size[size])} />\n        ))}\n      </div>\n      <input {...api.getHiddenInputProps()} />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/pin-input": "^1.49.2",
+    "@zag-js/react": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

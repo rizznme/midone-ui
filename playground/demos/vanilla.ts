@@ -39,7 +39,15 @@ import { classes as hc, initHoldToConfirm } from "../../registry/vanilla/hold-to
 import { classes as cal, initCalendar } from "../../registry/vanilla/calendar.js";
 import { classes as il, initIllustration } from "../../registry/vanilla/illustration.js";
 import { classes as cm, initCommand } from "../../registry/vanilla/command.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY } from "../components";
+import { classes as pin, initPinInput } from "../../registry/vanilla/pin-input.js";
+import { classes as rt, initRating } from "../../registry/vanilla/rating.js";
+import { classes as tg, initTagsInput } from "../../registry/vanilla/tags-input.js";
+import { classes as ni, initNumberInput } from "../../registry/vanilla/number-input.js";
+import { classes as fu, initFileUpload } from "../../registry/vanilla/file-upload.js";
+import { classes as tgl, initToggleGroup } from "../../registry/vanilla/toggle-group.js";
+import { classes as st, initSteps } from "../../registry/vanilla/steps.js";
+import { classes as hvc, initHoverCard } from "../../registry/vanilla/hover-card.js";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY, VIEWS, STYLES, SETUP, LABELS, RECEIPTS } from "../components";
 
 /** A sheet's or a dialog's body: a Scroll Area with fading edges, holding the content. */
 const scrollBody = (body: string, inner: string, html: string) => `<div data-midone-part="body" data-midone="scroll-area" class="${sa.root} ${body}"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="${inner}">${html}</div></div></div><div data-midone-part="fade" class="${sa.fadeTop}"></div><div data-midone-part="fade" class="${sa.fadeBottom}"></div><div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="corner" class="${sa.corner}"></div></div>`;
@@ -50,7 +58,25 @@ const button = (cls: string, text: string) => `<button type="button" data-midone
 const chartModule = () => import("../../registry/vanilla/chart.js");
 const mapModule = () => import("../../registry/vanilla/map.js");
 
+// The markup of the form and progress components' demos, as the other stacks draw it.
+const STAR_SVG = (cls: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${cls}"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>`;
+const X_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
+const pinHtml = (label: string, n: number, size: "sm" | "md", name: string, attrs = "") =>
+  `<div data-midone="pin-input" class="${pin.root}" ${attrs}><label data-midone-part="label" class="${pin.label}">${label}</label><div data-midone-part="control" class="${pin.control}">${Array.from({ length: n }, (_, i) => `<input data-midone-part="input" data-index="${i}" class="${pin.input} ${pin.size[size]}">`).join("")}</div><input data-midone-part="hidden-input" name="${name}"></div>`;
+const ratingHtml = (label: string | null, value: number, size: "sm" | "md", name: string, attrs = "") =>
+  `<div data-midone="rating" class="${rt.root}" data-value="${value}" ${attrs}>${label ? `<label data-midone-part="label" class="${rt.label}">${label}</label>` : ""}<div data-midone-part="control" class="${rt.control}">${Array.from({ length: 5 }, () => `<span data-midone-part="item" class="${rt.item} ${rt.size[size]}">${STAR_SVG(rt.star)}${STAR_SVG(rt.lit)}</span>`).join("")}</div><input data-midone-part="hidden-input" name="${name}"></div>`;
+const toggleHtml = (label: string, items: { value: string; label: string }[], value: string, attrs = "") =>
+  `<div data-midone="toggle-group" aria-label="${label}" class="${tgl.root}" data-value="${value}" ${attrs}>${items.map((i) => `<button data-midone-part="item" data-value="${i.value}" type="button" class="${tgl.item} ${tgl.size.md}">${i.label}</button>`).join("")}</div>`;
+
 const demos: Record<string, () => string | Promise<string>> = {
+  "pin-input": () => `<div class="flex flex-col gap-5">${pinHtml("Sign-in code", 6, "md", "code")}${pinHtml("PIN", 4, "sm", "pin", 'data-mask data-value="12"')}</div>`,
+  rating: () => `<div class="flex flex-col gap-5">${ratingHtml("How was it?", 4, "md", "rating")}${ratingHtml(null, 3.5, "sm", "average", 'aria-label="Average score" data-allow-half data-read-only')}</div>`,
+  "tags-input": () => `<div data-midone="tags-input" class="${tg.root} max-w-sm" data-value='${JSON.stringify(LABELS)}'><label data-midone-part="label" class="${tg.label}">Labels</label><div data-midone-part="control" class="${tg.control}"><template data-midone-part="item-template"><span data-midone-part="item" class="${tg.item}"><span data-midone-part="item-preview" class="${tg.tag}"><span data-midone-part="item-text" class="${tg.text}"></span><button data-midone-part="item-delete-trigger" type="button" class="${tg.remove}">${X_SVG}</button></span><input data-midone-part="item-input" class="${tg.edit}"></span></template><input data-midone-part="input" placeholder="Add a label" class="${tg.input}"></div><input data-midone-part="hidden-input" name="labels"></div>`,
+  "number-input": () => `<div data-midone="number-input" class="${ni.root} max-w-40" data-min="1" data-max="20"><label data-midone-part="label" class="${ni.label}">Seats</label><div data-midone-part="control" class="${ni.control} ${ni.size.md}"><button data-midone-part="decrement-trigger" type="button" class="${ni.decrement} ${ni.stepSize.md}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><input data-midone-part="input" name="seats" value="5" class="${ni.input}"><button data-midone-part="increment-trigger" type="button" class="${ni.increment} ${ni.stepSize.md}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>`,
+  "file-upload": () => `<div data-midone="file-upload" class="${fu.root} max-w-md" data-max-files="5" data-accept="${RECEIPTS.join(",")}"><label data-midone-part="label" class="${fu.label}">Receipts</label><div data-midone-part="dropzone" class="${fu.dropzone}"><span class="${fu.icon}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><span class="${fu.title}">Drop files here or <button data-midone-part="trigger" type="button" class="${fu.pick}">pick them</button></span><span class="${fu.hint}">Pictures or PDFs, up to 5</span></div><ul data-midone-part="item-group" class="${fu.items}" hidden><template data-midone-part="item-template"><li data-midone-part="item" class="${fu.item}"><span data-midone-part="item-name" class="${fu.name}"></span><span data-midone-part="item-size-text" class="${fu.size}"></span><button data-midone-part="item-delete-trigger" type="button" class="${fu.remove}">${X_SVG}</button></li></template></ul><input data-midone-part="hidden-input" name="receipts"></div>`,
+  "toggle-group": () => `<div class="flex flex-col items-start gap-4">${toggleHtml("View", VIEWS, "list")}${toggleHtml("Text style", STYLES, "bold", "data-multiple")}</div>`,
+  steps: () => `<div data-midone="steps" class="${st.root} max-w-xl" data-step="1"><ol data-midone-part="list" class="${st.list}">${SETUP.map((s, i) => `<li data-midone-part="item" class="${st.item}"><button data-midone-part="trigger" type="button" class="${st.trigger}"><span data-midone-part="indicator" class="${st.indicator}">${i + 1}</span><span class="${st.title}">${s.title}</span></button>${i < SETUP.length - 1 ? `<span data-midone-part="separator" class="${st.separator}"></span>` : ""}</li>`).join("")}</ol></div>`,
+  "hover-card": () => `<div data-midone="hover-card"><a data-midone-part="trigger" href="#amara" class="text-sm font-medium underline underline-offset-4">Amara Nwosu</a><div data-midone-part="positioner" class="${hvc.positioner}"><div data-midone-part="content" class="${hvc.content}"><div data-midone-part="arrow" class="${hvc.arrow}"><div data-midone-part="arrow-tip" class="${hvc.tip}"></div></div><p class="text-sm font-medium">Amara Nwosu</p><p class="mt-1 text-[13px] text-muted-foreground">Head of finance, Lagos. Approves refunds over $500.</p></div></div></div>`,
   button: () => `<div class="flex flex-col gap-3">${BUTTON_LOOKS.map(
     (look) => `<div class="flex flex-wrap gap-2">${BUTTON_VARIANTS.map((v) => button(buttonClass({ look, variant: v }), label(v))).join("")}</div>`,
   ).join("")}<div class="flex flex-wrap items-center gap-2">${BUTTON_SIZES.map((s) => button(buttonClass({ size: s }), `Size ${s}`)).join("")}</div></div>`,
@@ -284,6 +310,14 @@ const demos: Record<string, () => string | Promise<string>> = {
   },
 };
 const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
+  "pin-input": (root) => root.querySelectorAll<HTMLElement>('[data-midone="pin-input"]').forEach((el) => initPinInput(el)),
+  rating: (root) => root.querySelectorAll<HTMLElement>('[data-midone="rating"]').forEach((el) => initRating(el)),
+  "tags-input": (root) => root.querySelectorAll<HTMLElement>('[data-midone="tags-input"]').forEach((el) => initTagsInput(el)),
+  "number-input": (root) => root.querySelectorAll<HTMLElement>('[data-midone="number-input"]').forEach((el) => initNumberInput(el)),
+  "file-upload": (root) => root.querySelectorAll<HTMLElement>('[data-midone="file-upload"]').forEach((el) => initFileUpload(el)),
+  "toggle-group": (root) => root.querySelectorAll<HTMLElement>('[data-midone="toggle-group"]').forEach((el) => initToggleGroup(el)),
+  steps: (root) => root.querySelectorAll<HTMLElement>('[data-midone="steps"]').forEach((el) => initSteps(el)),
+  "hover-card": (root) => root.querySelectorAll<HTMLElement>('[data-midone="hover-card"]').forEach((el) => initHoverCard(el)),
   chart: async (root) => {
     const { initChart } = await chartModule();
     root.querySelectorAll<HTMLElement>('[data-midone="chart"]').forEach((el) => initChart(el));

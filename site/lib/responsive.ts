@@ -7,6 +7,14 @@
 const POPUP = "Placed next to its trigger, and flips to the other side or slides along when the screen has no room there.";
 
 export const RESPONSIVE: Record<string, string[]> = {
+  "pin-input": ["The boxes keep their size and sit on one row: six md boxes need about 22rem, so pick sm on the narrowest phones.", "Phones show the number pad, and with otp offer the code from a text message."],
+  rating: ["A fixed size per star in three steps; tapping a star picks it."],
+  "tags-input": ["Fills its container; tags wrap onto more rows as they are added, and the field grows with them."],
+  "number-input": ["Fills its container; the minus and plus are square buttons as tall as the field, easy to tap.", "Phones show the number pad."],
+  "file-upload": ["Fills its container; tapping the area opens the phone's picker (camera, photos, files).", "File names are cut short to fit the row; the size stays whole."],
+  "toggle-group": ["Sized by its buttons on one row: keep the labels short, or use icons with an aria-label on phones."],
+  steps: ["Fills its container; the lines between steps shrink first, then the names wrap. Keep step names to a word or two on phones."],
+  "hover-card": [POPUP, "Touch screens have no hover: it opens only when the link takes the focus, so keep what it shows on the page as well."],
   accordion: ["Fills its container's width; headings wrap onto more lines rather than cut off.", "The whole heading row is the target, so it is easy to tap."],
   "activity-heatmap": ["The grid keeps its square size and scrolls sideways when the container is narrower, starting scrolled to the newest days.", "Tapping a day shows the same tag a mouse shows on hover."],
   alert: ["Fills its container; the title, text and actions wrap onto more lines on a narrow screen."],

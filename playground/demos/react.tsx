@@ -2,6 +2,14 @@ import { lazy, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "../../registry/react/button";
 import { Input, Textarea } from "../../registry/react/input";
+import { PinInput } from "../../registry/react/pin-input";
+import { Rating } from "../../registry/react/rating";
+import { TagsInput } from "../../registry/react/tags-input";
+import { NumberInput } from "../../registry/react/number-input";
+import { FileUpload } from "../../registry/react/file-upload";
+import { ToggleGroup } from "../../registry/react/toggle-group";
+import { Steps } from "../../registry/react/steps";
+import { HoverCard } from "../../registry/react/hover-card";
 import { Switch } from "../../registry/react/switch";
 import { Checkbox } from "../../registry/react/checkbox";
 import { RadioGroup } from "../../registry/react/radio-group";
@@ -42,7 +50,7 @@ import { HoldToConfirm } from "../../registry/react/hold-to-confirm";
 import { Calendar } from "../../registry/react/calendar";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY } from "../components";
+import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY, VIEWS, STYLES, SETUP, LABELS, RECEIPTS } from "../components";
 
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -76,6 +84,36 @@ const BLOCKS: Record<string, () => JSX.Element> = {
 };
 
 const demos: Record<string, () => JSX.Element> = {
+  "pin-input": () => (
+    <div className="flex flex-col gap-5">
+      <PinInput label="Sign-in code" name="code" />
+      <PinInput label="PIN" length={4} size="sm" mask defaultValue="12" name="pin" />
+    </div>
+  ),
+  rating: () => (
+    <div className="flex flex-col gap-5">
+      <Rating label="How was it?" defaultValue={4} name="rating" />
+      <Rating aria-label="Average score" defaultValue={3.5} allowHalf readOnly size="sm" name="average" />
+    </div>
+  ),
+  "tags-input": () => <TagsInput label="Labels" defaultValue={LABELS} placeholder="Add a label" name="labels" className="max-w-sm" />,
+  "number-input": () => <NumberInput label="Seats" defaultValue={5} min={1} max={20} name="seats" className="max-w-40" />,
+  "file-upload": () => <FileUpload label="Receipts" accept={RECEIPTS} maxFiles={5} hint="Pictures or PDFs, up to 5" name="receipts" className="max-w-md" />,
+  "toggle-group": () => (
+    <div className="flex flex-col items-start gap-4">
+      <ToggleGroup aria-label="View" items={VIEWS} defaultValue={["list"]} />
+      <ToggleGroup aria-label="Text style" items={STYLES} multiple defaultValue={["bold"]} />
+    </div>
+  ),
+  steps: () => <Steps steps={SETUP} defaultStep={1} className="max-w-xl" />,
+  "hover-card": () => (
+    <div>
+      <HoverCard trigger={(props) => <a {...props} href="#amara" className="text-sm font-medium underline underline-offset-4">Amara Nwosu</a>}>
+        <p className="text-sm font-medium">Amara Nwosu</p>
+        <p className="mt-1 text-[13px] text-muted-foreground">Head of finance, Lagos. Approves refunds over $500.</p>
+      </HoverCard>
+    </div>
+  ),
   button: () => (
     <div className="flex flex-col gap-3">
       {BUTTON_LOOKS.map((look) => (

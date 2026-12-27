@@ -1,0 +1,19 @@
+{
+  "name": "toggle-group",
+  "stack": "svelte",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "ToggleGroup.svelte",
+      "content": "<script module lang=\"ts\">\n  export type ToggleItem = { value: string; label: string; disabled?: boolean; \"aria-label\"?: string };\n</script>\n\n<script lang=\"ts\">\n  import * as zag from \"@zag-js/toggle-group\";\n  import { normalizeProps, useMachine } from \"@zag-js/svelte\";\n  import type { Snippet } from \"svelte\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes toggle-group (written by npm run sync from spec/toggle-group.js: change them there)\n  const classes = {\n    root: \"inline-flex items-center gap-0.5 rounded-control bg-muted p-0.5 data-disabled:opacity-50\",\n    item: \"inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-item font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-control disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0\",\n    size: {\n      sm: \"h-6 px-2 text-xs\",\n      md: \"h-7 px-3 text-sm\",\n      lg: \"h-8 px-3.5 text-sm\",\n    },\n  } as const;\n  // @end\n\n  type Props = {\n    items: ToggleItem[];\n    size?: keyof typeof classes.size;\n    value?: string[];\n    defaultValue?: string[];\n    multiple?: boolean;\n    disabled?: boolean;\n    onValueChange?: (value: string[]) => void;\n    /** Draws an item (an icon beside its label); the label alone otherwise. */\n    item?: Snippet<[ToggleItem]>;\n    \"aria-label\"?: string;\n    class?: string;\n  };\n  let { items, size = \"md\", value = $bindable(), defaultValue, multiple, disabled, onValueChange, item: itemSnippet, \"aria-label\": ariaLabel, class: className = \"\" }: Props = $props();\n\n  const id = $props.id();\n  const service = useMachine(zag.machine, () => ({\n    id,\n    value,\n    defaultValue,\n    multiple,\n    disabled,\n    deselectable: !!multiple,\n    onValueChange: (d: { value: string[] }) => {\n      value = d.value;\n      onValueChange?.(d.value);\n    },\n  }));\n  const api = $derived(zag.connect(service, normalizeProps));\n</script>\n\n<!-- <ToggleGroup bind:value={view} aria-label=\"View\" items={[{ value: \"list\", label: \"List\" }, { value: \"grid\", label: \"Grid\" }]} /> -->\n<div {...api.getRootProps()} data-midone=\"toggle-group\" aria-label={ariaLabel} class={cn(classes.root, className)}>\n  {#each items as item (item.value)}\n    <button {...api.getItemProps({ value: item.value, disabled: item.disabled })} aria-label={item[\"aria-label\"]} class={cn(classes.item, classes.size[size])}>\n      {#if itemSnippet}{@render itemSnippet(item)}{:else}{item.label}{/if}\n    </button>\n  {/each}\n</div>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/svelte": "^1.49.2",
+    "@zag-js/toggle-group": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

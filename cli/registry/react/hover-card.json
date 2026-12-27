@@ -1,0 +1,19 @@
+{
+  "name": "hover-card",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "hover-card.tsx",
+      "content": "import * as zag from \"@zag-js/hover-card\";\nimport { normalizeProps, useMachine } from \"@zag-js/react\";\nimport { useId, type ReactNode } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes hover-card (written by npm run sync from spec/hover-card.js: change them there)\nconst classes = {\n  positioner: \"z-50\",\n  content: \"w-72 p-4 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100\",\n  arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-popover)]\",\n  tip: \"border-s border-t border-border\",\n} as const;\n// @end\n\nexport type HoverCardProps = {\n  /** What it tells more about: trigger={(props) => <a {...props} href=\"/people/amara\">Amara Nwosu</a>} */\n  trigger: (props: Record<string, unknown>) => ReactNode;\n  children: ReactNode;\n  placement?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  /** Milliseconds of hovering before it opens. */\n  openDelay?: number;\n  className?: string;\n};\n\n/** <HoverCard trigger={(props) => <a {...props} href=\"/people/amara\">Amara</a>}><PersonSummary id=\"amara\" /></HoverCard> */\nexport function HoverCard({ trigger, children, placement = \"bottom\", openDelay = 500, className }: HoverCardProps) {\n  const service = useMachine(zag.machine, { id: useId(), openDelay, closeDelay: 200, positioning: { placement, strategy: \"fixed\" } });\n  const api = zag.connect(service, normalizeProps);\n  return (\n    <>\n      {trigger(api.getTriggerProps())}\n      <div {...api.getPositionerProps()} className={classes.positioner}>\n        <div {...api.getContentProps()} data-midone=\"hover-card\" className={cn(classes.content, className)}>\n          <div {...api.getArrowProps()} className={classes.arrow}><div {...api.getArrowTipProps()} className={classes.tip} /></div>\n          {children}\n        </div>\n      </div>\n    </>\n  );\n}\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/hover-card": "^1.49.2",
+    "@zag-js/react": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

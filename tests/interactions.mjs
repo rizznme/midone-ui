@@ -3,6 +3,26 @@
 const nth = (page, cell, sel, i = 0) => page.locator(`${cell} ${sel}`).nth(i);
 
 export const interactions = {
+  "pin-input": [
+    { label: "three digits typed", run: async (page, cell) => { await nth(page, cell, '[data-part="input"]').click(); await page.keyboard.type("482"); } },
+  ],
+  rating: [
+    { label: "two stars picked", run: async (page, cell) => { await nth(page, cell, '[data-part="item"]', 1).click(); await page.mouse.move(0, 0); } },
+  ],
+  "tags-input": [
+    { label: "a tag added", run: async (page, cell) => { await nth(page, cell, '[data-part="input"]').fill("Urgent"); await page.keyboard.press("Enter"); } },
+    { label: "the first tag removed", run: (page, cell) => nth(page, cell, '[data-part="item-delete-trigger"]').click() },
+  ],
+  "number-input": [
+    { label: "one up", run: (page, cell) => nth(page, cell, '[data-part="increment-trigger"]').click() },
+  ],
+  "toggle-group": [
+    { label: "board picked", run: (page, cell) => nth(page, cell, '[data-part="item"]', 1).click() },
+    { label: "italic added", run: (page, cell) => nth(page, cell, '[data-part="item"]', 4).click() },
+  ],
+  steps: [
+    { label: "back to the first step", run: (page, cell) => nth(page, cell, '[data-part="trigger"]').click() },
+  ],
   switch: [
     { label: "first one switched on", run: (page, cell) => nth(page, cell, '[data-part="control"]').click() },
     { label: "second one switched off", run: (page, cell) => nth(page, cell, '[data-part="control"]', 1).click() },

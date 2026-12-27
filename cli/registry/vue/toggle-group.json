@@ -1,0 +1,19 @@
+{
+  "name": "toggle-group",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "ToggleGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport * as zag from \"@zag-js/toggle-group\";\nimport { normalizeProps, useMachine } from \"@zag-js/vue\";\nimport { computed, useId } from \"vue\";\nimport { cn } from \"./cn\";\n\n// @midone-classes toggle-group (written by npm run sync from spec/toggle-group.js: change them there)\nconst classes = {\n  root: \"inline-flex items-center gap-0.5 rounded-control bg-muted p-0.5 data-disabled:opacity-50\",\n  item: \"inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-item font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-control disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0\",\n  size: {\n    sm: \"h-6 px-2 text-xs\",\n    md: \"h-7 px-3 text-sm\",\n    lg: \"h-8 px-3.5 text-sm\",\n  },\n} as const;\n// @end\n\nexport type ToggleItem = { value: string; label: string; disabled?: boolean; ariaLabel?: string };\nconst props = withDefaults(defineProps<{ items: ToggleItem[]; size?: keyof typeof classes.size; defaultValue?: string[]; multiple?: boolean; disabled?: boolean; class?: string }>(), { size: \"md\" });\nconst value = defineModel<string[] | undefined>({ default: undefined });\nconst emit = defineEmits<{ valueChange: [value: string[]] }>();\n\nconst id = useId()!;\nconst service = useMachine(zag.machine, computed(() => ({\n  id,\n  value: value.value,\n  defaultValue: props.defaultValue,\n  multiple: props.multiple,\n  disabled: props.disabled,\n  deselectable: !!props.multiple,\n  onValueChange: (d: { value: string[] }) => {\n    value.value = d.value;\n    emit(\"valueChange\", d.value);\n  },\n})));\nconst api = computed(() => zag.connect(service, normalizeProps));\n</script>\n\n<!-- <ToggleGroup v-model=\"view\" aria-label=\"View\" :items=\"[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]\" /> -->\n<template>\n  <div v-bind=\"api.getRootProps()\" data-midone=\"toggle-group\" :class=\"cn(classes.root, props.class)\">\n    <button v-for=\"item in items\" :key=\"item.value\" v-bind=\"api.getItemProps({ value: item.value, disabled: item.disabled })\" :aria-label=\"item.ariaLabel\" :class=\"cn(classes.item, classes.size[props.size])\">\n      <slot name=\"item\" :item=\"item\">{{ item.label }}</slot>\n    </button>\n  </div>\n</template>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/toggle-group": "^1.49.2",
+    "@zag-js/vue": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

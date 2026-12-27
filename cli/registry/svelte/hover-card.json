@@ -1,0 +1,19 @@
+{
+  "name": "hover-card",
+  "stack": "svelte",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "HoverCard.svelte",
+      "content": "<script lang=\"ts\">\n  import * as zag from \"@zag-js/hover-card\";\n  import { normalizeProps, useMachine } from \"@zag-js/svelte\";\n  import type { Snippet } from \"svelte\";\n  import type { HTMLAttributes } from \"svelte/elements\";\n  import { cn } from \"./cn\";\n\n  // @midone-classes hover-card (written by npm run sync from spec/hover-card.js: change them there)\n  const classes = {\n    positioner: \"z-50\",\n    content: \"w-72 p-4 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100\",\n    arrow: \"[--arrow-size:10px] [--arrow-background:var(--color-popover)]\",\n    tip: \"border-s border-t border-border\",\n  } as const;\n  // @end\n\n  type Props = {\n    /** What it tells more about: {#snippet trigger(props)}<a {...props} href=\"/people/amara\">Amara</a>{/snippet} */\n    trigger: Snippet<[HTMLAttributes<HTMLElement>]>;\n    children: Snippet;\n    placement?: \"top\" | \"bottom\" | \"left\" | \"right\";\n    openDelay?: number;\n    class?: string;\n  };\n  let { trigger, children, placement = \"bottom\", openDelay = 500, class: className = \"\" }: Props = $props();\n\n  const id = $props.id();\n  const service = useMachine(zag.machine, () => ({ id, openDelay, closeDelay: 200, positioning: { placement, strategy: \"fixed\" as const } }));\n  const api = $derived(zag.connect(service, normalizeProps));\n</script>\n\n<!-- <HoverCard>{#snippet trigger(props)}<a {...props} href=\"/people/amara\">Amara</a>{/snippet}<PersonSummary id=\"amara\" /></HoverCard> -->\n{@render trigger(api.getTriggerProps())}\n<div {...api.getPositionerProps()} class={classes.positioner}>\n  <div {...api.getContentProps()} data-midone=\"hover-card\" class={cn(classes.content, className)}>\n    <div {...api.getArrowProps()} class={classes.arrow}><div {...api.getArrowTipProps()} class={classes.tip}></div></div>\n    {@render children()}\n  </div>\n</div>\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/hover-card": "^1.49.2",
+    "@zag-js/svelte": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

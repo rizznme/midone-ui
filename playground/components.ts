@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "calendar", "hold-to-confirm", "command", "timeline", "floating-panel"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "calendar", "hold-to-confirm", "command", "timeline", "floating-panel", "pin-input", "rating", "tags-input", "number-input", "file-upload", "toggle-group", "steps", "hover-card"] as const;
 export const TIMELINE = [
   { title: "Payment failed", description: "Card declined, retrying in 3 days", time: "Dec 3, 2026", variant: "danger" as const },
   { title: "Invoice paid", description: "$214.92", time: "Nov 3, 2026", variant: "success" as const },
@@ -104,3 +104,10 @@ export const CALENDAR_EVENTS = [
 export const SKILLS = ["Speed", "Quality", "Cost", "Safety", "Delivery"];
 export const SKILL_SERIES = [{ label: "This year", data: [80, 72, 64, 90, 76] }, { label: "Last year", data: [65, 70, 58, 82, 60], color: "secondary" as const, dashed: true }];
 export const GAUGE = { labels: ["Used", "Left"], series: [{ label: "Storage", data: [68, 32] }], colors: ["primary" as const, "secondary" as const] };
+
+// The form and progress components' demos: the same names, values and labels in every stack.
+export const VIEWS = [{ value: "list", label: "List" }, { value: "board", label: "Board" }, { value: "calendar", label: "Calendar" }];
+export const STYLES = [{ value: "bold", label: "Bold" }, { value: "italic", label: "Italic" }, { value: "underline", label: "Underline" }];
+export const SETUP = [{ title: "Your business" }, { title: "Payments" }, { title: "Go live" }];
+export const LABELS = ["Design", "Billing"];
+export const RECEIPTS = ["image/*", "application/pdf"];

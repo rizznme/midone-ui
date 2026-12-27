@@ -6,6 +6,14 @@ export type Release = { date: string; title: string; items: string[] };
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-27",
+    title: "Eight form and progress components",
+    items: [
+      "New: Pin Input (a code a box), Rating (stars, half stars, read only), Tags Input, Number Input (minus and plus, formatted), File Upload (drop or pick, each file checked), Toggle Group, Steps and Hover Card, in React, Vue, Svelte and HTML.",
+      "Each with its keys, screen reader names, guidance on when to use it and how it behaves on a phone; 53 components in all.",
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: "Kez 1.1.0: twelve apps, and Next.js",
     items: [
       "Eight new Kez apps: CRM, Inventory, Mail, Calendar, AI Chat, Todo, Retail and Real estate, 172 pages in all, each with its tour, Ask AI and help.",

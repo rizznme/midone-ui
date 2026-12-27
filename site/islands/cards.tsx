@@ -4,6 +4,14 @@ import { lazy, Suspense, useEffect, useState, type JSX } from "react";
 import { Button } from "../../registry/react/button";
 import { Input, Textarea } from "../../registry/react/input";
 import { Switch } from "../../registry/react/switch";
+import { PinInput } from "../../registry/react/pin-input";
+import { Rating } from "../../registry/react/rating";
+import { TagsInput } from "../../registry/react/tags-input";
+import { NumberInput } from "../../registry/react/number-input";
+import { FileUpload } from "../../registry/react/file-upload";
+import { ToggleGroup } from "../../registry/react/toggle-group";
+import { Steps } from "../../registry/react/steps";
+import { HoverCard } from "../../registry/react/hover-card";
 import { Checkbox } from "../../registry/react/checkbox";
 import { RadioGroup } from "../../registry/react/radio-group";
 import { Tabs } from "../../registry/react/tabs";
@@ -57,6 +65,21 @@ const Chart = lazy(() => import("../../registry/react/chart").then((m) => ({ def
 const MapView = lazy(() => import("../../registry/react/map").then((m) => ({ default: m.MapView })));
 
 export const CARDS: Record<string, () => JSX.Element> = {
+  "pin-input": () => <PinInput label="Sign-in code" defaultValue="48" />,
+  rating: () => <Rating label="How was your order?" defaultValue={4} />,
+  "tags-input": () => <TagsInput className="w-full" label="Labels" defaultValue={["Design", "Billing"]} placeholder="Add a label" />,
+  "number-input": () => <NumberInput className="w-40" label="Seats" defaultValue={5} min={1} max={20} />,
+  "file-upload": () => <FileUpload className="w-full" accept={["image/*", "application/pdf"]} maxFiles={5} hint="Pictures or PDFs, up to 5" />,
+  "toggle-group": () => (
+    <ToggleGroup aria-label="View" items={[{ value: "list", label: "List" }, { value: "board", label: "Board" }, { value: "calendar", label: "Calendar" }]} defaultValue={["board"]} />
+  ),
+  steps: () => <Steps className="w-full" steps={[{ title: "Business" }, { title: "Payments" }, { title: "Go live" }]} defaultStep={1} />,
+  "hover-card": () => (
+    <HoverCard trigger={(props) => <a {...props} href="#amara" className="text-sm font-medium underline underline-offset-4">Amara Nwosu</a>}>
+      <p className="text-sm font-medium">Amara Nwosu</p>
+      <p className="mt-1 text-[13px] text-muted-foreground">Head of finance, Lagos. Approves refunds over $500.</p>
+    </HoverCard>
+  ),
   button: () => (
     <div className="flex flex-wrap justify-center gap-2">
       <Button>Save</Button>

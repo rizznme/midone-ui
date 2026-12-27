@@ -1,0 +1,19 @@
+{
+  "name": "toggle-group",
+  "stack": "react",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "toggle-group.tsx",
+      "content": "import * as zag from \"@zag-js/toggle-group\";\nimport { normalizeProps, useMachine } from \"@zag-js/react\";\nimport { useId, type ReactNode } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes toggle-group (written by npm run sync from spec/toggle-group.js: change them there)\nconst classes = {\n  root: \"inline-flex items-center gap-0.5 rounded-control bg-muted p-0.5 data-disabled:opacity-50\",\n  item: \"inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-item font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-control disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0\",\n  size: {\n    sm: \"h-6 px-2 text-xs\",\n    md: \"h-7 px-3 text-sm\",\n    lg: \"h-8 px-3.5 text-sm\",\n  },\n} as const;\n// @end\n\nexport type ToggleItem = { value: string; label: ReactNode; disabled?: boolean; \"aria-label\"?: string };\nexport type ToggleGroupProps = {\n  items: ToggleItem[];\n  size?: keyof typeof classes.size;\n  value?: string[];\n  defaultValue?: string[];\n  /** Several can be pressed at once; otherwise one, and it stays pressed. */\n  multiple?: boolean;\n  disabled?: boolean;\n  onValueChange?: (value: string[]) => void;\n  /** Its name for screen readers. */\n  \"aria-label\"?: string;\n  className?: string;\n};\n\n/** <ToggleGroup aria-label=\"View\" items={[{ value: \"list\", label: \"List\" }, { value: \"grid\", label: \"Grid\" }]} defaultValue={[\"list\"]} onValueChange={([v]) => setView(v)} /> */\nexport function ToggleGroup({ items, size = \"md\", value, defaultValue, multiple, disabled, onValueChange, \"aria-label\": ariaLabel, className }: ToggleGroupProps) {\n  const service = useMachine(zag.machine, {\n    id: useId(),\n    value,\n    defaultValue,\n    multiple,\n    disabled,\n    // One at a time: the pressed one stays pressed, as a choice of view should.\n    deselectable: !!multiple,\n    onValueChange: (d) => onValueChange?.(d.value),\n  });\n  const api = zag.connect(service, normalizeProps);\n  return (\n    <div {...api.getRootProps()} data-midone=\"toggle-group\" aria-label={ariaLabel} className={cn(classes.root, className)}>\n      {items.map((item) => (\n        <button key={item.value} {...api.getItemProps({ value: item.value, disabled: item.disabled })} aria-label={item[\"aria-label\"]} className={cn(classes.item, classes.size[size])}>\n          {item.label}\n        </button>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": {
+    "@zag-js/react": "^1.49.2",
+    "@zag-js/toggle-group": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

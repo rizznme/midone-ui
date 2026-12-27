@@ -15,10 +15,10 @@ export const STACKS = [
 export type Stack = (typeof STACKS)[number]["id"];
 
 export const GROUPS = [
-  { title: "Actions", names: ["button", "hold-to-confirm", "menu", "pagination", "breadcrumb"] },
-  { title: "Forms", names: ["input", "textarea", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "slider", "elastic-slider", "range-histogram", "date-picker"] },
-  { title: "Overlays", names: ["dialog", "sheet", "popover", "tooltip", "toast", "command", "floating-panel"] },
-  { title: "Layout and data", names: ["box", "separator", "tabs", "accordion", "table", "avatar", "badge", "alert", "progress", "animated-number", "timeline", "image-compare", "scroll-area", "carousel", "file-icon", "illustration"] },
+  { title: "Actions", names: ["button", "hold-to-confirm", "toggle-group", "menu", "pagination", "breadcrumb"] },
+  { title: "Forms", names: ["input", "textarea", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "slider", "elastic-slider", "range-histogram", "date-picker", "number-input", "pin-input", "tags-input", "rating", "file-upload"] },
+  { title: "Overlays", names: ["dialog", "sheet", "popover", "tooltip", "hover-card", "toast", "command", "floating-panel"] },
+  { title: "Layout and data", names: ["box", "separator", "tabs", "accordion", "table", "avatar", "badge", "alert", "progress", "steps", "animated-number", "timeline", "image-compare", "scroll-area", "carousel", "file-icon", "illustration"] },
   { title: "Charts and maps", names: ["chart", "activity-heatmap", "calendar", "map"] },
 ];
 
@@ -47,7 +47,7 @@ const SMALL = new Set(["to", "of", "and", "or", "in", "on"]);
 export const label = (name: string) => name.split("-").map((w, i) => (i && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
 
 /** Components out in the last weeks, tagged New in the menu and the gallery. */
-export const NEW = new Set(["elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "hold-to-confirm", "animated-number"]);
+export const NEW = new Set(["pin-input", "rating", "tags-input", "number-input", "file-upload", "toggle-group", "steps", "hover-card"]);
 const sentence = (s: string) => s[0].toUpperCase() + s.slice(1) + ".";
 
 let cache: Entry[] | null = null;
