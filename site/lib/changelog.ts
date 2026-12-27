@@ -10,6 +10,7 @@ export const CHANGELOG: Release[] = [
     items: [
       "New: Pin Input (a code a box), Rating (stars, half stars, read only), Tags Input, Number Input (minus and plus, formatted), File Upload (drop or pick, each file checked), Toggle Group, Steps and Hover Card, in React, Vue, Svelte and HTML.",
       "Each with its keys, screen reader names, guidance on when to use it and how it behaves on a phone; 53 components in all.",
+      "CLI 0.7.0: npx midone-ui add pin-input (or any of the eight) brings them into your project.",
     ],
   },
   {
