@@ -5,7 +5,7 @@ export const REPO = "https://github.com/rizznme/midone-ui";
 
 /** The home page's title and description. */
 export const HOME_TITLE = "Midone UI: Free Tailwind Components for React, Vue, Svelte, HTML";
-export const HOME_DESCRIPTION = "The Midone look as free, open source Tailwind CSS components for React, Vue, Svelte and plain HTML. Add them with one command; your AI reads how to use them.";
+export const HOME_DESCRIPTION = "Interfaces that look designed, without a designer: free, open source Tailwind CSS components for React, Vue, Svelte and HTML, added with one command.";
 /** The components page's; the slide-over puts the title back when it closes. */
 export const COMPONENTS_TITLE = "Midone UI Components: Tailwind Components for React, Vue, Svelte, HTML";
 export const COMPONENTS_DESCRIPTION = "Every Midone UI component, live: buttons, forms, dialogs, tables, charts and more, as free Tailwind CSS components for React, Vue, Svelte and plain HTML.";
