@@ -5,6 +5,15 @@ export type Release = { date: string; title: string; items: string[] };
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-27",
+    title: "Kez 1.1.0: twelve apps, and Next.js",
+    items: [
+      "Eight new Kez apps: CRM, Inventory, Mail, Calendar, AI Chat, Todo, Retail and Real estate, 171 pages in all, each with its tour, Ask AI and help.",
+      "Kez Next.js joins the store: the same screens on the Next.js 16 App Router, so Kez now comes in six stacks.",
+      "137 new Kez cards as Pro blocks.",
+    ],
+  },
+  {
     date: "2026-12-25",
     title: "Tailwise in the store",
     items: [

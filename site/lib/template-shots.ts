@@ -18,8 +18,9 @@ const ROW: Record<string, [string, string, string]> = {
   svelte: ["theme-enigma-top-dark", "page-calendar", "page-finance"],
   html: ["theme-icewall-side-light", "page-inbox", "page-products"],
   laravel: ["theme-tinker-side-light", "page-invoice", "page-users"],
-  // Kez (ops/scripts/kez-shots.mjs): the four apps it launched with, in its three looks, a different mix per stack.
+  // Kez (ops/scripts/kez-shots.mjs): four of its apps, in its three looks, a different mix per stack.
   "kez-react": ["kez-billing-light", "kez-energy-dark", "kez-resources-cosmic"],
+  "kez-next": ["kez-energy-dark", "kez-resources-light", "kez-billing-light"],
   "kez-vue": ["kez-workforce-light", "kez-billing-dark", "kez-energy-light"],
   "kez-svelte": ["kez-resources-cosmic", "kez-workforce-light", "kez-billing-dark"],
   "kez-html": ["kez-energy-light", "kez-resources-light", "kez-workforce-cosmic"],

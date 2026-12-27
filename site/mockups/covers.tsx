@@ -97,6 +97,18 @@ const COVERS: Record<string, (width: number) => ProductCoverProps> = {
     footer: { icon: <StackMark stack="react" />, label: "React 19 + TypeScript" },
     screens: { back: screen("kez-billing-light"), front: screen("kez-resources-light") },
   }),
+  "kez-next": (width) => ({
+    width,
+    tone: "dark",
+    accent: "#4874f6",
+    finish: "space",
+    brand: { name: "Kez Next.js", logo: <KezMark color="#4874f6" /> },
+    title: ["SaaS", "Dashboards"],
+    badge: "Template",
+    features: KEZ_FEATURES,
+    footer: { icon: <StackMark stack="next" />, label: "Next.js 16 + React 19" },
+    screens: { back: screen("kez-energy-dark"), front: screen("kez-billing-light") },
+  }),
   "kez-vue": (width) => ({
     width,
     tone: "dark",

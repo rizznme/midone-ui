@@ -85,7 +85,7 @@ type Template = {
   id: string;
   family: Family;
   /** Its stack, as STACKS names it: one template per family shares each (Rocketman and Tailwise have no Svelte). */
-  stack: "vue" | "react" | "svelte" | "html" | "laravel";
+  stack: "vue" | "react" | "next" | "svelte" | "html" | "laravel";
   name: string;
   title: string;
   /** The words people search for it by, used in its page's headings. */
@@ -267,6 +267,25 @@ export const TEMPLATES: Template[] = [
     deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache. It is a single-page app, so have the host answer every address with `index.html`. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
     specs: [["Framework", "React 19"], ["Router", "React Router 8"], ["Language", "TypeScript 7"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "TSX, TS, CSS"]],
     tags: ["react", "react 19", "typescript", "saas dashboard", "tailwind css", "vite"],
+  },
+  {
+    id: "kez-next", family: "kez", stack: "next", name: "Kez Next.js", title: "Kez Next.js: SaaS Dashboard Template", keyword: "Next.js SaaS dashboard template", theme: "kez",
+    tagline: "Twelve SaaS apps on the Next.js 16 App Router: billing, CRM, inventory, retail, real estate and seven more, 171 pages in light, dark and cosmic.",
+    created: "Dec 2026",
+    keyFeatures: ["12 SaaS apps and 171 pages in Next.js 16", "3 looks and 9 menu layouts", "AGENTS.md and a skill for your AI tools"],
+    about: [
+      "Kez Next.js is a Next.js SaaS dashboard template on the App Router, built with Next.js 16, React 19 and TypeScript, styled with Tailwind CSS 4 on Midone UI's components. Every address is a folder in src/app, and the server is there for your route handlers, server actions and server components.",
+      "Twelve made-up companies each get their own app: Billing (customers, subscriptions, invoices, usage, a price builder), Workforce (shifts, time tracking, timesheets, leave, payroll), Energy installs (leads, quotes, system design, agreements, crews and inventory), Resource planning (bookings, forecast, skills, utilization), CRM (a pipeline board, deals, quotes, a forecast), Inventory (stock per warehouse, reorders, purchase orders, counts), Mail (folders, labels, rules), Calendar (month, week, day, agenda and a booking link), AI Chat (cited answers, prompts, knowledge, usage), Todo (your tasks, a board, projects), Retail (a register for the counter, online orders, stock per shelf, promotions) and Real estate (listings on a map, viewings, offers, clients). They share one workspace: account, team, people and sign-in pages. The sample data adds up across pages: a customer's balance comes from their unpaid invoices, and the overview's numbers from the same records.",
+      "Pick light, dark or cosmic, one of nine menu layouts, one of six colours, three corner styles and right-to-left, and every page follows. Ask AI answers questions about each app's own data, and a short tour opens each app the first time.",
+    ],
+    files: ["React components (.tsx)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG and PNG images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md", "A kez-ui skill for AI coding tools (.claude/skills)"],
+    credits: [],
+    builtWith: ["Next.js 16, App Router", "React 19, function components and hooks", "TypeScript", "Tailwind CSS 4", "Chart.js 4 and MapLibre GL", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:3000" },
+    structure: "src/\n  app/                a folder per address; (admin) holds the shell\n  presets/<app>/      one app: its menu, data, assistant, tour and pages\n  views/              the workspace, sign-in and error pages\n  layouts/            the admin shell and its nine menu layouts\n  components/ui/      the Midone UI components\n  components/blocks   page blocks: Panel, StatGroup, FilterTabs...\n  assistant/          the Ask AI panel",
+    deploy: "`npm run build` builds the app into `.next/`, and `npm run start` serves it. Deploy it where Next.js runs: Vercel with no settings, Netlify or Cloudflare through their adapters, or your own server behind nginx. `NEXT_PUBLIC_BASE_PATH` serves it under a path. The build checks the TypeScript first, so a mistake stops it before it reaches your visitors.",
+    specs: [["Framework", "Next.js 16"], ["Router", "App Router"], ["UI", "React 19"], ["Language", "TypeScript"], ["Styling", "Tailwind CSS 4"], ["Files", "TSX, TS, CSS"]],
+    tags: ["nextjs", "next.js 16", "react", "typescript", "saas dashboard", "tailwind css"],
   },
   {
     id: "kez-vue", family: "kez", stack: "vue", name: "Kez Vue", title: "Kez Vue: SaaS Dashboard Template", keyword: "Vue SaaS dashboard template", theme: "kez",
@@ -670,7 +689,7 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     pageGroups: KEZ_PAGE_GROUPS,
     features: [
       "171 finished pages you can copy, change or delete",
-      "Billing, Workforce, Energy installs and Resource planning apps",
+      "Twelve apps, from billing and CRM to retail and real estate",
       "Light, dark and cosmic looks on every page",
       "Nine menu layouts, from a side menu to an icon rail",
       "Six colours, three corner styles and right-to-left",
@@ -683,7 +702,7 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
       "AGENTS.md and a kez-ui skill for AI coding tools",
     ],
     includedShort: [
-      "All five stacks, 171 pages each",
+      "All six stacks, 171 pages each",
       "Unlimited projects, client work too",
       "Updates in a private GitHub repo",
       "Guides for you and your AI",
@@ -695,7 +714,7 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     ],
     specs: [
       ["Pages", "171"],
-      ["Apps", "4"],
+      ["Apps", "12"],
       ["Looks", "Light, dark, cosmic"],
       ["Menus", "9 layouts"],
       ["Layout", "Responsive"],
@@ -706,7 +725,7 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     opens: "the Billing overview",
     aiFiles: "`AGENTS.md`, `MIDONE.md` and a `kez-ui` skill",
     sample: "The twelve companies, their people and their numbers are made up.",
-    // One Kez build serves the demo for every stack: the five are the same screens, page for page.
+    // One Kez build serves the demo for every stack: the six are the same screens, page for page.
     demo: () => `${DEMO_URL}/billing`,
     docs: () => null,
   },
@@ -832,6 +851,12 @@ export const STACKS = [
     points: ["Plain function components and hooks", "Each page loads when it is opened", "Works with TanStack Query and the like"],
   },
   {
+    id: "next",
+    name: "Next.js",
+    tech: "Next.js 16 App Router, React 19, TypeScript",
+    points: ["A folder per address in src/app", "Room for route handlers and server actions", "Deploys to Vercel with no settings"],
+  },
+  {
     id: "svelte",
     name: "Svelte",
     tech: "SvelteKit 3, Svelte 5, TypeScript, Vite",
@@ -872,7 +897,7 @@ export type Question = { q: string; a: string };
 export const FAQ: Question[] = [
   {
     q: "What exactly do I get?",
-    a: "The full source of every template in the store, in every version it comes in: Midone in seven (Vue, React, Svelte, plain HTML, Laravel, Laravel with React through Inertia, and Laravel with Alpine.js), Kez in five. The Midone admin template has 45 pages, four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js. Kez has twelve SaaS apps (billing, CRM, inventory, retail, real estate and seven more) in 171 pages, light, dark and cosmic looks and nine menu layouts.",
+    a: "The full source of every template in the store, in every version it comes in: Midone in seven (Vue, React, Svelte, plain HTML, Laravel, Laravel with React through Inertia, and Laravel with Alpine.js), Kez in six (React, Next.js, Vue, Svelte, HTML and Laravel). The Midone admin template has 45 pages, four themes with a side and a top menu, light and dark mode, and a guide that starts from installing Node.js. Kez has twelve SaaS apps (billing, CRM, inventory, retail, real estate and seven more) in 171 pages, light, dark and cosmic looks and nine menu layouts.",
   },
   {
     q: "Which plan do I need?",
