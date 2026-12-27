@@ -106,7 +106,7 @@ const COVERS: Record<string, (width: number) => ProductCoverProps> = {
     title: ["SaaS", "Dashboards"],
     badge: "Template",
     features: KEZ_FEATURES,
-    footer: { icon: <StackMark stack="next" />, label: "Next.js 16 + React 19" },
+    footer: { icon: <StackMark stack="next" color="#fff" />, label: "Next.js 16 + React 19" },
     screens: { back: screen("kez-energy-dark"), front: screen("kez-billing-light") },
   }),
   "kez-vue": (width) => ({
