@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, normalizeClass, type HTMLAttributes } from "vue";
 import { cn } from "./cn";
 
 // @midone-classes button (written by npm run sync from spec/button.js: change them there)
@@ -64,13 +64,14 @@ const props = withDefaults(
     look?: keyof typeof classes.look;
     size?: keyof typeof classes.size;
     type?: "button" | "submit" | "reset";
-    class?: string;
+    /** A string, or what a trigger's props carry (v-bind="props" from a Menu, Dialog or Sheet). */
+    class?: HTMLAttributes["class"];
   }>(),
   { variant: "primary", look: "filled", size: "md", type: "button" },
 );
 
 const className = computed(() =>
-  cn(classes.base, classes.size[props.size], classes.look[props.look], classes.variant[props.look][props.variant], props.class),
+  cn(classes.base, classes.size[props.size], classes.look[props.look], classes.variant[props.look][props.variant], normalizeClass(props.class)),
 );
 </script>
 
