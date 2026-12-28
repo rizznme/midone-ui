@@ -72,7 +72,9 @@ export function Calendar({ events, label, month, today, view, weekStart, locale,
   const flow = useRef<CalendarHandle | null>(null);
   // The callbacks of the latest render, so the engine always calls the current ones.
   const callbacks = useRef({ onEventClick, onDaySelect, onMonthChange, onViewChange, onEventChange, onDrop });
-  callbacks.current = { onEventClick, onDaySelect, onMonthChange, onViewChange, onEventChange, onDrop };
+  useLayoutEffect(() => {
+    callbacks.current = { onEventClick, onDaySelect, onMonthChange, onViewChange, onEventChange, onDrop };
+  });
   // What the engine draws, by what it says: an inline object or array is new each render.
   const key = JSON.stringify(set({ events, label, month, today, view, weekStart, locale, maxEvents, editable, droppable }));
   useLayoutEffect(() => {

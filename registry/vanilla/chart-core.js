@@ -2,6 +2,9 @@
 // The chart engine every stack's Chart uses: Chart.js, drawn in the theme's colors, and
 // drawn again when they change (dark mode, a color theme). The legend is HTML, written
 // by each stack from chartLegend(), so it looks like the rest of the interface.
+// One builder makes the settings for four chart types; Chart.js types each type's settings
+// apart, so the shared parts can't be written once and typed, and stay loose here.
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ArcElement, BarController, BarElement, CategoryScale, Chart, DoughnutController, Filler, LinearScale, LineController, LineElement, PointElement, RadarController, RadialLinearScale, Tooltip } from "chart.js";
 Chart.register(ArcElement, BarController, BarElement, CategoryScale, DoughnutController, Filler, LinearScale, LineController, LineElement, PointElement, RadarController, RadialLinearScale, Tooltip);
 /** The order colors are taken in when a series (or slice) names none. */

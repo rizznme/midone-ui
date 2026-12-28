@@ -41,13 +41,12 @@ export type DialogProps = {
  */
 export function Dialog({ title, description, trigger, children, open, defaultOpen, onOpenChange, portal = true, className }: DialogProps) {
   // Its own spot at the end of <body>; see the effect after the machine.
-  const [host, setHost] = useState<HTMLElement | null>(null);
+  const [host] = useState<HTMLElement | null>(() => (typeof document === "undefined" ? null : Object.assign(document.createElement("div"), { className: "contents" })));
   useEffect(() => {
-    const el = Object.assign(document.createElement("div"), { className: "contents" });
-    document.body.append(el);
-    setHost(el);
-    return () => el.remove();
-  }, []);
+    if (!host) return;
+    document.body.append(host);
+    return () => host.remove();
+  }, [host]);
   const service = useMachine(zag.machine, {
     id: useId(),
     open,

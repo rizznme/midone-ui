@@ -1,6 +1,6 @@
 import * as zag from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useSyncExternalStore, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "./cn";
 import { commandGroups, commandStep, commandView, type CommandItem } from "./command-core";
@@ -34,6 +34,8 @@ const classes = {
 } as const;
 // @end
 
+const noop = () => () => {};
+
 export type { CommandItem };
 /** An item, with an icon (any element, like a Lucide one) when it has no picture. */
 export type CommandEntry = CommandItem & { icon?: ReactNode };
@@ -64,8 +66,8 @@ export type CommandProps = {
 
 /** <Command items={[{ value: "/orders", label: "Orders", group: "Pages", description: "Every order today", icon: <ReceiptText /> }]} filters limit={3} onSelect={(to) => router.push(to)} /> */
 export function Command({ items, onSelect, label, placeholder = "Search...", title = "Search", empty = "Nothing found.", shortcut = "k", filters = false, groupIcons, limit = 0, seeAll = "See all", portal = true, className }: CommandProps) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // False while rendering on a server, true in the browser: portals need document.body.
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
   const id = useId();
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<string | null>(null);
@@ -121,8 +123,8 @@ export function Command({ items, onSelect, label, placeholder = "Search...", tit
     }
   };
   useEffect(() => {
-    document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" });
-  }, [active]);
+    document.getElementById(`${id}-option-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [id, active]);
   useEffect(() => {
     if (!shortcut) return;
     const onKey = (event: globalThis.KeyboardEvent) => {
@@ -132,7 +134,7 @@ export function Command({ items, onSelect, label, placeholder = "Search...", tit
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [shortcut]);
+  }, [shortcut, service]);
 
   const nothing = !view.shown.some(Boolean);
   return (

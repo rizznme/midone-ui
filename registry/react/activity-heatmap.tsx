@@ -39,7 +39,9 @@ export function ActivityHeatmap({ days, label, unit, weeks = 26, end, className 
   const flow = useRef<ActivityHeatmapHandle | null>(null);
   // The callbacks of the latest render, so the engine always calls the current ones.
   const callbacks = useRef({  });
-  callbacks.current = {  };
+  useLayoutEffect(() => {
+    callbacks.current = {  };
+  });
   // What the engine draws, by what it says: an inline object or array is new each render.
   const key = JSON.stringify(set({ days, label, unit, weeks, end }));
   useLayoutEffect(() => {

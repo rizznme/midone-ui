@@ -1,6 +1,6 @@
 import * as zag from "@zag-js/floating-panel";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useSyncExternalStore, useEffect, useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "./cn";
 
@@ -20,6 +20,8 @@ const classes = {
   resize: "z-10 data-[axis=n]:h-2 data-[axis=s]:h-2 data-[axis=e]:w-2 data-[axis=w]:w-2 data-[axis=ne]:z-20 data-[axis=ne]:size-4 data-[axis=nw]:z-20 data-[axis=nw]:size-4 data-[axis=se]:z-20 data-[axis=se]:size-4 data-[axis=sw]:z-20 data-[axis=sw]:size-4",
 } as const;
 // @end
+
+const noop = () => () => {};
 
 type Size = { width: number; height: number };
 type Point = { x: number; y: number };
@@ -101,8 +103,8 @@ export function FloatingPanel({
   className,
   bodyClassName,
 }: FloatingPanelProps) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // False while rendering on a server, true in the browser: portals need document.body.
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
   const service = useMachine(zag.machine, {
     id: useId(),
     open,

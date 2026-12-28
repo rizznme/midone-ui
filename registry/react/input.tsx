@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
 // @midone-classes input (written by npm run sync from spec/input.js: change them there)
@@ -25,11 +25,11 @@ const classes = {
 type Size<K extends "input" | "textarea"> = keyof (typeof classes)[K]["size"];
 
 /** <Input placeholder="Email" /> · <Input size="lg" aria-invalid /> */
-export function Input({ size = "md", className, type = "text", ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & { size?: Size<"input"> }) {
+export function Input({ size = "md", className, type = "text", ...props }: Omit<ComponentProps<"input">, "size"> & { size?: Size<"input"> }) {
   return <input type={type} data-midone="input" className={cn(classes.input.base, classes.input.size[size], className)} {...props} />;
 }
 
 /** <Textarea placeholder="Notes" /> */
-export function Textarea({ size = "md", className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & { size?: Size<"textarea"> }) {
+export function Textarea({ size = "md", className, ...props }: ComponentProps<"textarea"> & { size?: Size<"textarea"> }) {
   return <textarea data-midone="textarea" className={cn(classes.textarea.base, classes.textarea.size[size], className)} {...props} />;
 }

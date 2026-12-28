@@ -36,7 +36,9 @@ export function ImageCompare({ before, after, value, labels, onValueChange, clas
   const flow = useRef<ImageCompareHandle | null>(null);
   // The callbacks of the latest render, so the engine always calls the current ones.
   const callbacks = useRef({ onValueChange });
-  callbacks.current = { onValueChange };
+  useLayoutEffect(() => {
+    callbacks.current = { onValueChange };
+  });
   // What the engine draws, by what it says: an inline object or array is new each render.
   const key = JSON.stringify(set({ before, after, value, labels }));
   useLayoutEffect(() => {

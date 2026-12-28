@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useEffect, useRef } from "react";
 import { cn } from "./cn";
 import { createMap, type MapOptions } from "./map-core";
 
@@ -29,11 +29,16 @@ export function MapView({ className, controls = true, ...options }: MapViewProps
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<ReturnType<typeof createMap> | null>(null);
   const data = JSON.stringify(options.markers ?? []);
+  // The options of the latest render: made with the first, drawn again with the newest when the markers change.
+  const latest = useRef(options);
+  useLayoutEffect(() => {
+    latest.current = options;
+  });
   useEffect(() => {
-    map.current = createMap(el.current!, options, classes);
+    map.current = createMap(el.current!, latest.current, classes);
     return () => map.current?.destroy();
   }, []);
-  useEffect(() => map.current?.update({ ...options, markers: JSON.parse(data) }), [data]);
+  useEffect(() => map.current?.update(latest.current), [data]);
   return (
     <div data-midone="map" className={cn(classes.root, className)}>
       <div ref={el} className={classes.canvas} />

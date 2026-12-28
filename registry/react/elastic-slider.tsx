@@ -47,7 +47,9 @@ export function ElasticSlider({ label, value, min = 0, max = 100, step = 1, suff
   const flow = useRef<ElasticSliderHandle | null>(null);
   // The callbacks of the latest render, so the engine always calls the current ones.
   const callbacks = useRef({ onValueChange });
-  callbacks.current = { onValueChange };
+  useLayoutEffect(() => {
+    callbacks.current = { onValueChange };
+  });
   // What the engine draws, by what it says: an inline object or array is new each render.
   const key = JSON.stringify(set({ label, value, min, max, step, suffix, name, disabled }));
   useLayoutEffect(() => {

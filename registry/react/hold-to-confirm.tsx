@@ -36,7 +36,9 @@ export function HoldToConfirm({ label, doneLabel, duration = 1200, resetAfter = 
   const flow = useRef<HoldToConfirmHandle | null>(null);
   // The callbacks of the latest render, so the engine always calls the current ones.
   const callbacks = useRef({ onConfirm });
-  callbacks.current = { onConfirm };
+  useLayoutEffect(() => {
+    callbacks.current = { onConfirm };
+  });
   // What the engine draws, by what it says: an inline object or array is new each render.
   const key = JSON.stringify(set({ label, doneLabel, duration, resetAfter, disabled }));
   useLayoutEffect(() => {

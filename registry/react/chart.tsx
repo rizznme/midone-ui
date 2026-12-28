@@ -51,8 +51,9 @@ export function Chart({ height, legend = true, center, centerLabel, className, .
   const canvas = useRef<HTMLCanvasElement>(null);
   const chart = useRef<ReturnType<typeof createChart> | null>(null);
   const data = JSON.stringify(options);
+  const first = useRef(options);
   useEffect(() => {
-    chart.current = createChart(canvas.current!, options);
+    chart.current = createChart(canvas.current!, first.current);
     return () => chart.current?.destroy();
   }, []);
   useEffect(() => chart.current?.update(JSON.parse(data)), [data]);
