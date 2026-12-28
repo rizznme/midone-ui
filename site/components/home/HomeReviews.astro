@@ -1,7 +1,7 @@
 ---
 // The home page's reviews, before the prices: the maker's record on ThemeForest, then every rating
-// of four or five stars buyers left there (lib/reviews.ts): the written ones as cards in columns,
-// best first, then the ones that are stars alone as small tiles. The first nine cards show; the
+// of five stars buyers left there (lib/reviews.ts): the written ones as cards in columns,
+// newest first, then the ones that are stars alone as small tiles. The first nine cards show; the
 // button under them shows the rest. Each links to itself on ThemeForest, so anyone can check it.
 import { PAGE } from "../../lib/rail";
 import { MAKER } from "../../lib/store";
@@ -20,7 +20,7 @@ const starsOnly = REVIEWS.filter((r) => !r.text);
 <section id="reviews" aria-labelledby="reviews-title" class:list={[PAGE, "scroll-mt-24"]} data-reviews>
   <div class="mx-auto max-w-2xl text-center">
     <h2 id="reviews-title" class="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-[2.75rem]">What buyers say</h2>
-    <p class="mt-4 text-[17px] leading-relaxed text-muted-foreground">Midone has sold on ThemeForest since 2018. Here is every rating of four or five stars its buyers left there, the written ones word for word.</p>
+    <p class="mt-4 text-[17px] leading-relaxed text-muted-foreground">Midone has sold on ThemeForest since 2018. Here is every five-star rating its buyers left there, the written ones word for word.</p>
   </div>
 
   <a href={RATINGS.author} class="mx-auto mt-8 flex w-fit flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-full border border-glass/[0.14] bg-glass/[0.04] px-5 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-glass/[0.08]">

@@ -1,7 +1,7 @@
 // Ratings of Left4code's templates on ThemeForest, from the author's ratings exported on
-// 24-12-2026: every one of four or five stars, written ones word for word (spelling and all), newest
+// 24-12-2026: every one of five stars, written ones word for word (spelling and all), newest
 // first (a rating's number on ThemeForest only grows), then the ones that are stars alone, newest
-// first too. Under four stars they are left out, and so are one
+// first too. Under five stars they are left out, and so are one
 // that is about something else and one mostly about unanswered email. The figures above them are of every rating, the low ones included, so
 // the average is the real one (4.746). Each links to itself on ThemeForest.
 
@@ -53,14 +53,6 @@ export const REVIEWS: Review[] = [
     "about": "Design Quality",
     "link": "https://themeforest.net/ratings/3578681",
     "text": "Great themes!"
-  },
-  {
-    "user": "kadir-acikgoz-dev",
-    "product": "Tailwise",
-    "stars": 4,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3578172",
-    "text": "Nice theme"
   },
   {
     "user": "fris04",
@@ -181,22 +173,6 @@ export const REVIEWS: Review[] = [
     "about": "Design Quality",
     "link": "https://themeforest.net/ratings/3430899",
     "text": "This is a fantastic admin theme, it has everything a SaaS product can think of."
-  },
-  {
-    "user": "end_lesslove2012",
-    "product": "Midone React",
-    "stars": 4,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3430872",
-    "text": "Design: Very good and beautiful A lot of features. If you don't want to write everything from scratch, this is the way to go Code-wise: However, the quality is what I have to put 4 stars instead of 5 First of all, no Typescript, which leads to a buggy app Secondly, he uses his own npm package to manipulate the DOM, Modal, etc... To add things worse, the modal module is added to the global scope (window object). It is a bad practice, anti-pattern Also, instead of creating a custom hook, the app mutates the object, JSON.stringify, and JSON.parse again (just have a look at the nestedMenu function) I don't say it doesn't work, but how it is written irritates me"
-  },
-  {
-    "user": "daanadriaan",
-    "product": "Rocketman",
-    "stars": 4,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3429868",
-    "text": "High code quality, great UX details. Would have expected a Laravel+vue version, the way the laravel project is setup right now is a bit strange. Pages re-render and animations are a bit much."
   },
   {
     "user": "jonwilson",
@@ -357,14 +333,6 @@ export const REVIEWS: Review[] = [
     "about": "Feature Availability",
     "link": "https://themeforest.net/ratings/3194546",
     "text": "Best Tailwind template for Vuejs."
-  },
-  {
-    "user": "sajtab",
-    "product": "Midone HTML",
-    "stars": 4,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3193476",
-    "text": "Awsome Code Quality."
   },
   {
     "user": "versiontwo_sk",
@@ -667,13 +635,6 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3574104"
   },
   {
-    "user": "DasCodes",
-    "product": "Tailwise",
-    "stars": 4,
-    "about": "Customizability",
-    "link": "https://themeforest.net/ratings/3572140"
-  },
-  {
     "user": "Unans",
     "product": "Midone Vue",
     "stars": 5,
@@ -686,13 +647,6 @@ export const REVIEWS: Review[] = [
     "stars": 5,
     "about": "Feature Availability",
     "link": "https://themeforest.net/ratings/3563877"
-  },
-  {
-    "user": "thanghd1996",
-    "product": "Tailwise",
-    "stars": 4,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3555528"
   },
   {
     "user": "lenguyenhunganh2001",
@@ -856,13 +810,6 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3426054"
   },
   {
-    "user": "wildhandb",
-    "product": "Midone HTML",
-    "stars": 4,
-    "about": "Customizability",
-    "link": "https://themeforest.net/ratings/3425498"
-  },
-  {
     "user": "reportesjs404",
     "product": "Midone React",
     "stars": 5,
@@ -982,13 +929,6 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3384377"
   },
   {
-    "user": "rahmanzz",
-    "product": "Midone HTML",
-    "stars": 4,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3380808"
-  },
-  {
     "user": "andrewcaires17",
     "product": "Midone Vue",
     "stars": 5,
@@ -1073,20 +1013,6 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3342176"
   },
   {
-    "user": "zamcedi",
-    "product": "Midone Laravel",
-    "stars": 4,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3340095"
-  },
-  {
-    "user": "BlueLaurel",
-    "product": "Midone Laravel",
-    "stars": 4,
-    "about": "Documentation Quality",
-    "link": "https://themeforest.net/ratings/3335739"
-  },
-  {
     "user": "jaitaiwan",
     "product": "Midone Vue",
     "stars": 5,
@@ -1150,13 +1076,6 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3282650"
   },
   {
-    "user": "ledsummer",
-    "product": "Midone HTML",
-    "stars": 4,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3279928"
-  },
-  {
     "user": "phanquoctoan",
     "product": "Midone HTML",
     "stars": 5,
@@ -1197,13 +1116,6 @@ export const REVIEWS: Review[] = [
     "stars": 5,
     "about": "Design Quality",
     "link": "https://themeforest.net/ratings/3252300"
-  },
-  {
-    "user": "karimsq123",
-    "product": "Midone Vue",
-    "stars": 4,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3248277"
   },
   {
     "user": "frdrck",
