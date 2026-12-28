@@ -53,6 +53,7 @@ export function initCalendar(root, options = {}) {
       month: d.month,
       today: d.today,
       view: d.view,
+      header: flag(d.header),
       weekStart: num(d.weekStart),
       locale: d.locale,
       maxEvents: num(d.maxEvents),

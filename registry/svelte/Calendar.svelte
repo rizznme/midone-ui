@@ -41,6 +41,9 @@
     month?: string;
     today?: string;
     view?: CalendarView;
+    /** false: no header of its own (Prev, Next, Today, the month's name, Month and List); show
+     *  your own and bind month and view. */
+    header?: boolean;
     weekStart?: number;
     locale?: string;
     maxEvents?: number;
@@ -55,12 +58,12 @@
     class?: string;
   };
   let {
-    events, label, month = $bindable(), today, view = $bindable(), weekStart, locale, maxEvents = 3, editable, droppable,
+    events, label, month = $bindable(), today, view = $bindable(), header, weekStart, locale, maxEvents = 3, editable, droppable,
     onEventClick, onDaySelect, onMonthChange, onViewChange, onEventChange, onDrop, class: className = "",
   }: Props = $props();
   let el: HTMLDivElement;
   let flow: CalendarHandle | null = null;
-  const options = () => set({ events, label, month, today, view, weekStart, locale, maxEvents, editable, droppable });
+  const options = () => set({ events, label, month, today, view, header, weekStart, locale, maxEvents, editable, droppable });
 
   $effect(() => {
     flow = createCalendar(el, classes, {

@@ -5,7 +5,8 @@
 // - An event that runs over several days is one bar across them, cut where a week ends. Each week
 //   stacks its bars in lanes; past `maxEvents` lanes a day shows "+2 more", which opens the rest.
 // - Prev, Next and Today change the month; Month and List change the view. Both are reported, so a
-//   wrapper can hold them, and both can be set.
+//   wrapper can hold them, and both can be set. With `header: false` it draws none of those: the
+//   page shows its own (in a window's title bar, say) and sets `month` and `view`.
 // - To the keyboard the month is one stop: arrows move a day or a week, Home and End to the week's
 //   ends, Page Up and Page Down a month; Enter picks the day and opens its events. Escape closes.
 // - With `editable`, events are dragged to another day (onEventChange gets the new dates; the
@@ -35,6 +36,9 @@ export type CalendarOptions = {
   /** The day marked as today, as 2026-12-24. Default: today. */
   today?: string;
   view?: CalendarView;
+  /** false: no header of its own (Prev, Next, Today, the month's name, Month and List), for a page
+   *  that shows them itself and sets `month` and `view`. Default: true. */
+  header?: boolean;
   /** 0 starts the week on Sunday, 1 on Monday. */
   weekStart?: number;
   /** For the month, day and weekday names: "en-US", "id-ID". */
@@ -353,7 +357,7 @@ export function createCalendar(root: HTMLElement, classes: CalendarClasses, init
     const wasIn = root.contains(document.activeElement);
     const body = view === "month" ? monthView() : listView();
     const card = view === "month" ? popup(body) : null;
-    root.replaceChildren(header(), body, ...(card ? [card] : []));
+    root.replaceChildren(...(o.header === false ? [] : [header()]), body, ...(card ? [card] : []));
     if (refocus === "popup" && card) card.querySelector<HTMLElement>("button")?.focus();
     else if ((refocus === "grid" || (wasIn && refocus !== null)) && view === "month") body.focus();
     refocus = null;

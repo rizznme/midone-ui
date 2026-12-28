@@ -47,6 +47,9 @@ export type CalendarProps = {
   today?: string;
   /** "month" or "list". Leave it out to let the calendar keep its own. */
   view?: CalendarView;
+  /** false: no header of its own (Prev, Next, Today, the month's name, Month and List); show your
+   *  own and set month and view. */
+  header?: boolean;
   /** 0 starts the week on Sunday, 1 on Monday. */
   weekStart?: number;
   /** For the month, day and weekday names: "en-US", "id-ID". */
@@ -67,7 +70,7 @@ export type CalendarProps = {
 };
 
 /** <Calendar events={events} editable onEventChange={move} onEventClick={open} /> */
-export function Calendar({ events, label, month, today, view, weekStart, locale, maxEvents = 3, editable, droppable, onEventClick, onDaySelect, onMonthChange, onViewChange, onEventChange, onDrop, className }: CalendarProps) {
+export function Calendar({ events, label, month, today, view, header, weekStart, locale, maxEvents = 3, editable, droppable, onEventClick, onDaySelect, onMonthChange, onViewChange, onEventChange, onDrop, className }: CalendarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const flow = useRef<CalendarHandle | null>(null);
   // The callbacks of the latest render, so the engine always calls the current ones.
@@ -76,7 +79,7 @@ export function Calendar({ events, label, month, today, view, weekStart, locale,
     callbacks.current = { onEventClick, onDaySelect, onMonthChange, onViewChange, onEventChange, onDrop };
   });
   // What the engine draws, by what it says: an inline object or array is new each render.
-  const key = JSON.stringify(set({ events, label, month, today, view, weekStart, locale, maxEvents, editable, droppable }));
+  const key = JSON.stringify(set({ events, label, month, today, view, header, weekStart, locale, maxEvents, editable, droppable }));
   useLayoutEffect(() => {
     flow.current = createCalendar(ref.current!, classes, {
       ...JSON.parse(key),

@@ -42,6 +42,9 @@ const props = withDefaults(defineProps<{
   label?: string;
   /** The day marked as today. Default: today. */
   today?: string;
+  /** false: no header of its own (Prev, Next, Today, the month's name, Month and List); show your
+   *  own and set month and view. */
+  header?: boolean;
   /** 0 starts the week on Sunday, 1 on Monday. */
   weekStart?: number;
   /** For the month, day and weekday names: "en-US", "id-ID". */
@@ -53,7 +56,7 @@ const props = withDefaults(defineProps<{
   /** Things dragged from outside can be dropped on a day (drop). */
   droppable?: boolean;
   class?: string;
-}>(), { maxEvents: 3 });
+}>(), { maxEvents: 3, header: true });
 /** The month shown, as 2026-12. */
 const month = defineModel<string>("month");
 /** "month" or "list". */
@@ -66,7 +69,7 @@ const emit = defineEmits<{
 }>();
 const el = ref<HTMLDivElement>();
 let flow: CalendarHandle | null = null;
-const options = () => set({ events: props.events, label: props.label, today: props.today, weekStart: props.weekStart, locale: props.locale, maxEvents: props.maxEvents, editable: props.editable, droppable: props.droppable, month: month.value, view: view.value });
+const options = () => set({ events: props.events, label: props.label, today: props.today, header: props.header, weekStart: props.weekStart, locale: props.locale, maxEvents: props.maxEvents, editable: props.editable, droppable: props.droppable, month: month.value, view: view.value });
 onMounted(() => {
   flow = createCalendar(el.value!, classes, {
     ...options(),

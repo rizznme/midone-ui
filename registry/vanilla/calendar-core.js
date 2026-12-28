@@ -5,7 +5,8 @@
 // - An event that runs over several days is one bar across them, cut where a week ends. Each week
 //   stacks its bars in lanes; past `maxEvents` lanes a day shows "+2 more", which opens the rest.
 // - Prev, Next and Today change the month; Month and List change the view. Both are reported, so a
-//   wrapper can hold them, and both can be set.
+//   wrapper can hold them, and both can be set. With `header: false` it draws none of those: the
+//   page shows its own (in a window's title bar, say) and sets `month` and `view`.
 // - To the keyboard the month is one stop: arrows move a day or a week, Home and End to the week's
 //   ends, Page Up and Page Down a month; Enter picks the day and opens its events. Escape closes.
 // - With `editable`, events are dragged to another day (onEventChange gets the new dates; the
@@ -327,7 +328,7 @@ export function createCalendar(root, classes, initial) {
         const wasIn = root.contains(document.activeElement);
         const body = view === "month" ? monthView() : listView();
         const card = view === "month" ? popup(body) : null;
-        root.replaceChildren(header(), body, ...(card ? [card] : []));
+        root.replaceChildren(...(o.header === false ? [] : [header()]), body, ...(card ? [card] : []));
         if (refocus === "popup" && card)
             card.querySelector("button")?.focus();
         else if ((refocus === "grid" || (wasIn && refocus !== null)) && view === "month")
