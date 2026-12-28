@@ -1,6 +1,7 @@
 // Ratings of Left4code's templates on ThemeForest, from the author's ratings exported on
-// 24-12-2026: every one of four or five stars, written ones word for word (spelling and all), best
-// first, then the ones that are stars alone. Under four stars they are left out, and so are one
+// 24-12-2026: every one of four or five stars, written ones word for word (spelling and all), newest
+// first (a rating's number on ThemeForest only grows), then the ones that are stars alone, newest
+// first too. Under four stars they are left out, and so are one
 // that is about something else and one mostly about unanswered email. The figures above them are of every rating, the low ones included, so
 // the average is the real one (4.746). Each links to itself on ThemeForest.
 
@@ -14,412 +15,12 @@ export type Review = { user: string; product: string; stars: number; about: stri
 
 export const REVIEWS: Review[] = [
   {
-    "user": "wobblymeg",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3182030",
-    "text": "Very good template! I have previously purchased the HTML version and this Vuejs version is even very impressive, the directory structure and code quality is just very great! Keep it up, left4code Team!"
-  },
-  {
-    "user": "nyerslaszlo",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3404813",
-    "text": "The template is very nicely built has a lot of features, and it's easy to adjust to your needs. It also has constant updates adding new features or fixing others. Support is really nice too."
-  },
-  {
-    "user": "Anshuman",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3366971",
-    "text": "I'm making use of the template for one of my projects. I liked the well-documented help, structured code with appropriate comments and a distinct design. With the power of Tailwind CSS, one can do amazing things."
-  },
-  {
-    "user": "algsupport",
-    "product": "Midone React",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3489405",
-    "text": "One of the good ones. I am always frustrated with the code quality of some providers here. This one's a good one. Recomended."
-  },
-  {
-    "user": "jonwilson",
-    "product": "Rocketman",
-    "stars": 5,
-    "about": "Other",
-    "link": "https://themeforest.net/ratings/3415323",
-    "text": "Really slick theme, documentation great and some fantastic support, have had my questions responded to above and beyond what I would expect, and when I pointed out a minor styling gremlin the package was updated straight away to resolve it."
-  },
-  {
-    "user": "thiekus",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3382979",
-    "text": "Best design and very customizable template I ever used! I'm glad this template keep improving for better ways after some updates."
-  },
-  {
-    "user": "tnntwister",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3507304",
-    "text": "updates are so freaking often ! clean package, a lot of options. the last versions are less easy to view at first, but it still a pleasure to see this project alive and kicking."
-  },
-  {
-    "user": "JohnBellew",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Feature Availability",
-    "link": "https://themeforest.net/ratings/3130064",
-    "text": "Really good. Everything I need in one place. Well documented and easy to implement. JS Doesn't work in Blazor of course but that's not a major issue as the design and responsiveness is second to none and can always use interop when I need. Thanks for the great work that was put into this"
-  },
-  {
-    "user": "yigitgulay11",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3591215",
-    "text": "Best theme, used in 5+ projects."
-  },
-  {
-    "user": "tradeart",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Customer Support",
-    "link": "https://themeforest.net/ratings/3465040",
-    "text": "Great theme, lots of flexibility. Plus fantastic support! Highly recommended!"
-  },
-  {
-    "user": "oronkingdom",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3430899",
-    "text": "This is a fantastic admin theme, it has everything a SaaS product can think of."
-  },
-  {
-    "user": "fawadtariq",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3559556",
-    "text": "Absolutely loving the latest release where all the themes are merged and managed in state. Was already planning to do that myself"
-  },
-  {
-    "user": "ixperience",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Customer Support",
-    "link": "https://themeforest.net/ratings/3474224",
-    "text": "Very helpful guys in getting this to work together with Laravel also :) Appreciated!"
-  },
-  {
-    "user": "pcolella",
-    "product": "Tailwise",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3566912",
-    "text": "New to React and this template has been a life saver for a new project. Thanks!"
-  },
-  {
-    "user": "thm_dot_dev",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3238280",
-    "text": "Incredible work and a beautifully crafted package. Tons of value here. Congratulations and thank you!"
-  },
-  {
-    "user": "triumphyarn",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3182031",
-    "text": "Good quality design, best Tailwind template in the market!"
-  },
-  {
-    "user": "lincolnstudios",
-    "product": "Rocketman",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3405771",
-    "text": "Love this and feel it is the best tailwind template out there. If you have Figma files for these screens that would be great."
-  },
-  {
-    "user": "luka_matkic",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Customer Support",
-    "link": "https://themeforest.net/ratings/3250013",
-    "text": "Design is great, support even better !"
-  },
-  {
-    "user": "zdienos1",
-    "product": "Tailwise",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3587140",
-    "text": "Nice and clean code, The structur and the type is great"
-  },
-  {
-    "user": "wilcarjose",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3362297",
-    "text": "The design and quality of the code is great, I am very pleased"
-  },
-  {
-    "user": "Trix87",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Other",
-    "link": "https://themeforest.net/ratings/3258095",
-    "text": "Amazing job done there! Great looking and feature reach! And best of all that now its available in javascript aswell. Thank you for listening out! Keep up the great work!"
-  },
-  {
-    "user": "fuentesbr",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3345995",
-    "text": "Best laravel admin theme"
-  },
-  {
-    "user": "logicalpositiondevs",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Feature Availability",
-    "link": "https://themeforest.net/ratings/3194546",
-    "text": "Best Tailwind template for Vuejs."
-  },
-  {
-    "user": "shakeel271770",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3185168",
-    "text": "Awesome Designing, So beautiful work Designing, and demo are so helpful also"
-  },
-  {
-    "user": "iAminez",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3142607",
-    "text": "Great design, and clean code amazing work :)"
-  },
-  {
-    "user": "KriacoesAgency",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3174819",
-    "text": "The code is clean, and easy to use."
-  },
-  {
-    "user": "lulcho",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3256028",
-    "text": "Wonderful Theme. Very good work with design and code."
-  },
-  {
-    "user": "sainiweb",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3181016",
-    "text": "Awesome design with fully responsive, I will use my admin site."
-  },
-  {
-    "user": "huuptag",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3157908",
-    "text": "It's a beautiful template with laravel."
-  },
-  {
-    "user": "amorildo",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3187890",
-    "text": "amazing code cleaning."
-  },
-  {
-    "user": "smerchkz",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3286100",
-    "text": "very stylish theme! very satisfied! for six months of use on a new project, I only faced a problem with TailSelect in multiselection, I think it's better to throw out this component (especially something with the repository https://github.com/pytesNET/tail.select - it was removed or something) and replace its another view oriented and more accessible component like https://vue-treeselect.js.org/"
-  },
-  {
-    "user": "catalinalexandrunegru",
-    "product": "Tailwise",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3529585",
-    "text": "Nice job, pretty impressed with it. Some stuff is not finalized (dark theme and such), but it was easy to dive in and adapt it to what I needed it to do."
-  },
-  {
-    "user": "mmaymandi",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3132948",
-    "text": "It's a great theme! The style is amazing. It would be better if there were more alerts and JS functionalities in the entire package, but it's a great theme overall!"
-  },
-  {
-    "user": "oimmei",
-    "product": "Arcone",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3329285",
-    "text": "Excelent organization, very simple integration with frameworks!"
-  },
-  {
-    "user": "axcertro",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3396993",
-    "text": "this is great. I know we need more updates. but this platform is great."
-  },
-  {
-    "user": "maogu666",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3155171",
-    "text": "I like this theme, it is very concise,"
-  },
-  {
-    "user": "xander858",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3365097",
-    "text": "The best to the best"
-  },
-  {
-    "user": "Z3isi",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3287574",
-    "text": "Very very nice stuff"
-  },
-  {
-    "user": "versiontwo_sk",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3191464",
-    "text": "It looks awesome."
-  },
-  {
-    "user": "ostromg",
-    "product": "Midone Vue",
-    "stars": 5,
-    "about": "Feature Availability",
-    "link": "https://themeforest.net/ratings/3521562",
-    "text": "Excellent"
-  },
-  {
-    "user": "dimas_ferian",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Customizability",
-    "link": "https://themeforest.net/ratings/3480767",
-    "text": "Good templates ever"
-  },
-  {
-    "user": "edwiniusp",
-    "product": "Tailwise",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3578681",
-    "text": "Great themes!"
-  },
-  {
-    "user": "erazjean",
-    "product": "Tailwise",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3528145",
-    "text": "Great template"
-  },
-  {
-    "user": "fris04",
-    "product": "Rocketman",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3574123",
-    "text": "Nice design . I like it"
-  },
-  {
-    "user": "knugroho",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3331017",
-    "text": "very happy"
-  },
-  {
-    "user": "maicoltf015",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3510498",
-    "text": "So good"
-  },
-  {
-    "user": "adeanladia0129",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Flexibility",
-    "link": "https://themeforest.net/ratings/3229704",
-    "text": "great project"
-  },
-  {
-    "user": "axxlfsa",
-    "product": "Midone Laravel",
-    "stars": 5,
-    "about": "Documentation Quality",
-    "link": "https://themeforest.net/ratings/3389105",
-    "text": "Is beautifful"
-  },
-  {
     "user": "mita9497dev",
     "product": "Midone Vue",
     "stars": 5,
     "about": "Design Quality",
     "link": "https://themeforest.net/ratings/3652210",
     "text": "awesome"
-  },
-  {
-    "user": "Franvk83",
-    "product": "Midone HTML",
-    "stars": 5,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3171214",
-    "text": "Good!"
-  },
-  {
-    "user": "VNkhangcot",
-    "product": "Topson",
-    "stars": 5,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3450305",
-    "text": "Good choise"
   },
   {
     "user": "socialtalentagency",
@@ -430,6 +31,102 @@ export const REVIEWS: Review[] = [
     "text": "My issue resolved but change log not updated."
   },
   {
+    "user": "yigitgulay11",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3591215",
+    "text": "Best theme, used in 5+ projects."
+  },
+  {
+    "user": "zdienos1",
+    "product": "Tailwise",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3587140",
+    "text": "Nice and clean code, The structur and the type is great"
+  },
+  {
+    "user": "edwiniusp",
+    "product": "Tailwise",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3578681",
+    "text": "Great themes!"
+  },
+  {
+    "user": "kadir-acikgoz-dev",
+    "product": "Tailwise",
+    "stars": 4,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3578172",
+    "text": "Nice theme"
+  },
+  {
+    "user": "fris04",
+    "product": "Rocketman",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3574123",
+    "text": "Nice design . I like it"
+  },
+  {
+    "user": "pcolella",
+    "product": "Tailwise",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3566912",
+    "text": "New to React and this template has been a life saver for a new project. Thanks!"
+  },
+  {
+    "user": "fawadtariq",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3559556",
+    "text": "Absolutely loving the latest release where all the themes are merged and managed in state. Was already planning to do that myself"
+  },
+  {
+    "user": "catalinalexandrunegru",
+    "product": "Tailwise",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3529585",
+    "text": "Nice job, pretty impressed with it. Some stuff is not finalized (dark theme and such), but it was easy to dive in and adapt it to what I needed it to do."
+  },
+  {
+    "user": "erazjean",
+    "product": "Tailwise",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3528145",
+    "text": "Great template"
+  },
+  {
+    "user": "ostromg",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Feature Availability",
+    "link": "https://themeforest.net/ratings/3521562",
+    "text": "Excellent"
+  },
+  {
+    "user": "maicoltf015",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3510498",
+    "text": "So good"
+  },
+  {
+    "user": "tnntwister",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3507304",
+    "text": "updates are so freaking often ! clean package, a lot of options. the last versions are less easy to view at first, but it still a pleasure to see this project alive and kicking."
+  },
+  {
     "user": "SayaWRT",
     "product": "Midone HTML",
     "stars": 5,
@@ -438,12 +135,52 @@ export const REVIEWS: Review[] = [
     "text": "good template.. i have no choice. but its okay. its good for my projects"
   },
   {
-    "user": "daanadriaan",
-    "product": "Rocketman",
-    "stars": 4,
+    "user": "algsupport",
+    "product": "Midone React",
+    "stars": 5,
     "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3429868",
-    "text": "High code quality, great UX details. Would have expected a Laravel+vue version, the way the laravel project is setup right now is a bit strange. Pages re-render and animations are a bit much."
+    "link": "https://themeforest.net/ratings/3489405",
+    "text": "One of the good ones. I am always frustrated with the code quality of some providers here. This one's a good one. Recomended."
+  },
+  {
+    "user": "dimas_ferian",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Customizability",
+    "link": "https://themeforest.net/ratings/3480767",
+    "text": "Good templates ever"
+  },
+  {
+    "user": "ixperience",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Customer Support",
+    "link": "https://themeforest.net/ratings/3474224",
+    "text": "Very helpful guys in getting this to work together with Laravel also :) Appreciated!"
+  },
+  {
+    "user": "tradeart",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Customer Support",
+    "link": "https://themeforest.net/ratings/3465040",
+    "text": "Great theme, lots of flexibility. Plus fantastic support! Highly recommended!"
+  },
+  {
+    "user": "VNkhangcot",
+    "product": "Topson",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3450305",
+    "text": "Good choise"
+  },
+  {
+    "user": "oronkingdom",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3430899",
+    "text": "This is a fantastic admin theme, it has everything a SaaS product can think of."
   },
   {
     "user": "end_lesslove2012",
@@ -454,6 +191,174 @@ export const REVIEWS: Review[] = [
     "text": "Design: Very good and beautiful A lot of features. If you don't want to write everything from scratch, this is the way to go Code-wise: However, the quality is what I have to put 4 stars instead of 5 First of all, no Typescript, which leads to a buggy app Secondly, he uses his own npm package to manipulate the DOM, Modal, etc... To add things worse, the modal module is added to the global scope (window object). It is a bad practice, anti-pattern Also, instead of creating a custom hook, the app mutates the object, JSON.stringify, and JSON.parse again (just have a look at the nestedMenu function) I don't say it doesn't work, but how it is written irritates me"
   },
   {
+    "user": "daanadriaan",
+    "product": "Rocketman",
+    "stars": 4,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3429868",
+    "text": "High code quality, great UX details. Would have expected a Laravel+vue version, the way the laravel project is setup right now is a bit strange. Pages re-render and animations are a bit much."
+  },
+  {
+    "user": "jonwilson",
+    "product": "Rocketman",
+    "stars": 5,
+    "about": "Other",
+    "link": "https://themeforest.net/ratings/3415323",
+    "text": "Really slick theme, documentation great and some fantastic support, have had my questions responded to above and beyond what I would expect, and when I pointed out a minor styling gremlin the package was updated straight away to resolve it."
+  },
+  {
+    "user": "lincolnstudios",
+    "product": "Rocketman",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3405771",
+    "text": "Love this and feel it is the best tailwind template out there. If you have Figma files for these screens that would be great."
+  },
+  {
+    "user": "nyerslaszlo",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3404813",
+    "text": "The template is very nicely built has a lot of features, and it's easy to adjust to your needs. It also has constant updates adding new features or fixing others. Support is really nice too."
+  },
+  {
+    "user": "axcertro",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3396993",
+    "text": "this is great. I know we need more updates. but this platform is great."
+  },
+  {
+    "user": "axxlfsa",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Documentation Quality",
+    "link": "https://themeforest.net/ratings/3389105",
+    "text": "Is beautifful"
+  },
+  {
+    "user": "thiekus",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3382979",
+    "text": "Best design and very customizable template I ever used! I'm glad this template keep improving for better ways after some updates."
+  },
+  {
+    "user": "Anshuman",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3366971",
+    "text": "I'm making use of the template for one of my projects. I liked the well-documented help, structured code with appropriate comments and a distinct design. With the power of Tailwind CSS, one can do amazing things."
+  },
+  {
+    "user": "xander858",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3365097",
+    "text": "The best to the best"
+  },
+  {
+    "user": "wilcarjose",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3362297",
+    "text": "The design and quality of the code is great, I am very pleased"
+  },
+  {
+    "user": "fuentesbr",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3345995",
+    "text": "Best laravel admin theme"
+  },
+  {
+    "user": "knugroho",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3331017",
+    "text": "very happy"
+  },
+  {
+    "user": "oimmei",
+    "product": "Arcone",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3329285",
+    "text": "Excelent organization, very simple integration with frameworks!"
+  },
+  {
+    "user": "Z3isi",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3287574",
+    "text": "Very very nice stuff"
+  },
+  {
+    "user": "smerchkz",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3286100",
+    "text": "very stylish theme! very satisfied! for six months of use on a new project, I only faced a problem with TailSelect in multiselection, I think it's better to throw out this component (especially something with the repository https://github.com/pytesNET/tail.select - it was removed or something) and replace its another view oriented and more accessible component like https://vue-treeselect.js.org/"
+  },
+  {
+    "user": "Trix87",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Other",
+    "link": "https://themeforest.net/ratings/3258095",
+    "text": "Amazing job done there! Great looking and feature reach! And best of all that now its available in javascript aswell. Thank you for listening out! Keep up the great work!"
+  },
+  {
+    "user": "lulcho",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3256028",
+    "text": "Wonderful Theme. Very good work with design and code."
+  },
+  {
+    "user": "luka_matkic",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Customer Support",
+    "link": "https://themeforest.net/ratings/3250013",
+    "text": "Design is great, support even better !"
+  },
+  {
+    "user": "thm_dot_dev",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3238280",
+    "text": "Incredible work and a beautifully crafted package. Tons of value here. Congratulations and thank you!"
+  },
+  {
+    "user": "adeanladia0129",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Flexibility",
+    "link": "https://themeforest.net/ratings/3229704",
+    "text": "great project"
+  },
+  {
+    "user": "logicalpositiondevs",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Feature Availability",
+    "link": "https://themeforest.net/ratings/3194546",
+    "text": "Best Tailwind template for Vuejs."
+  },
+  {
     "user": "sajtab",
     "product": "Midone HTML",
     "stars": 4,
@@ -462,12 +367,108 @@ export const REVIEWS: Review[] = [
     "text": "Awsome Code Quality."
   },
   {
-    "user": "kadir-acikgoz-dev",
-    "product": "Tailwise",
-    "stars": 4,
+    "user": "versiontwo_sk",
+    "product": "Midone Laravel",
+    "stars": 5,
     "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3578172",
-    "text": "Nice theme"
+    "link": "https://themeforest.net/ratings/3191464",
+    "text": "It looks awesome."
+  },
+  {
+    "user": "amorildo",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3187890",
+    "text": "amazing code cleaning."
+  },
+  {
+    "user": "shakeel271770",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3185168",
+    "text": "Awesome Designing, So beautiful work Designing, and demo are so helpful also"
+  },
+  {
+    "user": "triumphyarn",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3182031",
+    "text": "Good quality design, best Tailwind template in the market!"
+  },
+  {
+    "user": "wobblymeg",
+    "product": "Midone Vue",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3182030",
+    "text": "Very good template! I have previously purchased the HTML version and this Vuejs version is even very impressive, the directory structure and code quality is just very great! Keep it up, left4code Team!"
+  },
+  {
+    "user": "sainiweb",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3181016",
+    "text": "Awesome design with fully responsive, I will use my admin site."
+  },
+  {
+    "user": "KriacoesAgency",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3174819",
+    "text": "The code is clean, and easy to use."
+  },
+  {
+    "user": "Franvk83",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3171214",
+    "text": "Good!"
+  },
+  {
+    "user": "huuptag",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3157908",
+    "text": "It's a beautiful template with laravel."
+  },
+  {
+    "user": "maogu666",
+    "product": "Midone Laravel",
+    "stars": 5,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3155171",
+    "text": "I like this theme, it is very concise,"
+  },
+  {
+    "user": "iAminez",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3142607",
+    "text": "Great design, and clean code amazing work :)"
+  },
+  {
+    "user": "mmaymandi",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3132948",
+    "text": "It's a great theme! The style is amazing. It would be better if there were more alerts and JS functionalities in the entire package, but it's a great theme overall!"
+  },
+  {
+    "user": "JohnBellew",
+    "product": "Midone HTML",
+    "stars": 5,
+    "about": "Feature Availability",
+    "link": "https://themeforest.net/ratings/3130064",
+    "text": "Really good. Everything I need in one place. Well documented and easy to implement. JS Doesn't work in Blazor of course but that's not a major issue as the design and responsiveness is second to none and can always use interop when I need. Thanks for the great work that was put into this"
   },
   {
     "user": "steven381",
@@ -666,6 +667,13 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3574104"
   },
   {
+    "user": "DasCodes",
+    "product": "Tailwise",
+    "stars": 4,
+    "about": "Customizability",
+    "link": "https://themeforest.net/ratings/3572140"
+  },
+  {
     "user": "Unans",
     "product": "Midone Vue",
     "stars": 5,
@@ -678,6 +686,13 @@ export const REVIEWS: Review[] = [
     "stars": 5,
     "about": "Feature Availability",
     "link": "https://themeforest.net/ratings/3563877"
+  },
+  {
+    "user": "thanghd1996",
+    "product": "Tailwise",
+    "stars": 4,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3555528"
   },
   {
     "user": "lenguyenhunganh2001",
@@ -841,6 +856,13 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3426054"
   },
   {
+    "user": "wildhandb",
+    "product": "Midone HTML",
+    "stars": 4,
+    "about": "Customizability",
+    "link": "https://themeforest.net/ratings/3425498"
+  },
+  {
     "user": "reportesjs404",
     "product": "Midone React",
     "stars": 5,
@@ -960,6 +982,13 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3384377"
   },
   {
+    "user": "rahmanzz",
+    "product": "Midone HTML",
+    "stars": 4,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3380808"
+  },
+  {
     "user": "andrewcaires17",
     "product": "Midone Vue",
     "stars": 5,
@@ -1044,6 +1073,20 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3342176"
   },
   {
+    "user": "zamcedi",
+    "product": "Midone Laravel",
+    "stars": 4,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3340095"
+  },
+  {
+    "user": "BlueLaurel",
+    "product": "Midone Laravel",
+    "stars": 4,
+    "about": "Documentation Quality",
+    "link": "https://themeforest.net/ratings/3335739"
+  },
+  {
     "user": "jaitaiwan",
     "product": "Midone Vue",
     "stars": 5,
@@ -1107,6 +1150,13 @@ export const REVIEWS: Review[] = [
     "link": "https://themeforest.net/ratings/3282650"
   },
   {
+    "user": "ledsummer",
+    "product": "Midone HTML",
+    "stars": 4,
+    "about": "Design Quality",
+    "link": "https://themeforest.net/ratings/3279928"
+  },
+  {
     "user": "phanquoctoan",
     "product": "Midone HTML",
     "stars": 5,
@@ -1147,6 +1197,13 @@ export const REVIEWS: Review[] = [
     "stars": 5,
     "about": "Design Quality",
     "link": "https://themeforest.net/ratings/3252300"
+  },
+  {
+    "user": "karimsq123",
+    "product": "Midone Vue",
+    "stars": 4,
+    "about": "Code Quality",
+    "link": "https://themeforest.net/ratings/3248277"
   },
   {
     "user": "frdrck",
@@ -1273,61 +1330,5 @@ export const REVIEWS: Review[] = [
     "stars": 5,
     "about": "Design Quality",
     "link": "https://themeforest.net/ratings/3006970"
-  },
-  {
-    "user": "DasCodes",
-    "product": "Tailwise",
-    "stars": 4,
-    "about": "Customizability",
-    "link": "https://themeforest.net/ratings/3572140"
-  },
-  {
-    "user": "thanghd1996",
-    "product": "Tailwise",
-    "stars": 4,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3555528"
-  },
-  {
-    "user": "wildhandb",
-    "product": "Midone HTML",
-    "stars": 4,
-    "about": "Customizability",
-    "link": "https://themeforest.net/ratings/3425498"
-  },
-  {
-    "user": "rahmanzz",
-    "product": "Midone HTML",
-    "stars": 4,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3380808"
-  },
-  {
-    "user": "zamcedi",
-    "product": "Midone Laravel",
-    "stars": 4,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3340095"
-  },
-  {
-    "user": "BlueLaurel",
-    "product": "Midone Laravel",
-    "stars": 4,
-    "about": "Documentation Quality",
-    "link": "https://themeforest.net/ratings/3335739"
-  },
-  {
-    "user": "ledsummer",
-    "product": "Midone HTML",
-    "stars": 4,
-    "about": "Design Quality",
-    "link": "https://themeforest.net/ratings/3279928"
-  },
-  {
-    "user": "karimsq123",
-    "product": "Midone Vue",
-    "stars": 4,
-    "about": "Code Quality",
-    "link": "https://themeforest.net/ratings/3248277"
   }
 ];
