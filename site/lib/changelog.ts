@@ -5,6 +5,15 @@ export type Release = { date: string; title: string; items: string[] };
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-28",
+    title: "React components pass the React Compiler lint",
+    items: [
+      "A React project linting with eslint-plugin-react-hooks 7 no longer gets errors from the components themselves; they behave as before.",
+      "Input and Textarea take a ref, as React 19 passes it as a prop.",
+      "CLI 0.7.1: npx midone-ui add --all --overwrite brings the updated files into your project.",
+    ],
+  },
+  {
     date: "2026-12-27",
     title: "Two plans, one payment each",
     items: [
