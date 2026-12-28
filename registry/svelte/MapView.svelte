@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import { cn } from "./cn";
-  import { createMap, type MapMarker } from "./map-core";
+  import { createMap, type MapMarker, type MapRoute } from "./map-core";
 
   // @midone-classes map (written by npm run sync from spec/map.js: change them there)
   const classes = {
@@ -21,12 +21,12 @@
   // controls: the zoom and Show all buttons (true); a small map reads better without them.
   // detailed: every layer of the style (small streets, rails, buildings).
   // labels: the map's own place names (true); off, the markers carry the names.
-  type Props = { center?: [number, number]; zoom?: number; markers?: MapMarker[]; styles?: { light: string; dark: string }; controls?: boolean; detailed?: boolean; labels?: boolean; class?: string };
-  let { center, zoom, markers, styles, controls = true, detailed, labels = true, class: className = "" }: Props = $props();
+  type Props = { center?: [number, number]; zoom?: number; markers?: MapMarker[]; routes?: MapRoute[]; styles?: { light: string; dark: string }; controls?: boolean; detailed?: boolean; labels?: boolean; class?: string };
+  let { center, zoom, markers, routes, styles, controls = true, detailed, labels = true, class: className = "" }: Props = $props();
 
   let el: HTMLDivElement;
   let map: ReturnType<typeof createMap> | null = null;
-  const options = () => $state.snapshot({ center, zoom, markers, styles, detailed, labels });
+  const options = () => $state.snapshot({ center, zoom, markers, routes, styles, detailed, labels });
   onMount(() => {
     map = createMap(el, untrack(options), classes);
     return () => map?.destroy();

@@ -4,7 +4,8 @@
 //   import { initMap } from "./map.js";
 //   document.querySelectorAll('[data-midone="map"]').forEach((el) => initMap(el));
 //
-// On the root: data-markers (JSON: [{ lng, lat, title, description }]), data-center
+// On the root: data-markers (JSON: [{ lng, lat, title, description }]), data-routes (JSON:
+// [{ from: [lng, lat], to: [lng, lat], muted, opacity }]), data-center
 // ("[106.84, -6.21]"), data-zoom.
 import { createMap } from "./map-core.js";
 
@@ -29,7 +30,7 @@ export { classes };
 export function initMap(root) {
   const d = root.dataset;
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
-  const map = createMap(part("canvas"), { markers: d.markers ? JSON.parse(d.markers) : [], center: d.center ? JSON.parse(d.center) : undefined, zoom: d.zoom ? Number(d.zoom) : undefined, detailed: "detailed" in d, labels: d.labels !== "false" }, classes);
+  const map = createMap(part("canvas"), { markers: d.markers ? JSON.parse(d.markers) : [], routes: d.routes ? JSON.parse(d.routes) : [], center: d.center ? JSON.parse(d.center) : undefined, zoom: d.zoom ? Number(d.zoom) : undefined, detailed: "detailed" in d, labels: d.labels !== "false" }, classes);
   part("zoom-in")?.addEventListener("click", map.zoomIn);
   part("zoom-out")?.addEventListener("click", map.zoomOut);
   part("fit")?.addEventListener("click", map.fit);

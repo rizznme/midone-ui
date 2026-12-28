@@ -7,11 +7,16 @@ import maplibregl from "maplibre-gl";
 
 /** `muted`: a reference point (a store, a depot), drawn in grey so the points being looked at stand out. */
 export type MapMarker = { lng: number; lat: number; title: string; description?: string; muted?: boolean };
+/** A line from one place to another ([longitude, latitude] each), drawn as an arc: a flight, a
+ *  delivery, an attack on its target. `muted`: in grey, like a muted marker. `opacity` (0 to 1):
+ *  for lines that fade as they age. */
+export type MapRoute = { from: [number, number]; to: [number, number]; muted?: boolean; opacity?: number };
 export type MapOptions = {
   /** [longitude, latitude]. Without it, the map fits its markers. */
   center?: [number, number];
   zoom?: number;
   markers?: MapMarker[];
+  routes?: MapRoute[];
   /** Your own map styles (any MapLibre style URL), light and dark. */
   styles?: { light: string; dark: string };
   /** Every layer of the style: small streets, rails, buildings, every place name. Off by
@@ -25,6 +30,18 @@ export type MapClasses = { marker: string; dot: string; dotMuted: string; card: 
 
 // What a plain map leaves out of the OpenFreeMap styles (by layer id).
 const DETAIL = /path|minor|pier|railway|boundary|building|aeroway|airport|highway-name|shield|waterway|landuse|landcover|park|label_other|label_village|label_town|label_state|label_country|water_name/;
+
+// A route's arc: a curve bowed off the straight way by a fifth of its length, in points.
+function arc([x0, y0]: [number, number], [x1, y1]: [number, number], steps = 48) {
+  const cx = (x0 + x1) / 2 - (y1 - y0) * 0.2;
+  const cy = Math.max(-80, Math.min(80, (y0 + y1) / 2 + (x1 - x0) * 0.2));
+  const points: [number, number][] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, u = 1 - t;
+    points.push([u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]);
+  }
+  return points;
+}
 
 export const MAP_STYLES = { light: "https://tiles.openfreemap.org/styles/positron", dark: "https://tiles.openfreemap.org/styles/dark" };
 
@@ -62,6 +79,43 @@ export function createMap(container: HTMLElement, options: MapOptions, classes: 
       return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([point.lng, point.lat]).addTo(map);
     });
   };
+  // Routes: one GeoJSON line each, in the theme's colors. MapLibre reads neither CSS variables nor
+  // oklch, so a color is resolved on the page and read back as one painted pixel.
+  const paint = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const colorOf = (css: string) => {
+    const probe = document.createElement("span");
+    probe.style.color = css;
+    container.append(probe);
+    const resolved = getComputedStyle(probe).color;
+    probe.remove();
+    if (!paint) return resolved;
+    paint.clearRect(0, 0, 1, 1);
+    paint.fillStyle = resolved;
+    paint.fillRect(0, 0, 1, 1);
+    const [r, g, b] = paint.getImageData(0, 0, 1, 1).data;
+    return `rgb(${r}, ${g}, ${b})`;
+  };
+  const drawRoutes = () => {
+    if (!map.isStyleLoaded()) return;
+    const [line, muted] = [colorOf("var(--color-primary)"), colorOf("color-mix(in srgb, var(--color-foreground) 45%, transparent)")];
+    const data = {
+      type: "FeatureCollection" as const,
+      features: (current.routes ?? []).map((route) => ({
+        type: "Feature" as const,
+        properties: { color: route.muted ? muted : line, opacity: route.opacity ?? 1 },
+        geometry: { type: "LineString" as const, coordinates: arc(route.from, route.to) },
+      })),
+    };
+    const source = map.getSource("midone-routes") as maplibregl.GeoJSONSource | undefined;
+    if (source) return source.setData(data);
+    map.addSource("midone-routes", { type: "geojson", data });
+    // A soft glow under each line, then the line.
+    map.addLayer({ id: "midone-routes-glow", type: "line", source: "midone-routes", layout: { "line-cap": "round" }, paint: { "line-color": ["get", "color"], "line-opacity": ["*", ["get", "opacity"], 0.25], "line-width": 6, "line-blur": 4 } });
+    map.addLayer({ id: "midone-routes", type: "line", source: "midone-routes", layout: { "line-cap": "round" }, paint: { "line-color": ["get", "color"], "line-opacity": ["get", "opacity"], "line-width": 1.6 } });
+  };
+  // Each style that loads (the first, and dark mode's) starts without them.
+  map.on("style.load", drawRoutes);
+
   const fit = (animate = true) => {
     const points = current.markers ?? [];
     if (current.center || points.length === 0) map.flyTo({ center: current.center ?? [106.8456, -6.2088], zoom: current.zoom ?? 10, animate });
@@ -95,8 +149,11 @@ export function createMap(container: HTMLElement, options: MapOptions, classes: 
     zoomOut: () => map.zoomOut(),
     fit: () => fit(),
     update(next: MapOptions) {
+      const moved = JSON.stringify(next.markers ?? []) !== JSON.stringify(current.markers ?? []);
       current = next;
-      place();
+      // Routes change often (a live feed); the markers are placed again only when they change.
+      if (moved) place();
+      drawRoutes();
     },
     destroy() {
       watch.disconnect();

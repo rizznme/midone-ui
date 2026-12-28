@@ -17,7 +17,7 @@ const classes = {
 } as const;
 // @end
 
-export type { MapMarker } from "./map-core";
+export type { MapMarker, MapRoute } from "./map-core";
 export type MapViewProps = MapOptions & {
   /** The zoom and Show all buttons (true); a small map reads better without them. */
   controls?: boolean;
@@ -28,7 +28,7 @@ export type MapViewProps = MapOptions & {
 export function MapView({ className, controls = true, ...options }: MapViewProps) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<ReturnType<typeof createMap> | null>(null);
-  const data = JSON.stringify(options.markers ?? []);
+  const data = JSON.stringify([options.markers ?? [], options.routes ?? []]);
   // The options of the latest render: made with the first, drawn again with the newest when the markers change.
   const latest = useRef(options);
   useLayoutEffect(() => {
