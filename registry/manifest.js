@@ -183,13 +183,33 @@ export const components = {
     usage: { react: `<ScrollArea className="h-72">{list}</ScrollArea>`, vue: `<ScrollArea class="h-72">...</ScrollArea>`, svelte: `<ScrollArea class="h-72">...</ScrollArea>`, vanilla: `Copy from scroll-area.html, then initScrollArea(el).` },
   },
   toast: {
-    description: "short notices that stack in a corner and leave on their own; a thin bar shows the kind (success, error, warning, info, loading)",
+    description: "short notices that stack in a corner and leave on their own; a dot shows the kind (success, error, warning, info, loading), or a picture (an app's icon) in its place, with an action under the text; createToaster gives a second corner",
     files: { react: ["toast.tsx"], vue: ["toaster.ts", "Toaster.vue", "ToastItem.vue"], svelte: ["toaster.ts", "Toaster.svelte", "ToastItem.svelte"], vanilla: ["toast.js", "toast.html"] },
     usage: {
-      react: `<Toaster /> once near the root; then toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" })`,
+      react: `<Toaster /> once near the root; then toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" }); a picture and an action: toaster.create({ title: "New message", meta: { image: avatar }, action: { label: "Reply", onClick: reply } })`,
       vue: `<Toaster /> once near the root; then toaster.create({ title: "Saved", type: "success" }) with toaster from "./toaster"`,
       svelte: `<Toaster /> once near the root; then toaster.create({ title: "Saved", type: "success" }) with toaster from "./toaster"`,
       vanilla: `Put the element from toast.html once, initToaster(el), then toaster.create({ title, type }).`,
+    },
+  },
+  splitter: {
+    description: "panels side by side or stacked, the line between them dragged (or moved with the arrow keys) to resize them; sizes in percent, px or rem, with a least and a most",
+    files: { react: ["splitter.tsx"], vue: ["Splitter.vue"], svelte: ["Splitter.svelte"], vanilla: ["splitter.js", "splitter.html"] },
+    usage: {
+      react: `<Splitter grip panels={[{ id: "list", size: 30, minSize: 20, content: <List /> }, { id: "detail", content: <Detail /> }]} />`,
+      vue: `<Splitter grip :panels="[{ id: 'list', size: 30, minSize: 20 }, { id: 'detail' }]"><template #list>...</template><template #detail>...</template></Splitter>`,
+      svelte: `<Splitter grip panels={[{ id: "list", size: 30, minSize: 20, content: list }, { id: "detail", content: detail }]} />`,
+      vanilla: `Copy from splitter.html, then initSplitter(el).`,
+    },
+  },
+  skeleton: {
+    description: "a quiet shape that pulses where something is still loading, sized like what takes its place",
+    files: { react: ["skeleton.tsx"], vue: ["Skeleton.vue"], svelte: ["Skeleton.svelte"], vanilla: ["skeleton.js", "skeleton.html"] },
+    usage: {
+      react: `<Skeleton className="h-4 w-48" />   <Skeleton circle className="size-10" />`,
+      vue: `<Skeleton class="h-4 w-48" />   <Skeleton circle class="size-10" />`,
+      svelte: `<Skeleton class="h-4 w-48" />   <Skeleton circle class="size-10" />`,
+      vanilla: `Copy from skeleton.html and size each one.`,
     },
   },
   accordion: {
@@ -427,13 +447,35 @@ export const components = {
     },
   },
   menu: {
-    description: "a dropdown list of actions under a trigger, with shortcuts, separators and checkbox items that stay open (a filter)",
-    files: { react: ["menu.tsx"], vue: ["Menu.vue"], svelte: ["Menu.svelte"], vanilla: ["menu.js", "menu.html"] },
+    description: "a dropdown list of actions under a trigger, with shortcuts, separators, labels, submenus, checkbox items that stay open (a filter) and radio items that pick one (a sort order)",
+    files: { react: ["menu.tsx"], vue: ["Menu.vue", "MenuPopup.vue", "MenuItems.vue", "MenuSub.vue", "menu.ts"], svelte: ["Menu.svelte", "MenuPopup.svelte", "MenuItems.svelte", "MenuSub.svelte", "menu.ts"], vanilla: ["menu.js", "menu.html"] },
     usage: {
-      react: `<Menu items={[{ value: "edit", label: "Edit", shortcut: "⌘E" }, { type: "separator" }, { value: "delete", label: "Delete" }]} trigger={(props) => <Button {...props}>Actions</Button>} onSelect={run} />`,
+      react: `<Menu items={[{ value: "edit", label: "Edit", shortcut: "⌘E" }, { type: "submenu", value: "move", label: "Move to", items: folders }, { type: "separator" }, { value: "delete", label: "Delete" }]} trigger={(props) => <Button {...props}>Actions</Button>} onSelect={run} />`,
       vue: `<Menu :items="items" @select="run"><template #trigger="{ props }"><Button v-bind="props">Actions</Button></template></Menu>`,
       svelte: `<Menu {items} onSelect={run}>{#snippet trigger(props)}<Button {...props}>Actions</Button>{/snippet}</Menu>`,
       vanilla: `Copy from menu.html, then initMenu(el, { onSelect: (value) => ... }).`,
+    },
+  },
+  "context-menu": {
+    description: "Menu's list opened by a right click (or a long press) on an area, at the pointer: a file, a row, a desktop",
+    files: { react: ["context-menu.tsx"], vue: ["ContextMenu.vue"], svelte: ["ContextMenu.svelte"], vanilla: ["context-menu.js", "context-menu.html"] },
+    uses: ["menu"],
+    usage: {
+      react: `<ContextMenu items={[{ value: "rename", label: "Rename" }, { value: "delete", label: "Delete" }]} onSelect={run} trigger={(props) => <div {...props}>{file}</div>} />`,
+      vue: `<ContextMenu :items="items" @select="run"><template #trigger="{ props }"><div v-bind="props">...</div></template></ContextMenu>`,
+      svelte: `<ContextMenu {items} onSelect={run}>{#snippet trigger(props)}<div {...props}>...</div>{/snippet}</ContextMenu>`,
+      vanilla: `Copy from context-menu.html, then initContextMenu(el, { onSelect: (value) => ... }).`,
+    },
+  },
+  menubar: {
+    description: "a row of menus along the top of an app (File, Edit, View): one opens on a click, then the others on hover or with the arrow keys",
+    files: { react: ["menubar.tsx"], vue: ["Menubar.vue", "MenubarMenu.vue"], svelte: ["Menubar.svelte", "MenubarMenu.svelte"], vanilla: ["menubar.js", "menubar.html"] },
+    uses: ["menu"],
+    usage: {
+      react: `<Menubar menus={[{ value: "file", label: "File", items: [{ value: "new", label: "New", shortcut: "⌘N" }] }, { value: "edit", label: "Edit", items: editItems }]} onSelect={run} />`,
+      vue: `<Menubar :menus="menus" @select="run" />`,
+      svelte: `<Menubar {menus} onSelect={run} />`,
+      vanilla: `Copy from menubar.html, then initMenubar(el, { onSelect: (value) => ... }).`,
     },
   },
   select: {

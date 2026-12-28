@@ -1,0 +1,13 @@
+<!-- context-menu: copy what you need. Written by npm run sync from spec/context-menu.js. -->
+<!-- context-menu: the area is data-midone-part="trigger"; the list is written like menu.html's -->
+<div data-midone="context-menu">
+  <div data-midone-part="trigger" class="[-webkit-touch-callout:none] flex h-40 items-center justify-center rounded-box border border-dashed border-border text-muted-foreground">Right click here</div>
+  <div data-midone-part="positioner" class="z-50">
+    <div data-midone-part="content" class="min-w-48 p-1.5 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100">
+      <div data-midone-part="item" data-value="open" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Open <span class="ms-auto ps-4 text-xs text-muted-foreground">⌘O</span></div>
+      <div data-midone-part="item" data-value="rename" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Rename</div>
+      <hr data-midone-part="separator" class="my-1.5 border-border" />
+      <div data-midone-part="item" data-value="delete" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Delete</div>
+    </div>
+  </div>
+</div>

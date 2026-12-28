@@ -6,6 +6,10 @@ import { classes as cb, initCheckbox, initRadioGroup } from "../../registry/vani
 import { classes as tb, initTabs } from "../../registry/vanilla/tabs.js";
 import { classes as dl, initDialog } from "../../registry/vanilla/dialog.js";
 import { classes as mn, initMenu } from "../../registry/vanilla/menu.js";
+import { classes as ctx, initContextMenu } from "../../registry/vanilla/context-menu.js";
+import { classes as mb, initMenubar } from "../../registry/vanilla/menubar.js";
+import { classes as spl, initSplitter } from "../../registry/vanilla/splitter.js";
+import { classes as sk } from "../../registry/vanilla/skeleton.js";
 import { classes as sl, initSelect } from "../../registry/vanilla/select.js";
 import { classes as bd } from "../../registry/vanilla/badge.js";
 import { classes as tl } from "../../registry/vanilla/timeline.js";
@@ -47,7 +51,7 @@ import { classes as fu, initFileUpload } from "../../registry/vanilla/file-uploa
 import { classes as tgl, initToggleGroup } from "../../registry/vanilla/toggle-group.js";
 import { classes as st, initSteps } from "../../registry/vanilla/steps.js";
 import { classes as hvc, initHoverCard } from "../../registry/vanilla/hover-card.js";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY, VIEWS, STYLES, SETUP, LABELS, RECEIPTS } from "../components";
+import { MENU_PICKED, CONTEXT_MENU, MENUBAR, MENUBAR_CHECKED, MENUBAR_PICKED, SPLIT, SPLIT_CLASS, SPLIT_PANEL_CLASS, BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY, VIEWS, STYLES, SETUP, LABELS, RECEIPTS } from "../components";
 
 /** A sheet's or a dialog's body: a Scroll Area with fading edges, holding the content. */
 const scrollBody = (body: string, inner: string, html: string) => `<div data-midone-part="body" data-midone="scroll-area" class="${sa.root} ${body}"><div data-midone-part="viewport" class="${sa.viewport}"><div data-midone-part="content" class="${sa.content}"><div class="${inner}">${html}</div></div></div><div data-midone-part="fade" class="${sa.fadeTop}"></div><div data-midone-part="fade" class="${sa.fadeBottom}"></div><div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div><div data-midone-part="corner" class="${sa.corner}"></div></div>`;
@@ -68,7 +72,25 @@ const ratingHtml = (label: string | null, value: number, size: "sm" | "md", name
 const toggleHtml = (label: string, items: { value: string; label: string }[], value: string, attrs = "") =>
   `<div data-midone="toggle-group" aria-label="${label}" class="${tgl.root}" data-value="${value}" ${attrs}>${items.map((i) => `<button data-midone-part="item" data-value="${i.value}" type="button" class="${tgl.item} ${tgl.size.md}">${i.label}</button>`).join("")}</div>`;
 
+
+// A menu's list as markup, submenus too: the same items React, Vue and Svelte take as data.
+type DemoMenuItem = { type?: string; value?: string; label?: string; shortcut?: string; disabled?: boolean; name?: string; items?: DemoMenuItem[] };
+const CHECK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+const CHEVRON = `<svg class="${mn.chevron}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+const menuList = (items: readonly DemoMenuItem[], checked: string[] = [], picked: Record<string, string> = {}): string =>
+  `<div data-midone-part="positioner" class="${mn.positioner}"><div data-midone-part="content" class="${mn.content}">${items.map((i) =>
+    i.type === "separator" ? `<hr data-midone-part="separator" class="${mn.separator}">`
+      : i.type === "label" ? `<div data-midone-part="label" class="${mn.label}">${i.label}</div>`
+      : i.type === "checkbox" ? `<div data-midone-part="item" data-type="checkbox" data-value="${i.value}" ${checked.includes(i.value!) ? "data-checked" : ""} class="${mn.item}"><span class="${mn.check}"><span data-midone-part="indicator">${CHECK}</span></span>${i.label}</div>`
+      : i.type === "radio" ? `<div data-midone-part="item" data-type="radio" data-name="${i.name}" data-value="${i.value}" ${picked[i.name!] === i.value ? "data-checked" : ""} class="${mn.item}"><span class="${mn.radio}"><span data-midone-part="indicator" class="${mn.dot}"></span></span>${i.label}</div>`
+      : i.type === "submenu" ? `<div data-midone-part="item" data-type="submenu" data-value="${i.value}" class="${mn.subtrigger}">${i.label}${CHEVRON}</div>${menuList(i.items!, checked, picked)}`
+      : `<div data-midone-part="item" data-value="${i.value}" ${i.disabled ? "data-disabled" : ""} class="${mn.item}">${i.label}${i.shortcut ? `<span class="${mn.shortcut}">${i.shortcut}</span>` : ""}</div>`).join("")}</div></div>`;
+
 const demos: Record<string, () => string | Promise<string>> = {
+  "context-menu": () => `<div data-midone="context-menu"><div data-midone-part="trigger" class="${ctx.trigger} flex h-32 items-center justify-center rounded-box border border-dashed border-border text-muted-foreground">Right click here</div>${menuList(CONTEXT_MENU)}</div>`,
+  menubar: () => `<div data-midone="menubar" class="${mb.root}">${MENUBAR.map((m) => `<div data-midone-part="menu" class="contents"><button data-midone-part="trigger" type="button" class="${mb.trigger}">${m.label}</button>${menuList(m.items, MENUBAR_CHECKED, MENUBAR_PICKED)}</div>`).join("")}</div>`,
+  splitter: () => `<div data-midone="splitter" class="${spl.root} ${SPLIT_CLASS}">${SPLIT.map((p, i) => `${i ? `<div data-midone-part="resize-trigger" class="${spl.handle}"><div class="${spl.grip}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div></div>` : ""}<div data-midone-part="panel" data-id="${p.id}" ${"size" in p ? `data-size="${p.size}"` : ""} ${"minSize" in p ? `data-min-size="${p.minSize}"` : ""} class="${spl.panel} ${SPLIT_PANEL_CLASS}">${p.text}</div>`).join("")}</div>`,
+  skeleton: () => `<div class="flex items-center gap-3" aria-busy="true" aria-label="Loading"><div data-midone="skeleton" aria-hidden="true" class="${sk.base} ${sk.shape.circle} size-10"></div><div class="flex flex-col gap-2"><div data-midone="skeleton" aria-hidden="true" class="${sk.base} ${sk.shape.box} h-4 w-48"></div><div data-midone="skeleton" aria-hidden="true" class="${sk.base} ${sk.shape.box} h-4 w-32"></div></div></div>`,
   "pin-input": () => `<div class="flex flex-col gap-5">${pinHtml("Sign-in code", 6, "md", "code")}${pinHtml("PIN", 4, "sm", "pin", 'data-mask data-value="12"')}</div>`,
   rating: () => `<div class="flex flex-col gap-5">${ratingHtml("How was it?", 4, "md", "rating")}${ratingHtml(null, 3.5, "sm", "average", 'aria-label="Average score" data-allow-half data-read-only')}</div>`,
   "tags-input": () => `<div data-midone="tags-input" class="${tg.root} max-w-sm" data-value='${JSON.stringify(LABELS)}'><label data-midone-part="label" class="${tg.label}">Labels</label><div data-midone-part="control" class="${tg.control}"><template data-midone-part="item-template"><span data-midone-part="item" class="${tg.item}"><span data-midone-part="item-preview" class="${tg.tag}"><span data-midone-part="item-text" class="${tg.text}"></span><button data-midone-part="item-delete-trigger" type="button" class="${tg.remove}">${X_SVG}</button></span><input data-midone-part="item-input" class="${tg.edit}"></span></template><input data-midone-part="input" placeholder="Add a label" class="${tg.input}"></div><input data-midone-part="hidden-input" name="labels"></div>`,
@@ -116,11 +138,7 @@ const demos: Record<string, () => string | Promise<string>> = {
         <button data-midone-part="close" class="${dl.close}">${x}</button>
       </div></div></div></div>`;
   },
-  menu: () => `<div data-midone="menu"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ look: "outline", variant: "ghost" })}">Actions</button>
-    <div data-midone-part="positioner" class="${mn.positioner}"><div data-midone-part="content" class="${mn.content}">${MENU.map((i) =>
-      i.type === "separator" ? `<hr data-midone-part="separator" class="${mn.separator}">`
-        : i.type === "checkbox" ? `<div data-midone-part="item" data-type="checkbox" data-value="${i.value}" class="${mn.item}"><span class="${mn.check}"><span data-midone-part="indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>${i.label}</div>`
-        : `<div data-midone-part="item" data-value="${i.value}" ${i.disabled ? "data-disabled" : ""} class="${mn.item}">${i.label}${i.shortcut ? `<span class="${mn.shortcut}">${i.shortcut}</span>` : ""}</div>`).join("")}</div></div></div>`,
+  menu: () => `<div data-midone="menu"><button data-midone-part="trigger" data-midone="button" class="${buttonClass({ look: "outline", variant: "ghost" })}">Actions</button>${menuList(MENU, [], MENU_PICKED)}</div>`,
   select: () => {
     const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
     const check = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -228,7 +246,7 @@ const demos: Record<string, () => string | Promise<string>> = {
     <div data-midone-part="scrollbar" data-orientation="vertical" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
     <div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
     <div data-midone-part="corner" class="${sa.corner}"></div></div>`,
-  toast: () => `<div><button type="button" data-midone="button" id="vanilla-notify" class="${buttonClass()}">Notify</button><div data-midone="toaster"></div></div>`,
+  toast: () => `<div><button type="button" data-midone="button" id="vanilla-notify" class="${buttonClass()}">Notify</button><button type="button" data-midone="button" id="vanilla-message" class="${buttonClass({ look: "outline", variant: "ghost" })}">Message</button><div data-midone="toaster"></div></div>`,
   combobox: () => {
     const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
     const check = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -352,6 +370,7 @@ const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
   toast: (root) => {
     initToaster(root.querySelector<HTMLElement>('[data-midone="toaster"]')!);
     root.querySelector("#vanilla-notify")!.addEventListener("click", () => toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" }));
+    root.querySelector("#vanilla-message")!.addEventListener("click", () => toaster.create({ title: "Rina Putri", description: "Can we move the tasting to Friday?", meta: { image: PHOTO }, action: { label: "Reply", onClick: () => {} } }));
   },
   accordion: (root) => root.querySelectorAll<HTMLElement>('[data-midone="accordion"]').forEach((el) => initAccordion(el)),
   popover: (root) => {
@@ -362,6 +381,9 @@ const init: Record<string, (root: HTMLElement) => void | Promise<void>> = {
   avatar: (root) => root.querySelectorAll<HTMLElement>('[data-midone="avatar"]').forEach((el) => initAvatar(el)),
   select: (root) => root.querySelectorAll<HTMLElement>('[data-midone="select"]').forEach((el) => initSelect(el)),
   menu: (root) => root.querySelectorAll<HTMLElement>('[data-midone="menu"]').forEach((el) => initMenu(el)),
+  "context-menu": (root) => root.querySelectorAll<HTMLElement>('[data-midone="context-menu"]').forEach((el) => initContextMenu(el)),
+  menubar: (root) => root.querySelectorAll<HTMLElement>('[data-midone="menubar"]').forEach((el) => initMenubar(el)),
+  splitter: (root) => root.querySelectorAll<HTMLElement>('[data-midone="splitter"]').forEach((el) => initSplitter(el)),
   breadcrumb: (root) => root.querySelectorAll<HTMLElement>('[data-midone="breadcrumb"]').forEach((el) => initBreadcrumb(el)),
   dialog: (root) => root.querySelectorAll<HTMLElement>('[data-midone="dialog"]').forEach((el) => initDialog(el, { portal: false })),
   "floating-panel": (root) => root.querySelectorAll<HTMLElement>('[data-midone="floating-panel"]').forEach((el) => initFloatingPanel(el, { portal: false })),

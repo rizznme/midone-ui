@@ -1,0 +1,17 @@
+{
+  "name": "skeleton",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "Skeleton.vue",
+      "content": "<script setup lang=\"ts\">\nimport { cn } from \"./cn\";\n\n// @midone-classes skeleton (written by npm run sync from spec/skeleton.js: change them there)\nconst classes = {\n  base: \"animate-pulse bg-muted\",\n  shape: {\n    box: \"rounded-control\",\n    circle: \"rounded-full\",\n  },\n} as const;\n// @end\n\ndefineProps<{ circle?: boolean; class?: string }>();\n</script>\n\n<!-- <Skeleton class=\"h-4 w-48\" /> · <Skeleton circle class=\"size-10\" />: hidden from screen readers; say \"Loading\" once on the area (aria-busy). -->\n<template>\n  <div data-midone=\"skeleton\" aria-hidden=\"true\" :class=\"cn(classes.base, classes.shape[$props.circle ? 'circle' : 'box'], $props.class)\" />\n</template>\n"
+    }
+  ],
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
+  }
+}

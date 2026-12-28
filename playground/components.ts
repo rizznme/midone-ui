@@ -1,5 +1,5 @@
 export const STACKS = ["react", "vue", "svelte", "vanilla"] as const;
-export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "calendar", "hold-to-confirm", "command", "timeline", "floating-panel", "pin-input", "rating", "tags-input", "number-input", "file-upload", "toggle-group", "steps", "hover-card"] as const;
+export const COMPONENTS = ["button", "input", "switch", "checkbox", "tabs", "dialog", "menu", "select", "badge", "alert", "box", "breadcrumb", "avatar", "field", "progress", "table", "accordion", "popover", "sheet", "slider", "pagination", "scroll-area", "toast", "combobox", "carousel", "date-picker", "chart", "map", "file-icon", "illustration", "animated-number", "elastic-slider", "range-histogram", "image-compare", "activity-heatmap", "calendar", "hold-to-confirm", "command", "timeline", "floating-panel", "pin-input", "rating", "tags-input", "number-input", "file-upload", "toggle-group", "steps", "hover-card", "context-menu", "menubar", "splitter", "skeleton"] as const;
 export const TIMELINE = [
   { title: "Payment failed", description: "Card declined, retrying in 3 days", time: "Dec 3, 2026", variant: "danger" as const },
   { title: "Invoice paid", description: "$214.92", time: "Nov 3, 2026", variant: "success" as const },
@@ -14,7 +14,22 @@ export const label = (s: string) => s[0].toUpperCase() + s.slice(1);
 export const PLANS = [{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly", description: "Two months free" }, { value: "lifetime", label: "Lifetime", disabled: true }];
 export const SIZES_T = [{ value: "s", label: "Small" }, { value: "m", label: "Medium" }, { value: "l", label: "Large" }];
 export const TABS = [{ value: "overview", label: "Overview", text: "Sales are up 12% on last month." }, { value: "orders", label: "Orders", text: "1,304 orders, 8 waiting." }, { value: "settings", label: "Settings", text: "Store name, address and payments." }, { value: "archive", label: "Archive", text: "Old orders.", disabled: true }];
-export const MENU = [{ value: "edit", label: "Edit", shortcut: "⌘E" }, { value: "duplicate", label: "Duplicate", shortcut: "⌘D" }, { value: "archive", label: "Archive", disabled: true }, { type: "separator" as const }, { value: "delete", label: "Delete" }, { type: "separator" as const }, { value: "archived", label: "Show archived", type: "checkbox" as const }, { value: "drafts", label: "Show drafts", type: "checkbox" as const }];
+export const MENU = [{ value: "edit", label: "Edit", shortcut: "⌘E" }, { value: "duplicate", label: "Duplicate", shortcut: "⌘D" }, { value: "archive", label: "Archive", disabled: true }, { type: "separator" as const }, { value: "delete", label: "Delete" }, { type: "separator" as const }, { value: "archived", label: "Show archived", type: "checkbox" as const }, { value: "drafts", label: "Show drafts", type: "checkbox" as const }, { type: "separator" as const }, { type: "label" as const, label: "Sort by" }, { type: "radio" as const, name: "sort", value: "newest", label: "Newest" }, { type: "radio" as const, name: "sort", value: "oldest", label: "Oldest" }, { type: "separator" as const }, { type: "submenu" as const, value: "move", label: "Move to", items: [{ value: "inbox", label: "Inbox" }, { value: "spam", label: "Spam" }] }];
+export const MENU_PICKED = { sort: "newest" };
+// Context Menu's: what a file's right click offers.
+export const CONTEXT_MENU = [{ value: "open", label: "Open", shortcut: "⌘O" }, { value: "rename", label: "Rename" }, { type: "submenu" as const, value: "share", label: "Share", items: [{ value: "link", label: "Copy link" }, { value: "email", label: "Email" }] }, { type: "separator" as const }, { value: "delete", label: "Delete" }];
+// Menubar's: an app's File, Edit and View.
+export const MENUBAR = [
+  { value: "file", label: "File", items: [{ value: "new", label: "New", shortcut: "⌘N" }, { value: "open", label: "Open…", shortcut: "⌘O" }, { type: "separator" as const }, { type: "submenu" as const, value: "export", label: "Export", items: [{ value: "pdf", label: "PDF" }, { value: "csv", label: "CSV" }] }] },
+  { value: "edit", label: "Edit", items: [{ value: "undo", label: "Undo", shortcut: "⌘Z" }, { value: "redo", label: "Redo", shortcut: "⇧⌘Z", disabled: true }] },
+  { value: "view", label: "View", items: [{ value: "sidebar", label: "Show sidebar", type: "checkbox" as const }, { type: "separator" as const }, { type: "radio" as const, name: "density", value: "comfortable", label: "Comfortable" }, { type: "radio" as const, name: "density", value: "compact", label: "Compact" }] },
+];
+export const MENUBAR_CHECKED = ["sidebar"];
+export const MENUBAR_PICKED = { density: "comfortable" };
+// Splitter's: a list and what is picked in it.
+export const SPLIT = [{ id: "list", size: 35, minSize: 20, text: "Orders" }, { id: "detail", text: "Order #1304" }];
+export const SPLIT_CLASS = "h-48 rounded-box border border-border";
+export const SPLIT_PANEL_CLASS = "flex items-center justify-center text-muted-foreground";
 export const CRUMBS = [{ label: "Store", href: "#store" }, { label: "Products", href: "#products" }, { label: "Inventory" }];
 export const PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1e3a8a"/><circle cx="20" cy="16" r="7" fill="#bfdbfe"/><rect x="8" y="26" width="24" height="14" rx="7" fill="#bfdbfe"/></svg>');
 export const COMMANDS = [

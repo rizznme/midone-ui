@@ -1,0 +1,22 @@
+<!-- menubar: copy what you need. Written by npm run sync from spec/menubar.js. -->
+<!-- menubar: one data-midone-part="menu" per menu, each a trigger and a list written like menu.html's -->
+<div data-midone="menubar" class="flex h-10 items-center gap-0.5">
+  <div data-midone-part="menu" class="contents">
+    <button data-midone-part="trigger" type="button" class="flex h-8 cursor-default items-center rounded-control px-2.5 text-sm font-medium outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring data-[state=open]:bg-accent">File</button>
+    <div data-midone-part="positioner" class="z-50">
+      <div data-midone-part="content" class="min-w-48 p-1.5 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100">
+        <div data-midone-part="item" data-value="new" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">New <span class="ms-auto ps-4 text-xs text-muted-foreground">⌘N</span></div>
+        <div data-midone-part="item" data-value="open" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Open… <span class="ms-auto ps-4 text-xs text-muted-foreground">⌘O</span></div>
+      </div>
+    </div>
+  </div>
+  <div data-midone-part="menu" class="contents">
+    <button data-midone-part="trigger" type="button" class="flex h-8 cursor-default items-center rounded-control px-2.5 text-sm font-medium outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring data-[state=open]:bg-accent">Edit</button>
+    <div data-midone-part="positioner" class="z-50">
+      <div data-midone-part="content" class="min-w-48 p-1.5 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100">
+        <div data-midone-part="item" data-value="undo" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Undo <span class="ms-auto ps-4 text-xs text-muted-foreground">⌘Z</span></div>
+        <div data-midone-part="item" data-value="redo" class="flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50">Redo <span class="ms-auto ps-4 text-xs text-muted-foreground">⇧⌘Z</span></div>
+      </div>
+    </div>
+  </div>
+</div>

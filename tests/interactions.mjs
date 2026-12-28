@@ -176,6 +176,112 @@ export const interactions = {
       },
       after: (page) => page.keyboard.press("Escape"),
     },
+    {
+      label: "a radio item picked, still open",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="item"][role="menuitemradio"]', 1).click();
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "submenu opened",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger-item"]').hover();
+        await page.waitForTimeout(400);
+      },
+      after: async (page) => { await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); await page.mouse.move(0, 0); },
+    },
+    {
+      label: "submenu item picked, all closed",
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger-item"]').hover();
+        await page.waitForTimeout(400);
+        await page.locator(`${cell} [data-scope="menu"][data-part="content"][data-state="open"] [data-part="item"]`).last().click();
+        await page.mouse.move(0, 0);
+      },
+    },
+  ],
+  "context-menu": [
+    {
+      label: "opened at the pointer",
+      keepFocus: true,
+      run: (page, cell) => nth(page, cell, '[data-midone="context-menu"]').click({ button: "right" }),
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "submenu opened",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-midone="context-menu"]').click({ button: "right" });
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger-item"]').hover();
+        await page.waitForTimeout(400);
+      },
+      after: async (page) => { await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); await page.mouse.move(0, 0); },
+    },
+    {
+      label: "item picked, closed",
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-midone="context-menu"]').click({ button: "right" });
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="item"]', 1).click();
+      },
+    },
+  ],
+  menubar: [
+    {
+      label: "file opened",
+      keepFocus: true,
+      run: (page, cell) => nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click(),
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "hover moves the open menu to edit",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]', 1).hover();
+        await page.waitForTimeout(200);
+      },
+      after: async (page) => { await page.keyboard.press("Escape"); await page.mouse.move(0, 0); },
+    },
+    {
+      label: "the right arrow goes along the bar",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]').click();
+        await page.waitForTimeout(200);
+        await page.keyboard.press("ArrowRight");
+        await page.waitForTimeout(200);
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+    {
+      label: "a radio picked in view",
+      keepFocus: true,
+      run: async (page, cell) => {
+        await nth(page, cell, '[data-scope="menu"][data-part="trigger"]', 2).click();
+        await page.waitForTimeout(150);
+        await nth(page, cell, '[data-scope="menu"][data-part="item"][role="menuitemradio"]', 1).click();
+      },
+      after: (page) => page.keyboard.press("Escape"),
+    },
+  ],
+  splitter: [
+    {
+      label: "moved with the keyboard",
+      keepFocus: true,
+      run: async (page, cell) => { await nth(page, cell, '[data-part="resize-trigger"]').focus(); await page.keyboard.press("ArrowRight"); },
+    },
   ],
   breadcrumb: [
     {
@@ -314,6 +420,11 @@ export const interactions = {
     {
       label: "a toast shown",
       run: async (page, cell) => { await page.locator(`${cell} button`, { hasText: "Notify" }).click(); await page.waitForTimeout(300); },
+      after: async (page, cell) => { await page.locator(`${cell} [data-part="close-trigger"]`).first().click(); await page.waitForTimeout(600); },
+    },
+    {
+      label: "a message with a picture and an action shown",
+      run: async (page, cell) => { await page.locator(`${cell} button`, { hasText: "Message" }).click(); await page.waitForTimeout(300); },
       after: async (page, cell) => { await page.locator(`${cell} [data-part="close-trigger"]`).first().click(); await page.waitForTimeout(600); },
     },
   ],

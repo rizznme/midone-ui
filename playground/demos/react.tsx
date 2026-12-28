@@ -10,6 +10,10 @@ import { FileUpload } from "../../registry/react/file-upload";
 import { ToggleGroup } from "../../registry/react/toggle-group";
 import { Steps } from "../../registry/react/steps";
 import { HoverCard } from "../../registry/react/hover-card";
+import { ContextMenu } from "../../registry/react/context-menu";
+import { Menubar } from "../../registry/react/menubar";
+import { Splitter } from "../../registry/react/splitter";
+import { Skeleton } from "../../registry/react/skeleton";
 import { Switch } from "../../registry/react/switch";
 import { Checkbox } from "../../registry/react/checkbox";
 import { RadioGroup } from "../../registry/react/radio-group";
@@ -50,7 +54,7 @@ import { HoldToConfirm } from "../../registry/react/hold-to-confirm";
 import { Calendar } from "../../registry/react/calendar";
 import { Illustration } from "../../registry/react/illustration";
 import { Command } from "../../registry/react/command";
-import { BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY, VIEWS, STYLES, SETUP, LABELS, RECEIPTS } from "../components";
+import { MENU_PICKED, CONTEXT_MENU, MENUBAR, MENUBAR_CHECKED, MENUBAR_PICKED, SPLIT, SPLIT_CLASS, SPLIT_PANEL_CLASS, BUTTON_LOOKS, BUTTON_SIZES, BUTTON_VARIANTS, INPUT_SIZES, PLANS, SIZES_T, TABS, MENU, CRUMBS, LONG_CRUMBS, COMMANDS, PHOTO, COLUMNS, ORDERS, FAQ, ROWS, CITIES, SLIDES, SLIDE_CLASS, MONTHS, SALES, BY_CHANNEL, SHARE, STORES, FILES, DISHES, label, TIMELINE, COUNT_START, TOTALS, USD, COUNT_CLASS, TOTAL_CLASS, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, COMPARE_CLASS, HEATMAP_DAYS, HEATMAP_END, SKILLS, SKILL_SERIES, GAUGE, CALENDAR_EVENTS, CALENDAR_TODAY, VIEWS, STYLES, SETUP, LABELS, RECEIPTS } from "../components";
 
 // Chart.js and MapLibre are two thirds of the demos' weight, and only the Chart and Map pages
 // show them, so those two load when their demo is first shown.
@@ -84,6 +88,22 @@ const BLOCKS: Record<string, () => JSX.Element> = {
 };
 
 const demos: Record<string, () => JSX.Element> = {
+  "context-menu": () => (
+    <div>
+      <ContextMenu items={CONTEXT_MENU} trigger={(props) => <div {...props} className={`${props.className} flex h-32 items-center justify-center rounded-box border border-dashed border-border text-muted-foreground`}>Right click here</div>} />
+    </div>
+  ),
+  menubar: () => <Menubar menus={MENUBAR} defaultChecked={MENUBAR_CHECKED} defaultPicked={MENUBAR_PICKED} />,
+  splitter: () => <Splitter grip className={SPLIT_CLASS} panels={SPLIT.map(({ text, ...p }) => ({ ...p, className: SPLIT_PANEL_CLASS, content: text }))} />,
+  skeleton: () => (
+    <div className="flex items-center gap-3" aria-busy="true" aria-label="Loading">
+      <Skeleton circle className="size-10" />
+      <div className="flex flex-col gap-2">
+        <Skeleton className="h-4 w-48" />
+        <Skeleton className="h-4 w-32" />
+      </div>
+    </div>
+  ),
   "pin-input": () => (
     <div className="flex flex-col gap-5">
       <PinInput label="Sign-in code" name="code" />
@@ -170,7 +190,7 @@ const demos: Record<string, () => JSX.Element> = {
   ),
   menu: () => (
     <div>
-      <Menu items={MENU} trigger={(props) => <Button {...props} look="outline" variant="ghost">Actions</Button>} />
+      <Menu items={MENU} defaultPicked={MENU_PICKED} trigger={(props) => <Button {...props} look="outline" variant="ghost">Actions</Button>} />
     </div>
   ),
   select: () => (
@@ -290,6 +310,7 @@ const demos: Record<string, () => JSX.Element> = {
   toast: () => (
     <div>
       <Button onClick={() => toaster.create({ title: "Saved", description: "Your store is updated.", type: "success" })}>Notify</Button>
+      <Button look="outline" variant="ghost" onClick={() => toaster.create({ title: "Rina Putri", description: "Can we move the tasting to Friday?", meta: { image: PHOTO }, action: { label: "Reply", onClick: () => {} } })}>Message</Button>
       <Toaster />
     </div>
   ),

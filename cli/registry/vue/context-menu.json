@@ -1,0 +1,22 @@
+{
+  "name": "context-menu",
+  "stack": "vue",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "ContextMenu.vue",
+      "content": "<script setup lang=\"ts\">\nimport * as zag from \"@zag-js/menu\";\nimport { normalizeProps, useMachine } from \"@zag-js/vue\";\nimport { computed, useId, watch } from \"vue\";\nimport { cn } from \"./cn\";\nimport { menuState, type MenuItem } from \"./menu\";\nimport MenuPopup from \"./MenuPopup.vue\";\n\n// @midone-classes context-menu (written by npm run sync from spec/context-menu.js: change them there)\nconst classes = {\n  trigger: \"[-webkit-touch-callout:none]\",\n} as const;\n// @end\n\nconst props = withDefaults(\n  defineProps<{\n    items: MenuItem[];\n    /** Where it opens from the pointer: \"bottom-start\", or \"top\" above it (a dock's menu). */\n    placement?: \"bottom-start\" | \"top\" | \"top-start\" | \"right-start\";\n    /** Off: the browser's own menu shows instead. */\n    disabled?: boolean;\n    /** Classes for the area. */\n    triggerClass?: string;\n    class?: string;\n  }>(),\n  { placement: \"bottom-start\" },\n);\nconst emit = defineEmits<{ select: [value: string] }>();\nconst checked = defineModel<string[]>(\"checked\", { default: () => [] });\nconst picked = defineModel<Record<string, string>>(\"picked\", { default: () => ({}) });\nconst open = defineModel<boolean | undefined>(\"open\", { default: undefined });\n\nconst id = useId()!;\nconst service = useMachine(zag.machine, computed(() => ({ id, open: open.value, onOpenChange: (d: { open: boolean }) => (open.value = d.open), positioning: { strategy: \"fixed\" as const, placement: props.placement, gutter: 4 }, onSelect: (d: { value: string }) => emit(\"select\", d.value) })));\nconst api = computed(() => zag.connect(service, normalizeProps));\nconst state = computed(() => menuState(checked, picked, (value) => emit(\"select\", value)));\nwatch(() => props.disabled, (off) => off && api.value.setOpen(false));\n// The area's props: a right click inside it that a menu nearer the pointer answered is left alone.\nconst triggerProps = computed(() => {\n  if (props.disabled) return { \"data-midone\": \"context-menu\", class: cn(classes.trigger, props.triggerClass) };\n  const own = api.value.getContextTriggerProps() as Record<string, unknown> & { onContextmenu?: (event: MouseEvent) => void };\n  return { ...own, onContextmenu: (event: MouseEvent) => !event.defaultPrevented && own.onContextmenu?.(event), \"data-midone\": \"context-menu\", class: cn(classes.trigger, props.triggerClass) };\n});\n</script>\n\n<!--\n  <ContextMenu :items=\"[{ value: 'rename', label: 'Rename' }]\" @select=\"run\">\n    <template #trigger=\"{ props }\"><div v-bind=\"props\">...</div></template>\n  </ContextMenu>\n-->\n<template>\n  <slot name=\"trigger\" :props=\"triggerProps\" />\n  <MenuPopup :api=\"api\" :service=\"service\" :items=\"items\" :state=\"state\" :class=\"props.class\" />\n</template>\n"
+    }
+  ],
+  "uses": [
+    "menu"
+  ],
+  "dependencies": {
+    "@zag-js/menu": "^1.49.2",
+    "@zag-js/vue": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

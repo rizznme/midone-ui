@@ -1,0 +1,22 @@
+{
+  "name": "context-menu",
+  "stack": "svelte",
+  "files": [
+    {
+      "path": "cn.ts",
+      "content": "import { extendTailwindMerge } from \"tailwind-merge\";\n\n// Midone's own corners and shadows (from midone.css), so a class you pass wins over\n// the built-in one: cn(\"rounded-box\", \"rounded-none\") is \"rounded-none\".\nconst twMerge = extendTailwindMerge({ extend: { theme: { radius: [\"item\", \"control\", \"box\"], shadow: [\"control\", \"box\", \"popup\", \"raised\", \"pressed\"] } } });\n\n/** Joins class names, the later ones winning where they clash: cn(\"h-9\", \"h-12\") is \"h-12\". */\nexport function cn(...classes: Array<string | false | null | undefined>) {\n  return twMerge(classes.filter(Boolean).join(\" \"));\n}\n"
+    },
+    {
+      "path": "ContextMenu.svelte",
+      "content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n  import * as zag from \"@zag-js/menu\";\n  import { normalizeProps, useMachine } from \"@zag-js/svelte\";\n  import type { Snippet } from \"svelte\";\n  import { cn } from \"./cn\";\n  import type { MenuItem, MenuState } from \"./menu\";\n  import MenuPopup from \"./MenuPopup.svelte\";\n\n  // @midone-classes context-menu (written by npm run sync from spec/context-menu.js: change them there)\n  const classes = {\n    trigger: \"[-webkit-touch-callout:none]\",\n  } as const;\n  // @end\n\n  type Props = {\n    items: MenuItem[];\n    /** The area a right click (or a long press) opens it on: {#snippet trigger(props)}<div {...props}>...</div>{/snippet} */\n    trigger: Snippet<[HTMLAttributes<HTMLElement>]>;\n    onSelect?: (value: string) => void;\n    checked?: string[];\n    onCheckedChange?: (values: string[]) => void;\n    picked?: Record<string, string>;\n    onPickedChange?: (picked: Record<string, string>) => void;\n    open?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    /** Where it opens from the pointer: \"bottom-start\", or \"top\" above it (a dock's menu). */\n    placement?: \"bottom-start\" | \"top\" | \"top-start\" | \"right-start\";\n    /** Off: the browser's own menu shows instead. */\n    disabled?: boolean;\n    /** Classes for the area. */\n    triggerClass?: string;\n    class?: string;\n  };\n  let { items, trigger, onSelect, checked = $bindable([]), onCheckedChange, picked = $bindable({}), onPickedChange, open = $bindable(), onOpenChange, placement = \"bottom-start\", disabled = false, triggerClass = \"\", class: className = \"\" }: Props = $props();\n  const state: MenuState = {\n    get ticked() { return checked; },\n    tick: (value, on) => { checked = on ? [...checked, value] : checked.filter((v) => v !== value); onCheckedChange?.(checked); },\n    get picked() { return picked; },\n    pick: (name, value) => { picked = { ...picked, [name]: value }; onPickedChange?.(picked); },\n    select: (value) => onSelect?.(value),\n  };\n\n  const id = $props.id();\n  const service = useMachine(zag.machine, () => ({ id, open, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); }, positioning: { strategy: \"fixed\" as const, placement, gutter: 4 }, onSelect: (d: { value: string }) => onSelect?.(d.value) }));\n  const api = $derived(zag.connect(service, normalizeProps));\n  $effect(() => { if (disabled) zag.connect(service, normalizeProps).setOpen(false); });\n  // The area's props: a right click inside it that a menu nearer the pointer answered is left alone.\n  const triggerProps = $derived.by(() => {\n    const area = { \"data-midone\": \"context-menu\", class: cn(classes.trigger, triggerClass) };\n    if (disabled) return area;\n    const own = api.getContextTriggerProps() as Record<string, unknown> & { oncontextmenu?: (event: MouseEvent) => void };\n    return { ...own, oncontextmenu: (event: MouseEvent) => !event.defaultPrevented && own.oncontextmenu?.(event), ...area };\n  });\n</script>\n\n<!--\n  <ContextMenu items={[{ value: \"rename\", label: \"Rename\" }]} onSelect={run}>\n    {#snippet trigger(props)}<div {...props}>...</div>{/snippet}\n  </ContextMenu>\n-->\n{@render trigger(triggerProps)}\n<MenuPopup {api} {service} {items} {state} class={className} />\n"
+    }
+  ],
+  "uses": [
+    "menu"
+  ],
+  "dependencies": {
+    "@zag-js/menu": "^1.49.2",
+    "@zag-js/svelte": "^1.49.2",
+    "tailwind-merge": "^3.7.3"
+  }
+}

@@ -17,6 +17,10 @@ import { RadioGroup } from "../../registry/react/radio-group";
 import { Tabs } from "../../registry/react/tabs";
 import { Dialog } from "../../registry/react/dialog";
 import { Menu } from "../../registry/react/menu";
+import { ContextMenu } from "../../registry/react/context-menu";
+import { Menubar } from "../../registry/react/menubar";
+import { Splitter } from "../../registry/react/splitter";
+import { Skeleton } from "../../registry/react/skeleton";
 import { Select } from "../../registry/react/select";
 import { Badge } from "../../registry/react/badge";
 import { Alert } from "../../registry/react/alert";
@@ -51,7 +55,7 @@ import { AnimatedNumber } from "../../registry/react/animated-number";
 import { Illustration } from "../../registry/react/illustration";
 import { Timeline } from "../../registry/react/timeline";
 import { FloatingPanel } from "../../registry/react/floating-panel";
-import { PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES, TIMELINE, TOTALS, USD, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, HEATMAP_DAYS, HEATMAP_END, CALENDAR_EVENTS, CALENDAR_TODAY } from "../../playground/components";
+import { CONTEXT_MENU, MENUBAR, MENUBAR_CHECKED, MENUBAR_PICKED, MENU_PICKED, PLANS, MENU, CRUMBS, COMMANDS, PHOTO, CITIES, ROWS, MONTHS, SALES, STORES, TIMELINE, TOTALS, USD, VOLUME, RATE_BARS, RATE_RANGE, COMPARE_BEFORE, COMPARE_AFTER, HEATMAP_DAYS, HEATMAP_END, CALENDAR_EVENTS, CALENDAR_TODAY } from "../../playground/components";
 
 const ORDERS = [
   { id: "#1304", buyer: "Marcus Hale", total: "$73.90" },
@@ -87,7 +91,16 @@ export const CARDS: Record<string, () => JSX.Element> = {
       <Button variant="success" look="flat">Publish</Button>
     </div>
   ),
-  menu: () => <Menu items={MENU} trigger={(props) => <Button {...props} look="outline" variant="ghost">Actions</Button>} />,
+  menu: () => <Menu items={MENU} defaultPicked={MENU_PICKED} trigger={(props) => <Button {...props} look="outline" variant="ghost">Actions</Button>} />,
+  "context-menu": () => <ContextMenu items={CONTEXT_MENU} trigger={(props) => <div {...props} className={`${props.className} flex h-24 w-full max-w-64 items-center justify-center rounded-box border border-dashed border-border text-muted-foreground`}>Right click here</div>} />,
+  menubar: () => <Menubar menus={MENUBAR} defaultChecked={MENUBAR_CHECKED} defaultPicked={MENUBAR_PICKED} />,
+  splitter: () => <Splitter grip className="h-28 w-full max-w-72 rounded-box border border-border" panels={[{ id: "list", size: 40, minSize: 25, className: "flex items-center justify-center text-muted-foreground", content: "Orders" }, { id: "detail", className: "flex items-center justify-center text-muted-foreground", content: "#1304" }]} />,
+  skeleton: () => (
+    <div className="flex items-center gap-3" aria-busy="true" aria-label="Loading">
+      <Skeleton circle className="size-10" />
+      <div className="flex flex-col gap-2"><Skeleton className="h-4 w-40" /><Skeleton className="h-4 w-24" /></div>
+    </div>
+  ),
   pagination: () => <Pagination count={50} pageSize={10} />,
   breadcrumb: () => <Breadcrumb items={CRUMBS} />,
   command: () => <Command items={COMMANDS} shortcut={false} />,
