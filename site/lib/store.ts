@@ -78,8 +78,8 @@ export const PAGES = [
   ["invoice", "Invoice", "/invoice/detailed"],
 ] as const;
 
-/** The families the store sells: the Midone admin template, Kez's SaaS apps and the Rocketman and Tailwise admin templates (FAMILIES). */
-export type Family = "midone" | "kez" | "rocketman" | "tailwise";
+/** The families the store sells: the Midone admin template, Kez's SaaS apps, the Rocketman and Tailwise admin templates and the Octarine web desktop (FAMILIES). */
+export type Family = "midone" | "kez" | "rocketman" | "tailwise" | "octarine";
 type Template = {
   id: string;
   family: Family;
@@ -515,6 +515,25 @@ export const TEMPLATES: Template[] = [
     specs: [["Framework", "Laravel 13"], ["Views", "Blade"], ["Interactivity", "Alpine.js 3"], ["Language", "PHP 8.3+"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Files", "PHP, Blade, JS, CSS"]],
     tags: ["laravel", "blade", "alpine.js", "php", "admin dashboard", "tailwind css"],
   },
+  {
+    id: "octarine-react", family: "octarine", stack: "react", name: "Octarine React", title: "Octarine React: Web Desktop Template", keyword: "React web desktop template", theme: "octarine",
+    tagline: "A desktop that runs in the browser, in React 19 and TypeScript: windows, a Dock, a file system and 33 apps that work.",
+    created: "Dec 2024",
+    keyFeatures: ["33 working apps in React 19 and TypeScript", "Windows, a Dock and a real file system", "Every app fits the window it is in"],
+    about: [
+      "Octarine React is a web desktop template built with React 19, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. It is not an operating system: it is a web app that looks and works like a desktop, with windows that open, move, resize, zoom and stack, a Dock, a Start menu with search, a menu bar and a lock screen.",
+      "Underneath is a file system modeled on a real one: folders and files you create, rename, copy and move, dragged and dropped between the desktop, the File Manager and the apps, with a trash. Every app opens in its own window and loads only when it is opened, and every app is laid out for the window it is in, wide or narrow.",
+      "It comes with 33 apps that work and keep what you do on the device: ten in every pack (Mail, Notes, Music, Clock, Calendar, Calculator, File Manager, Settings, Documentation and Bug Report) and three packs for a line of work. Markets is a trading desk on a simulated live market, Sentinel a bank's fraud and security desk, Campus a student's term at university. Switch packs in Settings, or make your own: a pack is a list of apps.",
+    ],
+    files: ["React components (.tsx)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG, PNG and WebP images", "JSON configuration", "Markdown guides: README.md, AGENTS.md and MIDONE.md"],
+    credits: [["dnd-kit", "https://dndkit.com", "MIT"], ["react-rnd", "https://github.com/bokuweb/react-rnd", "MIT"], ["Motion", "https://motion.dev", "MIT"], ["Zustand", "https://zustand.docs.pmnd.rs", "MIT"]],
+    builtWith: ["React 19, function components and hooks", "TypeScript 5.9", "Vite 8, each app loaded when it opens", "Tailwind CSS 4", "Zustand 5 for the desktop's and each app's state", "dnd-kit for drag and drop, react-rnd for the windows", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5173" },
+    structure: "src/\n  applications/   one folder per app (Mail, Watchlist, Courses, ...)\n  components/     the desktop: windows, Dock, Start, the file system\n  components/ui/  the Midone UI components\n  stores/         the desktop's state: apps, files, settings\n  markets/        a pack's data and engine (sentinel/, campus/ too)\n  packs.ts        which apps each pack puts on the desktop",
+    deploy: "`npm run build` makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache. It is a single-page app, so have the host answer every address with `index.html`; to serve it from a folder, build with `DEMO_BASE=/folder/`. A tab left open across a new deploy reloads itself the first time it opens an app.",
+    specs: [["Framework", "React 19"], ["Language", "TypeScript 5.9"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["State", "Zustand 5"], ["Files", "TSX, TS, CSS"]],
+    tags: ["react", "react 19", "typescript", "web desktop", "desktop ui", "tailwind css", "vite"],
+  },
 ];
 
 /** The 45 pages every template has, in the groups its menu shows them in. */
@@ -621,6 +640,15 @@ export const TAILWISE_PAGE_GROUPS: [string, string[]][] = [
   ["Sign in", ["Login", "Register"]],
 ];
 
+/** Octarine's 33 apps: ten in every pack, then each pack's own, and the pages around the desktop. */
+export const OCTARINE_PAGE_GROUPS: [string, string[]][] = [
+  ["In every pack", ["File Manager", "Mail", "Notes", "Music", "Clock", "Calendar", "Calculator", "Settings", "Documentation", "Bug Report"]],
+  ["Markets", ["Watchlist", "Chart", "Trade", "Portfolio", "Screener", "News", "Alerts"]],
+  ["Sentinel", ["Transactions", "Alert Queue", "Cases", "Threat Map", "Console", "Rules", "Access Review", "Audit Trail"]],
+  ["Campus", ["Courses", "Schedule", "Assignments", "Lectures", "Grades", "Library", "Forum", "Messages"]],
+  ["Around the desktop", ["Sign in", "Sign up", "Forgot password", "Reset password", "Verify email", "Lock screen"]],
+];
+
 /**
  * What a template's page says that depends on its family: Midone's 45 pages in four themes, or
  * Kez's twelve apps. Every template page, row and sidebar reads its family from here.
@@ -636,6 +664,10 @@ export type FamilyInfo = {
   pagesTitle: string;
   pagesNote: string;
   pageGroups: [string, string[]][];
+  /** A group's name as a link (Octarine's packs, each opened in the demo). */
+  groupLinks?: Record<string, string>;
+  /** What one of its `pages` is, when not a page (Octarine's are apps). */
+  unit?: string;
   features: string[];
   includedShort: string[];
   who: [string, string][];
@@ -827,6 +859,61 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     sample: "The businesses, their people and their numbers are made up.",
     demo: (t) => `${DEMO_URL}/tailwise/${t.stack}/`,
     docs: (t) => `${DOCS_URL}/${t.id}/docs/`,
+  },
+  octarine: {
+    name: "Octarine",
+    kind: "Web desktop",
+    kinds: "Web desktops",
+    pages: 33,
+    unit: "app",
+    updated: "29 Dec 2026",
+    pagesTitle: "33 apps in three packs",
+    pagesNote: "Ten apps come with every pack, and each pack adds the apps of one line of work. Open a pack's name to try it in the demo.",
+    pageGroups: OCTARINE_PAGE_GROUPS,
+    groupLinks: {
+      Markets: `${DEMO_URL}/octarine/?pack=markets`,
+      Sentinel: `${DEMO_URL}/octarine/?pack=sentinel`,
+      Campus: `${DEMO_URL}/octarine/?pack=campus`,
+    },
+    features: [
+      "33 apps that work and keep what you do",
+      "Windows that open, move, resize, zoom and stack",
+      "A Dock, a Start menu with search and a menu bar",
+      "A file system: folders, files, copy, move and a trash",
+      "Drag and drop between the desktop, File Manager and apps",
+      "Three packs: a trading desk, a fraud desk and a campus",
+      "Live wallpapers drawn with WebGL, light and dark mode",
+      "An assistant that answers from the apps' own data",
+      "Every app laid out for its window, wide or narrow",
+      "A desktop laid out for phones too",
+      "Sign-in pages and a lock screen",
+      "Midone UI components as files you own",
+    ],
+    includedShort: [
+      "33 apps in three packs",
+      "Unlimited projects, client work too",
+      "Updates in a private GitHub repo",
+      "Guides for you and your AI",
+    ],
+    who: [
+      ["Products that should feel like an operating system.", "A web OS, a cloud desktop or a kiosk: windows, files and the Dock are done, so the work left is your apps."],
+      ["Teams putting many tools in one workspace.", "Each tool becomes an app in its own window, and a pack puts the right ones on the desktop."],
+      ["Portfolios and demos that should stand out.", "A desktop people click around in, with live wallpapers, in light and dark."],
+    ],
+    specs: [
+      ["Apps", "33"],
+      ["Packs", "3"],
+      ["Looks", "Light and dark"],
+      ["Layout", "Desktop, tablet, phone"],
+      ["Browsers", "Chrome, Safari, Firefox, Edge"],
+    ],
+    built: ["Midone UI", "Zag.js", "Lucide icons", "Chart.js", "MapLibre GL"],
+    credits: CREDITS.filter(([name]) => !name.startsWith("Notionists")),
+    opens: "the sign-in page, the demo's account filled in",
+    aiFiles: "`AGENTS.md` and `MIDONE.md`",
+    sample: "The markets, the bank, the university and everyone in them are made up.",
+    demo: () => `${DEMO_URL}/octarine/`,
+    docs: () => null,
   },
 };
 export const familyOf = (t: Template) => FAMILIES[t.family];

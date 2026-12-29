@@ -5,6 +5,14 @@ export type Release = { date: string; title: string; items: string[] };
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-29",
+    title: "Octarine in the store",
+    items: [
+      "Octarine joins the store, in every plan: a web desktop in React 19 with windows, a Dock, a file system and 33 apps that work, in three packs (Markets, Sentinel and Campus).",
+      "Live demo at demo.midone-ui.com/octarine, each pack one click away.",
+    ],
+  },
+  {
     date: "2026-12-28",
     title: "React components pass the React Compiler lint",
     items: [

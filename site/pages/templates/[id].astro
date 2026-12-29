@@ -82,11 +82,14 @@ const others = [...TEMPLATES.filter((o) => o.id !== t.id && o.family === t.famil
 const kindOf = (o: (typeof TEMPLATES)[number]) => o.keyword.replace(/(?<![\w.])\w/g, (c) => c.toUpperCase());
 // Who it suits: the pages are done, so what is left is each buyer's own part.
 const WHO = family.who;
-const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind, rocketman: FAMILIES.rocketman.kind, tailwise: FAMILIES.tailwise.kind };
+const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind, rocketman: FAMILIES.rocketman.kind, tailwise: FAMILIES.tailwise.kind, octarine: FAMILIES.octarine.kind };
 // A screenshot's description: Midone's are a theme with a menu (theme-rubick-side-light), Kez's an app in a look (kez-billing-light),
 // Rocketman's a theme or a page, light or dark (rocketman-lucent-dark, rocketman-chat-light).
+// Octarine's are a pack or an app, light or dark (octarine-markets-dark).
 const shotAlt = (name: string) =>
-  t.family === "kez"
+  t.family === "octarine"
+    ? `${t.name}, the desktop with ${["markets", "sentinel", "campus"].includes(name.split("-")[1]) ? `the ${name.split("-")[1][0].toUpperCase()}${name.split("-")[1].slice(1)} pack's apps` : `${name.split("-")[1][0].toUpperCase()}${name.split("-")[1].slice(1)}`} open, in ${name.split("-")[2]} mode`
+    : t.family === "kez"
     ? `${t.name}, the ${name.split("-")[1]} app in the ${name.split("-")[2]} look`
     : t.family === "tailwise"
       ? `${t.name}, the ${name.split("-")[1] === "chat" || name.split("-")[1] === "product" ? `${name.split("-")[1]} page` : `${name.split("-")[1][0].toUpperCase()}${name.split("-")[1].slice(1)} theme`} in ${name.split("-")[2]} mode`
@@ -133,7 +136,7 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
         <h3>{family.pagesTitle}</h3>
         <p>{family.pagesNote}</p>
         <ul>
-          {family.pageGroups.map(([group, pages]) => <li><strong>{group}:</strong> {pages.join(", ")}</li>)}
+          {family.pageGroups.map(([group, pages]) => <li><strong>{family.groupLinks?.[group] ? <a href={family.groupLinks[group]}>{group}</a> : group}:</strong> {pages.join(", ")}</li>)}
         </ul>
 
         <h3>Built with</h3>
@@ -154,13 +157,13 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
         <pre><code>{t.structure}</code></pre>
 
         <h3>Works with your AI coding tool</h3>
-        <p set:html={inline(`${t.name} comes with ${family.aiFiles}: they tell Claude Code, Cursor, Codex, GitHub Copilot and other tools where things live, which components to use and which colour tokens to keep to. Ask for a new page and it comes out looking like the other ${family.pages}.`)} />
+        <p set:html={inline(`${t.name} comes with ${family.aiFiles}: they tell Claude Code, Cursor, Codex, GitHub Copilot and other tools where things live, which components to use and which colour tokens to keep to. Ask for a new ${family.unit ?? "page"} and it comes out looking like the other ${family.pages}.`)} />
 
         <h3>Deploy anywhere</h3>
         <p set:html={inline(t.deploy)} />
 
         <h3>License, updates and support</h3>
-        <p>Pro covers {t.name} and every other template in the store, Midone, Kez, Rocketman and Tailwise, each in all its versions (Vue, React, Next.js, Svelte, HTML and Laravel), in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.pro.list} once, for good, with every template that comes later; Team ({PLANS.team.list} once) covers up to {TEAM_SEATS} people at one company or agency. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
+        <p>Pro covers {t.name} and every other template in the store, Midone, Kez, Rocketman, Tailwise and Octarine, each in all its versions (Vue, React, Next.js, Svelte, HTML and Laravel), in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.pro.list} once, for good, with every template that comes later; Team ({PLANS.team.list} once) covers up to {TEAM_SEATS} people at one company or agency. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
 
         <h3>Credits</h3>
         <ul>{[...family.credits, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>
