@@ -3,6 +3,7 @@
 import { initCommand } from "../../registry/vanilla/command.js";
 import { initRibbon } from "./ribbon";
 import { REGION } from "./store";
+import { initAttribution } from "./attribution";
 import { initScrollArea } from "../../registry/vanilla/scroll-area.js";
 
 initRibbon();
@@ -35,6 +36,8 @@ if ((REGION.zones as readonly string[]).includes(zone)) {
   for (const el of document.querySelectorAll<HTMLElement>("[data-regional]")) el.hidden = false;
   for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-regional-href]")) a.href = a.dataset.regionalHref!;
 }
+// After the regional swap, so whichever checkout the page ends up with carries the source.
+initAttribution();
 type Stack = "react" | "vue" | "svelte" | "vanilla";
 const save = (key: string, value: string) => {
   try {

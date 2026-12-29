@@ -31,6 +31,19 @@
   const root = host.attachShadow({ mode: "closed" });
   const link = new URL(CLAIM_URL);
   link.searchParams.set("from", location.href);
+  // Where the demo was opened from (ThemeForest's preview, Google, Threads...), so midone-ui.com
+  // can carry it into a checkout (site/lib/attribution.ts). The demo's own pages don't count.
+  // Kept for the tab: the HTML and Laravel demos load a new page on every click, and from then on
+  // the referrer is the demo itself.
+  let came = document.referrer;
+  const outside = came && !/^https?:\/\/([a-z0-9-]+\.)*midone-ui\.com(\/|$)/.test(came);
+  try {
+    if (outside) sessionStorage.setItem("midone-ref", came);
+    else came = sessionStorage.getItem("midone-ref") || "";
+  } catch {
+    if (!outside) came = "";
+  }
+  if (came) link.searchParams.set("ref", came);
 
   root.innerHTML = `
     <style>
