@@ -6,6 +6,16 @@ export type Release = { date: string; title: string; items: string[] };
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-29",
+    title: "Context Menu, Menubar, Splitter and Skeleton",
+    items: [
+      "New: Context Menu (right click or long press), Menubar (File, Edit, View along the top, arrow keys between them), Splitter (panels you resize, in percent or px, with an optional grip) and Skeleton, in React, Vue, Svelte and HTML.",
+      "Menu grows submenus, radio items and labels, opens from code and takes a placement; Toast takes a picture and an action button, and a second toaster can sit elsewhere on the screen.",
+      "Map draws routes, curved lines from one place to another; Calendar can leave its header to a toolbar (header={false}).",
+      "CLI 0.8.0: npx midone-ui add context-menu (or any of them) brings them into your project.",
+    ],
+  },
+  {
+    date: "2026-12-29",
     title: "Octarine in the store",
     items: [
       "Octarine joins the store, in every plan: a web desktop in React 19 with windows, a Dock, a file system and 33 apps that work, in three packs (Markets, Sentinel and Campus).",
