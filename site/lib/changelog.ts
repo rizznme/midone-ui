@@ -6,6 +6,14 @@ export type Release = { date: string; title: string; items: string[] };
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-30",
+    title: "Regional prices in more countries",
+    items: [
+      "Pro and Team now have regional prices, about half: Pro $75 and Team $225, for buyers in India, Vietnam, the Philippines, Pakistan, Bangladesh, Sri Lanka, Nepal, Brazil, Colombia, Peru, Argentina, Egypt, Nigeria, Kenya, Morocco, Ukraine and Indonesia.",
+      "The pricing puts Pro first and says who Team is for: several people at one company. Working alone, Pro has every template.",
+    ],
+  },
+  {
+    date: "2026-12-30",
     title: "Right to left, all the way through",
     items: [
       "With <html dir=\"rtl\">, every component now runs right to left: tabs, menus, selects, sliders, steps, carousels and the rest take the page's direction, and change with it.",

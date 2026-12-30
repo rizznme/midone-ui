@@ -10,19 +10,64 @@ export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
  * 23-12, whose yearly ones are gone). Both are one payment, for good, and cover every template, the
  * ones that come later too; Pro is for one developer, Team for up to TEAM_SEATS people at one company.
  * Each is a Polar product of its own (org left4code-studio: Pro is "Midone Templates, Lifetime", Team
- * "Midone Templates, Team, lifetime"). A visitor in Indonesia (REGION) gets the regional price and
+ * "Midone Templates, Team, lifetime"). A visitor in a REGIONS country gets the regional price and
  * checkout of a plan that has one, with the list price struck through: the pages render both, and
- * lib/client.ts swaps [data-list-price] for [data-regional] and an href for its data-regional-href.
+ * lib/client.ts swaps [data-list-price] for [data-regional], an href for its data-regional-href, and
+ * writes the country into [data-region-name].
+ * Regional products (30-12-2026, set by the owner: about half price, Pro $75 and Team $225):
+ * "Midone Templates, Pro, regional price" and "Midone Templates, Team, regional price". Polar cannot
+ * check the buyer's country, so one regional product per plan serves every REGIONS country.
  */
 export type Plan = { name: string; list: string; regional?: string; unit: string; short: string; checkout: string; regionalCheckout?: string };
 export const PLANS = {
   pro: { name: "Pro", list: "$149", regional: "$75", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJEN7Kq7dAQEKT8y5Co1oAaAv", regionalCheckout: "https://buy.polar.sh/polar_cl_bM5DSEwOLpFYzUsZcR6GJaeNxv35voybRh5ug28Fq8p" },
-  team: { name: "Team", list: "$449", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD" },
+  team: { name: "Team", list: "$449", regional: "$225", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD", regionalCheckout: "https://buy.polar.sh/polar_cl_GOkuprY2IjjQV6qCUPW0gog7D34NDDsq2882k1awXwi" },
 } satisfies Record<string, Plan>;
 /** How many people a Team license covers: its Team key's seats (the Polar benefit's activation limit). */
 export const TEAM_SEATS = 15;
-/** Where the regional prices apply, told apart by the browser's time zone (no request needed). */
-export const REGION = { name: "Indonesia", zones: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"] } as const;
+/**
+ * Where the regional prices apply: countries whose buying power is near Indonesia's, told apart by
+ * the browser's time zone (no request needed). Each lists its IANA zones, old aliases included,
+ * since browsers report either. Chosen by the owner on 30-12-2026 after checkouts from Brazil,
+ * India, Vietnam and Nepal were opened and none paid.
+ */
+export const REGIONS: { country: string; zones: string[] }[] = [
+  { country: "Indonesia", zones: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"] },
+  { country: "India", zones: ["Asia/Kolkata", "Asia/Calcutta"] },
+  { country: "Vietnam", zones: ["Asia/Ho_Chi_Minh", "Asia/Saigon"] },
+  { country: "the Philippines", zones: ["Asia/Manila"] },
+  { country: "Pakistan", zones: ["Asia/Karachi"] },
+  { country: "Bangladesh", zones: ["Asia/Dhaka", "Asia/Dacca"] },
+  { country: "Sri Lanka", zones: ["Asia/Colombo"] },
+  { country: "Nepal", zones: ["Asia/Kathmandu", "Asia/Katmandu"] },
+  {
+    country: "Brazil",
+    zones: [
+      "America/Sao_Paulo", "America/Rio_Branco", "America/Manaus", "America/Cuiaba", "America/Campo_Grande", "America/Belem",
+      "America/Fortaleza", "America/Recife", "America/Bahia", "America/Maceio", "America/Araguaina", "America/Santarem",
+      "America/Porto_Velho", "America/Boa_Vista", "America/Eirunepe", "America/Noronha",
+      "Brazil/East", "Brazil/West", "Brazil/Acre", "Brazil/DeNoronha",
+    ],
+  },
+  { country: "Colombia", zones: ["America/Bogota"] },
+  { country: "Peru", zones: ["America/Lima"] },
+  {
+    country: "Argentina",
+    zones: [
+      "America/Argentina/Buenos_Aires", "America/Argentina/Cordoba", "America/Argentina/Salta", "America/Argentina/Jujuy",
+      "America/Argentina/Tucuman", "America/Argentina/Catamarca", "America/Argentina/La_Rioja", "America/Argentina/San_Juan",
+      "America/Argentina/Mendoza", "America/Argentina/San_Luis", "America/Argentina/Rio_Gallegos", "America/Argentina/Ushuaia",
+      "America/Buenos_Aires", "America/Cordoba", "America/Catamarca", "America/Jujuy", "America/Mendoza",
+    ],
+  },
+  { country: "Egypt", zones: ["Africa/Cairo", "Egypt"] },
+  { country: "Nigeria", zones: ["Africa/Lagos"] },
+  { country: "Kenya", zones: ["Africa/Nairobi"] },
+  { country: "Morocco", zones: ["Africa/Casablanca"] },
+  { country: "Ukraine", zones: ["Europe/Kyiv", "Europe/Kiev", "Europe/Uzhgorod", "Europe/Zaporozhye"] },
+];
+/** The REGIONS country a time zone belongs to, or undefined (then the list prices stand). */
+export const regionOf = (zone: string) => REGIONS.find((r) => r.zones.includes(zone))?.country;
 
 /** Said beside the prices: Polar adds tax on top (exclusive), so a buyer in the EU pays about a fifth more. */
 export const TAX_NOTE = "plus local tax where it applies";

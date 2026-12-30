@@ -2,7 +2,7 @@
 // components in, copy buttons, and the live demos.
 import { initCommand } from "../../registry/vanilla/command.js";
 import { initRibbon } from "./ribbon";
-import { REGION } from "./store";
+import { regionOf } from "./store";
 import { initAttribution } from "./attribution";
 import { initScrollArea } from "../../registry/vanilla/scroll-area.js";
 
@@ -23,17 +23,20 @@ document.querySelectorAll<HTMLElement>("[data-side-menu]").forEach((menu) => {
 
 const html = document.documentElement;
 
-// Regional prices (lib/store.ts REGION): a visitor whose browser keeps time in the region gets every
-// plan's regional price and checkout. The pages hold both (components/store/PlanPrice.astro).
+// Regional prices (lib/store.ts REGIONS): a visitor whose browser keeps time in one of those
+// countries gets every plan's regional price and checkout, and the pages name the country. The
+// pages hold both prices (components/store/PlanPrice.astro).
 let zone = "";
 try {
   zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 } catch {
   // No time zone to go by: the list price.
 }
-if ((REGION.zones as readonly string[]).includes(zone)) {
+const country = regionOf(zone);
+if (country) {
   for (const el of document.querySelectorAll<HTMLElement>("[data-list-price]")) el.hidden = true;
   for (const el of document.querySelectorAll<HTMLElement>("[data-regional]")) el.hidden = false;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-region-name]")) el.textContent = country;
   for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-regional-href]")) a.href = a.dataset.regionalHref!;
 }
 // After the regional swap, so whichever checkout the page ends up with carries the source.

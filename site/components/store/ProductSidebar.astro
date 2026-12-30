@@ -21,7 +21,7 @@ const check = "M20 6 9 17l-5-5";
 // shows by CSS alone (:has(:checked)), so it works before any script loads. Pro is picked first.
 const CHOICES: { id: string; label: string; who: string; plans: Plan[]; extra: string }[] = [
   { id: "pro", label: "Pro", who: "For one developer. One payment, yours for good.", plans: [PLANS.pro], extra: "Every template that comes later" },
-  { id: "team", label: "Team", who: `For up to ${TEAM_SEATS} people at one company or agency. One payment, for good.`, plans: [PLANS.team], extra: `Up to ${TEAM_SEATS} people work with the code, a seat each` },
+  { id: "team", label: "Team", who: `For up to ${TEAM_SEATS} people at one company or agency. Working alone? Pro has the same templates.`, plans: [PLANS.team], extra: `Up to ${TEAM_SEATS} people work with the code, a seat each` },
 ];
 // Whole class strings, so Tailwind finds them.
 const ONLY: Record<string, string> = {
