@@ -5,6 +5,7 @@ import { computed, useId } from "vue";
 import type { MenuItem, MenuState } from "./menu";
 import MenuPopup from "./MenuPopup.vue";
 
+import { useDir } from "./dir";
 // @midone-classes menubar (written by npm run sync from spec/menubar.js: change them there)
 const classes = {
   root: "flex h-10 items-center gap-0.5",
@@ -16,15 +17,17 @@ const classes = {
 const props = defineProps<{ menu: { value: string; label: string; items: MenuItem[] }; open: boolean; barOpen: boolean; state: MenuState }>();
 const emit = defineEmits<{ openChange: [open: boolean]; step: [step: number] }>();
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, open: props.open, onOpenChange: (d: { open: boolean }) => emit("openChange", d.open), positioning: { strategy: "fixed" as const, placement: "bottom-start" as const, gutter: 4 }, onSelect: (d: { value: string }) => props.state.select(d.value) })));
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value, open: props.open, onOpenChange: (d: { open: boolean }) => emit("openChange", d.open), positioning: { strategy: "fixed" as const, placement: "bottom-start" as const, gutter: 4 }, onSelect: (d: { value: string }) => props.state.select(d.value) })));
 const api = computed(() => zag.connect(service, normalizeProps));
-// Left and right go along the bar, except right on an item that opens a submenu.
+// Left and right go along the bar (mirrored right to left), except the key that opens a submenu.
 const onKeydown = (event: KeyboardEvent) => {
   const item = event.target as HTMLElement;
-  if (event.key === "ArrowRight" && item.getAttribute("aria-haspopup") === "menu") return;
+  const rtl = getComputedStyle(item).direction === "rtl";
+  if (event.key === (rtl ? "ArrowLeft" : "ArrowRight") && item.getAttribute("aria-haspopup") === "menu") return;
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   event.preventDefault();
-  emit("step", event.key === "ArrowLeft" ? -1 : 1);
+  emit("step", (event.key === "ArrowLeft") !== rtl ? -1 : 1);
 };
 </script>
 

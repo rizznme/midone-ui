@@ -9,8 +9,8 @@ export const classes = {
   itemGroup: "overflow-hidden rounded-box",
   item: "relative overflow-hidden rounded-box [&>img]:size-full [&>img]:object-cover",
   control: "flex items-center justify-between gap-3",
-  prev: round,
-  next: round,
+  prev: `${round} rtl:[&>svg]:-scale-x-100`,
+  next: `${round} rtl:[&>svg]:-scale-x-100`,
   indicatorGroup: "flex items-center gap-1.5",
   indicator: `h-1.5 w-4 cursor-pointer rounded-full bg-input transition-all ${focus} data-current:w-8 data-current:bg-primary`,
 };

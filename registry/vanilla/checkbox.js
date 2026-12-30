@@ -45,6 +45,7 @@ export function initCheckbox(root, { onCheckedChange } = {}) {
   const input = part("input");
   const service = new VanillaMachine(checkbox.machine, {
     id: root.id || `midone-checkbox-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultChecked: flag(input, "data-indeterminate") ? "indeterminate" : flag(input, "checked"),
     disabled: flag(input, "disabled"),
     name: input.getAttribute("name") ?? undefined,
@@ -89,6 +90,7 @@ export function initRadioGroup(root, { onValueChange } = {}) {
   });
   const service = new VanillaMachine(radio.machine, {
     id: root.id || `midone-radio-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultValue: items.find((i) => flag(i.input, "checked"))?.value ?? null,
     name: items[0]?.input.getAttribute("name") ?? undefined,
     orientation: root.dataset.orientation || "vertical",

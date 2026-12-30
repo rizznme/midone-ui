@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes splitter (written by npm run sync from spec/splitter.js: change them there)
 const classes = {
   root: "flex size-full min-h-0 min-w-0 data-[orientation=vertical]:flex-col",
@@ -21,8 +22,9 @@ const emit = defineEmits<{ resize: [sizes: number[]] }>();
 const given = props.panels.reduce((left, p) => (typeof p.size === "number" ? left - p.size : left), 100);
 const rest = props.panels.filter((p) => p.size === undefined).length;
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   orientation: props.orientation,
   panels: props.panels.map(({ id, minSize, maxSize }) => ({ id, minSize, maxSize })),
   defaultSize: props.panels.map((p) => p.size ?? Math.max(given, 0) / Math.max(rest, 1)),

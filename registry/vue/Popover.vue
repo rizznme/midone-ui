@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes popover (written by npm run sync from spec/popover.js: change them there)
 const classes = {
   popover: {
@@ -30,7 +31,8 @@ const props = withDefaults(
 );
 const open = defineModel<boolean | undefined>("open", { default: undefined });
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, positioning: { placement: props.placement, strategy: "fixed" as const }, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value, open: open.value, positioning: { placement: props.placement, strategy: "fixed" as const }, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 const c = classes.popover;
 const close = () => api.value.setOpen(false);

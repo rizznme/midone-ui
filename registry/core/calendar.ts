@@ -235,7 +235,9 @@ export function createCalendar(root: HTMLElement, classes: CalendarClasses, init
   function drag(bar: HTMLElement, e: CalendarEvent, before: number, len: number) {
     bar.addEventListener("dragstart", (ev) => {
       const r = bar.getBoundingClientRect();
-      const grabbed = Math.min(len - 1, Math.max(0, Math.floor(((ev.clientX - r.left) / r.width) * len)));
+      // Right to left, the bar runs from its right end.
+      const from = getComputedStyle(bar).direction === "rtl" ? r.right - ev.clientX : ev.clientX - r.left;
+      const grabbed = Math.min(len - 1, Math.max(0, Math.floor((from / r.width) * len)));
       dragging = { owner: me, id: e.id, offset: before + grabbed };
       ev.dataTransfer?.setData(MIME, e.id);
       if (ev.dataTransfer) ev.dataTransfer.effectAllowed = "move";
@@ -283,7 +285,8 @@ export function createCalendar(root: HTMLElement, classes: CalendarClasses, init
   function keys(ev: KeyboardEvent) {
     const t = utc(active);
     const lead = (new Date(t).getUTCDay() - (o.weekStart ?? 0) + 7) % 7;
-    const to: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -lead, End: 6 - lead };
+    const side = getComputedStyle(root).direction === "rtl" ? -1 : 1;
+    const to: Record<string, number> = { ArrowLeft: -side, ArrowRight: side, ArrowUp: -7, ArrowDown: 7, Home: -lead, End: 6 - lead };
     if (ev.key in to) {
       ev.preventDefault();
       const next = iso(t + to[ev.key] * DAY);

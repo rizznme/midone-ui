@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes select (written by npm run sync from spec/select.js: change them there)
 const classes = {
   root: "flex w-full flex-col gap-2",
@@ -35,9 +36,10 @@ const value = defineModel<string | null>();
 const emit = defineEmits<{ valueChange: [value: string | null] }>();
 
 const id = useId()!;
+const dir = useDir();
 const collection = computed(() => zag.collection({ items: props.items }));
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
   positioning: { strategy: "fixed" as const },
   collection: collection.value,

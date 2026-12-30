@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes checkbox (written by npm run sync from spec/checkbox.js: change them there)
 const classes = {
   checkbox: {
@@ -38,7 +39,7 @@ export type CheckboxProps = {
 /** <Checkbox label="Accept the terms" onCheckedChange={(checked) => ...} /> */
 export function Checkbox({ label, checked, defaultChecked, disabled, name, value, onCheckedChange, "aria-label": ariaLabel, className }: CheckboxProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     checked,
     defaultChecked,
     disabled,

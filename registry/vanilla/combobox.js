@@ -58,6 +58,7 @@ export function initCombobox(root, { onValueChange } = {}) {
   const defaultValue = root.dataset.defaultValue;
   const props = () => ({
     id: root.id || id,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
     positioning: { strategy: "fixed" },
     placeholder: root.dataset.placeholder,

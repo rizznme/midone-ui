@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes accordion (written by npm run sync from spec/accordion.js: change them there)
 const classes = {
   root: {
@@ -28,8 +29,9 @@ const props = withDefaults(
 const value = defineModel<string[]>();
 const emit = defineEmits<{ valueChange: [value: string[]] }>();
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   multiple: props.multiple,
   collapsible: props.collapsible,
   value: value.value,

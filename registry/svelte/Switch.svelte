@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes switch (written by npm run sync from spec/switch.js: change them there)
   const classes = {
     root: "group/switch inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -32,7 +33,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     checked,
     defaultChecked,
     disabled,

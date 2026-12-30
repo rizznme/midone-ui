@@ -4,6 +4,7 @@
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)
   const classes = {
     root: "relative overflow-hidden",
@@ -20,7 +21,7 @@
   // viewport (bind:viewport) is the element that scrolls; onscroll hears it scroll.
   let { children, class: className = "", style, onscroll, fade = false, viewport = $bindable() }: { children: Snippet; class?: string; style?: string; onscroll?: (event: Event) => void; fade?: boolean; viewport?: HTMLElement } = $props();
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir }));
   const api = $derived(zag.connect(service, normalizeProps));
   // Zag moves the thumb from the viewport's own scroll handler: ours runs after it, never in its place.
   const viewportProps = $derived(api.getViewportProps());

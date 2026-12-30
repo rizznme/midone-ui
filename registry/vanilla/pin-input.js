@@ -33,6 +33,7 @@ export function initPinInput(root, { onValueChange, onComplete } = {}) {
   const hidden = part("hidden-input");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-pin-input-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     count: inputs.length,
     defaultValue: root.dataset.value ? root.dataset.value.split("") : undefined,
     type: root.dataset.type || "numeric",

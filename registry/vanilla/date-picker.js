@@ -26,8 +26,8 @@ const classes = {
   content: "p-3 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100",
   view: "flex flex-col gap-2",
   viewControl: "flex items-center justify-between gap-1",
-  prev: "size-8 flex cursor-pointer items-center justify-center rounded-item text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
-  next: "size-8 flex cursor-pointer items-center justify-center rounded-item text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
+  prev: "size-8 flex cursor-pointer items-center justify-center rounded-item text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
+  next: "size-8 flex cursor-pointer items-center justify-center rounded-item text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
   viewTrigger: "h-8 cursor-pointer rounded-item px-2.5 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent",
   table: "w-full border-collapse",
   tableHeader: "h-8 w-8 text-xs font-normal text-muted-foreground",
@@ -68,6 +68,7 @@ export function initDatePicker(root, { onValueChange } = {}) {
   const fromDates = (d) => (range ? (d.length ? `${d[0]}/${d[1] ?? ""}` : null) : (d[0]?.toString() ?? null));
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-date-picker-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
     positioning: { strategy: "fixed" },
     selectionMode: range ? "range" : "single",

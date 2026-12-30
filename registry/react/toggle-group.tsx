@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes toggle-group (written by npm run sync from spec/toggle-group.js: change them there)
 const classes = {
   root: "inline-flex items-center gap-0.5 rounded-control bg-muted p-0.5 data-disabled:opacity-50",
@@ -33,7 +34,7 @@ export type ToggleGroupProps = {
 /** <ToggleGroup aria-label="View" items={[{ value: "list", label: "List" }, { value: "grid", label: "Grid" }]} defaultValue={["list"]} onValueChange={([v]) => setView(v)} /> */
 export function ToggleGroup({ items, size = "md", value, defaultValue, multiple, disabled, onValueChange, "aria-label": ariaLabel, className }: ToggleGroupProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     value,
     defaultValue,
     multiple,

@@ -72,13 +72,15 @@ export function createElasticSlider(root: HTMLElement, classes: ElasticSliderCla
   const snap = (v: number) => clamp(Math.round((v - o.min) / o.step) * o.step + o.min);
   const text = (v: number) => `${Number(v.toFixed(6))}${o.suffix}`;
   const pct = () => ((o.value - o.min) / (o.max - o.min || 1)) * 100;
+  // Right to left: the value grows from the right, and the arrow keys follow what the eye sees.
+  const rtl = () => getComputedStyle(root).direction === "rtl";
 
   function draw() {
     label.textContent = o.label;
     readout.textContent = text(o.value);
     tag.textContent = text(o.value);
     range.style.width = `${pct()}%`;
-    thumb.style.left = `${pct()}%`;
+    thumb.style.insetInlineStart = `${pct()}%`;
     thumb.setAttribute("aria-valuemin", String(o.min));
     thumb.setAttribute("aria-valuemax", String(o.max));
     thumb.setAttribute("aria-valuenow", String(o.value));
@@ -156,7 +158,7 @@ export function createElasticSlider(root: HTMLElement, classes: ElasticSliderCla
       thumb.style.transform = "";
       stretched = 0;
     }
-    return o.min + ((x - box.left) / (box.width || 1)) * (o.max - o.min);
+    return o.min + ((rtl() ? box.right - x : x - box.left) / (box.width || 1)) * (o.max - o.min);
   }
   const onDown = (e: PointerEvent) => {
     if (o.disabled || e.button !== 0) return;
@@ -183,7 +185,8 @@ export function createElasticSlider(root: HTMLElement, classes: ElasticSliderCla
   };
   const onKey = (e: KeyboardEvent) => {
     const big = Math.max(o.step, (o.max - o.min) / 10);
-    const moves: Record<string, number> = { ArrowRight: o.step, ArrowUp: o.step, ArrowLeft: -o.step, ArrowDown: -o.step, PageUp: big, PageDown: -big };
+    const side = rtl() ? -1 : 1;
+    const moves: Record<string, number> = { ArrowRight: o.step * side, ArrowUp: o.step, ArrowLeft: -o.step * side, ArrowDown: -o.step, PageUp: big, PageDown: -big };
     if (e.key in moves) set(o.value + moves[e.key]);
     else if (e.key === "Home") set(o.min);
     else if (e.key === "End") set(o.max);

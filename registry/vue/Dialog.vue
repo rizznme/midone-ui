@@ -5,6 +5,7 @@ import { computed, ref, useId, watch } from "vue";
 import { cn } from "./cn";
 import ScrollArea from "./ScrollArea.vue";
 
+import { useDir } from "./dir";
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
   layer: "contents",
@@ -26,8 +27,9 @@ const open = defineModel<boolean | undefined>("open", { default: undefined });
 const emit = defineEmits<{ openChange: [open: boolean] }>();
 
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   open: open.value,
   defaultOpen: props.defaultOpen,
   onOpenChange: (details: { open: boolean }) => {

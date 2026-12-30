@@ -59,11 +59,11 @@ export function createRangeHistogram(root, classes, initial) {
         const [a, b] = o.value;
         label.textContent = o.label;
         readout.textContent = `${text(a)} – ${text(b)}`;
-        range.style.left = `${pct(a)}%`;
+        range.style.insetInlineStart = `${pct(a)}%`;
         range.style.width = `${pct(b) - pct(a)}%`;
         thumbs.forEach((t, i) => {
             const v = o.value[i];
-            t.style.left = `${pct(v)}%`;
+            t.style.insetInlineStart = `${pct(v)}%`;
             t.setAttribute("aria-valuemin", String(i ? a : o.min));
             t.setAttribute("aria-valuemax", String(i ? o.max : b));
             t.setAttribute("aria-valuenow", String(v));
@@ -88,7 +88,8 @@ export function createRangeHistogram(root, classes, initial) {
     let active = -1;
     const at = (x) => {
         const box = track.getBoundingClientRect();
-        return o.min + ((x - box.left) / (box.width || 1)) * span();
+        // Right to left, the track counts from its right end.
+        return o.min + ((getComputedStyle(track).direction === "rtl" ? box.right - x : x - box.left) / (box.width || 1)) * span();
     };
     const onDown = (e) => {
         if (e.button !== 0)
@@ -110,7 +111,8 @@ export function createRangeHistogram(root, classes, initial) {
     };
     const keys = thumbs.map((_, i) => (e) => {
         const big = Math.max(o.step, span() / 10);
-        const moves = { ArrowRight: o.step, ArrowUp: o.step, ArrowLeft: -o.step, ArrowDown: -o.step, PageUp: big, PageDown: -big };
+        const side = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+        const moves = { ArrowRight: o.step * side, ArrowUp: o.step, ArrowLeft: -o.step * side, ArrowDown: -o.step, PageUp: big, PageDown: -big };
         if (e.key in moves)
             set(i, o.value[i] + moves[e.key]);
         else if (e.key === "Home")

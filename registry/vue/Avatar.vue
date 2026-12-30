@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes avatar (written by npm run sync from spec/avatar.js: change them there)
 const classes = {
   root: "relative flex shrink-0 items-center justify-center overflow-hidden bg-muted",
@@ -20,7 +21,8 @@ const classes = {
 
 const props = withDefaults(defineProps<{ src?: string; alt?: string; fallback: string; size?: keyof typeof classes.size; bordered?: boolean; class?: string }>(), { alt: "", size: "md", bordered: true });
 const id = useId()!;
-const service = useMachine(zag.machine, { id });
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value })));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

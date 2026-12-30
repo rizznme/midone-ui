@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes file-upload (written by npm run sync from spec/file-upload.js: change them there)
 const classes = {
   root: "grid gap-3",
@@ -49,7 +50,7 @@ export type FileUploadProps = {
 /** <FileUpload label="Receipts" accept={["image/*", "application/pdf"]} maxFiles={5} hint="Pictures or PDFs, up to 5" onFilesChange={setFiles} /> */
 export function FileUpload({ label, accept, maxFiles = 1, maxFileSize, hint, disabled, name, onFilesChange, className }: FileUploadProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     accept: accept as zag.Props["accept"],
     maxFiles,
     maxFileSize,

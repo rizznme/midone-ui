@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
+  import { dir } from "./dir";
 
   // @midone-classes splitter (written by npm run sync from spec/splitter.js: change them there)
   const classes = {
@@ -24,6 +25,7 @@
     const rest = panels.filter((p) => p.size === undefined).length;
     return {
       id,
+      dir: $dir,
       orientation,
       panels: panels.map(({ id, minSize, maxSize }) => ({ id, minSize, maxSize })),
       defaultSize: panels.map((p) => p.size ?? Math.max(given, 0) / Math.max(rest, 1)),

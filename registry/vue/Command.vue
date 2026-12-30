@@ -5,6 +5,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch, type
 import { cn } from "./cn";
 import { commandGroups, commandStep, commandView, type CommandItem } from "./command-core";
 
+import { useDir } from "./dir";
 // @midone-classes command (written by npm run sync from spec/command.js: change them there)
 const classes = {
   trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
@@ -66,6 +67,7 @@ const props = withDefaults(
 const emit = defineEmits<{ select: [value: string] }>();
 
 const id = useId()!;
+const dir = useDir();
 const query = ref("");
 const group = ref<string | null>(null);
 const active = ref(-1);
@@ -81,7 +83,7 @@ const nothing = computed(() => !view.value.shown.some(Boolean));
 const restart = () => (active.value = commandStep(order.value, usable, -1, 1));
 
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   initialFocusEl: () => input.value ?? null,
   onOpenChange: ({ open }: { open: boolean }) => {
     if (!open) return;

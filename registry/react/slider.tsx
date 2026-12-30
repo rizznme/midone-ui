@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes slider (written by npm run sync from spec/slider.js: change them there)
 const classes = {
   root: "flex w-full flex-col gap-3 data-disabled:opacity-50",
@@ -38,7 +39,7 @@ const list = (v?: Value) => (v === undefined ? undefined : Array.isArray(v) ? v 
 export function Slider<V extends Value = number>({ label, value, defaultValue, min = 0, max = 100, step = 1, showValue = true, name, disabled, onValueChange, className }: SliderProps<V>) {
   const single = !Array.isArray(value ?? defaultValue);
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     value: list(value),
     defaultValue: list(defaultValue) ?? [min],
     min,

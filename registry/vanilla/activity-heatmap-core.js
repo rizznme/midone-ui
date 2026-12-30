@@ -119,7 +119,9 @@ export function createActivityHeatmap(root, classes, initial) {
     };
     const onLeave = () => document.activeElement !== root && hide();
     const onKey = (e) => {
-        const moves = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 7, ArrowLeft: -7 };
+        // Right to left, the weeks run leftward, so the arrows swap.
+        const side = getComputedStyle(root).direction === "rtl" ? -1 : 1;
+        const moves = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 7 * side, ArrowLeft: -7 * side };
         let next = active < 0 ? cells.length - 1 : active;
         if (e.key in moves)
             next = Math.min(cells.length - 1, Math.max(0, next + moves[e.key]));

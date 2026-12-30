@@ -27,7 +27,7 @@ let count = 0;
 /** Starts the avatar in `root` (a <div data-midone="avatar">). Returns a function that stops it. */
 export function initAvatar(root) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
-  const service = new VanillaMachine(zag.machine, { id: root.id || `midone-avatar-${++count}` });
+  const service = new VanillaMachine(zag.machine, { id: root.id || `midone-avatar-${++count}`, dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr" });
   const render = () => {
     const api = zag.connect(service.service, normalizeProps);
     spreadProps(root, api.getRootProps());

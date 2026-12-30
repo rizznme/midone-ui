@@ -8,6 +8,7 @@
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes toggle-group (written by npm run sync from spec/toggle-group.js: change them there)
   const classes = {
     root: "inline-flex items-center gap-0.5 rounded-control bg-muted p-0.5 data-disabled:opacity-50",
@@ -37,7 +38,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     value,
     defaultValue,
     multiple,

@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode, type CSSProperties, type Ref, type UIEvent } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)
 const classes = {
   root: "relative overflow-hidden",
@@ -20,7 +21,7 @@ const classes = {
 /** <ScrollArea className="h-72" onScroll={...} viewportRef={ref}>...</ScrollArea>; viewportRef is the element that scrolls. */
 /** <ScrollArea fade ...>: the top and bottom edges fade wherever the content runs on past them. */
 export function ScrollArea({ children, className, style, onScroll, viewportRef, fade }: { children: ReactNode; className?: string; style?: CSSProperties; onScroll?: (event: UIEvent<HTMLDivElement>) => void; viewportRef?: Ref<HTMLDivElement>; fade?: boolean }) {
-  const service = useMachine(zag.machine, { id: useId() });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir() });
   const api = zag.connect(service, normalizeProps);
   const rootProps = api.getRootProps();
   // Zag moves the thumb from the viewport's own scroll handler: a handler passed in runs after it, never in its place.

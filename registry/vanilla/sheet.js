@@ -47,6 +47,7 @@ export function initSheet(root, { onOpenChange, portal = true } = {}) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`) ?? layer?.querySelector(`[data-midone-part="${name}"]`);
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-sheet-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultOpen: root.hasAttribute("data-default-open"),
     onOpenChange: (details) => onOpenChange?.(details.open),
   });

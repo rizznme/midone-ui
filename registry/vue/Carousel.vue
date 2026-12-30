@@ -4,14 +4,15 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes carousel (written by npm run sync from spec/carousel.js: change them there)
 const classes = {
   root: "relative flex w-full flex-col gap-3",
   itemGroup: "overflow-hidden rounded-box",
   item: "relative overflow-hidden rounded-box [&>img]:size-full [&>img]:object-cover",
   control: "flex items-center justify-between gap-3",
-  prev: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
-  next: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
+  prev: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
+  next: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
   indicatorGroup: "flex items-center gap-1.5",
   indicator: "h-1.5 w-4 cursor-pointer rounded-full bg-input transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring data-current:w-8 data-current:bg-primary",
 } as const;
@@ -20,7 +21,8 @@ const classes = {
 const props = withDefaults(defineProps<{ count: number; slidesPerPage?: number; spacing?: string; loop?: boolean; autoplay?: boolean; class?: string }>(), { slidesPerPage: 1, spacing: "16px" });
 const emit = defineEmits<{ pageChange: [page: number] }>();
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, slideCount: props.count, slidesPerPage: props.slidesPerPage, spacing: props.spacing, loop: props.loop, autoplay: props.autoplay, onPageChange: (d: { page: number }) => emit("pageChange", d.page) })));
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value, slideCount: props.count, slidesPerPage: props.slidesPerPage, spacing: props.spacing, loop: props.loop, autoplay: props.autoplay, onPageChange: (d: { page: number }) => emit("pageChange", d.page) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

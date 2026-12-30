@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes slider (written by npm run sync from spec/slider.js: change them there)
 const classes = {
   root: "flex w-full flex-col gap-3 data-disabled:opacity-50",
@@ -26,8 +27,9 @@ const model = defineModel<Value>();
 const list = (v?: Value) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);
 const single = !Array.isArray(model.value ?? props.defaultValue);
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   value: list(model.value),
   defaultValue: list(props.defaultValue) ?? [props.min],
   min: props.min,

@@ -8,7 +8,7 @@ export const classes = {
   root: "flex flex-wrap items-center gap-1",
   // The current page is raised, like the picked tab.
   item: `${item} data-selected:border data-selected:border-border data-selected:bg-card data-selected:font-medium data-selected:shadow-control`,
-  step: `${item} gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4`,
+  step: `${item} gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4 rtl:[&>svg]:-scale-x-100`,
   ellipsis: "inline-flex h-9 min-w-9 items-center justify-center text-sm text-muted-foreground",
 };
 

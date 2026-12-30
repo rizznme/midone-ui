@@ -6,6 +6,7 @@ import { cn } from "./cn";
 import { menuState, type MenuItem } from "./menu";
 import MenuPopup from "./MenuPopup.vue";
 
+import { useDir } from "./dir";
 // @midone-classes context-menu (written by npm run sync from spec/context-menu.js: change them there)
 const classes = {
   trigger: "[-webkit-touch-callout:none]",
@@ -31,7 +32,8 @@ const picked = defineModel<Record<string, string>>("picked", { default: () => ({
 const open = defineModel<boolean | undefined>("open", { default: undefined });
 
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, onOpenChange: (d: { open: boolean }) => (open.value = d.open), positioning: { strategy: "fixed" as const, placement: props.placement, gutter: 4 }, onSelect: (d: { value: string }) => emit("select", d.value) })));
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value, open: open.value, onOpenChange: (d: { open: boolean }) => (open.value = d.open), positioning: { strategy: "fixed" as const, placement: props.placement, gutter: 4 }, onSelect: (d: { value: string }) => emit("select", d.value) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 const state = computed(() => menuState(checked, picked, (value) => emit("select", value)));
 watch(() => props.disabled, (off) => off && api.value.setOpen(false));

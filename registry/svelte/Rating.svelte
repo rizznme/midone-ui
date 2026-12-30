@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes rating (written by npm run sync from spec/rating.js: change them there)
   const classes = {
     root: "grid gap-1.5",
@@ -38,7 +39,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     count,
     value,
     defaultValue,

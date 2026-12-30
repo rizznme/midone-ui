@@ -6,6 +6,7 @@
   import { cn } from "./cn";
   import ScrollArea from "./ScrollArea.svelte";
 
+  import { dir } from "./dir";
   // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
   const classes = {
     layer: "contents",
@@ -62,7 +63,7 @@
   let moved = $state<HTMLElement | null>(null);
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, open, defaultOpen, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir, open, defaultOpen, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); } }));
   const api = $derived(zag.connect(service, normalizeProps));
   // Overlays share one z-index, so the one opened last must come last: a dialog opened
   // from a sheet goes over it, whichever was mounted first.

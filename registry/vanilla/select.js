@@ -52,6 +52,7 @@ export function initSelect(root, { onValueChange } = {}) {
   const placeholder = root.dataset.placeholder ?? "Select";
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-select-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
     positioning: { strategy: "fixed" },
     collection: zag.collection({ items }),

@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes file-upload (written by npm run sync from spec/file-upload.js: change them there)
   const classes = {
     root: "grid gap-3",
@@ -46,7 +47,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     accept: accept as zag.Props["accept"],
     maxFiles,
     maxFileSize,

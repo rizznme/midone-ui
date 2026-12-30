@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { cn } from "./cn";
 import { ScrollArea } from "./scroll-area";
 
+import { useDir } from "./dir";
 // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
 const classes = {
   layer: "contents",
@@ -48,7 +49,7 @@ export function Dialog({ title, description, trigger, children, open, defaultOpe
     return () => host.remove();
   }, [host]);
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     open,
     defaultOpen,
     onOpenChange: (details) => onOpenChange?.(details.open),

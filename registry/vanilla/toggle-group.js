@@ -29,6 +29,7 @@ export function initToggleGroup(root, { onValueChange } = {}) {
   const multiple = root.hasAttribute("data-multiple");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-toggle-group-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultValue: root.dataset.value ? root.dataset.value.split(",") : [],
     multiple,
     deselectable: multiple,

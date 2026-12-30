@@ -4,6 +4,7 @@ import { useEffect, useId, type MouseEvent, type ReactNode } from "react";
 import { cn } from "./cn";
 import { MenuPopup, type MenuListProps } from "./menu";
 
+import { useDir } from "./dir";
 // @midone-classes context-menu (written by npm run sync from spec/context-menu.js: change them there)
 const classes = {
   trigger: "[-webkit-touch-callout:none]",
@@ -25,7 +26,7 @@ export type ContextMenuProps = MenuListProps & {
 
 /** <ContextMenu items={[{ value: "rename", label: "Rename" }]} onSelect={run} trigger={(props) => <div {...props}>{files}</div>} /> */
 export function ContextMenu({ trigger, placement = "bottom-start", disabled, open, onOpenChange, triggerClassName, ...list }: ContextMenuProps) {
-  const service = useMachine(zag.machine, { id: useId(), open, onOpenChange: (d) => onOpenChange?.(d.open), positioning: { strategy: "fixed", placement, gutter: 4 }, onSelect: (d) => list.onSelect?.(d.value) });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), open, onOpenChange: (d) => onOpenChange?.(d.open), positioning: { strategy: "fixed", placement, gutter: 4 }, onSelect: (d) => list.onSelect?.(d.value) });
   const api = zag.connect(service, normalizeProps);
   useEffect(() => {
     if (disabled) zag.connect(service, normalizeProps).setOpen(false);

@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, useMemo } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes select (written by npm run sync from spec/select.js: change them there)
 const classes = {
   root: "flex w-full flex-col gap-2",
@@ -43,7 +44,7 @@ export type SelectProps = {
 export function Select({ items, label, placeholder = "Select", value, defaultValue, name, disabled, size = "md", onValueChange, className }: SelectProps) {
   const collection = useMemo(() => zag.collection({ items }), [items]);
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
     positioning: { strategy: "fixed" },
     collection,

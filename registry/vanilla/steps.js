@@ -33,6 +33,7 @@ export function initSteps(root, { onStepChange } = {}) {
   const linear = !root.hasAttribute("data-free");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-steps-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     count: items.length,
     defaultStep: Number(root.dataset.step ?? 0),
     linear,

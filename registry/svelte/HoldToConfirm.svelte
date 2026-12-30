@@ -6,7 +6,7 @@
   // @midone-classes hold-to-confirm (written by npm run sync from spec/hold-to-confirm.js: change them there)
   const classes = {
     root: "relative inline-flex h-10 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-control border border-danger/40 bg-card px-4 text-sm font-medium text-danger shadow-control outline-none select-none transition-[scale] duration-150 ease-out focus-visible:ring-3 focus-visible:ring-ring active:scale-[0.97] data-done:border-success/40 data-done:text-success data-disabled:pointer-events-none data-disabled:opacity-50",
-    fill: "pointer-events-none absolute inset-0 origin-left bg-danger/15 data-done:bg-success/15",
+    fill: "pointer-events-none absolute inset-0 origin-left rtl:origin-right bg-danger/15 data-done:bg-success/15",
     label: "relative flex items-center gap-2",
     icon: "size-4 shrink-0",
   } as const;

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { cn } from "./cn";
 import { ScrollArea } from "./scroll-area";
 
+import { useDir } from "./dir";
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
   layer: "contents",
@@ -57,7 +58,7 @@ export function Sheet({ title, description, side = "right", trigger, children, f
     document.body.append(host);
     return () => host.remove();
   }, [host]);
-  const service = useMachine(zag.machine, { id: useId(), open, defaultOpen, onOpenChange: (d) => onOpenChange?.(d.open) });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), open, defaultOpen, onOpenChange: (d) => onOpenChange?.(d.open) });
   const api = zag.connect(service, normalizeProps);
   const close = () => api.setOpen(false);
   // Overlays share one z-index, so the one opened last must come last: a dialog opened

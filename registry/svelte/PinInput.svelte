@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes pin-input (written by npm run sync from spec/pin-input.js: change them there)
   const classes = {
     root: "grid gap-1.5",
@@ -38,7 +39,7 @@
   const split = (s?: string) => (s === undefined ? undefined : s.split("").slice(0, 32));
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     count: length,
     value: split(value),
     defaultValue: split(defaultValue),

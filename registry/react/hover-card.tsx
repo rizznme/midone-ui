@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes hover-card (written by npm run sync from spec/hover-card.js: change them there)
 const classes = {
   positioner: "z-50",
@@ -24,7 +25,7 @@ export type HoverCardProps = {
 
 /** <HoverCard trigger={(props) => <a {...props} href="/people/amara">Amara</a>}><PersonSummary id="amara" /></HoverCard> */
 export function HoverCard({ trigger, children, placement = "bottom", openDelay = 500, className }: HoverCardProps) {
-  const service = useMachine(zag.machine, { id: useId(), openDelay, closeDelay: 200, positioning: { placement, strategy: "fixed" } });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), openDelay, closeDelay: 200, positioning: { placement, strategy: "fixed" } });
   const api = zag.connect(service, normalizeProps);
   return (
     <>

@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, ref, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes scroll-area (written by npm run sync from spec/scroll-area.js: change them there)
 const classes = {
   root: "relative overflow-hidden",
@@ -23,7 +24,8 @@ const emit = defineEmits<{ scroll: [event: Event] }>();
 const viewport = ref<HTMLElement>();
 defineExpose({ viewport });
 const id = useId()!;
-const service = useMachine(zag.machine, { id });
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value })));
 const api = computed(() => zag.connect(service, normalizeProps));
 </script>
 

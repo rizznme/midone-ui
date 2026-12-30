@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes toast (written by npm run sync from spec/toast.js: change them there)
 const classes = {
   group: "z-80",
@@ -26,7 +27,7 @@ export const toaster = createToaster();
 
 /** Put it once, near the root of the app: <Toaster /> */
 export function Toaster({ toaster: store = toaster, className }: { toaster?: zag.Store; className?: string }) {
-  const service = useMachine(zag.group.machine, { id: useId(), store });
+  const service = useMachine(zag.group.machine, { id: useId(), dir: useDir(), store });
   const api = zag.group.connect(service, normalizeProps);
   return (
     <div {...api.getGroupProps()} data-midone="toaster" className={cn(classes.group, className)}>

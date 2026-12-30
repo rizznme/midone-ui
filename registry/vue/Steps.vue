@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes steps (written by npm run sync from spec/steps.js: change them there)
 const classes = {
   root: "w-full",
@@ -23,8 +24,9 @@ const step = defineModel<number | undefined>("step", { default: undefined });
 const emit = defineEmits<{ stepChange: [step: number] }>();
 
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   count: props.steps.length,
   step: step.value,
   defaultStep: props.defaultStep,

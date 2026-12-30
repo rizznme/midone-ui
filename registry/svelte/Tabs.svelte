@@ -4,6 +4,7 @@
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes tabs (written by npm run sync from spec/tabs.js: change them there)
   const classes = {
     root: "flex flex-col gap-3",
@@ -28,7 +29,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     value,
     defaultValue: defaultValue ?? items[0]?.value,
     onValueChange: (details: { value: string }) => {

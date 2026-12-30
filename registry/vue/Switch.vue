@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes switch (written by npm run sync from spec/switch.js: change them there)
 const classes = {
   root: "group/switch inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -25,8 +26,9 @@ const checked = defineModel<boolean | undefined>("checked", { default: undefined
 const emit = defineEmits<{ checkedChange: [checked: boolean] }>();
 
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   checked: checked.value,
   defaultChecked: props.defaultChecked,
   disabled: props.disabled,

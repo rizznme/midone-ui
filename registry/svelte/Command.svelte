@@ -5,6 +5,7 @@
   import { cn } from "./cn";
   import { commandGroups, commandStep, commandView, type CommandItem } from "./command-core";
 
+  import { dir } from "./dir";
   // @midone-classes command (written by npm run sync from spec/command.js: change them there)
   const classes = {
     trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
@@ -89,7 +90,7 @@
   };
 
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     initialFocusEl: () => input ?? null,
     onOpenChange: ({ open }: { open: boolean }) => {
       if (!open) return;

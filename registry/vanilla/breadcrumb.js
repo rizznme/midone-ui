@@ -17,7 +17,7 @@ const classes = {
   item: "inline-flex items-center",
   link: "rounded-item transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring hover:text-foreground",
   current: "font-medium text-foreground",
-  separator: "flex [&>svg]:size-3.5",
+  separator: "flex [&>svg]:size-3.5 rtl:[&>svg]:-scale-x-100",
   more: "flex h-6 cursor-pointer items-center rounded-item px-1 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground [&>svg]:size-4",
   positioner: "z-50",
   content: "min-w-40 p-1.5 rounded-box border border-border bg-popover text-foreground shadow-popup outline-none origin-(--transform-origin) transition-[opacity,scale,translate,display] ease-out transition-discrete starting:scale-96 starting:opacity-0 data-[state=closed]:scale-96 data-[state=closed]:opacity-0 duration-150 data-[state=closed]:duration-100",
@@ -42,7 +42,7 @@ export function initBreadcrumb(nav, { navigate } = {}) {
   if (navigate) nav.addEventListener("click", follow);
   const unfollow = () => navigate && nav.removeEventListener("click", follow);
   if (!part("trigger")) return unfollow;
-  const service = new VanillaMachine(zag.machine, { id: nav.id || `midone-breadcrumb-${++count}`, ...(navigate && { navigate: (d) => navigate(d.node.getAttribute("href")) }) });
+  const service = new VanillaMachine(zag.machine, { id: nav.id || `midone-breadcrumb-${++count}`, dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr", ...(navigate && { navigate: (d) => navigate(d.node.getAttribute("href")) }) });
   const items = [...nav.querySelectorAll('[data-midone-part="item"]')].map((el) => ({ el, value: el.dataset.value }));
   const render = () => {
     const api = zag.connect(service.service, normalizeProps);

@@ -5,6 +5,7 @@
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes floating-panel (written by npm run sync from spec/floating-panel.js: change them there)
   const classes = {
     positioner: "z-60",
@@ -83,7 +84,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     open,
     defaultOpen,
     onOpenChange: (details: { open: boolean }) => {

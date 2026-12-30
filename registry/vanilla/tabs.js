@@ -29,6 +29,7 @@ export function initTabs(root, { onValueChange } = {}) {
   const triggers = part("trigger").map((el) => ({ el, value: el.getAttribute("data-value"), disabled: el.hasAttribute("disabled") }));
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-tabs-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultValue: root.dataset.defaultValue ?? triggers[0]?.value,
     onValueChange: (details) => onValueChange?.(details.value),
   });

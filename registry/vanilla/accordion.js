@@ -38,6 +38,7 @@ export function initAccordion(root, { onValueChange } = {}) {
   }));
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-accordion-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     multiple: root.hasAttribute("data-multiple"),
     collapsible: true,
     defaultValue: root.dataset.defaultValue ? root.dataset.defaultValue.split(" ") : undefined,

@@ -35,6 +35,7 @@ export function initTagsInput(root, { onValueChange } = {}) {
   const placeholder = input.getAttribute("placeholder");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-tags-input-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultValue: JSON.parse(root.dataset.value || "[]"),
     max: root.dataset.max ? Number(root.dataset.max) : undefined,
     disabled: root.hasAttribute("data-disabled"),

@@ -32,6 +32,7 @@ export function initSwitch(root, { onCheckedChange } = {}) {
   const input = part("input");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-switch-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultChecked: input.hasAttribute("checked"),
     disabled: input.hasAttribute("disabled"),
     name: input.getAttribute("name") ?? undefined,

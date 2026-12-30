@@ -19,7 +19,7 @@
     dot: "size-1.5 rounded-full bg-primary-foreground",
     label: "px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground",
     subtrigger: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[state=open]:bg-accent",
-    chevron: "ms-auto size-4 shrink-0 text-muted-foreground",
+    chevron: "ms-auto size-4 shrink-0 text-muted-foreground rtl:-scale-x-100",
   } as const;
   // @end
 

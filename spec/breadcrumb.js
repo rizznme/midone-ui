@@ -10,7 +10,7 @@ export const classes = {
   item: "inline-flex items-center",
   link: `rounded-item transition-colors ${focus} hover:text-foreground`,
   current: "font-medium text-foreground",
-  separator: "flex [&>svg]:size-3.5",
+  separator: "flex [&>svg]:size-3.5 rtl:[&>svg]:-scale-x-100",
   more: `flex h-6 cursor-pointer items-center rounded-item px-1 transition-colors ${focus} hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground [&>svg]:size-4`,
   positioner: "z-50",
   content: `min-w-40 p-1.5 ${popup}`,

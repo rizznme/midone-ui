@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes number-input (written by npm run sync from spec/number-input.js: change them there)
 const classes = {
   root: "grid gap-1.5",
@@ -48,7 +49,7 @@ const text = (n?: number) => (n === undefined || Number.isNaN(n) ? undefined : S
 /** <NumberInput label="Seats" defaultValue={5} min={1} max={20} onValueChange={setSeats} /> */
 export function NumberInput({ label, size = "md", value, defaultValue, min, max, step, formatOptions, disabled, invalid, name, onValueChange, "aria-label": ariaLabel, className }: NumberInputProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     value: text(value),
     defaultValue: text(defaultValue),
     min,

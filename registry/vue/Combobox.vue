@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, ref, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes combobox (written by npm run sync from spec/combobox.js: change them there)
 const classes = {
   root: "flex w-full flex-col gap-2",
@@ -35,8 +36,9 @@ const value = defineModel<string | null>();
 const match = (text: string) => props.items.filter((i) => i.label.toLowerCase().includes(text.trim().toLowerCase()));
 const shown = ref(props.items);
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
   positioning: { strategy: "fixed" as const },
   collection: zag.collection({ items: shown.value }),

@@ -7,6 +7,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes steps (written by npm run sync from spec/steps.js: change them there)
   const classes = {
     root: "w-full",
@@ -32,7 +33,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     count: steps.length,
     step,
     defaultStep,

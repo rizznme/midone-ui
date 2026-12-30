@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { Fragment, useId, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes splitter (written by npm run sync from spec/splitter.js: change them there)
 const classes = {
   root: "flex size-full min-h-0 min-w-0 data-[orientation=vertical]:flex-col",
@@ -41,7 +42,7 @@ const startSizes = (panels: { size?: number | string }[]) => {
 /** <Splitter grip panels={[{ id: "list", size: 30, minSize: 20, content: <List /> }, { id: "detail", content: <Detail /> }]} /> */
 export function Splitter({ panels, orientation = "horizontal", grip, onResize, className }: SplitterProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     orientation,
     panels: panels.map(({ id, minSize, maxSize }) => ({ id, minSize, maxSize })),
     defaultSize: startSizes(panels),

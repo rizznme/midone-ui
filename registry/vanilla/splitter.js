@@ -33,6 +33,7 @@ export function initSplitter(root, { onResize } = {}) {
   const rest = panels.filter((p) => p.size === undefined).length;
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-splitter-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     orientation: root.dataset.orientation === "vertical" ? "vertical" : "horizontal",
     panels: panels.map(({ id, minSize, maxSize }) => ({ id, minSize, maxSize })),
     defaultSize: panels.map((p) => p.size ?? Math.max(given, 0) / Math.max(rest, 1)),

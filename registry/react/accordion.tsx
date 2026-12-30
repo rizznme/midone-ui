@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes accordion (written by npm run sync from spec/accordion.js: change them there)
 const classes = {
   root: {
@@ -35,7 +36,7 @@ export type AccordionProps = {
 
 /** <Accordion items={[{ value: "shipping", title: "How long does shipping take?", content: "Two to four days." }]} collapsible /> */
 export function Accordion({ items, variant = "default", multiple, collapsible = true, value, defaultValue, onValueChange, className }: AccordionProps) {
-  const service = useMachine(zag.machine, { id: useId(), multiple, collapsible, value, defaultValue, onValueChange: (d) => onValueChange?.(d.value) });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), multiple, collapsible, value, defaultValue, onValueChange: (d) => onValueChange?.(d.value) });
   const api = zag.connect(service, normalizeProps);
   return (
     <div {...api.getRootProps()} data-midone="accordion" className={cn(classes.root[variant], className)}>

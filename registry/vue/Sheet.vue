@@ -5,6 +5,7 @@ import { computed, ref, useId, watch } from "vue";
 import { cn } from "./cn";
 import ScrollArea from "./ScrollArea.vue";
 
+import { useDir } from "./dir";
 // @midone-classes sheet (written by npm run sync from spec/sheet.js: change them there)
 const classes = {
   layer: "contents",
@@ -36,7 +37,8 @@ const classes = {
 const props = withDefaults(defineProps<{ title: string; description?: string; side?: keyof typeof classes.side; defaultOpen?: boolean; portal?: boolean; class?: string }>(), { side: "right", portal: true });
 const open = defineModel<boolean | undefined>("open", { default: undefined });
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, open: open.value, defaultOpen: props.defaultOpen, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value, open: open.value, defaultOpen: props.defaultOpen, onOpenChange: (d: { open: boolean }) => (open.value = d.open) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 const close = () => api.value.setOpen(false);
 // Overlays share one z-index, so the one opened last must come last: a dialog opened

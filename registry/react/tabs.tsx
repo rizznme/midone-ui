@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes tabs (written by npm run sync from spec/tabs.js: change them there)
 const classes = {
   root: "flex flex-col gap-3",
@@ -25,7 +26,7 @@ export type TabsProps = {
 /** <Tabs defaultValue="overview" items={[{ value: "overview", label: "Overview", content: <Overview /> }, ...]} /> */
 export function Tabs({ items, value, defaultValue, onValueChange, className }: TabsProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     value,
     defaultValue: defaultValue ?? items[0]?.value,
     onValueChange: (details) => onValueChange?.(details.value),

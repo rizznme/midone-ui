@@ -49,6 +49,7 @@ export function initFileUpload(root, { onFilesChange } = {}) {
   const accept = root.dataset.accept ? root.dataset.accept.split(",").map((s) => s.trim()) : undefined;
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-file-upload-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     accept,
     maxFiles: Number(root.dataset.maxFiles ?? 1),
     maxFileSize: root.dataset.maxFileSize ? Number(root.dataset.maxFileSize) : undefined,

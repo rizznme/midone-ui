@@ -128,6 +128,7 @@ export function initCommand(root, { onSelect, shortcut = "k", portal = true, lim
 
   const service = new VanillaMachine(zag.machine, {
     id,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     initialFocusEl: () => input,
     onOpenChange: ({ open }) => {
       if (!open) return;

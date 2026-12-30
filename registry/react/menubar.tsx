@@ -4,6 +4,7 @@ import { useId, useState, type KeyboardEvent } from "react";
 import { cn } from "./cn";
 import { MenuPopup, type MenuItem } from "./menu";
 
+import { useDir } from "./dir";
 // @midone-classes menubar (written by npm run sync from spec/menubar.js: change them there)
 const classes = {
   root: "flex h-10 items-center gap-0.5",
@@ -51,15 +52,16 @@ export function Menubar({ menus, className, checked, defaultChecked = [], onChec
 }
 
 function MenubarMenu({ menu, open, barOpen, onOpenChange, onStep, ...list }: Omit<MenubarProps, "menus" | "className"> & { menu: MenubarMenu; open: boolean; barOpen: boolean; onOpenChange: (open: boolean) => void; onStep: (step: number) => void }) {
-  const service = useMachine(zag.machine, { id: useId(), open, onOpenChange: (d) => onOpenChange(d.open), positioning: { strategy: "fixed", placement: "bottom-start", gutter: 4 }, onSelect: (d) => list.onSelect?.(d.value) });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), open, onOpenChange: (d) => onOpenChange(d.open), positioning: { strategy: "fixed", placement: "bottom-start", gutter: 4 }, onSelect: (d) => list.onSelect?.(d.value) });
   const api = zag.connect(service, normalizeProps);
-  // Left and right go along the bar, except right on an item that opens a submenu.
+  // Left and right go along the bar (mirrored right to left), except the key that opens a submenu.
   const onKeyDown = (event: KeyboardEvent) => {
     const item = event.target as HTMLElement;
-    if (event.key === "ArrowRight" && item.getAttribute("aria-haspopup") === "menu") return;
+    const rtl = getComputedStyle(item).direction === "rtl";
+    if (event.key === (rtl ? "ArrowLeft" : "ArrowRight") && item.getAttribute("aria-haspopup") === "menu") return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    onStep(event.key === "ArrowLeft" ? -1 : 1);
+    onStep((event.key === "ArrowLeft") !== rtl ? -1 : 1);
   };
   return (
     <div className="contents" onKeyDownCapture={onKeyDown}>

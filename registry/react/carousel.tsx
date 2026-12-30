@@ -3,14 +3,15 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes carousel (written by npm run sync from spec/carousel.js: change them there)
 const classes = {
   root: "relative flex w-full flex-col gap-3",
   itemGroup: "overflow-hidden rounded-box",
   item: "relative overflow-hidden rounded-box [&>img]:size-full [&>img]:object-cover",
   control: "flex items-center justify-between gap-3",
-  prev: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
-  next: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
+  prev: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
+  next: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
   indicatorGroup: "flex items-center gap-1.5",
   indicator: "h-1.5 w-4 cursor-pointer rounded-full bg-input transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring data-current:w-8 data-current:bg-primary",
 } as const;
@@ -29,7 +30,7 @@ export type CarouselProps = {
 
 /** <Carousel slides={photos.map((p) => <img src={p.src} alt={p.alt} />)} loop /> */
 export function Carousel({ slides, slidesPerPage = 1, spacing = "16px", loop, autoplay, onPageChange, className }: CarouselProps) {
-  const service = useMachine(zag.machine, { id: useId(), slideCount: slides.length, slidesPerPage, spacing, loop, autoplay, onPageChange: (d) => onPageChange?.(d.page) });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), slideCount: slides.length, slidesPerPage, spacing, loop, autoplay, onPageChange: (d) => onPageChange?.(d.page) });
   const api = zag.connect(service, normalizeProps);
   return (
     <div {...api.getRootProps()} data-midone="carousel" className={cn(classes.root, className)}>

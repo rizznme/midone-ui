@@ -34,6 +34,7 @@ export function initSlider(root, { onValueChange } = {}) {
   const input = thumbs[0]?.querySelector('[data-midone-part="input"]');
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-slider-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultValue: root.dataset.defaultValue ? root.dataset.defaultValue.split(" ").map(Number) : [min],
     min,
     max: num("max", 100),

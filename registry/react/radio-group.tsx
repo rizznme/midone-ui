@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes checkbox (written by npm run sync from spec/checkbox.js: change them there)
 const classes = {
   checkbox: {
@@ -38,7 +39,7 @@ export type RadioGroupProps = {
 /** <RadioGroup label="Plan" items={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} defaultValue="monthly" /> */
 export function RadioGroup({ items, label, value, defaultValue, name, orientation = "vertical", disabled, onValueChange, className }: RadioGroupProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     value,
     defaultValue,
     name,

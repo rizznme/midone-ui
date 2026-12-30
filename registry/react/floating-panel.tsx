@@ -4,6 +4,7 @@ import { useSyncExternalStore, useEffect, useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes floating-panel (written by npm run sync from spec/floating-panel.js: change them there)
 const classes = {
   positioner: "z-60",
@@ -106,7 +107,7 @@ export function FloatingPanel({
   // False while rendering on a server, true in the browser: portals need document.body.
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     open,
     defaultOpen,
     onOpenChange: (details) => onOpenChange?.(details.open),

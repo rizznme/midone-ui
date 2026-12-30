@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes switch (written by npm run sync from spec/switch.js: change them there)
 const classes = {
   root: "group/switch inline-flex items-center gap-3 cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -32,7 +33,7 @@ export type SwitchProps = {
 /** <Switch label="Autopilot" defaultChecked onCheckedChange={(on) => save(on)} /> */
 export function Switch({ label, size = "md", checked, defaultChecked, disabled, name, onCheckedChange, "aria-label": ariaLabel, className }: SwitchProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     checked,
     defaultChecked,
     disabled,

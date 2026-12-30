@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes popover (written by npm run sync from spec/popover.js: change them there)
 const classes = {
   popover: {
@@ -35,7 +36,7 @@ export type TooltipProps = {
 
 /** <Tooltip content="Saves without closing" trigger={(props) => <Button {...props}>Save</Button>} /> */
 export function Tooltip({ trigger, content, placement = "top", openDelay = 300, className }: TooltipProps) {
-  const service = useMachine(zag.machine, { id: useId(), openDelay, closeDelay: 100, positioning: { placement, strategy: "fixed" } });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), openDelay, closeDelay: 100, positioning: { placement, strategy: "fixed" } });
   const api = zag.connect(service, normalizeProps);
   const c = classes.tooltip;
   return (

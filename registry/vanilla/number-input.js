@@ -40,6 +40,7 @@ export function initNumberInput(root, { onValueChange, formatOptions } = {}) {
   const input = part("input");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-number-input-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultValue: input.getAttribute("value") ?? undefined,
     min: num(root.dataset.min),
     max: num(root.dataset.max),

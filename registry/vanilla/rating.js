@@ -34,6 +34,7 @@ export function initRating(root, { onValueChange } = {}) {
   const hidden = part("hidden-input");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-rating-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     count: items.length,
     defaultValue: Number(root.dataset.value ?? 0),
     allowHalf: root.hasAttribute("data-allow-half"),

@@ -37,7 +37,7 @@ let count = 0;
 
 function start(root, machine, connect, props, marker) {
   const part = (name) => root.querySelector(`[data-midone-part="${name}"]`);
-  const service = new VanillaMachine(machine, props);
+  const service = new VanillaMachine(machine, { dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr", ...props });
   const content = part("content");
   root.removeAttribute("data-midone");
   content.setAttribute("data-midone", marker);

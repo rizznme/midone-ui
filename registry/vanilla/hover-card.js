@@ -28,6 +28,7 @@ export function initHoverCard(root) {
   content.setAttribute("data-midone", "hover-card");
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-hover-card-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     openDelay: Number(root.dataset.openDelay ?? 500),
     closeDelay: 200,
     positioning: { placement: root.dataset.placement || "bottom", strategy: "fixed" },

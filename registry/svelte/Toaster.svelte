@@ -5,6 +5,7 @@
   import { toaster } from "./toaster";
   import ToastItem from "./ToastItem.svelte";
 
+  import { dir } from "./dir";
   // @midone-classes toast (written by npm run sync from spec/toast.js: change them there)
   const classes = {
     group: "z-80",
@@ -20,7 +21,7 @@
   // toaster: a store of its own from createToaster(), to show its toasts elsewhere on the screen.
   let { toaster: store = toaster, class: className = "" }: { toaster?: zag.Store; class?: string } = $props();
   const id = $props.id();
-  const service = useMachine(zag.group.machine, () => ({ id, store }));
+  const service = useMachine(zag.group.machine, () => ({ id, dir: $dir, store }));
   const api = $derived(zag.group.connect(service, normalizeProps));
 </script>
 

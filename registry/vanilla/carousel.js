@@ -14,8 +14,8 @@ const classes = {
   itemGroup: "overflow-hidden rounded-box",
   item: "relative overflow-hidden rounded-box [&>img]:size-full [&>img]:object-cover",
   control: "flex items-center justify-between gap-3",
-  prev: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
-  next: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4",
+  prev: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
+  next: "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card shadow-control outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
   indicatorGroup: "flex items-center gap-1.5",
   indicator: "h-1.5 w-4 cursor-pointer rounded-full bg-input transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring data-current:w-8 data-current:bg-primary",
 };
@@ -31,6 +31,7 @@ export function initCarousel(root, { onPageChange } = {}) {
   const items = [...root.querySelectorAll('[data-midone-part="item"]')];
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-carousel-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     slideCount: items.length,
     slidesPerPage: Number(root.dataset.slidesPerPage ?? 1),
     spacing: root.dataset.spacing ?? "16px",

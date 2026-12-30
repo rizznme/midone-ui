@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes file-upload (written by npm run sync from spec/file-upload.js: change them there)
 const classes = {
   root: "grid gap-3",
@@ -39,8 +40,9 @@ const props = withDefaults(
 const emit = defineEmits<{ filesChange: [files: File[]] }>();
 
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   accept: props.accept as zag.Props["accept"],
   maxFiles: props.maxFiles,
   maxFileSize: props.maxFileSize,

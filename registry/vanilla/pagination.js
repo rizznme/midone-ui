@@ -13,7 +13,7 @@ import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
 const classes = {
   root: "flex flex-wrap items-center gap-1",
   item: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-selected:border data-selected:border-border data-selected:bg-card data-selected:font-medium data-selected:shadow-control",
-  step: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4",
+  step: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
   ellipsis: "inline-flex h-9 min-w-9 items-center justify-center text-sm text-muted-foreground",
 };
 // @end
@@ -29,6 +29,7 @@ export function initPagination(root, { onPageChange } = {}) {
   const num = (k, d) => (root.dataset[k] !== undefined ? Number(root.dataset[k]) : d);
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-pagination-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     count: num("count", 0),
     pageSize: num("pageSize", 10),
     defaultPage: num("defaultPage", 1),

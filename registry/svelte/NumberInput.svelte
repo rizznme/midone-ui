@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes number-input (written by npm run sync from spec/number-input.js: change them there)
   const classes = {
     root: "grid gap-1.5",
@@ -45,7 +46,7 @@
   const text = (n?: number) => (n === undefined || Number.isNaN(n) ? undefined : String(n));
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     value: text(value),
     defaultValue: text(defaultValue),
     min,

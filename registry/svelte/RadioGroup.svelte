@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes checkbox (written by npm run sync from spec/checkbox.js: change them there)
   const classes = {
     checkbox: {
@@ -38,7 +39,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     value,
     defaultValue,
     name,

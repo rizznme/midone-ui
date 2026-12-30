@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId, watch } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes floating-panel (written by npm run sync from spec/floating-panel.js: change them there)
 const classes = {
   positioner: "z-60",
@@ -50,8 +51,9 @@ const besideTrigger = (size: Size) => ({ triggerRect }: { triggerRect: DOMRect |
 };
 
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   open: open.value,
   defaultOpen: props.defaultOpen,
   onOpenChange: (details: { open: boolean }) => {

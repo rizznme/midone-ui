@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes steps (written by npm run sync from spec/steps.js: change them there)
 const classes = {
   root: "w-full",
@@ -31,7 +32,7 @@ export type StepsProps = {
 /** <Steps steps={[{ title: "Your business" }, { title: "Payments" }, { title: "Go live" }]} step={step} onStepChange={setStep} /> */
 export function Steps({ steps, step, defaultStep, linear = true, onStepChange, className }: StepsProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     count: steps.length,
     step,
     defaultStep,

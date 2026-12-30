@@ -82,6 +82,45 @@ try {
       console.log(`ok ${name}: ${step.label}`);
     }
   }
+
+  // Right to left: with <html dir="rtl"> before the components start, every zag part says rtl,
+  // the stacks still render the same, and the sliders move the way the eye reads (left = more).
+  const rtl = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+  // Set as soon as there is an <html>, before the components' scripts run.
+  await rtl.addInitScript(() => {
+    const set = () => document.documentElement?.setAttribute("dir", "rtl");
+    set();
+    document.addEventListener("readystatechange", set);
+  });
+  await rtl.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "networkidle" });
+  await rtl.waitForTimeout(500);
+  const ltrLeft = await rtl.evaluate(() => [...new Set([...document.querySelectorAll('[dir="ltr"]')].map((e) => e.closest("[data-component]")?.getAttribute("data-component") ?? e.tagName))]);
+  if (ltrLeft.length) fail(`rtl: parts still left to right in ${ltrLeft.join(", ")}`);
+  else console.log("ok rtl: every part follows the page");
+  const shapeOn = (pg, stack, name) => pg.evaluate(({ stack, name }) => {
+    const root = document.getElementById(`${name}-${stack}`);
+    const attrs = (el) => [...el.attributes].filter((a) => /^(dir|data-(part|state|orientation)|aria-(orientation|valuenow))$/.test(a.name)).map((a) => `${a.name}=${a.value}`).sort().join(" ");
+    const walk = (el, d) => [`${"  ".repeat(d)}<${el.tagName.toLowerCase()} ${attrs(el)}>`, ...[...el.children].filter((c) => c.tagName !== "SCRIPT" && c.tagName !== "TEMPLATE" && !c.classList.contains("maplibregl-control-container")).map((c) => walk(c, d + 1))].join("\n");
+    return root ? [...root.children].map((c) => walk(c, 0)).join("\n") : "";
+  }, { stack, name });
+  for (const name of components) {
+    const ref = await shapeOn(rtl, "react", name);
+    for (const stack of ["vue", "svelte", "vanilla"]) if ((await shapeOn(rtl, stack, name)) !== ref) fail(`rtl ${name}: ${stack} differs from react`);
+  }
+  console.log("ok rtl: the stacks render alike");
+  for (const name of ["slider", "elastic-slider", "range-histogram"]) {
+    for (const stack of ["react", "vue", "svelte", "vanilla"]) {
+      const thumb = rtl.locator(`#${name}-${stack} [role="slider"]`).first();
+      if (!(await thumb.count())) continue;
+      const before = Number(await thumb.getAttribute("aria-valuenow"));
+      await thumb.focus();
+      await rtl.keyboard.press("ArrowLeft");
+      await rtl.waitForTimeout(150);
+      const after = Number(await thumb.getAttribute("aria-valuenow"));
+      if (!(after > before)) fail(`rtl ${name} (${stack}): the left arrow should raise the value (${before} -> ${after})`);
+    }
+    console.log(`ok rtl ${name}: the left arrow raises the value`);
+  }
   await browser.close();
 } finally {
   server.kill();

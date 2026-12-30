@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes checkbox (written by npm run sync from spec/checkbox.js: change them there)
 const classes = {
   checkbox: {
@@ -32,8 +33,9 @@ const value = defineModel<string | null>();
 const emit = defineEmits<{ valueChange: [value: string | null] }>();
 
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   value: value.value,
   defaultValue: props.defaultValue,
   name: props.name,

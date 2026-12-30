@@ -16,7 +16,7 @@ const dot =
 export const classes = {
   root: "relative flex w-full flex-col gap-3 text-sm",
   header: "flex flex-wrap items-center gap-2",
-  nav: `${button.base} size-8 ${outline}`,
+  nav: `${button.base} size-8 ${outline} rtl:[&_svg]:-scale-x-100`,
   today: `${button.base} ${button.size.sm} ${outline}`,
   title: "min-w-0 flex-1 truncate text-center text-base font-semibold",
   views: "flex items-center gap-0.5 rounded-control bg-muted/60 p-[3px]",

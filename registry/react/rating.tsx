@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes rating (written by npm run sync from spec/rating.js: change them there)
 const classes = {
   root: "grid gap-1.5",
@@ -42,7 +43,7 @@ export type RatingProps = {
 /** <Rating label="How was it?" defaultValue={4} onValueChange={save} />   <Rating value={4.5} allowHalf readOnly size="sm" /> */
 export function Rating({ label, count = 5, size = "md", value, defaultValue, allowHalf, readOnly, disabled, name, onValueChange, "aria-label": ariaLabel, className }: RatingProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     count,
     value,
     defaultValue,

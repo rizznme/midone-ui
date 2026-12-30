@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes number-input (written by npm run sync from spec/number-input.js: change them there)
 const classes = {
   root: "grid gap-1.5",
@@ -34,8 +35,9 @@ const emit = defineEmits<{ valueChange: [value: number] }>();
 
 const text = (n?: number) => (n === undefined || Number.isNaN(n) ? undefined : String(n));
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   value: text(value.value),
   defaultValue: text(props.defaultValue),
   min: props.min,

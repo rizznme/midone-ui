@@ -3,8 +3,9 @@
 // the CLI writes the usage lines into MIDONE.md for whoever builds on it next. `uses` (optional)
 // names the components one is built from; adding it adds them too, like a block's.
 
-/** Files every React, Vue and Svelte component needs. */
-export const shared = { react: ["cn.ts"], vue: ["cn.ts"], svelte: ["cn.ts"], vanilla: [] };
+/** Files every React, Vue and Svelte component needs: cn() for classes, and the page's writing
+ *  direction (dir.ts), which every zag machine takes so right-to-left pages work. */
+export const shared = { react: ["cn.ts", "dir.ts"], vue: ["cn.ts", "dir.ts"], svelte: ["cn.ts", "dir.ts"], vanilla: [] };
 
 export const components = {
   chart: {

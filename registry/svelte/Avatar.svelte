@@ -4,6 +4,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes avatar (written by npm run sync from spec/avatar.js: change them there)
   const classes = {
     root: "relative flex shrink-0 items-center justify-center overflow-hidden bg-muted",
@@ -23,7 +24,7 @@
   let { src, alt = "", fallback, size = "md", bordered = true, class: className = "", ...rest }: Props = $props();
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir }));
   const api = $derived(zag.connect(service, normalizeProps));
 </script>
 

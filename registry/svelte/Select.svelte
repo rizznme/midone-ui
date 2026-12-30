@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes select (written by npm run sync from spec/select.js: change them there)
   const classes = {
     root: "flex w-full flex-col gap-2",
@@ -43,7 +44,7 @@
   const id = $props.id();
   const collection = $derived(zag.collection({ items }));
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     // Fixed, so a list opened inside a scrolling dialog or sheet isn't cut off by it.
     positioning: { strategy: "fixed" as const },
     collection,

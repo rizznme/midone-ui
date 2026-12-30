@@ -6,6 +6,7 @@
   import { cn } from "./cn";
   import ScrollArea from "./ScrollArea.svelte";
 
+  import { dir } from "./dir";
   // @midone-classes dialog (written by npm run sync from spec/dialog.js: change them there)
   const classes = {
     layer: "contents",
@@ -50,7 +51,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     open,
     defaultOpen,
     onOpenChange: (details: { open: boolean }) => {

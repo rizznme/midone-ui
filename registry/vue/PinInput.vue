@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes pin-input (written by npm run sync from spec/pin-input.js: change them there)
 const classes = {
   root: "grid gap-1.5",
@@ -27,8 +28,9 @@ const emit = defineEmits<{ valueChange: [value: string]; complete: [value: strin
 
 const split = (s?: string) => (s === undefined ? undefined : s.split("").slice(0, 32));
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   count: props.length,
   value: split(value.value),
   defaultValue: split(props.defaultValue),

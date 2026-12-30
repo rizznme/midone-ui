@@ -31,7 +31,7 @@ export function initScrollArea(root) {
   if (started.has(root)) return started.get(root);
   const part = (name) => root.querySelector(`:scope > [data-midone-part="${name}"]`);
   const bars = [...root.querySelectorAll(':scope > [data-midone-part="scrollbar"]')].map((el) => ({ el, orientation: el.dataset.orientation, thumb: el.querySelector('[data-midone-part="thumb"]') }));
-  const service = new VanillaMachine(zag.machine, { id: root.id || `midone-scroll-area-${++count}` });
+  const service = new VanillaMachine(zag.machine, { id: root.id || `midone-scroll-area-${++count}`, dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr" });
   const render = () => {
     const api = zag.connect(service.service, normalizeProps);
     spreadProps(root, api.getRootProps());

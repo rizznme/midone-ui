@@ -3,6 +3,7 @@
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes slider (written by npm run sync from spec/slider.js: change them there)
   const classes = {
     root: "flex w-full flex-col gap-3 data-disabled:opacity-50",
@@ -24,7 +25,7 @@
   const single = !Array.isArray(value ?? defaultValue);
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     value: list(value),
     defaultValue: list(defaultValue) ?? [min],
     min,

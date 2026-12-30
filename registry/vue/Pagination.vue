@@ -4,11 +4,12 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes pagination (written by npm run sync from spec/pagination.js: change them there)
 const classes = {
   root: "flex flex-wrap items-center gap-1",
   item: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent data-selected:border data-selected:border-border data-selected:bg-card data-selected:font-medium data-selected:shadow-control",
-  step: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4",
+  step: "inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring hover:bg-accent gap-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent [&>svg]:size-4 rtl:[&>svg]:-scale-x-100",
   ellipsis: "inline-flex h-9 min-w-9 items-center justify-center text-sm text-muted-foreground",
 } as const;
 // @end
@@ -16,8 +17,9 @@ const classes = {
 const props = withDefaults(defineProps<{ count: number; pageSize?: number; defaultPage?: number; siblingCount?: number; class?: string }>(), { pageSize: 10, defaultPage: 1, siblingCount: 1 });
 const page = defineModel<number>("page");
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   count: props.count,
   pageSize: props.pageSize,
   page: page.value,

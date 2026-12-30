@@ -7,7 +7,7 @@ import { classes as select } from "./select.js";
 import { focus, iconButton, popup } from "./_parts.js";
 export const name = "date-picker";
 
-const nav = `size-8 ${iconButton} data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4`;
+const nav = `size-8 ${iconButton} data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>svg]:size-4 rtl:[&>svg]:-scale-x-100`;
 const cell = `flex cursor-pointer items-center justify-center rounded-item ${focus} hover:bg-accent data-selected:bg-primary data-selected:text-primary-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50`;
 
 export const classes = {

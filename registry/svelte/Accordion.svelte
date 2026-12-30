@@ -4,6 +4,7 @@
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes accordion (written by npm run sync from spec/accordion.js: change them there)
   const classes = {
     root: {
@@ -37,7 +38,7 @@
 
   const id = $props.id();
   const service = useMachine(zag.machine, () => ({
-    id,
+    id, dir: $dir,
     multiple,
     collapsible,
     value,

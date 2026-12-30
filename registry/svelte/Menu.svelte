@@ -6,6 +6,7 @@
   import type { MenuItem, MenuState } from "./menu";
   import MenuPopup from "./MenuPopup.svelte";
 
+  import { dir } from "./dir";
   type Props = {
     items: MenuItem[];
     /** The button that opens it: {#snippet trigger(props)}<Button {...props}>Actions</Button>{/snippet} */
@@ -35,7 +36,7 @@
   };
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, open, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); }, positioning: { strategy: "fixed" as const, placement }, onSelect: (d: { value: string }) => onSelect?.(d.value) }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir, open, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); }, positioning: { strategy: "fixed" as const, placement }, onSelect: (d: { value: string }) => onSelect?.(d.value) }));
   const api = $derived(zag.connect(service, normalizeProps));
 </script>
 

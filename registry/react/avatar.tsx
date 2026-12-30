@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type CSSProperties, type HTMLAttributes } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes avatar (written by npm run sync from spec/avatar.js: change them there)
 const classes = {
   root: "relative flex shrink-0 items-center justify-center overflow-hidden bg-muted",
@@ -22,7 +23,7 @@ export type AvatarProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & { s
 
 /** <Avatar src={user.photo} alt={user.name} fallback="RP" /> */
 export function Avatar({ src, alt = "", fallback, size = "md", bordered = true, className, style, ...rest }: AvatarProps) {
-  const service = useMachine(zag.machine, { id: useId() });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir() });
   const api = zag.connect(service, normalizeProps);
   const rootProps = api.getRootProps();
   return (

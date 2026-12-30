@@ -22,7 +22,7 @@ export const classes = {
   label: "px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground",
   // An item that opens a submenu stays lit while its submenu is open.
   subtrigger: `${item} data-[state=open]:bg-accent`,
-  chevron: "ms-auto size-4 shrink-0 text-muted-foreground",
+  chevron: "ms-auto size-4 shrink-0 text-muted-foreground rtl:-scale-x-100",
 };
 
 export const combinations = () => [];

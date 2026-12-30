@@ -52,6 +52,7 @@ export function initFloatingPanel(root, { onOpenChange, onRectChange, defaultPos
   const size = defaultSize ?? { width: Number(root.dataset.width) || 384, height: Number(root.dataset.height) || 480 };
   const service = new VanillaMachine(zag.machine, {
     id: root.id || `midone-floating-panel-${++count}`,
+    dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
     defaultOpen: root.hasAttribute("data-default-open"),
     onOpenChange: (details) => onOpenChange?.(details.open),
     defaultSize: size,

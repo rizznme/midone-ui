@@ -38,7 +38,7 @@ let count = 0;
 
 /** Starts the toaster in `root`; each toast gets its own element and machine, gone with it. */
 export function initToaster(root, store = toaster) {
-  const group = new VanillaMachine(zag.group.machine, { id: root.id || `midone-toaster-${++count}`, store });
+  const group = new VanillaMachine(zag.group.machine, { id: root.id || `midone-toaster-${++count}`, dir: document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr", store });
   const live = new Map(); // toast id -> { el, service, parts }
   const renderToast = ({ service, el, title, description, action, close, ghosts }) => {
     const api = zag.connect(service.service, normalizeProps);

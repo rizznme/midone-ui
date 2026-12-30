@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes pin-input (written by npm run sync from spec/pin-input.js: change them there)
 const classes = {
   root: "grid gap-1.5",
@@ -44,7 +45,7 @@ const split = (s?: string) => (s === undefined ? undefined : s.split("").slice(0
 /** <PinInput label="Sign-in code" length={6} otp onComplete={(code) => verify(code)} /> */
 export function PinInput({ label, length = 6, size = "md", value, defaultValue, type = "numeric", mask, otp, disabled, invalid, name, onValueChange, onComplete, className }: PinInputProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     count: length,
     value: split(value),
     defaultValue: split(defaultValue),

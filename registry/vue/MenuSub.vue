@@ -5,6 +5,7 @@ import { computed, onMounted, useId } from "vue";
 import type { MenuItem, MenuState } from "./menu";
 import MenuPopup from "./MenuPopup.vue";
 
+import { useDir } from "./dir";
 // @midone-classes menu (written by npm run sync from spec/menu.js: change them there)
 const classes = {
   positioner: "z-50",
@@ -19,14 +20,15 @@ const classes = {
   dot: "size-1.5 rounded-full bg-primary-foreground",
   label: "px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground",
   subtrigger: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[state=open]:bg-accent",
-  chevron: "ms-auto size-4 shrink-0 text-muted-foreground",
+  chevron: "ms-auto size-4 shrink-0 text-muted-foreground rtl:-scale-x-100",
 } as const;
 // @end
 
 // An item that opens a menu beside it: its own machine, told who its parent is.
 const props = defineProps<{ parent: zag.Api; parentService: zag.Service; item: Extract<MenuItem, { type: "submenu" }>; state: MenuState }>();
 const id = useId()!;
-const service = useMachine(zag.machine, computed(() => ({ id, positioning: { strategy: "fixed" as const, placement: "right-start" as const, gutter: 4 }, onSelect: (d: { value: string }) => props.state.select(d.value) })));
+const dir = useDir();
+const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value, positioning: { strategy: "fixed" as const, placement: "right-start" as const, gutter: 4 }, onSelect: (d: { value: string }) => props.state.select(d.value) })));
 const api = computed(() => zag.connect(service, normalizeProps));
 onMounted(() => {
   zag.connect(props.parentService, normalizeProps).setChild(service);

@@ -4,6 +4,7 @@ import { normalizeProps, useMachine } from "@zag-js/vue";
 import { computed, useId } from "vue";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes tabs (written by npm run sync from spec/tabs.js: change them there)
 const classes = {
   root: "flex flex-col gap-3",
@@ -20,8 +21,9 @@ const value = defineModel<string | null>();
 const emit = defineEmits<{ valueChange: [value: string] }>();
 
 const id = useId()!;
+const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({
-  id,
+  id, dir: dir.value,
   value: value.value,
   defaultValue: props.defaultValue ?? props.items[0]?.value,
   onValueChange: (details: { value: string }) => {

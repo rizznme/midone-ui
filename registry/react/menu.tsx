@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes menu (written by npm run sync from spec/menu.js: change them there)
 const classes = {
   positioner: "z-50",
@@ -17,7 +18,7 @@ const classes = {
   dot: "size-1.5 rounded-full bg-primary-foreground",
   label: "px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground",
   subtrigger: "flex cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-1.5 outline-none select-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[state=open]:bg-accent",
-  chevron: "ms-auto size-4 shrink-0 text-muted-foreground",
+  chevron: "ms-auto size-4 shrink-0 text-muted-foreground rtl:-scale-x-100",
 } as const;
 // @end
 
@@ -60,7 +61,7 @@ export type MenuProps = MenuListProps & {
 
 /** <Menu items={[{ value: "edit", label: "Edit" }, { type: "separator" }, { value: "delete", label: "Delete" }]} trigger={(props) => <Button {...props}>Actions</Button>} onSelect={run} /> */
 export function Menu({ trigger, open, onOpenChange, placement = "bottom-start", ...list }: MenuProps) {
-  const service = useMachine(zag.machine, { id: useId(), open, onOpenChange: (d) => onOpenChange?.(d.open), positioning: { strategy: "fixed", placement }, onSelect: (d) => list.onSelect?.(d.value) });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), open, onOpenChange: (d) => onOpenChange?.(d.open), positioning: { strategy: "fixed", placement }, onSelect: (d) => list.onSelect?.(d.value) });
   const api = zag.connect(service, normalizeProps);
   return (
     <>
@@ -139,7 +140,7 @@ function MenuItems({ api, service, items, state }: { api: zag.Api; service: zag.
 
 /** An item that opens a menu beside it: its own machine, told who its parent is. */
 function MenuSub({ parent, parentService, item, state }: { parent: zag.Api; parentService: zag.Service; item: Extract<MenuItem, { type: "submenu" }>; state: MenuState }) {
-  const service = useMachine(zag.machine, { id: useId(), positioning: { strategy: "fixed", placement: "right-start", gutter: 4 }, onSelect: (d) => state.select(d.value) });
+  const service = useMachine(zag.machine, { id: useId(), dir: useDir(), positioning: { strategy: "fixed", placement: "right-start", gutter: 4 }, onSelect: (d) => state.select(d.value) });
   const api = zag.connect(service, normalizeProps);
   // Tie the two machines together: the parent opens this one from its item, this one closes the parent with it.
   useEffect(() => {

@@ -4,6 +4,7 @@
   import type { MenuItem, MenuState } from "./menu";
   import MenuPopup from "./MenuPopup.svelte";
 
+  import { dir } from "./dir";
   // @midone-classes menubar (written by npm run sync from spec/menubar.js: change them there)
   const classes = {
     root: "flex h-10 items-center gap-0.5",
@@ -15,15 +16,16 @@
   type Props = { menu: { value: string; label: string; items: MenuItem[] }; open: boolean; barOpen: boolean; state: MenuState; onOpenChange: (open: boolean) => void; onStep: (step: number) => void };
   let { menu, open, barOpen, state, onOpenChange, onStep }: Props = $props();
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, open, onOpenChange: (d: { open: boolean }) => onOpenChange(d.open), positioning: { strategy: "fixed" as const, placement: "bottom-start" as const, gutter: 4 }, onSelect: (d: { value: string }) => state.select(d.value) }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir, open, onOpenChange: (d: { open: boolean }) => onOpenChange(d.open), positioning: { strategy: "fixed" as const, placement: "bottom-start" as const, gutter: 4 }, onSelect: (d: { value: string }) => state.select(d.value) }));
   const api = $derived(zag.connect(service, normalizeProps));
-  // Left and right go along the bar, except right on an item that opens a submenu.
+  // Left and right go along the bar (mirrored right to left), except the key that opens a submenu.
   const onkeydown = (event: KeyboardEvent) => {
     const item = event.target as HTMLElement;
-    if (event.key === "ArrowRight" && item.getAttribute("aria-haspopup") === "menu") return;
+    const rtl = getComputedStyle(item).direction === "rtl";
+    if (event.key === (rtl ? "ArrowLeft" : "ArrowRight") && item.getAttribute("aria-haspopup") === "menu") return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    onStep(event.key === "ArrowLeft" ? -1 : 1);
+    onStep((event.key === "ArrowLeft") !== rtl ? -1 : 1);
   };
 </script>
 

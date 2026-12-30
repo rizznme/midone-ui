@@ -30,13 +30,14 @@ export function initMenubar(root, { onSelect, onCheckedChange, onPickedChange } 
     const level = menuLevel(el.querySelector(':scope > [data-midone-part="positioner"]'), state, { placement: "bottom-start", gutter: 4 });
     level.service.updateProps({ onOpenChange: (d) => setOpen(i, d.open) });
     trigger.addEventListener("pointerenter", () => open !== -1 && open !== i && setOpen(i, true));
-    // Left and right go along the bar, except right on an item that opens a submenu.
+    // Left and right go along the bar (mirrored right to left), except the key that opens a submenu.
     el.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight" && event.target.getAttribute("aria-haspopup") === "menu") return;
+      const rtl = getComputedStyle(event.target).direction === "rtl";
+      if (event.key === (rtl ? "ArrowLeft" : "ArrowRight") && event.target.getAttribute("aria-haspopup") === "menu") return;
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       event.stopPropagation();
-      setOpen((i + (event.key === "ArrowLeft" ? -1 : 1) + count) % count, true);
+      setOpen((i + ((event.key === "ArrowLeft") !== rtl ? -1 : 1) + count) % count, true);
     }, { capture: true });
     return { trigger, level };
   });

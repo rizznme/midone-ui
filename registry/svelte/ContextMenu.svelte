@@ -7,6 +7,7 @@
   import type { MenuItem, MenuState } from "./menu";
   import MenuPopup from "./MenuPopup.svelte";
 
+  import { dir } from "./dir";
   // @midone-classes context-menu (written by npm run sync from spec/context-menu.js: change them there)
   const classes = {
     trigger: "[-webkit-touch-callout:none]",
@@ -42,7 +43,7 @@
   };
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, open, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); }, positioning: { strategy: "fixed" as const, placement, gutter: 4 }, onSelect: (d: { value: string }) => onSelect?.(d.value) }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir, open, onOpenChange: (d: { open: boolean }) => { open = d.open; onOpenChange?.(d.open); }, positioning: { strategy: "fixed" as const, placement, gutter: 4 }, onSelect: (d: { value: string }) => onSelect?.(d.value) }));
   const api = $derived(zag.connect(service, normalizeProps));
   $effect(() => { if (disabled) zag.connect(service, normalizeProps).setOpen(false); });
   // The area's props: a right click inside it that a menu nearer the pointer answered is left alone.

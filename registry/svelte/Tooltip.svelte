@@ -5,6 +5,7 @@
   import type { Snippet } from "svelte";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes popover (written by npm run sync from spec/popover.js: change them there)
   const classes = {
     popover: {
@@ -29,7 +30,7 @@
   let { trigger, content, placement = "top", openDelay = 300, class: className = "" }: Props = $props();
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, openDelay, closeDelay: 100, positioning: { placement, strategy: "fixed" as const } }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir, openDelay, closeDelay: 100, positioning: { placement, strategy: "fixed" as const } }));
   const api = $derived(zag.connect(service, normalizeProps));
   const c = classes.tooltip;
 </script>

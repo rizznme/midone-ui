@@ -6,6 +6,7 @@ import { cn } from "./cn";
 import { toaster } from "./toaster";
 import ToastItem from "./ToastItem.vue";
 
+import { useDir } from "./dir";
 // @midone-classes toast (written by npm run sync from spec/toast.js: change them there)
 const classes = {
   group: "z-80",
@@ -21,7 +22,8 @@ const classes = {
 // toaster: a store of its own from createToaster(), to show its toasts elsewhere on the screen.
 const props = defineProps<{ toaster?: zag.Store; class?: string }>();
 const id = useId()!;
-const service = useMachine(zag.group.machine, { id, store: props.toaster ?? toaster });
+const dir = useDir();
+const service = useMachine(zag.group.machine, computed(() => ({ id, dir: dir.value, store: props.toaster ?? toaster })));
 const api = computed(() => zag.group.connect(service, normalizeProps));
 </script>
 

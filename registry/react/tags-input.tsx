@@ -3,6 +3,7 @@ import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId } from "react";
 import { cn } from "./cn";
 
+import { useDir } from "./dir";
 // @midone-classes tags-input (written by npm run sync from spec/tags-input.js: change them there)
 const classes = {
   root: "grid gap-1.5",
@@ -34,7 +35,7 @@ export type TagsInputProps = {
 /** <TagsInput label="Labels" defaultValue={["Design"]} placeholder="Add a label" onValueChange={setLabels} /> */
 export function TagsInput({ label, value, defaultValue, placeholder, max, disabled, invalid, name, onValueChange, className }: TagsInputProps) {
   const service = useMachine(zag.machine, {
-    id: useId(),
+    id: useId(), dir: useDir(),
     value,
     defaultValue,
     max,

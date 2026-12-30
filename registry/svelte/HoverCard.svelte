@@ -5,6 +5,7 @@
   import type { HTMLAttributes } from "svelte/elements";
   import { cn } from "./cn";
 
+  import { dir } from "./dir";
   // @midone-classes hover-card (written by npm run sync from spec/hover-card.js: change them there)
   const classes = {
     positioner: "z-50",
@@ -25,7 +26,7 @@
   let { trigger, children, placement = "bottom", openDelay = 500, class: className = "" }: Props = $props();
 
   const id = $props.id();
-  const service = useMachine(zag.machine, () => ({ id, openDelay, closeDelay: 200, positioning: { placement, strategy: "fixed" as const } }));
+  const service = useMachine(zag.machine, () => ({ id, dir: $dir, openDelay, closeDelay: 200, positioning: { placement, strategy: "fixed" as const } }));
   const api = $derived(zag.connect(service, normalizeProps));
 </script>
 
