@@ -10,7 +10,7 @@ import { overlay, popup, holder } from "./_parts.js";
 export const name = "command";
 
 export const classes = {
-  trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+  trigger: "relative flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
   triggerLabel: "me-auto",
   layer: "contents",
   backdrop: overlay,
@@ -38,7 +38,7 @@ export const classes = {
 
 export const combinations = () => [];
 
-const SEARCH = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>';
+const SEARCH = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>';
 
 export const snippets = (c) => `<!-- command: a group is a data-midone-part="group" with its label in data-midone-part="group-label"
      (and, with a limit, a data-midone-part="see-all"); items are data-midone-part="item" with a
@@ -46,7 +46,7 @@ export const snippets = (c) => `<!-- command: a group is a data-midone-part="gro
      row is optional: one data-midone-part="filter" per group, its data-value the group's label.
      initCommand(el, { onSelect, limit: 3 }) -->
 <div data-midone="command">
-  <button data-midone-part="trigger" type="button" aria-label="Search" class="${c.trigger}">${SEARCH}<span>⌘K</span></button>
+  <button data-midone-part="trigger" type="button" aria-keyshortcuts="Meta+K Control+K" class="${c.trigger}">${SEARCH}<span class="sr-only">Search</span><span aria-hidden="true">⌘K</span></button>
   <div data-midone-part="layer" class="${c.layer}">
   <div data-midone-part="backdrop" class="${c.backdrop}"></div>
   <div data-midone-part="positioner" class="${c.positioner}">

@@ -25,11 +25,26 @@
   const api = $derived(zag.connect(service, normalizeProps));
   // Zag moves the thumb from the viewport's own scroll handler: ours runs after it, never in its place.
   const viewportProps = $derived(api.getViewportProps());
+  // Keyboard scrolling: with nothing focusable inside (a long text), the viewport itself takes focus,
+  // so arrows and Page Down reach it. With a link or a field inside it stays out of the tab order:
+  // focus inside scrolls it already, and a dialog's first focus lands on its first field.
+  const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1']), [contenteditable='true']";
+  let keyboard = $state(false);
+  $effect(() => {
+    const el = viewport;
+    if (!el) return;
+    const check = () => (keyboard = !el.querySelector(FOCUSABLE));
+    check();
+    const watch = new MutationObserver(check);
+    watch.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "tabindex", "href", "contenteditable"] });
+    return () => watch.disconnect();
+  });
 </script>
 
 <!-- <ScrollArea class="h-72">...</ScrollArea>; fade: the edges fade where content runs on -->
 <div {...api.getRootProps()} data-midone="scroll-area" class={cn(classes.root, className)} {style}>
-  <div {...viewportProps} bind:this={viewport} class={classes.viewport} onscroll={(event) => { (viewportProps.onscroll as ((e: Event) => void) | undefined)?.(event); onscroll?.(event); }}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll region with nothing focusable inside must take focus: WCAG 2.1.1) -->
+  <div {...viewportProps} tabindex={keyboard ? 0 : undefined} bind:this={viewport} class={classes.viewport} onscroll={(event) => { (viewportProps.onscroll as ((e: Event) => void) | undefined)?.(event); onscroll?.(event); }}>
     <div {...api.getContentProps()} class={classes.content}>{@render children()}</div>
   </div>
   {#if fade}<div data-midone-part="fade" class={classes.fadeTop}></div><div data-midone-part="fade" class={classes.fadeBottom}></div>{/if}

@@ -30,6 +30,8 @@
   type Props = {
     items: SelectItem[];
     label?: string;
+    /** The name when there is no visible label of its own (its label sits beside it, in a settings row). */
+    "aria-label"?: string;
     placeholder?: string;
     value?: string | null;
     defaultValue?: string | null;
@@ -39,7 +41,7 @@
     onValueChange?: (value: string | null) => void;
     class?: string;
   };
-  let { items, label, placeholder = "Select", value = $bindable(), defaultValue, name, disabled, size = "md", onValueChange, class: className = "" }: Props = $props();
+  let { items, label, "aria-label": ariaLabel, placeholder = "Select", value = $bindable(), defaultValue, name, disabled, size = "md", onValueChange, class: className = "" }: Props = $props();
 
   const id = $props.id();
   const collection = $derived(zag.collection({ items }));
@@ -64,7 +66,7 @@
 <div {...api.getRootProps()} data-midone="select" class={cn(classes.root, className)}>
   {#if label}<label {...api.getLabelProps()} class={classes.label}>{label}</label>{/if}
   <div {...api.getControlProps()} class={classes.control}>
-    <button {...api.getTriggerProps()} class={cn(classes.trigger, classes.size[size])}>
+    <button {...api.getTriggerProps()} aria-label={label ? undefined : ariaLabel} class={cn(classes.trigger, classes.size[size])}>
       <span {...api.getValueTextProps()} class={classes.valueText}>{api.valueAsString || placeholder}</span>
       <span {...api.getIndicatorProps()} class={classes.indicator}>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>

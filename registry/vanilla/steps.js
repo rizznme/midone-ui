@@ -25,6 +25,10 @@ export { classes };
 
 const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 let count = 0;
+// A progress list, not tabs: each step's content is the page's own, so zag's tablist roles would
+// point (aria-controls) at panels that don't exist. Steps are buttons in a list; the current one
+// carries aria-current="step".
+const omit = (props, ...keys) => Object.fromEntries(Object.entries(props).filter(([k]) => !keys.includes(k)));
 
 /** Starts the steps in `root`. Returns { next, prev, go(i), stop }. */
 export function initSteps(root, { onStepChange } = {}) {
@@ -42,12 +46,12 @@ export function initSteps(root, { onStepChange } = {}) {
   const render = () => {
     const api = zag.connect(service.service, normalizeProps);
     spreadProps(root, api.getRootProps());
-    spreadProps(part("list"), api.getListProps());
+    spreadProps(part("list"), omit(api.getListProps(), "role", "aria-owns", "aria-orientation"));
     items.forEach((el, index) => {
       const state = api.getItemState({ index });
       spreadProps(el, api.getItemProps({ index }));
       const trigger = part("trigger", el);
-      spreadProps(trigger, api.getTriggerProps({ index }));
+      spreadProps(trigger, omit(api.getTriggerProps({ index }), "role", "aria-controls", "aria-selected"));
       trigger.disabled = linear && !state.completed;
       spreadProps(part("indicator", el), api.getIndicatorProps({ index }));
       // The step's number, or a check once done, as the other stacks draw it.

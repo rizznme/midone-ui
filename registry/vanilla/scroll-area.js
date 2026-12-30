@@ -23,6 +23,7 @@ export { classes };
 
 let count = 0;
 const started = new WeakMap();
+const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1']), [contenteditable='true']";
 
 /** Starts the scroll area in `root` (a <div data-midone="scroll-area">). Returns a function that stops it. */
 export function initScrollArea(root) {
@@ -46,7 +47,19 @@ export function initScrollArea(root) {
   render();
   service.subscribe(render);
   service.start();
-  const stop = () => { service.stop(); started.delete(root); };
+  // Keyboard scrolling: with nothing focusable inside (a long text), the viewport itself takes focus,
+  // so arrows and Page Down reach it. With a link or a field inside it stays out of the tab order:
+  // focus inside scrolls it already, and a dialog's first focus lands on its first field.
+  const viewport = part("viewport");
+  const check = () => {
+    const keyboard = !viewport.querySelector(FOCUSABLE);
+    if (keyboard && viewport.getAttribute("tabindex") !== "0") viewport.setAttribute("tabindex", "0");
+    if (!keyboard && viewport.hasAttribute("tabindex")) viewport.removeAttribute("tabindex");
+  };
+  check();
+  const watch = new MutationObserver(check);
+  watch.observe(viewport, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "tabindex", "href", "contenteditable"] });
+  const stop = () => { watch.disconnect(); service.stop(); started.delete(root); };
   started.set(root, stop);
   return stop;
 }

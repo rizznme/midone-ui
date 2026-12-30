@@ -51,6 +51,12 @@ const service = useMachine(zag.machine, computed(() => ({
   onFileChange: (d: { acceptedFiles: File[] }) => emit("filesChange", d.acceptedFiles),
 })));
 const api = computed(() => zag.connect(service, normalizeProps));
+// The whole area takes a drop or a click, but it isn't a second button around the "pick" button
+// inside it (a control in a control): the inner button is the one keyboards and screen readers use.
+const dropzoneProps = computed(() => {
+  const { role: _r, tabindex: _t, tabIndex: _ti, "aria-label": _l, ...p } = api.value.getDropzoneProps() as Record<string, unknown>;
+  return p;
+});
 const many = computed(() => props.maxFiles > 1);
 </script>
 
@@ -58,7 +64,7 @@ const many = computed(() => props.maxFiles > 1);
 <template>
   <div v-bind="api.getRootProps()" data-midone="file-upload" :class="cn(classes.root, props.class)">
     <label v-if="label" v-bind="api.getLabelProps()" :class="classes.label">{{ label }}</label>
-    <div v-bind="api.getDropzoneProps()" :class="classes.dropzone">
+    <div v-bind="dropzoneProps" :class="classes.dropzone">
       <span :class="classes.icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>
       </span>

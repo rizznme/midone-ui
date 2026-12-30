@@ -8,7 +8,7 @@ import { commandGroups, commandStep, commandView, type CommandItem } from "./com
 import { useDir } from "./dir";
 // @midone-classes command (written by npm run sync from spec/command.js: change them there)
 const classes = {
-  trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+  trigger: "relative flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
   triggerLabel: "me-auto",
   layer: "contents",
   backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs transition-[opacity,display] duration-200 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150",
@@ -131,10 +131,13 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onShortcut));
 
 <!-- <Command :items="[{ value: '/orders', label: 'Orders', group: 'Pages', description: 'Every order today', icon: ReceiptText }]" filters :limit="3" @select="(to) => router.push(to)" /> -->
 <template>
-  <button v-bind="api.getTriggerProps()" :aria-label="title" :class="cn(classes.trigger, props.class)">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+  <!-- Named by its label when it shows one, else by the title (in sr-only text, not aria-label, so the
+       name always holds the text on the button); the ⌘K hint is for the eye, aria-keyshortcuts says it. -->
+  <button v-bind="api.getTriggerProps()" :aria-keyshortcuts="shortcut ? `Meta+${shortcut.toUpperCase()} Control+${shortcut.toUpperCase()}` : undefined" :class="cn(classes.trigger, props.class)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
     <span v-if="label" :class="classes.triggerLabel">{{ label }}</span>
-    <span v-if="shortcut">⌘{{ shortcut.toUpperCase() }}</span>
+    <span v-else class="sr-only">{{ title }}</span>
+    <span v-if="shortcut" aria-hidden="true">⌘{{ shortcut.toUpperCase() }}</span>
   </button>
   <Teleport to="body" :disabled="!portal">
   <div :class="classes.layer">
@@ -143,7 +146,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onShortcut));
     <div v-bind="api.getContentProps()" data-midone="command" :class="classes.content">
       <h2 v-bind="api.getTitleProps()" :class="classes.title">{{ title }}</h2>
       <div :class="classes.search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
         <input
           ref="input"
           type="text"

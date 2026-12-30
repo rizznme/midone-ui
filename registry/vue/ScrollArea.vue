@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import * as zag from "@zag-js/scroll-area";
 import { normalizeProps, useMachine } from "@zag-js/vue";
-import { computed, ref, useId } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useId } from "vue";
 import { cn } from "./cn";
 
 import { useDir } from "./dir";
@@ -27,12 +27,26 @@ const id = useId()!;
 const dir = useDir();
 const service = useMachine(zag.machine, computed(() => ({ id, dir: dir.value })));
 const api = computed(() => zag.connect(service, normalizeProps));
+// Keyboard scrolling: with nothing focusable inside (a long text), the viewport itself takes focus,
+// so arrows and Page Down reach it. With a link or a field inside it stays out of the tab order:
+// focus inside scrolls it already, and a dialog's first focus lands on its first field.
+const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1']), [contenteditable='true']";
+const keyboard = ref(false);
+let watch: MutationObserver | undefined;
+onMounted(() => {
+  const el = viewport.value!;
+  const check = () => (keyboard.value = !el.querySelector(FOCUSABLE));
+  check();
+  watch = new MutationObserver(check);
+  watch.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "tabindex", "href", "contenteditable"] });
+});
+onBeforeUnmount(() => watch?.disconnect());
 </script>
 
 <!-- <ScrollArea class="h-72" @scroll="onScroll">...</ScrollArea>; ref.viewport is the element that scrolls; fade: the edges fade where content runs on -->
 <template>
   <div v-bind="api.getRootProps()" data-midone="scroll-area" :class="cn(classes.root, props.class)">
-    <div ref="viewport" v-bind="api.getViewportProps()" :class="classes.viewport" @scroll.passive="emit('scroll', $event)">
+    <div ref="viewport" v-bind="api.getViewportProps()" :tabindex="keyboard ? 0 : undefined" :class="classes.viewport" @scroll.passive="emit('scroll', $event)">
       <div v-bind="api.getContentProps()" :class="classes.content"><slot /></div>
     </div>
     <div v-if="props.fade" data-midone-part="fade" :class="classes.fadeTop" />

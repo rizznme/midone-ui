@@ -30,6 +30,8 @@ export type SelectItem = { value: string; label: string; disabled?: boolean };
 export type SelectProps = {
   items: SelectItem[];
   label?: string;
+  /** The name when there is no visible label of its own (its label sits beside it, in a settings row). */
+  "aria-label"?: string;
   placeholder?: string;
   value?: string | null;
   defaultValue?: string | null;
@@ -41,7 +43,7 @@ export type SelectProps = {
 };
 
 /** <Select label="Plan" placeholder="Pick a plan" items={[{ value: "monthly", label: "Monthly" }, ...]} onValueChange={setPlan} /> */
-export function Select({ items, label, placeholder = "Select", value, defaultValue, name, disabled, size = "md", onValueChange, className }: SelectProps) {
+export function Select({ items, label, "aria-label": ariaLabel, placeholder = "Select", value, defaultValue, name, disabled, size = "md", onValueChange, className }: SelectProps) {
   const collection = useMemo(() => zag.collection({ items }), [items]);
   const service = useMachine(zag.machine, {
     id: useId(), dir: useDir(),
@@ -59,7 +61,7 @@ export function Select({ items, label, placeholder = "Select", value, defaultVal
     <div {...api.getRootProps()} data-midone="select" className={cn(classes.root, className)}>
       {label && <label {...api.getLabelProps()} className={classes.label}>{label}</label>}
       <div {...api.getControlProps()} className={classes.control}>
-        <button {...api.getTriggerProps()} className={cn(classes.trigger, classes.size[size])}>
+        <button {...api.getTriggerProps()} aria-label={label ? undefined : ariaLabel} className={cn(classes.trigger, classes.size[size])}>
           <span {...api.getValueTextProps()} className={classes.valueText}>{api.valueAsString || placeholder}</span>
           <span {...api.getIndicatorProps()} className={classes.indicator}>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>

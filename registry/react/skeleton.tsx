@@ -11,7 +11,7 @@ const classes = {
 } as const;
 // @end
 
-/** <Skeleton className="h-4 w-48" /> · <Skeleton circle className="size-10" />: hidden from screen readers; say "Loading" once on the area (aria-busy). */
+/** <Skeleton className="h-4 w-48" /> · <Skeleton circle className="size-10" />: hidden from screen readers; say "Loading" once on the area (role="status" aria-busy="true" aria-label="Loading"). */
 export function Skeleton({ circle, className, ...props }: HTMLAttributes<HTMLDivElement> & { circle?: boolean }) {
   return <div data-midone="skeleton" aria-hidden="true" className={cn(classes.base, classes.shape[circle ? "circle" : "box"], className)} {...props} />;
 }

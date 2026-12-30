@@ -14,7 +14,7 @@ const classes = {
 defineProps<{ circle?: boolean; class?: string }>();
 </script>
 
-<!-- <Skeleton class="h-4 w-48" /> · <Skeleton circle class="size-10" />: hidden from screen readers; say "Loading" once on the area (aria-busy). -->
+<!-- <Skeleton class="h-4 w-48" /> · <Skeleton circle class="size-10" />: hidden from screen readers; say "Loading" once on the area (role="status" aria-busy="true" aria-label="Loading"). -->
 <template>
   <div data-midone="skeleton" aria-hidden="true" :class="cn(classes.base, classes.shape[$props.circle ? 'circle' : 'box'], $props.class)" />
 </template>

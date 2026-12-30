@@ -8,7 +8,7 @@
     },
     {
       "path": "skeleton.html",
-      "content": "<!-- skeleton: copy what you need. Written by npm run sync from spec/skeleton.js. -->\n<!-- skeleton: give each the size of what it stands in for -->\n<div class=\"flex items-center gap-3\" aria-busy=\"true\" aria-label=\"Loading\">\n  <div data-midone=\"skeleton\" aria-hidden=\"true\" class=\"animate-pulse bg-muted rounded-full size-10\"></div>\n  <div class=\"flex flex-col gap-2\">\n    <div data-midone=\"skeleton\" aria-hidden=\"true\" class=\"animate-pulse bg-muted rounded-control h-4 w-48\"></div>\n    <div data-midone=\"skeleton\" aria-hidden=\"true\" class=\"animate-pulse bg-muted rounded-control h-4 w-32\"></div>\n  </div>\n</div>\n"
+      "content": "<!-- skeleton: copy what you need. Written by npm run sync from spec/skeleton.js. -->\n<!-- skeleton: give each the size of what it stands in for -->\n<div class=\"flex items-center gap-3\" role=\"status\" aria-busy=\"true\" aria-label=\"Loading\">\n  <div data-midone=\"skeleton\" aria-hidden=\"true\" class=\"animate-pulse bg-muted rounded-full size-10\"></div>\n  <div class=\"flex flex-col gap-2\">\n    <div data-midone=\"skeleton\" aria-hidden=\"true\" class=\"animate-pulse bg-muted rounded-control h-4 w-48\"></div>\n    <div data-midone=\"skeleton\" aria-hidden=\"true\" class=\"animate-pulse bg-muted rounded-control h-4 w-32\"></div>\n  </div>\n</div>\n"
     }
   ],
   "dependencies": {}

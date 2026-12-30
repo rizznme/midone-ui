@@ -27,7 +27,7 @@ export const classes = {
   // Full width, except right after the icon: then it shares the icon's line.
   title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",
   // On a colored surface, so quieter by fading its own color.
-  description: "col-span-full text-[0.8125rem] opacity-80 [[data-part=icon]+&]:col-span-1",
+  description: "col-span-full text-[0.8125rem] opacity-90 [[data-part=icon]+&]:col-span-1",
   // The fix for what the alert says, under it at full strength (not faded like the text).
   actions: "col-span-full mt-2 flex flex-wrap gap-2",
   close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",

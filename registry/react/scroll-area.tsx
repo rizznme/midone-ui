@@ -1,6 +1,6 @@
 import * as zag from "@zag-js/scroll-area";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useId, type ReactNode, type CSSProperties, type Ref, type UIEvent } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type CSSProperties, type MutableRefObject, type Ref, type UIEvent } from "react";
 import { cn } from "./cn";
 
 import { useDir } from "./dir";
@@ -17,6 +17,8 @@ const classes = {
 } as const;
 // @end
 
+const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1']), [contenteditable='true']";
+
 /** <ScrollArea className="h-72">{longList}</ScrollArea> */
 /** <ScrollArea className="h-72" onScroll={...} viewportRef={ref}>...</ScrollArea>; viewportRef is the element that scrolls. */
 /** <ScrollArea fade ...>: the top and bottom edges fade wherever the content runs on past them. */
@@ -26,10 +28,29 @@ export function ScrollArea({ children, className, style, onScroll, viewportRef, 
   const rootProps = api.getRootProps();
   // Zag moves the thumb from the viewport's own scroll handler: a handler passed in runs after it, never in its place.
   const viewportProps = api.getViewportProps();
+  // Keyboard scrolling: with nothing focusable inside (a long text), the viewport itself takes focus,
+  // so arrows and Page Down reach it. With a link or a field inside it stays out of the tab order:
+  // focus inside scrolls it already, and a dialog's first focus lands on its first field.
+  const own = useRef<HTMLDivElement | null>(null);
+  const [keyboard, setKeyboard] = useState(false);
+  useEffect(() => {
+    const el = own.current;
+    if (!el) return;
+    const check = () => setKeyboard(!el.querySelector(FOCUSABLE));
+    check();
+    const watch = new MutationObserver(check);
+    watch.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "tabindex", "href", "contenteditable"] });
+    return () => watch.disconnect();
+  }, []);
+  const setRef = (node: HTMLDivElement | null) => {
+    own.current = node;
+    if (typeof viewportRef === "function") viewportRef(node);
+    else if (viewportRef) (viewportRef as MutableRefObject<HTMLDivElement | null>).current = node;
+  };
   return (
     // The root's own style carries the thumb's size (--thumb-height...); a style passed in adds to it.
     <div {...rootProps} data-midone="scroll-area" className={cn(classes.root, className)} style={{ ...(rootProps.style as CSSProperties | undefined), ...style }}>
-      <div {...viewportProps} ref={viewportRef} className={classes.viewport} onScroll={(event) => { viewportProps.onScroll?.(event); onScroll?.(event); }}>
+      <div {...viewportProps} tabIndex={keyboard ? 0 : undefined} ref={setRef} className={classes.viewport} onScroll={(event) => { viewportProps.onScroll?.(event); onScroll?.(event); }}>
         <div {...api.getContentProps()} className={classes.content}>{children}</div>
       </div>
       {fade && <div data-midone-part="fade" className={classes.fadeTop} />}

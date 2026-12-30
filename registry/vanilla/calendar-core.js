@@ -168,7 +168,7 @@ export function createCalendar(root, classes, initial) {
                 drop(cell, date);
                 row.append(cell);
                 if (hidden[i]) {
-                    const more = el("button", classes.more, { type: "button", tabindex: "-1", "aria-label": `${count} events on ${fmt(t, { month: "long", day: "numeric" })}` }, `+${hidden[i]} more`);
+                    const more = el("button", classes.more, { type: "button", tabindex: "-1", "aria-hidden": "true" }, `+${hidden[i]} more`);
                     more.style.gridColumn = String(i + 1);
                     more.style.gridRow = String(shown + 2);
                     more.addEventListener("click", (ev) => { ev.stopPropagation(); active = date; open = date; refocus = "popup"; draw(); });
@@ -177,8 +177,11 @@ export function createCalendar(root, classes, initial) {
             });
             for (const { seg, lane } of placed) {
                 const c0 = Math.round((seg.s - ws) / DAY), len = Math.round((seg.z - seg.s) / DAY) + 1;
+                // Pointer only: keyboard and screen reader people reach a day's events through its cell
+                // (named with the count) and the day's popup, so the bars stay out of the grid's tree.
                 const bar = eventButton(seg.e, classes.event, {
                     tabindex: "-1",
+                    "aria-hidden": "true",
                     ...(seg.a < seg.s ? { "data-before": "" } : {}),
                     ...(seg.b > seg.z ? { "data-after": "" } : {}),
                     ...(o.editable ? { draggable: "true", "data-draggable": "" } : {}),

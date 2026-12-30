@@ -40,14 +40,22 @@ export function Steps({ steps, step, defaultStep, linear = true, onStepChange, c
     onStepChange: (d) => onStepChange?.(d.step),
   });
   const api = zag.connect(service, normalizeProps);
+  // A progress list, not tabs: each step's content is the page's own, so zag's tablist roles would
+  // point (aria-controls) at panels that don't exist. Steps are buttons in a list; the current one
+  // carries aria-current="step".
+  const { role: _r, "aria-owns": _o, "aria-orientation": _a, ...listProps } = api.getListProps() as Record<string, unknown>;
+  const triggerProps = (index: number) => {
+    const { role: _t, "aria-controls": _c, "aria-selected": _s, ...p } = api.getTriggerProps({ index }) as Record<string, unknown>;
+    return p;
+  };
   return (
     <div {...api.getRootProps()} data-midone="steps" className={cn(classes.root, className)}>
-      <ol {...api.getListProps()} className={classes.list}>
+      <ol {...listProps} className={classes.list}>
         {steps.map((s, index) => {
           const state = api.getItemState({ index });
           return (
             <li key={index} {...api.getItemProps({ index })} className={classes.item}>
-              <button {...api.getTriggerProps({ index })} disabled={linear && !state.completed} className={classes.trigger}>
+              <button {...triggerProps(index)} disabled={linear && !state.completed} className={classes.trigger}>
                 <span {...api.getIndicatorProps({ index })} className={classes.indicator}>
                   {state.completed ? (
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>

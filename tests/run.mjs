@@ -2,6 +2,7 @@
 // and every component renders the same DOM in React, Vue, Svelte and Vanilla.
 //   npm test             (starts the playground itself)
 import { spawn, execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { interactions } from "./interactions.mjs";
 
@@ -120,6 +121,24 @@ try {
       if (!(after > before)) fail(`rtl ${name} (${stack}): the left arrow should raise the value (${before} -> ${after})`);
     }
     console.log(`ok rtl ${name}: the left arrow raises the value`);
+  }
+  // WCAG 2.1 AA with axe, every component in all four stacks, light and dark. A disabled slider's
+  // value is left out: WCAG 1.4.3 has no contrast requirement for an inactive control.
+  const axeSource = readFileSync(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
+  for (const theme of ["light", "dark"]) {
+    const a11y = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+    await a11y.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "networkidle" });
+    await a11y.waitForTimeout(500);
+    // Then wait out the color transitions, or axe reads colors halfway between the themes.
+    if (theme === "dark") { await a11y.evaluate(() => document.documentElement.classList.add("dark")); await a11y.waitForTimeout(800); }
+    await a11y.addScriptTag({ content: axeSource });
+    const found = await a11y.evaluate(async () => {
+      const r = await window.axe.run({ exclude: [['[data-scope="slider"][data-part="value-text"][data-disabled]']] }, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } });
+      return r.violations.map((v) => `${v.id}: ${[...new Set(v.nodes.map((n) => n.target.join(" ").match(/#([a-z-]+)-(react|vue|svelte|vanilla)/)?.[1] ?? n.target.join(" ")))].join(", ")}`);
+    });
+    for (const f of found) fail(`axe (${theme}) ${f}`);
+    if (!found.length) console.log(`ok axe: WCAG AA, ${theme}`);
+    await a11y.close();
   }
   await browser.close();
 } finally {

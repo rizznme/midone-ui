@@ -29,7 +29,7 @@ const classes = {
 
 export type SelectItem = { value: string; label: string; disabled?: boolean };
 const props = withDefaults(
-  defineProps<{ items: SelectItem[]; label?: string; placeholder?: string; defaultValue?: string | null; name?: string; disabled?: boolean; size?: keyof typeof classes.size; class?: string }>(),
+  defineProps<{ items: SelectItem[]; label?: string; /** The name when there is no visible label of its own (its label sits beside it, in a settings row). */ ariaLabel?: string; placeholder?: string; defaultValue?: string | null; name?: string; disabled?: boolean; size?: keyof typeof classes.size; class?: string }>(),
   { placeholder: "Select", size: "md" },
 );
 const value = defineModel<string | null>();
@@ -60,7 +60,7 @@ const api = computed(() => zag.connect(service, normalizeProps));
   <div v-bind="api.getRootProps()" data-midone="select" :class="cn(classes.root, props.class)">
     <label v-if="label" v-bind="api.getLabelProps()" :class="classes.label">{{ label }}</label>
     <div v-bind="api.getControlProps()" :class="classes.control">
-      <button v-bind="api.getTriggerProps()" :class="cn(classes.trigger, classes.size[props.size])">
+      <button v-bind="api.getTriggerProps()" :aria-label="label ? undefined : props.ariaLabel" :class="cn(classes.trigger, classes.size[props.size])">
         <span v-bind="api.getValueTextProps()" :class="classes.valueText">{{ api.valueAsString || placeholder }}</span>
         <span v-bind="api.getIndicatorProps()" :class="classes.indicator">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>

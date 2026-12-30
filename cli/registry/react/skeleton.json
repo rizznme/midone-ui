@@ -12,7 +12,7 @@
     },
     {
       "path": "skeleton.tsx",
-      "content": "import type { HTMLAttributes } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes skeleton (written by npm run sync from spec/skeleton.js: change them there)\nconst classes = {\n  base: \"animate-pulse bg-muted\",\n  shape: {\n    box: \"rounded-control\",\n    circle: \"rounded-full\",\n  },\n} as const;\n// @end\n\n/** <Skeleton className=\"h-4 w-48\" /> · <Skeleton circle className=\"size-10\" />: hidden from screen readers; say \"Loading\" once on the area (aria-busy). */\nexport function Skeleton({ circle, className, ...props }: HTMLAttributes<HTMLDivElement> & { circle?: boolean }) {\n  return <div data-midone=\"skeleton\" aria-hidden=\"true\" className={cn(classes.base, classes.shape[circle ? \"circle\" : \"box\"], className)} {...props} />;\n}\n"
+      "content": "import type { HTMLAttributes } from \"react\";\nimport { cn } from \"./cn\";\n\n// @midone-classes skeleton (written by npm run sync from spec/skeleton.js: change them there)\nconst classes = {\n  base: \"animate-pulse bg-muted\",\n  shape: {\n    box: \"rounded-control\",\n    circle: \"rounded-full\",\n  },\n} as const;\n// @end\n\n/** <Skeleton className=\"h-4 w-48\" /> · <Skeleton circle className=\"size-10\" />: hidden from screen readers; say \"Loading\" once on the area (role=\"status\" aria-busy=\"true\" aria-label=\"Loading\"). */\nexport function Skeleton({ circle, className, ...props }: HTMLAttributes<HTMLDivElement> & { circle?: boolean }) {\n  return <div data-midone=\"skeleton\" aria-hidden=\"true\" className={cn(classes.base, classes.shape[circle ? \"circle\" : \"box\"], className)} {...props} />;\n}\n"
     }
   ],
   "dependencies": {

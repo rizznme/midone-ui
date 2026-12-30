@@ -14,5 +14,5 @@
   let { circle = false, class: className = "" }: { circle?: boolean; class?: string } = $props();
 </script>
 
-<!-- <Skeleton class="h-4 w-48" /> · <Skeleton circle class="size-10" />: hidden from screen readers; say "Loading" once on the area (aria-busy). -->
+<!-- <Skeleton class="h-4 w-48" /> · <Skeleton circle class="size-10" />: hidden from screen readers; say "Loading" once on the area (role="status" aria-busy="true" aria-label="Loading"). -->
 <div data-midone="skeleton" aria-hidden="true" class={cn(classes.base, classes.shape[circle ? "circle" : "box"], className)}></div>

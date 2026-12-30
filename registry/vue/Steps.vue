@@ -37,14 +37,25 @@ const service = useMachine(zag.machine, computed(() => ({
   },
 })));
 const api = computed(() => zag.connect(service, normalizeProps));
+// A progress list, not tabs: each step's content is the page's own, so zag's tablist roles would
+// point (aria-controls) at panels that don't exist. Steps are buttons in a list; the current one
+// carries aria-current="step".
+const listProps = computed(() => {
+  const { role: _r, "aria-owns": _o, "aria-orientation": _a, ...p } = api.value.getListProps() as Record<string, unknown>;
+  return p;
+});
+const triggerProps = (index: number) => {
+  const { role: _t, "aria-controls": _c, "aria-selected": _s, ...p } = api.value.getTriggerProps({ index }) as Record<string, unknown>;
+  return p;
+};
 </script>
 
 <!-- <Steps v-model:step="step" :steps="[{ title: 'Your business' }, { title: 'Payments' }, { title: 'Go live' }]" /> -->
 <template>
   <div v-bind="api.getRootProps()" data-midone="steps" :class="cn(classes.root, props.class)">
-    <ol v-bind="api.getListProps()" :class="classes.list">
+    <ol v-bind="listProps" :class="classes.list">
       <li v-for="(s, index) in steps" :key="index" v-bind="api.getItemProps({ index })" :class="classes.item">
-        <button v-bind="api.getTriggerProps({ index })" :disabled="linear && !api.getItemState({ index }).completed" :class="classes.trigger">
+        <button v-bind="triggerProps(index)" :disabled="linear && !api.getItemState({ index }).completed" :class="classes.trigger">
           <span v-bind="api.getIndicatorProps({ index })" :class="classes.indicator">
             <svg v-if="api.getItemState({ index }).completed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             <template v-else>{{ index + 1 }}</template>

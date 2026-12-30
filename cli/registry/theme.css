@@ -53,13 +53,13 @@
      the page. */
   --color-secondary: oklch(0.48 0.03 262);
   --color-secondary-foreground: white;
-  --color-success: oklch(0.54 0.12 160);
+  --color-success: oklch(0.5 0.11 160);
   --color-success-foreground: white;
-  --color-danger: oklch(0.55 0.18 25);
+  --color-danger: oklch(0.52 0.17 25);
   --color-danger-foreground: white;
-  --color-pending: oklch(0.58 0.15 48);
+  --color-pending: oklch(0.5 0.14 48);
   --color-pending-foreground: white;
-  --color-warning: oklch(0.6 0.12 75);
+  --color-warning: oklch(0.52 0.11 75);
   --color-warning-foreground: white;
 
   --color-background: var(--color-slate-50);
@@ -73,7 +73,7 @@
    theme by themselves. Inline, so a .dark section inside a light page gets its own. */
 @theme inline {
   --color-muted: color-mix(in oklab, var(--color-foreground) 8%, transparent);
-  --color-muted-foreground: color-mix(in oklab, var(--color-foreground) 65%, transparent);
+  --color-muted-foreground: color-mix(in oklab, var(--color-foreground) 80%, transparent);
   --color-accent: color-mix(in oklab, var(--color-foreground) 5%, transparent);
   --color-border: color-mix(in oklab, var(--color-foreground) 12%, transparent);
   --color-input: color-mix(in oklab, var(--color-foreground) 18%, transparent);
@@ -85,13 +85,16 @@
   /* Raised with a shade along the bottom too; its outer rim vanishes on the dark page. */
   --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.14);
   --shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.22), 0 0 0 1px rgb(0 0 0 / 0.1);
-  --color-primary: #4874f6;
+  /* Light enough to read as text on the dark page, with dark text on it as a button: one
+     color can't be both a 4.5:1 text color on near-black and a 4.5:1 ground for white text. */
+  --color-primary: oklch(0.7 0.15 266);
+  --color-primary-foreground: var(--color-blue-950);
   --color-secondary: #acb7c9;
   --color-secondary-foreground: var(--color-slate-900);
   /* Calmer than the light ones' bright counterparts: they sit on a dark page. */
   --color-success: oklch(0.68 0.12 160);
   --color-success-foreground: oklch(0.2 0.04 160);
-  --color-danger: oklch(0.66 0.16 25);
+  --color-danger: oklch(0.7 0.16 25);
   --color-danger-foreground: oklch(0.2 0.05 25);
   --color-pending: oklch(0.7 0.14 50);
   --color-pending-foreground: oklch(0.22 0.05 50);
@@ -115,11 +118,11 @@
 [data-theme="cyan"] { --color-primary: var(--color-cyan-800); }
 [data-theme="indigo"] { --color-primary: var(--color-indigo-900); }
 [data-theme="graphite"] { --color-primary: var(--color-gray-900); --color-primary-foreground: var(--color-gray-50); }
-:is(.dark[data-theme="default"], .dark [data-theme="default"], [data-theme="default"] .dark) { --color-primary: #4874f6; }
-:is(.dark[data-theme="midnight"], .dark [data-theme="midnight"], [data-theme="midnight"] .dark) { --color-primary: var(--color-blue-600); }
-:is(.dark[data-theme="sky"], .dark [data-theme="sky"], [data-theme="sky"] .dark) { --color-primary: var(--color-sky-600); }
-:is(.dark[data-theme="cyan"], .dark [data-theme="cyan"], [data-theme="cyan"] .dark) { --color-primary: var(--color-cyan-600); }
-:is(.dark[data-theme="indigo"], .dark [data-theme="indigo"], [data-theme="indigo"] .dark) { --color-primary: var(--color-indigo-500); }
+:is(.dark[data-theme="default"], .dark [data-theme="default"], [data-theme="default"] .dark) { --color-primary: oklch(0.7 0.15 266); --color-primary-foreground: var(--color-blue-950); }
+:is(.dark[data-theme="midnight"], .dark [data-theme="midnight"], [data-theme="midnight"] .dark) { --color-primary: var(--color-blue-400); --color-primary-foreground: var(--color-blue-950); }
+:is(.dark[data-theme="sky"], .dark [data-theme="sky"], [data-theme="sky"] .dark) { --color-primary: var(--color-sky-400); --color-primary-foreground: var(--color-sky-950); }
+:is(.dark[data-theme="cyan"], .dark [data-theme="cyan"], [data-theme="cyan"] .dark) { --color-primary: var(--color-cyan-400); --color-primary-foreground: var(--color-cyan-950); }
+:is(.dark[data-theme="indigo"], .dark [data-theme="indigo"], [data-theme="indigo"] .dark) { --color-primary: var(--color-indigo-400); --color-primary-foreground: var(--color-indigo-950); }
 :is(.dark[data-theme="graphite"], .dark [data-theme="graphite"], [data-theme="graphite"] .dark) { --color-primary: var(--color-gray-200); --color-primary-foreground: var(--color-gray-900); }
 
 @layer base {

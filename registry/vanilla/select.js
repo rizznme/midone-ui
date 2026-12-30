@@ -7,6 +7,8 @@
 // Options are data-midone-part="item" elements with a data-value (data-disabled turns one
 // off). On the root: data-placeholder, data-default-value, data-disabled. The hidden
 // <select> takes the name the form sends it under; its <option>s are written for you.
+// Without the label part (its label sits beside it, in a settings row), give the trigger an
+// aria-label: a combobox takes its name from a label, never from the value it shows.
 import * as zag from "@zag-js/select";
 import { VanillaMachine, normalizeProps, spreadProps } from "@zag-js/vanilla";
 

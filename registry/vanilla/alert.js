@@ -51,7 +51,7 @@ const classes = {
   },
   icon: "flex h-[1lh] items-center [&>svg]:size-4",
   title: "col-span-full font-medium [[data-part=icon]+&]:col-span-1",
-  description: "col-span-full text-[0.8125rem] opacity-80 [[data-part=icon]+&]:col-span-1",
+  description: "col-span-full text-[0.8125rem] opacity-90 [[data-part=icon]+&]:col-span-1",
   actions: "col-span-full mt-2 flex flex-wrap gap-2",
   close: "absolute end-3 top-3 flex size-7 cursor-pointer items-center justify-center rounded-item opacity-70 outline-none hover:bg-current/10 hover:opacity-100 focus-visible:ring-3 focus-visible:ring-current/20 [&>svg]:size-4",
 };

@@ -8,7 +8,7 @@
   import { dir } from "./dir";
   // @midone-classes command (written by npm run sync from spec/command.js: change them there)
   const classes = {
-    trigger: "flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
+    trigger: "relative flex h-9 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground shadow-control transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring [&>svg]:size-4",
     triggerLabel: "me-auto",
     layer: "contents",
     backdrop: "fixed inset-0 z-70 bg-overlay backdrop-blur-xs transition-[opacity,display] duration-200 ease-out transition-discrete starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150",
@@ -140,10 +140,12 @@
 <svelte:window onkeydown={onShortcut} />
 
 <!-- <Command items={[{ value: "/orders", label: "Orders", group: "Pages", description: "Every order today", icon: ReceiptText }]} filters limit={3} onSelect={(to) => goto(to)} /> -->
-<button {...api.getTriggerProps()} aria-label={title} class={cn(classes.trigger, className)}>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-  {#if label}<span class={classes.triggerLabel}>{label}</span>{/if}
-  {#if shortcut}<span>⌘{shortcut.toUpperCase()}</span>{/if}
+<!-- Named by its label when it shows one, else by the title (in sr-only text, not aria-label, so the
+     name always holds the text on the button); the ⌘K hint is for the eye, aria-keyshortcuts says it. -->
+<button {...api.getTriggerProps()} aria-keyshortcuts={shortcut ? `Meta+${shortcut.toUpperCase()} Control+${shortcut.toUpperCase()}` : undefined} class={cn(classes.trigger, className)}>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+  {#if label}<span class={classes.triggerLabel}>{label}</span>{:else}<span class="sr-only">{title}</span>{/if}
+  {#if shortcut}<span aria-hidden="true">⌘{shortcut.toUpperCase()}</span>{/if}
 </button>
 <div class={classes.layer} {@attach toBody}>
 <div {...api.getBackdropProps()} class={classes.backdrop}></div>
@@ -151,7 +153,7 @@
   <div {...api.getContentProps()} data-midone="command" class={classes.content}>
     <h2 {...api.getTitleProps()} class={classes.title}>{title}</h2>
     <div class={classes.search}>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
       <input
         bind:this={input}
         type="text"

@@ -81,7 +81,9 @@ export function initFileUpload(root, { onFilesChange } = {}) {
     }
     spreadProps(root, api.getRootProps());
     if (part("label")) spreadProps(part("label"), api.getLabelProps());
-    spreadProps(part("dropzone"), api.getDropzoneProps());
+    // The whole area takes a drop or a click, but it isn't a second button around the "pick" button
+    // inside it (a control in a control): the inner button is the one keyboards and screen readers use.
+    spreadProps(part("dropzone"), Object.fromEntries(Object.entries(api.getDropzoneProps()).filter(([k]) => !["role", "tabindex", "tabIndex", "aria-label"].includes(k))));
     spreadProps(part("trigger"), api.getTriggerProps());
     spreadProps(group, api.getItemGroupProps());
     rows.forEach((node, i) => {

@@ -96,7 +96,7 @@ const demos: Record<string, () => JSX.Element> = {
   menubar: () => <Menubar menus={MENUBAR} defaultChecked={MENUBAR_CHECKED} defaultPicked={MENUBAR_PICKED} />,
   splitter: () => <Splitter grip className={SPLIT_CLASS} panels={SPLIT.map(({ text, ...p }) => ({ ...p, className: SPLIT_PANEL_CLASS, content: text }))} />,
   skeleton: () => (
-    <div className="flex items-center gap-3" aria-busy="true" aria-label="Loading">
+    <div className="flex items-center gap-3" role="status" aria-busy="true" aria-label="Loading">
       <Skeleton circle className="size-10" />
       <div className="flex flex-col gap-2">
         <Skeleton className="h-4 w-48" />
@@ -262,7 +262,7 @@ const demos: Record<string, () => JSX.Element> = {
     <div className="flex flex-col gap-5 max-w-md">
       <Progress value={64} label="Upload" />
       <Progress value={30} max={40} label="Storage" />
-      <div className="flex items-center gap-4"><ProgressCircle value={64} size="sm" /><ProgressCircle value={25} /><ProgressCircle value={90} size="lg" /></div>
+      <div className="flex items-center gap-4"><ProgressCircle value={64} size="sm" label="Profile complete" /><ProgressCircle value={25} label="Storage used" /><ProgressCircle value={90} size="lg" label="Goal" /></div>
     </div>
   ),
   table: () => (

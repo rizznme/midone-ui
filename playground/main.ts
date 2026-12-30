@@ -11,7 +11,7 @@ for (const name of COMPONENTS) {
   const section = document.createElement("section");
   section.innerHTML = `<h2 class="text-base font-medium mb-4 capitalize">${name}</h2>
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">${STACKS.map(
-      (s) => `<div class="flex flex-col gap-3"><span class="text-xs opacity-60 uppercase tracking-widest">${s}</span><div id="${name}-${s}" data-stack="${s}" data-component="${name}"></div></div>`,
+      (s) => `<div class="flex flex-col gap-3"><span class="text-xs text-muted-foreground uppercase tracking-widest">${s}</span><div id="${name}-${s}" data-stack="${s}" data-component="${name}"></div></div>`,
     ).join("")}</div>`;
   main.appendChild(section);
 }

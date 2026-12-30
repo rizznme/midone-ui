@@ -59,11 +59,14 @@ export function FileUpload({ label, accept, maxFiles = 1, maxFileSize, hint, dis
     onFileChange: (d) => onFilesChange?.(d.acceptedFiles),
   });
   const api = zag.connect(service, normalizeProps);
+  // The whole area takes a drop or a click, but it isn't a second button around the "pick" button
+  // inside it (a control in a control): the inner button is the one keyboards and screen readers use.
+  const { role: _r, tabindex: _t, tabIndex: _ti, "aria-label": _l, ...dropzoneProps } = api.getDropzoneProps() as Record<string, unknown>;
   const x = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>;
   return (
     <div {...api.getRootProps()} data-midone="file-upload" className={cn(classes.root, className)}>
       {label && <label {...api.getLabelProps()} className={classes.label}>{label}</label>}
-      <div {...api.getDropzoneProps()} className={classes.dropzone}>
+      <div {...dropzoneProps} className={classes.dropzone}>
         <span className={classes.icon}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>
         </span>
