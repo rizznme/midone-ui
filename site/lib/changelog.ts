@@ -5,6 +5,16 @@ export type Release = { date: string; title: string; items: string[] };
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-30",
+    title: "Right to left, all the way through",
+    items: [
+      "With <html dir=\"rtl\">, every component now runs right to left: tabs, menus, selects, sliders, steps, carousels and the rest take the page's direction, and change with it.",
+      "Sliders, the range histogram, the calendar and the activity heatmap count from the right, and the arrow keys follow what the eye sees; the menubar's arrows too.",
+      "Chevrons in breadcrumbs, carousels, pagination, the date picker, the calendar and submenus point the right way, and Hold to Confirm fills from the start.",
+      "CLI 0.8.1: npx midone-ui add --all --overwrite brings the updated files, with the new dir.ts, into your project.",
+    ],
+  },
+  {
     date: "2026-12-29",
     title: "Context Menu, Menubar, Splitter and Skeleton",
     items: [
