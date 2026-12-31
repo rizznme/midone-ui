@@ -56,7 +56,9 @@ export function Chart({ height, legend = true, center, centerLabel, className, .
     chart.current = createChart(canvas.current!, first.current);
     return () => chart.current?.destroy();
   }, []);
-  useEffect(() => chart.current?.update(JSON.parse(data)), [data]);
+  useEffect(() => {
+    chart.current?.update(JSON.parse(data));
+  }, [data]);
   const list = options.type === "doughnut";
   return (
     <div data-midone="chart" data-type={options.type} className={cn(classes.root, className)}>

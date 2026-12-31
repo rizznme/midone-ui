@@ -63,7 +63,7 @@ export const snippets = (c) => `<!-- sheet, from the right; for another edge use
       <div class="${c.footer}">
         <button type="button" data-midone-close>Apply</button>
       </div>
-      <button data-midone-part="close" class="${c.close}">${X}</button>
+      <button data-midone-part="close" aria-label="Close" class="${c.close}">${X}</button>
     </div>
   </div>
   </div>

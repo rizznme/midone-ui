@@ -77,7 +77,7 @@ export function Sheet({ title, description, side = "right", trigger, children, f
           {description && <p {...api.getDescriptionProps()} className={classes.description}>{description}</p>}
           {children && <ScrollArea fade className={classes.body}><div className={classes.bodyInner}>{typeof children === "function" ? children(close) : children}</div></ScrollArea>}
           {footer && <div className={classes.footer}>{typeof footer === "function" ? footer(close) : footer}</div>}
-          <button {...api.getCloseTriggerProps()} className={classes.close}>
+          <button {...api.getCloseTriggerProps()} aria-label="Close" className={classes.close}>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           </button>
         </div>

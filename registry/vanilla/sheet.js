@@ -68,7 +68,7 @@ export function initSheet(root, { onOpenChange, portal = true } = {}) {
     spreadProps(content, api.getContentProps());
     spreadProps(part("title"), api.getTitleProps());
     if (part("description")) spreadProps(part("description"), api.getDescriptionProps());
-    spreadProps(part("close"), api.getCloseTriggerProps());
+    spreadProps(part("close"), { ...api.getCloseTriggerProps(), "aria-label": "Close" });
   };
   // The body scrolls in its own Scroll Area.
   const stopScroll = part("body") ? initScrollArea(part("body")) : () => {};

@@ -82,7 +82,7 @@
     {#if description}<p {...api.getDescriptionProps()} class={classes.description}>{description}</p>{/if}
     {#if children}<ScrollArea fade class={classes.body}><div class={classes.bodyInner}>{@render children(() => api.setOpen(false))}</div></ScrollArea>{/if}
     {#if footer}<div class={classes.footer}>{@render footer(() => api.setOpen(false))}</div>{/if}
-    <button {...api.getCloseTriggerProps()} class={classes.close}>
+    <button {...api.getCloseTriggerProps()} aria-label="Close" class={classes.close}>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
     </button>
   </div>

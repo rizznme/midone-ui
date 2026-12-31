@@ -57,6 +57,8 @@ const classes = {
 // @end
 
 export type AlertProps = {
+  id?: string;
+  tabIndex?: number;
   title?: ReactNode;
   children?: ReactNode;
   icon?: ReactNode;
@@ -71,11 +73,11 @@ export type AlertProps = {
 };
 
 /** <Alert variant="success" title="Store is live" closable>Buyers can order from now on.</Alert> */
-export function Alert({ title, children, icon, actions, variant = "primary", look = "filled", closable, onClose, className }: AlertProps) {
+export function Alert({ id, tabIndex, title, children, icon, actions, variant = "primary", look = "filled", closable, onClose, className }: AlertProps) {
   const [open, setOpen] = useState(true);
   if (!open) return null;
   return (
-    <div role="alert" data-midone="alert" className={cn(classes.base, classes.look[look], classes.variant[look][variant], className)}>
+    <div id={id} tabIndex={tabIndex} role="alert" data-midone="alert" className={cn(classes.base, classes.look[look], classes.variant[look][variant], className)}>
       {icon && <span data-part="icon" className={classes.icon}>{icon}</span>}
       {title && <div data-part="title" className={classes.title}>{title}</div>}
       {children && <div data-part="description" className={classes.description}>{children}</div>}

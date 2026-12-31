@@ -65,7 +65,7 @@ export function Rating({ label, count = 5, size = "md", value, defaultValue, all
           </span>
         ))}
       </div>
-      <input {...api.getHiddenInputProps()} />
+      <input {...api.getHiddenInputProps()} readOnly />
     </div>
   );
 }

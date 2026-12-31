@@ -23,14 +23,14 @@ const classes = {
 } as const;
 // @end
 
-type Common = { value: number; max?: number; label?: string; showValue?: boolean; className?: string };
+type Common = { value: number; max?: number; label?: string; "aria-label"?: string; showValue?: boolean; className?: string };
 const percent = (value: number, max: number) => Math.round(Math.min(100, Math.max(0, (value / max) * 100)));
 
 /** <Progress value={64} label="Upload" /> */
-export function Progress({ value, max = 100, label, showValue = true, className }: Common) {
+export function Progress({ value, max = 100, label, showValue = true, className, "aria-label": ariaLabel }: Common) {
   const p = percent(value, max);
   return (
-    <div data-midone="progress" role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={label} className={cn(classes.root, className)}>
+    <div data-midone="progress" role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={ariaLabel ?? label} className={cn(classes.root, className)}>
       {(label || showValue) && (
         <div className={classes.head}>
           <span className={classes.label}>{label}</span>
@@ -43,10 +43,10 @@ export function Progress({ value, max = 100, label, showValue = true, className 
 }
 
 /** <ProgressCircle value={64} size="lg" /> */
-export function ProgressCircle({ value, max = 100, label, showValue = true, size = "md", className }: Common & { size?: keyof typeof classes.circle.size }) {
+export function ProgressCircle({ value, max = 100, label, showValue = true, size = "md", className, "aria-label": ariaLabel }: Common & { size?: keyof typeof classes.circle.size }) {
   const p = percent(value, max);
   return (
-    <div data-midone="progress-circle" role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={label} className={cn(classes.circle.root, classes.circle.size[size], className)}>
+    <div data-midone="progress-circle" role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={ariaLabel ?? label} className={cn(classes.circle.root, classes.circle.size[size], className)}>
       <svg viewBox="0 0 36 36" className={classes.circle.svg}>
         <circle cx="18" cy="18" r="15.915" fill="none" strokeWidth="3" className={classes.circle.track} />
         <circle cx="18" cy="18" r="15.915" fill="none" strokeWidth="3" strokeDasharray="100" strokeDashoffset={100 - p} className={classes.circle.range} />

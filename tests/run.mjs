@@ -140,6 +140,27 @@ try {
     if (!found.length) console.log(`ok axe: WCAG AA, ${theme}`);
     await a11y.close();
   }
+  // What only shows once opened: a dialog's and a sheet's own buttons (the close icon) need names too.
+  const opened = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+  await opened.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "networkidle" });
+  await opened.addScriptTag({ content: axeSource });
+  const before = failed;
+  for (const name of ["dialog", "sheet"]) {
+    for (const stack of ["react", "vue", "svelte", "vanilla"]) {
+      await opened.locator(`#${name}-${stack} [data-scope="${name === "sheet" ? "dialog" : name}"][data-part="trigger"]`).first().click();
+      const content = opened.locator(`[data-scope="dialog"][data-part="content"][data-state="open"]`);
+      await content.first().waitFor();
+      const found = await opened.evaluate(async () => {
+        const r = await window.axe.run({ include: [['[data-scope="dialog"][data-part="content"][data-state="open"]']] }, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } });
+        return r.violations.map((v) => v.id);
+      });
+      for (const f of found) fail(`axe ${name} (${stack}), open: ${f}`);
+      await opened.keyboard.press("Escape");
+      await content.first().waitFor({ state: "detached" }).catch(() => opened.waitForTimeout(400));
+    }
+  }
+  if (failed === before) console.log("ok axe: dialog and sheet, open");
+  await opened.close();
   await browser.close();
 } finally {
   server.kill();

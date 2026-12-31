@@ -38,7 +38,9 @@ export function MapView({ className, controls = true, ...options }: MapViewProps
     map.current = createMap(el.current!, latest.current, classes);
     return () => map.current?.destroy();
   }, []);
-  useEffect(() => map.current?.update(latest.current), [data]);
+  useEffect(() => {
+    map.current?.update(latest.current);
+  }, [data]);
   return (
     <div data-midone="map" className={cn(classes.root, className)}>
       <div ref={el} className={classes.canvas} />

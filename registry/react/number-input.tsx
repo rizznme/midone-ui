@@ -26,6 +26,8 @@ const classes = {
 // @end
 
 export type NumberInputProps = {
+  /** The input's id, for a Field's htmlFor. */
+  id?: string;
   label?: string;
   size?: keyof typeof classes.size;
   value?: number;
@@ -47,9 +49,11 @@ export type NumberInputProps = {
 const text = (n?: number) => (n === undefined || Number.isNaN(n) ? undefined : String(n));
 
 /** <NumberInput label="Seats" defaultValue={5} min={1} max={20} onValueChange={setSeats} /> */
-export function NumberInput({ label, size = "md", value, defaultValue, min, max, step, formatOptions, disabled, invalid, name, onValueChange, "aria-label": ariaLabel, className }: NumberInputProps) {
+export function NumberInput({ id, label, size = "md", value, defaultValue, min, max, step, formatOptions, disabled, invalid, name, onValueChange, "aria-label": ariaLabel, className }: NumberInputProps) {
   const service = useMachine(zag.machine, {
     id: useId(), dir: useDir(),
+    // A Field's htmlFor names the input itself.
+    ids: id ? { input: id } : undefined,
     value: text(value),
     defaultValue: text(defaultValue),
     min,

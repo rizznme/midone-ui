@@ -47,7 +47,7 @@ export const snippets = (c) => `<!-- dialog: anything with data-midone-close ins
         <div data-midone-part="scrollbar" data-orientation="horizontal" class="${sa.scrollbar}"><div data-midone-part="thumb" class="${sa.thumb}"></div></div>
         <div data-midone-part="corner" class="${sa.corner}"></div>
       </div>
-      <button data-midone-part="close" class="${c.close}">${X}</button>
+      <button data-midone-part="close" aria-label="Close" class="${c.close}">${X}</button>
     </div>
   </div>
   </div>

@@ -24,6 +24,7 @@ const classes = {
 // @end
 
 export type CheckboxProps = {
+  id?: string;
   label?: string;
   checked?: boolean | "indeterminate";
   defaultChecked?: boolean | "indeterminate";
@@ -37,7 +38,7 @@ export type CheckboxProps = {
 };
 
 /** <Checkbox label="Accept the terms" onCheckedChange={(checked) => ...} /> */
-export function Checkbox({ label, checked, defaultChecked, disabled, name, value, onCheckedChange, "aria-label": ariaLabel, className }: CheckboxProps) {
+export function Checkbox({ id, label, checked, defaultChecked, disabled, name, value, onCheckedChange, "aria-label": ariaLabel, className }: CheckboxProps) {
   const service = useMachine(zag.machine, {
     id: useId(), dir: useDir(),
     checked,
@@ -49,7 +50,7 @@ export function Checkbox({ label, checked, defaultChecked, disabled, name, value
   });
   const api = zag.connect(service, normalizeProps);
   return (
-    <label {...api.getRootProps()} data-midone="checkbox" aria-label={ariaLabel} className={cn(classes.checkbox.root, className)}>
+    <label {...api.getRootProps()} id={id} data-midone="checkbox" aria-label={ariaLabel} className={cn(classes.checkbox.root, className)}>
       <input {...api.getHiddenInputProps()} />
       <span {...api.getControlProps()} className={classes.checkbox.control}>
         <span {...api.getIndicatorProps()} className={classes.checkbox.indicator}>

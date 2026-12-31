@@ -1,6 +1,6 @@
 import * as zag from "@zag-js/menu";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { createElement, isValidElement, useEffect, useId, useState, type ComponentType, type ReactNode } from "react";
 import { cn } from "./cn";
 
 import { useDir } from "./dir";
@@ -24,10 +24,12 @@ const classes = {
 
 /** icon: drawn before the label, e.g. icon: <User />. A submenu opens its own items beside it;
  *  radio items with the same name pick one of them; a label heads the items after it. */
+/** An icon given as an element (<Star />) or as the component itself (Star). */
+const iconOf = (icon: ReactNode | ComponentType) => (typeof icon === "function" || (typeof icon === "object" && icon !== null && "$$typeof" in icon && !isValidElement(icon)) ? createElement(icon as ComponentType) : (icon as ReactNode))
 export type MenuItem =
-  | { type?: "checkbox"; value: string; label: string; shortcut?: string; icon?: ReactNode; disabled?: boolean }
+  | { type?: "checkbox"; value: string; label: string; shortcut?: string; icon?: ReactNode | ComponentType; disabled?: boolean }
   | { type: "radio"; name: string; value: string; label: string; disabled?: boolean }
-  | { type: "submenu"; value: string; label: string; icon?: ReactNode; disabled?: boolean; items: MenuItem[] }
+  | { type: "submenu"; value: string; label: string; icon?: ReactNode | ComponentType; disabled?: boolean; items: MenuItem[] }
   | { type: "label"; label: string }
   | { type: "separator" };
 
@@ -130,7 +132,7 @@ function MenuItems({ api, service, items, state }: { api: zag.Api; service: zag.
     }
     return (
       <div key={item.value} {...api.getItemProps({ value: item.value, disabled: item.disabled })} className={classes.item}>
-        {item.icon && <span className={classes.icon}>{item.icon}</span>}
+        {item.icon && <span className={classes.icon}>{iconOf(item.icon)}</span>}
         {item.label}
         {item.shortcut && <span className={classes.shortcut}>{item.shortcut}</span>}
       </div>
@@ -150,7 +152,7 @@ function MenuSub({ parent, parentService, item, state }: { parent: zag.Api; pare
   return (
     <>
       <div {...parent.getTriggerItemProps(api)} data-disabled={item.disabled || undefined} className={classes.subtrigger}>
-        {item.icon && <span className={classes.icon}>{item.icon}</span>}
+        {item.icon && <span className={classes.icon}>{iconOf(item.icon)}</span>}
         {item.label}
         <svg className={classes.chevron} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
       </div>

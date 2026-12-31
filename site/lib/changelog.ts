@@ -5,6 +5,18 @@ export type Release = { date: string; title: string; items: string[] };
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-31",
+    title: "Named close buttons, and React components that take what a form needs",
+    items: [
+      "Dialog and Sheet's close button is named Close for screen readers, in React, Vue, Svelte and HTML; npm test now runs axe on them open too.",
+      "Progress and Progress Circle take an aria-label in React and Svelte (Vue passed it on already), for a bar with no visible label.",
+      "Checkbox, Alert and Number Input take an id, so a Field's htmlFor reaches the input itself; Alert also takes a tabIndex, to move focus to an error.",
+      "Progress takes an aria-label when there is no visible label, and Menu takes an icon as the component (icon: Star) as well as the element.",
+      "Chart and Map no longer hand React a value from their effects, and Rating's hidden input stops React's read-only warning.",
+      "CLI 0.8.2: npx midone-ui add dialog sheet progress checkbox alert number-input menu chart map rating --overwrite brings the updated files.",
+    ],
+  },
+  {
     date: "2026-12-30",
     title: "Regional prices in more countries",
     items: [
