@@ -6,6 +6,18 @@ import { FEATURES, KEZ_FEATURES, KezMark, MidoneMark, StackMark } from "./demos"
 
 const screen = (name: string) => `/mockups/${name}.webp`;
 
+// Bryo's mark: two leaves from one point, white on a round tile of its olive (or `color`).
+const BryoMark = ({ color = "#526e2a" }: { color?: string }) => (
+  <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden>
+    <circle cx="12" cy="12" r="12" fill={color} />
+    <g fill="#fff" transform="translate(2.4 1.2) scale(.8)">
+      <path d="M11.2 18.6C7.6 17.9 5 14.6 5.2 10.4c.05-1.1.3-2.2.7-3.2 3.4.6 5.9 3.4 6.1 6.9.07 1.6-.23 3.1-.8 4.5Z" />
+      <path d="M12.8 18.6c-.6-1.4-.9-2.9-.8-4.5.2-3.5 2.7-6.3 6.1-6.9.4 1 .65 2.1.7 3.2.2 4.2-2.4 7.5-6 8.2Z" opacity=".72" />
+    </g>
+  </svg>
+);
+const BRYO_FEATURES = ["91 pages on one set of records", "Ask AI, approvals and insights", "40 menu layouts, light and dark", "Audit log, API keys, webhooks", "Guides for you and your AI"];
+
 const COVERS: Record<string, (width: number) => ProductCoverProps> = {
   vue: (width) => ({
     width,
@@ -156,6 +168,55 @@ const COVERS: Record<string, (width: number) => ProductCoverProps> = {
     features: KEZ_FEATURES,
     footer: { icon: <StackMark stack="laravel" />, label: "Laravel 13 + Blade" },
     screen: screen("desktop-kez-billing-dark"),
+  }),
+  "bryo-vue": (width) => ({
+    width,
+    accent: "#526e2a",
+    brand: { name: "Bryo Vue", logo: <BryoMark /> },
+    title: ["AI-ready", "Admin"],
+    badge: "Template",
+    features: BRYO_FEATURES,
+    footer: { icon: <StackMark stack="vue" />, label: "Vue 3.5 + Pinia" },
+    screens: { back: screen("bryo-analytics-light"), front: screen("bryo-invoice-light") },
+  }),
+  "bryo-react": (width) => ({
+    width,
+    tone: "dark",
+    accent: "#95b964",
+    finish: "black",
+    brand: { name: "Bryo React", logo: <BryoMark color="#95b964" /> },
+    title: ["AI-ready", "Admin"],
+    badge: "Template",
+    features: BRYO_FEATURES,
+    footer: { icon: <StackMark stack="react" />, label: "React 19 + TypeScript" },
+    screens: { back: screen("bryo-crm-dark"), front: screen("bryo-approvals-dark") },
+  }),
+  "bryo-next": (width) => ({
+    width,
+    device: "laptop",
+    tone: "dark",
+    accent: "#95b964",
+    finish: "midnight",
+    list: "plain",
+    brand: { name: "Bryo Next.js", logo: <BryoMark color="#95b964" /> },
+    title: ["AI-ready", "Admin", "on Next.js"],
+    titleSize: 104,
+    features: BRYO_FEATURES,
+    footer: { icon: <StackMark stack="next" color="#fff" />, label: "Next.js 16 + React 19" },
+    screen: screen("desktop-bryo-analytics-dark"),
+  }),
+  "bryo-laravel": (width) => ({
+    width,
+    device: "laptop",
+    accent: "#526e2a",
+    finish: "silver",
+    list: "plain",
+    brand: { name: "Bryo Laravel", logo: <BryoMark /> },
+    title: ["AI-ready", "Admin", "for Laravel"],
+    titleSize: 104,
+    features: BRYO_FEATURES,
+    footer: { icon: <StackMark stack="laravel" />, label: "Laravel 13 + Inertia" },
+    screen: screen("desktop-bryo-approvals-light"),
   }),
 };
 
