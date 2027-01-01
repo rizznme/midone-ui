@@ -54,6 +54,14 @@
   } else if (/^\/rocketman\//.test(location.pathname)) {
     // Rocketman keeps its own key (src/js/appearance.js).
     if (look) writes["rocketman-dark"] = look === "dark" ? "1" : "0";
+  } else if (/^\/bryo\//.test(location.pathname)) {
+    // Bryo keeps its whole look in one JSON key (src/lib/appearance.ts): only the theme changes.
+    if (look) {
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem("bryo.appearance") || "{}") || {}; } catch (e) {}
+      saved.theme = look === "dark" ? "dark" : "light";
+      writes["bryo.appearance"] = JSON.stringify(saved);
+    }
   } else if (/^\/tailwise\//.test(location.pathname)) {
     // Tailwise keeps its own key (its appearance module).
     if (look) writes["tailwise-dark"] = look === "dark" ? "1" : "0";
