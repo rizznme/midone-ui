@@ -3,14 +3,16 @@
 // say the same.
 
 /** Where buyers find their purchases and connect GitHub (the thanks page passes their session on). */
-export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
+export const PORTAL_URL = "https://polar.sh/midone-ui/portal";
 
 /**
  * The plans, set by the owner on 27-12-2026 (they replace the yearly, lifetime and team plans of
  * 23-12, whose yearly ones are gone). Both are one payment, for good, and cover every template, the
  * ones that come later too; Pro is for one developer, Team for up to TEAM_SEATS people at one company.
- * Each is a Polar product of its own (org left4code-studio: Pro is "Midone Templates, Lifetime", Team
- * "Midone Templates, Team, lifetime"). A visitor in a REGIONS country gets the regional price and
+ * Each is a Polar product of its own, "Midone Templates, Pro" and "Midone Templates, Team", in the org
+ * midone-ui since 01-01-2027 (Polar approved left4code-studio for Cosmic UI only and asked for one
+ * per brand; the plans there are archived, and their buyers keep their keys and repository access).
+ * ops/scripts/polar-setup.py made them. A visitor in a REGIONS country gets the regional price and
  * checkout of a plan that has one, with the list price struck through: the pages render both, and
  * lib/client.ts swaps [data-list-price] for [data-regional], an href for its data-regional-href, and
  * writes the country into [data-region-name].
@@ -20,8 +22,8 @@ export const PORTAL_URL = "https://polar.sh/left4code-studio/portal";
  */
 export type Plan = { name: string; list: string; regional?: string; unit: string; short: string; checkout: string; regionalCheckout?: string };
 export const PLANS = {
-  pro: { name: "Pro", list: "$149", regional: "$75", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GTiP6MPbHNbWBhgVSKlJEN7Kq7dAQEKT8y5Co1oAaAv", regionalCheckout: "https://buy.polar.sh/polar_cl_bM5DSEwOLpFYzUsZcR6GJaeNxv35voybRh5ug28Fq8p" },
-  team: { name: "Team", list: "$449", regional: "$225", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GoO5LF2NOJuJ5tmcTE6xfisHu7HqH6Pd6HRXj44X7lD", regionalCheckout: "https://buy.polar.sh/polar_cl_GOkuprY2IjjQV6qCUPW0gog7D34NDDsq2882k1awXwi" },
+  pro: { name: "Pro", list: "$149", regional: "$75", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_GV8z7R9Cacvte4MKDojCU5HJjD6GiikR8N3wh2ksEzl", regionalCheckout: "https://buy.polar.sh/polar_cl_uG3txfMbxgiSg9EZXbBgke2cvDsOIHsreuZL23N24BD" },
+  team: { name: "Team", list: "$449", regional: "$225", unit: "once", short: " once", checkout: "https://buy.polar.sh/polar_cl_rFiLDj1zJ6dSV6ug2dOKXOCVkRyMl3mhOa3Pd4M5XWl", regionalCheckout: "https://buy.polar.sh/polar_cl_pYYJ8MjaRSA5stCAkIQLQoDEEtB902U6bxyrP4S8PfO" },
 } satisfies Record<string, Plan>;
 /** How many people a Team license covers: its Team key's seats (the Polar benefit's activation limit). */
 export const TEAM_SEATS = 15;
