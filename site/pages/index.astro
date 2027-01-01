@@ -47,9 +47,10 @@ const STACKS = ["react", "vue", "svelte", "vanilla"];
   <CatalogIndex />
   <div class:list={[PAGE, "flex flex-col gap-24 sm:gap-32"]}>
 
-    <HomeSection title="Templates" count={TEMPLATES.length} text="The Midone, Rocketman and Tailwise admin dashboards, Kez's SaaS apps, the Octarine web desktop and the Bryo AI-ready admin, in every stack. All access gets all of them, for good." href="/templates/">
+    <HomeSection title="Templates" count={TEMPLATES.length} text="Admin dashboards, SaaS apps and a web desktop, in every stack. All access gets them all." href="/templates/">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {NEWEST.slice(0, 3).map((t) => <TemplateCard template={t} />)}
+        {/* The newest of each family, so the row shows the store's range, not one family's stacks. */}
+        {NEWEST.filter((t, i) => NEWEST.findIndex((o) => o.family === t.family) === i).slice(0, 6).map((t) => <TemplateCard template={t} />)}
       </div>
     </HomeSection>
 

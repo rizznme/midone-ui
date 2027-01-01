@@ -16,6 +16,12 @@ const BryoMark = ({ color = "#526e2a" }: { color?: string }) => (
     </g>
   </svg>
 );
+// Rocketman's, Tailwise's and Octarine's marks, white on the store's navy round, as Midone's and Kez's are.
+const TileMark = ({ src, size = "58%" }: { src: string; size?: string }) => (
+  <span style={{ display: "inline-grid", placeItems: "center", width: "100%", height: "100%", borderRadius: "9999px", background: "#1e3a8a" }}>
+    <img src={`/mockups/logos/${src}.svg`} alt="" style={{ width: size, height: size, objectFit: "contain" }} />
+  </span>
+);
 const BRYO_FEATURES = ["91 pages on one set of records", "Ask AI, approvals and insights", "40 menu layouts, light and dark", "Audit log, API keys, webhooks", "Guides for you and your AI"];
 
 const COVERS: Record<string, (width: number) => ProductCoverProps> = {
@@ -168,6 +174,44 @@ const COVERS: Record<string, (width: number) => ProductCoverProps> = {
     features: KEZ_FEATURES,
     footer: { icon: <StackMark stack="laravel" />, label: "Laravel 13 + Blade" },
     screen: screen("desktop-kez-billing-dark"),
+  }),
+  "rocketman-html": (width) => ({
+    width,
+    device: "laptop",
+    list: "plain",
+    finish: "silver",
+    brand: { name: "Rocketman HTML", logo: <TileMark src="rocketman" /> },
+    title: ["Admin", "Dashboard", "in HTML"],
+    titleSize: 92,
+    features: ["25 pages, ready to use", "Lucent and Waveform themes", "18 colour schemes", "Light and dark mode", "Guides for you and your AI"],
+    footer: { icon: <StackMark stack="vanilla" />, label: "HTML + Nunjucks" },
+    screen: screen("desktop-rocketman-lucent-light"),
+  }),
+  "tailwise-vue": (width) => ({
+    width,
+    device: "laptop",
+    tone: "dark",
+    list: "plain",
+    finish: "space",
+    brand: { name: "Tailwise Vue", logo: <TileMark src="tailwise" size="64%" /> },
+    title: ["Admin", "Dashboard", "in Vue"],
+    titleSize: 92,
+    features: ["48 pages, 8 dashboards", "11 themes, side or top menu", "18 colour schemes", "Light and dark mode", "Guides for you and your AI"],
+    footer: { icon: <StackMark stack="vue" />, label: "Vue 3.5 + TypeScript" },
+    screen: screen("desktop-tailwise-echo-light"),
+  }),
+  "octarine-react": (width) => ({
+    width,
+    device: "laptop",
+    tone: "violet",
+    list: "plain",
+    finish: "midnight",
+    brand: { name: "Octarine React", logo: <TileMark src="octarine" /> },
+    title: ["Web", "Desktop", "in React"],
+    titleSize: 104,
+    features: ["33 apps that work", "Windows, a Dock and Start", "A real file system", "Three packs of apps", "Light and dark mode"],
+    footer: { icon: <StackMark stack="react" />, label: "React 19 + TypeScript" },
+    screen: screen("desktop-octarine-markets-dark"),
   }),
   "bryo-vue": (width) => ({
     width,
