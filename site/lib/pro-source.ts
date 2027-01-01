@@ -14,7 +14,7 @@ const fileOf = (base: string) => [".tsx", ".ts", "/index.tsx", "/index.ts"].map(
 const dir = (rel: string) => rel.split("/").slice(0, -1).join("/");
 
 type Route = { pattern: string; file: string };
-let routes: { midone: Route[]; kez: Route[]; rocketman: Route[]; tailwise: Route[] } | null = null;
+let routes: { midone: Route[]; kez: Route[]; rocketman: Route[]; tailwise: Route[]; bryo: Route[] } | null = null;
 
 /** Routes of one file: `{ path: "x", element: <Page /> }` and `{ index: true, element: <Page /> }`, each Page's file from its import. */
 function fromRoutes(rel: string, base: string): Route[] {
@@ -63,7 +63,19 @@ function load() {
     const file = fileOf(`tailwise-react/src/pages/${m[2]}`);
     if (file) tailwise.push({ pattern: m[1], file });
   }
-  routes = { midone, kez, rocketman, tailwise };
+  // Bryo's React router: its menu pages in BUILT ("/crm/deals": () => import("@/pages/crm/DealsPage")) and
+  // its record pages in RECORDS ({ path: "crm/deals/:id", component: () => import("@/pages/crm/DealDetailsPage") }).
+  const bryo: Route[] = [];
+  const bryoRouter = read("bryo-react/src/router.tsx");
+  for (const m of bryoRouter.matchAll(/"(\/[^"]*)":\s*\(\)\s*=>\s*import\("@\/pages\/([^"]+)"\)/g)) {
+    const file = fileOf(`bryo-react/src/pages/${m[2]}`);
+    if (file) bryo.push({ pattern: m[1], file });
+  }
+  for (const m of bryoRouter.matchAll(/path:\s*"([^"]+)",\s*component:\s*\(\)\s*=>\s*import\("@\/pages\/([^"]+)"\)/g)) {
+    const file = fileOf(`bryo-react/src/pages/${m[2]}`);
+    if (file) bryo.push({ pattern: m[1].startsWith("/") ? m[1] : `/${m[1]}`, file });
+  }
+  routes = { midone, kez, rocketman, tailwise, bryo };
   return routes;
 }
 

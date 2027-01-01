@@ -5,6 +5,16 @@ export type Release = { date: string; title: string; items: string[] };
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2027-01-01",
+    title: "Bryo, the AI-ready admin",
+    items: [
+      "New in the store and in every plan: Bryo, an admin template that runs a whole company on one set of records, in four editions (Vue, React, Next.js and Laravel with Inertia), 91 pages each.",
+      "Ask AI answers from the records on every page and acts only after a confirm; eight agents file their work in Approvals for a person; each dashboard opens with what stands out; lists read a sentence as filters; forms fill themselves from an email or a receipt.",
+      "The SaaS base comes with it: workspace settings, plan and usage, an audit log, API keys, webhooks and roles, with 40 menu layouts, light and dark, and tests for every page.",
+      "Its cards are in the blocks gallery as Pro blocks, each live in light and dark.",
+    ],
+  },
+  {
     date: "2026-12-31",
     title: "Named close buttons, and React components that take what a form needs",
     items: [

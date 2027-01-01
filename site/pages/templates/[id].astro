@@ -82,12 +82,14 @@ const others = [...TEMPLATES.filter((o) => o.id !== t.id && o.family === t.famil
 const kindOf = (o: (typeof TEMPLATES)[number]) => o.keyword.replace(/(?<![\w.])\w/g, (c) => c.toUpperCase());
 // Who it suits: the pages are done, so what is left is each buyer's own part.
 const WHO = family.who;
-const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind, rocketman: FAMILIES.rocketman.kind, tailwise: FAMILIES.tailwise.kind, octarine: FAMILIES.octarine.kind };
+const FAMILIES_KIND = { midone: FAMILIES.midone.kind, kez: FAMILIES.kez.kind, rocketman: FAMILIES.rocketman.kind, tailwise: FAMILIES.tailwise.kind, octarine: FAMILIES.octarine.kind, bryo: FAMILIES.bryo.kind };
 // A screenshot's description: Midone's are a theme with a menu (theme-rubick-side-light), Kez's an app in a look (kez-billing-light),
 // Rocketman's a theme or a page, light or dark (rocketman-lucent-dark, rocketman-chat-light).
-// Octarine's are a pack or an app, light or dark (octarine-markets-dark).
+// Octarine's are a pack or an app, light or dark (octarine-markets-dark); Bryo's a page, light or dark (bryo-crm-dark).
 const shotAlt = (name: string) =>
-  t.family === "octarine"
+  t.family === "bryo"
+    ? `${t.name}, ${{ analytics: "the Analytics dashboard", crm: "the CRM dashboard", invoice: "an invoice with Ask AI drafting the reminder", approvals: "Approvals", ecommerce: "the eCommerce dashboard", finance: "the Finance dashboard" }[name.split("-")[1]] ?? name.split("-")[1]} in ${name.split("-")[2]} mode`
+    : t.family === "octarine"
     ? `${t.name}, the desktop with ${["markets", "sentinel", "campus"].includes(name.split("-")[1]) ? `the ${name.split("-")[1][0].toUpperCase()}${name.split("-")[1].slice(1)} pack's apps` : `${name.split("-")[1][0].toUpperCase()}${name.split("-")[1].slice(1)}`} open, in ${name.split("-")[2]} mode`
     : t.family === "kez"
     ? `${t.name}, the ${name.split("-")[1]} app in the ${name.split("-")[2]} look`
@@ -163,7 +165,7 @@ const tick = "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gla
         <p set:html={inline(t.deploy)} />
 
         <h3>License, updates and support</h3>
-        <p>Pro covers {t.name} and every other template in the store, Midone, Kez, Rocketman, Tailwise and Octarine, each in all its versions (Vue, React, Next.js, Svelte, HTML and Laravel), in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.pro.list} once, for good, with every template that comes later; Team ({PLANS.team.list} once) covers up to {TEAM_SEATS} people at one company or agency. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
+        <p>Pro covers {t.name} and every other template in the store, Midone, Kez, Rocketman, Tailwise, Octarine and Bryo, each in all its versions (Vue, React, Next.js, Svelte, HTML and Laravel), in as many projects as you like: your own, your clients' and products you sell. It is {PLANS.pro.list} once, for good, with every template that comes later; Team ({PLANS.team.list} once) covers up to {TEAM_SEATS} people at one company or agency. You may not sell or share the template itself. Updates arrive in a private GitHub repository, and questions are answered by email by the people who made it.</p>
 
         <h3>Credits</h3>
         <ul>{[...family.credits, ...t.credits].map(([name, href, licence]) => <li><a href={href} rel="nofollow">{name}</a>, {licence}</li>)}</ul>

@@ -37,12 +37,17 @@ const ROW: Record<string, [string, string, string]> = {
   "tailwise-laravel": ["tailwise-product-dark", "tailwise-hurricane-light", "tailwise-razor-dark"],
   // Octarine (ops/scripts/octarine-shots.mjs): its packs' desks and its own apps, light and dark.
   "octarine-react": ["octarine-markets-dark", "octarine-campus-light", "octarine-music-dark"],
+  // Bryo (ops/scripts/bryo-shots.mjs): its dashboards, Ask AI on an invoice and Approvals, light and dark, a different mix per stack.
+  "bryo-vue": ["bryo-analytics-light", "bryo-approvals-dark", "bryo-invoice-light"],
+  "bryo-react": ["bryo-invoice-light", "bryo-crm-dark", "bryo-ecommerce-light"],
+  "bryo-next": ["bryo-crm-dark", "bryo-analytics-light", "bryo-finance-dark"],
+  "bryo-laravel": ["bryo-approvals-dark", "bryo-ecommerce-light", "bryo-analytics-light"],
 };
 export const rowShots = (id: string) => ROW[id] ?? ROW.vue;
 
 /** A template page's four: its theme with each menu, light and dark; for Kez, an app in each look;
  *  for Rocketman, each theme light and dark; for Tailwise, two side-menu and two top-menu themes;
- *  for Octarine, its three packs' desks and Mail. */
+ *  for Octarine, its three packs' desks and Mail; for Bryo, Analytics, Ask AI on an invoice, CRM and Approvals. */
 export const pageShots = (theme: string) =>
   theme === "kez"
     ? ["kez-billing-light", "kez-workforce-cosmic", "kez-energy-dark", "kez-resources-light"]
@@ -52,4 +57,6 @@ export const pageShots = (theme: string) =>
       ? ["tailwise-echo-light", "tailwise-razor-dark", "tailwise-hurricane-light", "tailwise-havoc-dark"]
       : theme === "octarine"
       ? ["octarine-markets-dark", "octarine-sentinel-dark", "octarine-campus-light", "octarine-mail-light"]
+      : theme === "bryo"
+      ? ["bryo-analytics-light", "bryo-invoice-light", "bryo-crm-dark", "bryo-approvals-dark"]
       : [`theme-${theme}-side-light`, `theme-${theme}-side-dark`, `theme-${theme}-top-light`, `theme-${theme}-top-dark`];

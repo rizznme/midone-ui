@@ -123,8 +123,8 @@ export const PAGES = [
   ["invoice", "Invoice", "/invoice/detailed"],
 ] as const;
 
-/** The families the store sells: the Midone admin template, Kez's SaaS apps, the Rocketman and Tailwise admin templates and the Octarine web desktop (FAMILIES). */
-export type Family = "midone" | "kez" | "rocketman" | "tailwise" | "octarine";
+/** The families the store sells: the Midone admin template, Kez's SaaS apps, the Rocketman and Tailwise admin templates, the Octarine web desktop and the Bryo AI-ready admin (FAMILIES). */
+export type Family = "midone" | "kez" | "rocketman" | "tailwise" | "octarine" | "bryo";
 type Template = {
   id: string;
   family: Family;
@@ -579,6 +579,82 @@ export const TEMPLATES: Template[] = [
     specs: [["Framework", "React 19"], ["Language", "TypeScript 5.9"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["State", "Zustand 5"], ["Files", "TSX, TS, CSS"]],
     tags: ["react", "react 19", "typescript", "web desktop", "desktop ui", "tailwind css", "vite"],
   },
+  {
+    id: "bryo-vue", family: "bryo", stack: "vue", name: "Bryo Vue", title: "Bryo Vue: AI-ready Admin Dashboard Template", keyword: "Vue admin dashboard template", theme: "bryo",
+    tagline: "The AI-ready admin in Vue 3, Pinia and TypeScript: 91 pages on one set of records, Ask AI, approvals, 40 menu layouts, light and dark.",
+    created: "Jan 2027",
+    keyFeatures: ["91 Vue 3 pages on one set of records", "Ask AI and approvals that really work", "Guides and tests for your AI coding tools"],
+    about: [
+      "Bryo Vue is a Vue admin dashboard template built with Vue 3.5, Vue Router, Pinia, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. It runs a whole company, Fernway, a maker of remote-work gear with a store, a SaaS, an academy, a delivery fleet, finance and its people, and its 91 pages read the same records: an order placed in the checkout shows on the orders list, the dashboards, the customer, logistics and finance.",
+      "It brings the patterns an AI-era product needs, working: Ask AI on every page answers from the records and acts only after a confirm, eight agents file their work in Approvals for a person, each dashboard opens with what stands out, lists read a sentence as filters, and forms fill themselves from an email or a receipt. It ships without a model; each feature has one place to plug yours in.",
+      "Around them, the SaaS base: workspace settings, plan and usage, an audit log written from every change, API keys, webhooks, roles and View as a role. Every record has a zod schema, so pointing an area at your own REST API is a setting, and the tests that come with it open every page in light, dark, at phone width and right to left, with axe checking WCAG AA.",
+    ],
+    files: ["Vue single-file components (.vue)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG images", "JSON configuration", "Markdown guides: README.md, AGENTS.md, CLAUDE.md, MIDONE.md and the bryo-ui skill", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["Vue 3.5 with script setup", "Vue Router 5 and Pinia 4", "TypeScript 6, strict", "Vite 8", "Tailwind CSS 4", "zod schemas for every record", "Vitest and Playwright with axe", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5240" },
+    structure: "src/\n  pages/           every page, grouped like the menu\n  data/            the records, one file per area, and their schemas\n  stores/          every change a page makes\n  components/ui/   the Midone UI components\n  components/      Bryo's own pieces and Ask AI\n  layouts/         the admin frame and its 40 menu layouts\n  nav.ts           the menu\n  router.ts        which page each address opens",
+    deploy: "`npm run build` checks the types, then makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache, at a domain's root or in a folder (`--base`). It is a single-page app, so have the host answer every address with `index.html`. Set `VITE_API_URL` to read and write your own REST API instead of the sample world.",
+    specs: [["Framework", "Vue 3.5"], ["State", "Pinia 4"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Tests", "Vitest, Playwright"], ["Files", "Vue, TS, CSS"]],
+    tags: ["vue", "vue 3", "pinia", "typescript", "admin dashboard", "ai", "tailwind css"],
+  },
+  {
+    id: "bryo-react", family: "bryo", stack: "react", name: "Bryo React", title: "Bryo React: AI-ready Admin Dashboard Template", keyword: "React admin dashboard template", theme: "bryo",
+    tagline: "The AI-ready admin in React 19 and TypeScript: 91 pages on one set of records, Ask AI, approvals, 40 menu layouts, light and dark.",
+    created: "Jan 2027",
+    keyFeatures: ["91 React 19 pages on one set of records", "Ask AI and approvals that really work", "Guides and tests for your AI coding tools"],
+    about: [
+      "Bryo React is a React admin dashboard template built with React 19, React Router 8, TypeScript and Vite 8, styled with Tailwind CSS 4 on Midone UI's components. It runs a whole company, Fernway, with a store, a SaaS, an academy, a delivery fleet, finance and its people, and its 91 pages read the same records, so a change on one page shows on every page that uses it.",
+      "State lives in reactive records, as with MobX: components wrapped in `observer` re-render when what they read changes, and every change goes through a store. Ask AI answers from the records on every page and acts only after a confirm, agents file their work in Approvals, dashboards open with what stands out, lists read a sentence as filters, and forms fill themselves from an email or a receipt.",
+      "The SaaS base is there too: workspace settings, plan and usage, an audit log, API keys, webhooks and roles. Every record has a zod schema ready for your own REST API, and the tests open every page in light, dark, at phone width and right to left, with axe checking WCAG AA.",
+    ],
+    files: ["React components (.tsx)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG images", "JSON configuration", "Markdown guides: README.md, AGENTS.md, CLAUDE.md, MIDONE.md and the bryo-ui skill", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["React 19", "React Router 8, each page loaded on demand", "TypeScript 6, strict", "Vite 8", "Tailwind CSS 4", "zod schemas for every record", "Vitest and Playwright with axe", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5250" },
+    structure: "src/\n  pages/           every page, grouped like the menu\n  data/            the records, one file per area, and their schemas\n  stores/          every change a page makes\n  components/ui/   the Midone UI components\n  components/      Bryo's own pieces and Ask AI\n  layouts/         the admin frame and its 40 menu layouts\n  nav.ts           the menu\n  router.tsx       which page each address opens",
+    deploy: "`npm run build` checks the types, then makes a static site in `dist/` that any host serves: Netlify, Vercel, Cloudflare Pages, nginx or Apache, at a domain's root or in a folder (`--base`). It is a single-page app, so have the host answer every address with `index.html`. Set `VITE_API_URL` to read and write your own REST API instead of the sample world.",
+    specs: [["Framework", "React 19"], ["Router", "React Router 8"], ["Language", "TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Tests", "Vitest, Playwright"], ["Files", "TSX, TS, CSS"]],
+    tags: ["react", "react 19", "typescript", "admin dashboard", "ai", "tailwind css", "vite"],
+  },
+  {
+    id: "bryo-next", family: "bryo", stack: "next", name: "Bryo Next.js", title: "Bryo Next.js: AI-ready Admin Dashboard Template", keyword: "Next.js admin dashboard template", theme: "bryo",
+    tagline: "The AI-ready admin on the Next.js 16 App Router: 91 pages on one set of records, Ask AI, approvals, 40 menu layouts, light and dark.",
+    created: "Jan 2027",
+    keyFeatures: ["91 Next.js 16 pages on the App Router", "Ask AI and approvals that really work", "Guides and tests for your AI coding tools"],
+    about: [
+      "Bryo Next.js is a Next.js admin dashboard template on the App Router, with React 19 and TypeScript, styled with Tailwind CSS 4 on Midone UI's components. Each of its 91 pages is a route of its own, and they all read the same records of one company, Fernway, so a change on one page shows on every page that uses it.",
+      "Ask AI answers from the records on every page and acts only after a confirm, agents file their work in Approvals for a person, dashboards open with what stands out, lists read a sentence as filters, and forms fill themselves from an email or a receipt. It ships without a model; each feature has one place to plug yours in.",
+      "The SaaS base comes with it: workspace settings, plan and usage, an audit log, API keys, webhooks and roles. Every record has a zod schema ready for your own REST API (`NEXT_PUBLIC_API_URL`), and the tests open every page in light, dark, at phone width and right to left, with axe checking WCAG AA.",
+    ],
+    files: ["React components (.tsx)", "App Router pages (page.tsx)", "TypeScript (.ts)", "CSS (Tailwind CSS 4)", "SVG images", "Markdown guides: README.md, AGENTS.md, CLAUDE.md, MIDONE.md and the bryo-ui skill", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["Next.js 16, the App Router", "React 19", "TypeScript 6, strict", "Tailwind CSS 4", "zod schemas for every record", "Vitest and Playwright with axe", "Midone UI components"],
+    setup: { needs: "Node.js 22 or newer", commands: "npm install\nnpm run dev", opens: "http://localhost:5260" },
+    structure: "src/\n  app/             a page.tsx per address, (admin) and (bare)\n  views/           every page, grouped like the menu\n  data/            the records, one file per area, and their schemas\n  stores/          every change a page makes\n  components/ui/   the Midone UI components\n  components/      Bryo's own pieces and Ask AI\n  layouts/         the admin frame and its 40 menu layouts\n  nav.ts           the menu",
+    deploy: "`npm run build` builds the app to `.next/` and `npm start` serves it. Host it where Next.js runs: Vercel, with nothing to set, or Node.js on your own server behind nginx. Set `NEXT_PUBLIC_API_URL` before building to read and write your own REST API instead of the sample world.",
+    specs: [["Framework", "Next.js 16"], ["Router", "App Router"], ["UI", "React 19"], ["Language", "TypeScript 6"], ["Styling", "Tailwind CSS 4"], ["Tests", "Vitest, Playwright"], ["Files", "TSX, TS, CSS"]],
+    tags: ["nextjs", "next.js 16", "react", "typescript", "admin dashboard", "ai", "tailwind css"],
+  },
+  {
+    id: "bryo-laravel", family: "bryo", stack: "laravel", name: "Bryo Laravel", title: "Bryo Laravel: AI-ready Admin Dashboard Template", keyword: "Laravel admin dashboard template", theme: "bryo",
+    tagline: "The AI-ready admin on Laravel 13, Inertia and Vue: 91 pages, a REST API for the records, Ask AI, approvals, light and dark.",
+    created: "Jan 2027",
+    keyFeatures: ["91 Inertia pages and a REST API", "Ask AI and approvals that really work", "Guides and tests for your AI coding tools"],
+    about: [
+      "Bryo Laravel is a Laravel admin dashboard template on Laravel 13 and Inertia, its pages in Vue 3.5, Pinia and TypeScript, styled with Tailwind CSS 4 on Midone UI's components. Laravel keeps the records of one whole company, Fernway, in its database, about 26,000 of them after `php artisan migrate --seed`, and serves them to the 91 pages through a REST API.",
+      "The API checks every record against its JSON Schema, written from the same zod schemas the pages use, so it refuses exactly what the app would. Move a collection to tables of your own by answering the same JSON from your controller, one area at a time.",
+      "On top: Ask AI answers from the records on every page and acts only after a confirm, agents file their work in Approvals, dashboards open with what stands out, lists read a sentence as filters, and forms fill themselves from an email or a receipt. The SaaS base, the 40 menu layouts, light and dark, and the tests (the API's in PHPUnit, the pages' in Playwright with axe) come with it.",
+    ],
+    files: ["Vue single-file components (.vue)", "TypeScript (.ts)", "PHP (Laravel 13)", "JSON Schemas and seed data", "CSS (Tailwind CSS 4)", "Markdown guides: README.md, AGENTS.md, CLAUDE.md, MIDONE.md and the bryo-ui skill", "HTML documentation (documentation/index.html)"],
+    credits: [],
+    builtWith: ["Laravel 13", "Inertia 3 with Vue 3.5 and Pinia 4", "TypeScript 6, strict", "Vite 8", "Tailwind CSS 4", "A REST API checked by JSON Schema", "PHPUnit, Vitest and Playwright with axe", "Midone UI components"],
+    setup: { needs: "PHP 8.3, Composer and Node.js 22 or newer", commands: "composer install && npm install\ncp .env.example .env && php artisan key:generate\ntouch database/database.sqlite && php artisan migrate --seed\nphp artisan serve\nnpm run dev", opens: "http://localhost:8000" },
+    structure: "app/Http/Controllers/Api/   the records API\nroutes/\n  pages.php        a route per page\n  api.php          the records API\nresources/\n  js/pages/        every page, grouped like the menu\n  js/data/         the collections and their schemas\n  js/stores/       every change a page makes\n  schemas/         the JSON Schemas the API checks\ndatabase/seeders/  the sample records",
+    deploy: "Build the pages with `npm run build` where you have Node.js and upload `public/build` with the code; the server needs PHP 8.3 and Composer, not Node.js. Then `composer install --no-dev`, `php artisan migrate --force` and the config and route caches. It runs on SQLite out of the box. Put your own authorization in front of the records API before it faces the internet.",
+    specs: [["Framework", "Laravel 13"], ["Pages", "Inertia 3, Vue 3.5"], ["Language", "PHP 8.3, TypeScript 6"], ["Build", "Vite 8"], ["Styling", "Tailwind CSS 4"], ["Database", "SQLite out of the box"], ["Files", "PHP, Vue, TS, CSS"]],
+    tags: ["laravel", "laravel 13", "inertia", "vue", "admin dashboard", "ai", "tailwind css"],
+  },
 ];
 
 /** The 45 pages every template has, in the groups its menu shows them in. */
@@ -692,6 +768,19 @@ export const OCTARINE_PAGE_GROUPS: [string, string[]][] = [
   ["Sentinel", ["Transactions", "Alert Queue", "Cases", "Threat Map", "Console", "Rules", "Access Review", "Audit Trail"]],
   ["Campus", ["Courses", "Schedule", "Assignments", "Lectures", "Grades", "Library", "Forum", "Messages"]],
   ["Around the desktop", ["Sign in", "Sign up", "Forgot password", "Reset password", "Verify email", "Lock screen"]],
+];
+
+/** Bryo's 91 pages, as its side menu groups them. */
+export const BRYO_PAGE_GROUPS: [string, string[]][] = [
+  ["Dashboards", ["Analytics", "CRM", "eCommerce", "Logistics", "Academy", "Finance", "AI usage"]],
+  ["Apps", ["Email", "Email thread", "Chat", "Calendar", "Kanban", "Leads", "Deals", "Deal details", "Accounts"]],
+  ["Store and academy", ["Products", "Product form", "Categories", "Orders", "Order details", "Customers", "Customer details", "Reviews", "Referrals", "Store settings", "Courses", "Course details", "Lesson"]],
+  ["Business", ["Fleet", "Shipments", "Shipment details", "Invoices", "Invoice", "Invoice form", "Accounts", "Transactions", "Budgets", "Expenses", "Reports", "Employees", "Employee details", "Leave", "Payroll", "Org chart"]],
+  ["AI workspace", ["Chat", "Agents", "Agent details", "Approvals", "Prompt library", "Knowledge"]],
+  ["Workspace and users", ["Settings", "Plan and usage", "Audit log", "Developers", "Users", "User details", "Roles", "Permissions"]],
+  ["Pages and wizards", ["Profile", "Account settings", "Pricing", "FAQ", "Help", "Checkout wizard", "Property wizard", "Deal wizard"]],
+  ["Sign in and website", ["Login", "Register", "Register in steps", "Verify email", "Forgot password", "Reset password", "Two steps", "Landing", "Pricing", "Payment", "Checkout", "Help"]],
+  ["Status and kit", ["Not found", "Server error", "Maintenance", "Coming soon", "Not authorized", "Components", "Forms", "Tables", "Charts", "Maps", "Modals", "Blocks"]],
 ];
 
 /**
@@ -958,6 +1047,56 @@ export const FAMILIES: Record<Family, FamilyInfo> = {
     aiFiles: "`AGENTS.md` and `MIDONE.md`",
     sample: "The markets, the bank, the university and everyone in them are made up.",
     demo: () => `${DEMO_URL}/octarine/`,
+    docs: () => null,
+  },
+  bryo: {
+    name: "Bryo",
+    kind: "AI-ready admin",
+    kinds: "AI-ready admins",
+    pages: 91,
+    updated: "1 Jan 2027",
+    pagesTitle: "91 pages on one set of records",
+    pagesNote: "One company's store, SaaS, academy, fleet, finance and people, and the AI workspace around them. Every page reads and changes the same records.",
+    pageGroups: BRYO_PAGE_GROUPS,
+    features: [
+      "91 finished pages, all reading the same records",
+      "Ask AI on every page: answers from the records, drafts, acts after a confirm",
+      "Eight agents whose work waits in Approvals for a person",
+      "Dashboards that open with what stands out in their data",
+      "Lists that read a sentence as filters",
+      "Forms that fill themselves from an email or a receipt",
+      "Workspace settings, plan and usage, audit log, API keys and webhooks",
+      "Roles and permissions, and View as a role",
+      "40 menu layouts, five accents, light and dark, right to left",
+      "A zod schema for every record, ready for your REST API",
+      "Tests for every page, with axe checking WCAG AA",
+      "AGENTS.md, CLAUDE.md and the bryo-ui skill for AI coding tools",
+    ],
+    includedShort: [
+      "All four stacks, 91 pages each",
+      "Unlimited projects, client work too",
+      "Updates in a private GitHub repo",
+      "Guides for you and your AI",
+    ],
+    who: [
+      ["Teams building a product with AI in it.", "Ask AI, agents with approvals and observations on the dashboards already work; the work left is plugging in your model and your data."],
+      ["Founders starting a SaaS.", "Workspace settings, plans and usage, an audit log, API keys, webhooks and roles come ready, on records shaped for a real API."],
+      ["Developers who build with AI coding tools.", "The guides tell the tools how a screen is made, and the tests check every page they add in both themes, at phone width and right to left."],
+    ],
+    specs: [
+      ["Pages", "91"],
+      ["Menu layouts", "40"],
+      ["Looks", "Light and dark, 5 accents"],
+      ["Direction", "Left to right, right to left"],
+      ["Layout", "Responsive"],
+      ["Browsers", "Chrome, Safari, Firefox, Edge"],
+    ],
+    built: ["Midone UI", "Zag.js", "Lucide icons", "Chart.js", "MapLibre GL", "zod"],
+    credits: CREDITS.filter(([name]) => !name.startsWith("Notionists")),
+    opens: "the Analytics dashboard, signed in as Lena Vos",
+    aiFiles: "`AGENTS.md`, `CLAUDE.md`, `MIDONE.md` and the `bryo-ui` skill",
+    sample: "Fernway, its customers, its people and its numbers are made up.",
+    demo: () => `${DEMO_URL}/bryo/`,
     docs: () => null,
   },
 };
